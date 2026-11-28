@@ -1,8 +1,11 @@
-name: ReView (NFL) recon
+name: ReView recon (NFL + NBA)
 
-# Manual only. Probes the ESPN endpoints scrape_review.py uses (scoreboard, summary,
-# standings, leader candidates) once from a GitHub-hosted runner and logs status,
-# key fields and the leader-id crosswalk. Commits nothing.
+# Manual only; commits nothing. Probes ESPN once from a GitHub-hosted runner.
+#   recon  NFL: the endpoints scrape_review.py uses (scoreboard, summary, standings,
+#          leader candidates), key fields and the leader-id crosswalk.
+#   nba    NBA, for a future nba/review.html: scoreboard by date, summary, standings and
+#          Cup, leaders, ESPN id -> NBA master mapping, sizes and special games (~75
+#          requests, 1 s apart, scrape_review.py's headers).
 on:
   workflow_dispatch:
 
@@ -65,4 +68,287 @@ jobs:
           import nflreadpy as n
           p = n.load_players().to_pandas()
           print("nflreadpy players with espn_id:", int(p["espn_id"].notna().sum()))
+          PY
+
+  nba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests
+      - name: Probe ESPN NBA endpoints
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python - <<'PY'
+          import collections, json, re, time, unicodedata
+          from datetime import datetime, timedelta, timezone
+          from zoneinfo import ZoneInfo
+          import requests
+
+          H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9", "Referer": "https://www.espn.com/"}
+          SITE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/"
+          STAND = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
+          V3 = "https://site.api.espn.com/apis/site/v3/sports/basketball/nba/leaders"
+          WEB = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete"
+          CODE = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
+          ET = ZoneInfo("America/New_York")
+          LOG, CACHE = [], {}
+
+
+          def get(url):
+              if url not in CACHE:
+                  time.sleep(1)
+                  t = time.time()
+                  r = requests.get(url, headers=H, timeout=40)
+                  LOG.append((r.status_code, len(r.content), time.time() - t))
+                  print(f"  [{r.status_code} {len(r.content):,}b] {url.split('/sports/')[-1][:120]}")
+                  try:
+                      CACHE[url] = (r.status_code, len(r.content), r.json())
+                  except ValueError:
+                      CACHE[url] = (r.status_code, len(r.content), None)
+              return CACHE[url]
+
+
+          def day(e):
+              return datetime.strptime(e["date"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).astimezone(ET).strftime("%Y-%m-%d")
+
+
+          def month(m):
+              return get(SITE + f"scoreboard?dates={m}&limit=1000")[2]["events"]
+
+
+          def comp(e):
+              return e["competitions"][0]
+
+
+          def abbr(e):
+              return [c["team"]["abbreviation"] for c in comp(e)["competitors"]]
+
+
+          def notes(e):
+              return [n.get("headline") for n in comp(e).get("notes", [])]
+
+
+          def section(title, fn):
+              print(f"\n=== {title}")
+              try:
+                  fn()
+              except Exception as ex:
+                  print(f"  SECTION FAILED {type(ex).__name__}: {ex}")
+
+
+          S = {}
+
+
+          def scoreboard():
+              d = get(SITE + "scoreboard")[2]
+              lg = d["leagues"][0]
+              S["season"] = y = d["season"]["year"]
+              print(f"  default: season {y} type {d['season']['type']} day {d['day']['date']} games {len(d['events'])}; calendar lists {len(lg['calendar'])} days {lg['calendar'][0][:10]}..{lg['calendar'][-1][:10]}")
+              start = datetime(y - 1, 10, 1)
+              today = datetime.now(ET).replace(tzinfo=None)
+              months = []
+              while start <= today:
+                  months.append(start.strftime("%Y%m"))
+                  start = (start + timedelta(days=32)).replace(day=1)
+              ev = {e["id"]: e for m in months for e in month(m)}
+              S["events"] = list(ev.values())
+              reg = [e for e in S["events"] if e["season"]["type"] == 2 and comp(e)["type"]["abbreviation"] != "ALLSTAR"]
+              S["fin"] = fin = sorted((e for e in reg if e["status"]["type"]["completed"]), key=lambda e: e["date"])
+              S["last"] = last = day(fin[-1])
+              print(f"  months {months}: season types {dict(collections.Counter(e['season']['type'] for e in S['events']))}")
+              print(f"  LATEST DAY WITH A FINAL {last}; regular-season finals {len(fin)} on {len({day(e) for e in fin})} days")
+              ds = get(SITE + f"scoreboard?dates={last.replace('-', '')}")[2]["events"]
+              print(f"  dates={last.replace('-', '')}: {len(ds)} games, statuses {dict(collections.Counter(e['status']['type']['name'] for e in ds))}, UTC {min(e['date'] for e in ds)}..{max(e['date'] for e in ds)}, same ids as ET grouping of the month call: {({e['id'] for e in ds} == {e['id'] for e in S['events'] if day(e) == last})}")
+              c = comp(ds[0])["competitors"][0]
+              print(f"  example: {ds[0]['id']} {ds[0]['shortName']} {ds[0]['status']['type']['detail']} {c['team']['abbreviation']} {c['score']} linescore {[int(x['value']) for x in c['linescores']]} record {c['records'][0]['summary']}")
+              print(f"  range dates=A-B -> HTTP {get(SITE + f'scoreboard?dates={y - 1}1125-{y - 1}1127')[0]}")
+              print(f"  month without limit -> {len(get(SITE + f'scoreboard?dates={months[-1]}')[2]['events'])} games (limit=1000 -> {len(month(months[-1]))})")
+              pre = get(SITE + f"scoreboard?dates={y - 1}1010&seasontype=2")[2]["events"]
+              print(f"  seasontype=2 on a preseason day still returns types {dict(collections.Counter(e['season']['type'] for e in pre))}")
+
+
+          def summaries():
+              fin = S["fin"]
+              st, n, d = get(SITE + f"summary?event={fin[-1]['id']}")
+              print(f"  example {fin[-1]['id']} {fin[-1]['shortName']} {n:,}b; KB by key: " + ", ".join(f"{k} {len(json.dumps(v)) // 1024}" for k, v in sorted(d.items(), key=lambda t: -len(json.dumps(t[1]))) if len(json.dumps(v)) > 3000))
+              t = d["boxscore"]["teams"][0]
+              print(f"  boxscore.teams stats ({len(t['statistics'])}): " + ", ".join(f"{s['name']}={s['displayValue']}" for s in t["statistics"][:8]) + " ...")
+              for p in d["boxscore"]["players"]:
+                  b = p["statistics"][0]
+                  A = b["athletes"]
+                  print(f"  players {p['team']['abbreviation']}: {len(p['statistics'])} block, labels {b['labels']}; {len(A)} rows, starters {sum(a['starter'] for a in A)}, DNP {sum(a['didNotPlay'] for a in A)}")
+              a = A[0]
+              print(f"  row example: {a['athlete']['displayName']} id {a['athlete']['id']} pos {a['athlete']['position']['abbreviation']} starter {a['starter']} stats {a['stats']}")
+              x = next(a for p in d["boxscore"]["players"] for a in p["statistics"][0]["athletes"] if a["didNotPlay"])
+              print(f"  DNP example: {x['athlete']['displayName']} reason {x['reason']!r} stats {x['stats']}")
+              print("  leaders: " + str(sorted({l["name"] for t in d["leaders"] for l in t["leaders"]})))
+              print(f"  plays {len(d.get('plays', []))}, winprobability {len(d.get('winprobability', []))}, injuries teams {len(d.get('injuries', []))}, article {'article' in d}, pickcenter {len(d.get('pickcenter', []))}")
+              ot = [e for e in fin if "2OT" in e["status"]["type"]["detail"]] or [e for e in fin if "OT" in e["status"]["type"]["detail"]]
+              o = get(SITE + f"summary?event={ot[0]['id']}")[2]["header"]["competitions"][0]
+              print(f"  OT: {sum('OT' in e['status']['type']['detail'] for e in fin)} games; example {ot[0]['id']} {o['status']['type']['detail']} " + str([(c["team"]["abbreviation"], [l["displayValue"] for l in c["linescores"]], c["score"]) for c in o["competitors"]]))
+              print("  highlights by age (videos in summary, expiry):")
+              for e in [fin[0], fin[len(fin) // 2], fin[-1]] + [{"id": i, "date": dt, "shortName": s} for i, dt, s in (("401809839", "2025-12-17T01:30Z", "SA VS NY (last season)"),)]:
+                  v = get(SITE + f"summary?event={e['id']}")[2].get("videos") or []
+                  print(f"    {day(e)} {e['shortName']}: {len(v)} videos, expiry {sorted({(x.get('timeRestrictions') or {}).get('expirationDate', '')[:10] for x in v})}")
+              v = get(SITE + f"summary?event={fin[0]['id']}")[2]["videos"][0]
+              print(f"  video example: {v['headline']!r} {v['duration']}s {v['links']['web']['href']}")
+
+
+          def standings():
+              y = S["season"]
+              d = get(STAND + f"?season={y}&seasontype=2&level=3")[2]
+              rows = {}
+              for conf in d["children"]:
+                  es = [(dv["abbreviation"], e) for dv in conf["children"] for e in dv["standings"]["entries"]]
+                  for dv, e in es:
+                      rows[e["team"]["abbreviation"]] = (dv, {s["name"]: s for s in e["stats"]})
+                  order = sorted(es, key=lambda t: rows[t[1]["team"]["abbreviation"]][1]["playoffSeed"]["value"])
+                  seeds = [int(rows[e["team"]["abbreviation"]][1]["playoffSeed"]["value"]) for _, e in order]
+                  print(f"  {conf['abbreviation']}: divisions {[x['abbreviation'] for x in conf['children']]}, seeds clean 1-15 {seeds == list(range(1, 16))}")
+                  print("    " + " ".join(f"{i}.{e['team']['abbreviation']} {rows[e['team']['abbreviation']][1]['wins']['displayValue']}-{rows[e['team']['abbreviation']][1]['losses']['displayValue']}" for i, (_, e) in enumerate(order[:10], 1)) + "   (1-6 playoffs, 7-10 play-in)")
+              print("  stat names: " + str(sorted(next(iter(rows.values()))[1])))
+              tally = collections.defaultdict(lambda: [0, 0])
+              ok = n = 0
+              for e in S["fin"]:
+                  for c in comp(e)["competitors"]:
+                      r = tally[c["team"]["abbreviation"]]
+                      r[0 if c.get("winner") else 1] += 1
+                      n += 1
+                      ok += c["records"][0]["summary"] == f"{r[0]}-{r[1]}"
+              diff = {t: v for t, v in tally.items() if v != [int(rows[t][1]["wins"]["value"]), int(rows[t][1]["losses"]["value"])]}
+              print(f"  scoreboard record == record through that game: {ok}/{n}; standings vs all type-2 finals differ for: {diff or 'none'} (a game finishing mid-run shows here)")
+              old = get(STAND + f"?season={y - 1}&seasontype=2&level=2")[2]
+              for conf in old["children"]:
+                  r = []
+                  for e in conf["standings"]["entries"]:
+                      s = {x["name"]: x for x in e["stats"]}
+                      r.append((int(s["playoffSeed"]["value"]), e["team"]["abbreviation"], f"{s['wins']['displayValue']}-{s['losses']['displayValue']}", s.get("clincher", {}).get("displayValue")))
+                  print(f"  {y - 1} final {conf['abbreviation']} top 10: {sorted(r)[:10]}")
+              gp = [e for e in S["events"] if "NBA Cup - Group Play" in notes(e)]
+              par = {}
+
+              def find(a):
+                  while par.setdefault(a, a) != a:
+                      a = par[a]
+                  return a
+              for e in gp:
+                  a, b = abbr(e)
+                  par[find(a)] = find(b)
+              g = collections.defaultdict(list)
+              for t in list(par):
+                  g[find(t)].append(t)
+              print(f"  Cup: {len(gp)} group games ({sum(e['status']['type']['completed'] for e in gp)} final); groups derivable from the schedule: {[sorted(v) for v in g.values()]}")
+              for q in (f"?season={y}&seasontype=2&type=cup", f"?season={y}&seasontype=2&group=cup"):
+                  print(f"  Cup standings {q} -> HTTP {get(STAND + q)[0]}")
+
+
+          def leaders():
+              y = S["season"]
+              d = get(V3 + f"?season={y}&seasontype=2")[2]
+              L = d["leaders"]["categories"]
+              for c in L:
+                  a = c["leaders"][0]
+                  print(f"  {c['name']:20} top{len(c['leaders'])}: {a['athlete']['displayName']} ({a['team']['abbreviation']}) value {a['value']:.3f} shown {a['displayValue']}")
+              st = get(STAND + f"?season={y}&seasontype=2&level=1")[2]
+              tg = {e["team"]["abbreviation"]: sum(int(s["value"]) for s in e["stats"] if s["name"] in ("wins", "losses")) for e in st["standings"]["entries"]}
+
+              def table(q):
+                  t = get(WEB + f"?season={y}&seasontype=2&{q}&limit=1000")[2]
+                  names = {c["name"]: c["names"] for c in t["categories"]}
+                  out = {}
+                  for a in t["athletes"]:
+                      r = {"name": a["athlete"]["displayName"], "team": a["athlete"].get("teamShortName"), "teams": [x.get("abbreviation") for x in a["athlete"].get("teams") or []]}
+                      for c in a["categories"]:
+                          r.update(zip(names.get(c["name"], []), c["values"]))
+                      out[a["athlete"]["id"]] = r
+                  return out
+              S["all"] = full = table("isqualified=false")
+              qual = table("isqualified=true")
+              share = lambda r: r["gamesPlayed"] / tg.get(r["team"], max(tg.values()))
+              print(f"  team games {min(tg.values())}-{max(tg.values())}; byathlete isqualified=true keeps {len(qual)}/{len(full)} (min GP share kept {min(map(share, qual.values())):.2f}, max dropped {max(share(r) for i, r in full.items() if i not in qual):.2f})")
+              print("  inferred qualification (inside the top 10 vs better players left out):")
+              for cat, key, per in (("pointsPerGame", "avgPoints", None), ("reboundsPerGame", "avgRebounds", None), ("assistsPerGame", "avgAssists", None), ("stealsPerGame", "avgSteals", None), ("blocksPerGame", "avgBlocks", None),
+                                    ("fieldGoalPercentage", "fieldGoalPct", "fieldGoalsMade"), ("3PointPct", "threePointFieldGoalPct", "threePointFieldGoalsMade"), ("FreeThrowPct", "freeThrowPct", "freeThrowsMade"), ("3PointsMadePerGame", "avgThreePointFieldGoalsMade", "threePointFieldGoalsMade")):
+                  ids = [str(x["athlete"]["id"]) for x in next(c for c in L if c["name"] == cat)["leaders"]]
+                  inside = [full[i] for i in ids if i in full]
+                  cut = min(r[key] for r in inside)
+                  outside = [r for i, r in full.items() if i not in ids and r[key] > cut]
+                  f = (lambda r: r[per] / tg.get(r["team"], 19)) if per else share
+                  print(f"    {cat:20} {per or 'games played share'} per team game: min inside {min(map(f, inside)):.2f}, max left out {max(map(f, outside), default=0):.2f}")
+              for u in (V3 + f"?season={y - 1}&seasontype=2", V3 + f"?season={y}&seasontype=1"):
+                  s, n, j = get(u)
+                  print(f"  {u.split('?')[1]} -> HTTP {s}, categories {len(((j or {}).get('leaders') or {}).get('categories', []))}")
+
+
+          def mapping():
+              with open("nba/data/nba_players_master.json", encoding="utf-8") as f:
+                  m = json.load(f)
+              m = {str(p["player_id"]): p for p in (m.values() if isinstance(m, dict) else m)}
+              norm = lambda s: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
+              days = sorted({day(e) for e in S["fin"]})[-3:]
+              sample = [e for e in S["fin"] if day(e) in days]
+              box, S["sizes"], rows = {}, [], 0
+              for e in sample:
+                  st, n, d = get(SITE + f"summary?event={e['id']}")
+                  S["sizes"].append(n)
+                  for p in d["boxscore"]["players"]:
+                      t = p["team"]["abbreviation"]
+                      for a in p["statistics"][0]["athletes"]:
+                          rows += 1
+                          box[a["athlete"]["id"]] = (a["athlete"]["displayName"], CODE.get(t, t))
+              codes = sorted({c for e in S["fin"] for c in abbr(e)})
+              print(f"  ESPN codes that differ from ours: { {c: CODE[c] for c in codes if c in CODE} }; unmatched after mapping: {sorted({CODE.get(c, c) for c in codes} - {p['team'] for p in m.values()}) or 'none'}")
+              print(f"  box scores of {days} ({len(sample)} games, {rows} rows): {len(box)} athletes, in the master by id {sum(i in m for i in box)}; missing {[v[0] for i, v in box.items() if i not in m]}")
+              print(f"  same id, different name: {[(v[0], m[i]['name']) for i, v in box.items() if i in m and norm(v[0]) != norm(m[i]['name'])] or 'none'}")
+              full = S["all"]
+              print(f"  everyone who has played ({len(full)}): in the master by id {sum(i in m for i in full)}; missing {[(r['name'], r['team']) for i, r in full.items() if i not in m]}")
+              moved = [i for i, r in full.items() if len(r["teams"]) > 1 and i in m]
+              nocontract = sorted((i for i, p in m.items() if not p.get("contract_salary") and i in full), key=lambda i: -full[i].get("avgMinutes", 0))[:8]
+              stars = [i for i in sorted(full, key=lambda i: -full[i].get("avgPoints", 0)) if i in m and i not in moved + nocontract][: max(0, 20 - len(moved[:6]) - len(nocontract))]
+              print("  20-player id check (kind | id | ESPN name | master name | ESPN team | master team | box score team):")
+              for kind, ids in (("moved", moved[:6]), ("no-contract", nocontract), ("scorer", stars)):
+                  for i in ids:
+                      r = full[i]
+                      print(f"    {kind:11} {i:>8} | {r['name']} | {m[i]['name']} | {CODE.get(r['team'], r['team'])} {'(was ' + '/'.join(map(str, r['teams'])) + ')' if kind == 'moved' else ''} | {m[i]['team']} | {box.get(i, ('', '-'))[1]}")
+
+
+          def cost():
+              z = S["sizes"]
+              n = len(S["fin"])
+              avg = sum(t for _, _, t in LOG) / len(LOG)
+              print(f"  summary size min/avg/max {min(z) // 1024}/{sum(z) // len(z) // 1024}/{max(z) // 1024} KB over {len(z)} games")
+              print(f"  backfill now: {n} summaries + ~4 other requests = ~{n + 4}; at 1 s gap + {avg:.2f}s mean response = {(n + 4) * (1 + avg) / 60:.1f} min, ~{n * sum(z) / len(z) / 1e6:.0f} MB downloaded")
+              print(f"  full season ~1320 games = ~{1320 * (1 + avg) / 60:.0f} min if ever re-fetched at once")
+
+
+          def special():
+              y = S["season"]
+              ev = {e["id"]: e for m in (f"{y - 2}12", f"{y - 1}01", f"{y - 1}02", f"{y - 1}04") for e in month(m)}.values()
+              print("  postponed: " + str([(e["id"], day(e), e["shortName"], e["status"]["type"]["state"], e["status"]["type"]["completed"], notes(e)) for e in ev if e["status"]["type"]["name"] == "STATUS_POSTPONED"][:2]))
+              print("  makeup games get a NEW id: " + str([(e["id"], day(e), e["shortName"], notes(e)) for e in ev if any("Makeup from" in (n or "") for n in notes(e))][:2]))
+              p = get(SITE + "summary?event=401810384")[2]
+              print(f"  postponed summary: team stats {[len(t.get('statistics', [])) for t in p['boxscore']['teams']]}, player rows {[len(x['statistics'][0]['athletes']) for x in p['boxscore']['players']]}, scores {[c['score'] for c in p['header']['competitions'][0]['competitors']]}")
+              for label, pick in (("Cup knockout", lambda e: any("Cup - Quarter" in (n or "") or "Cup - Semi" in (n or "") or "Cup Champ" in (n or "") for n in notes(e))), ("All-Star", lambda e: comp(e)["type"]["abbreviation"] == "ALLSTAR"),
+                                  ("play-in", lambda e: e["season"]["type"] == 5), ("neutral site", lambda e: comp(e).get("neutralSite") and e["season"]["type"] == 2)):
+                  r = sorted((e for e in ev if pick(e)), key=lambda e: e["date"])
+                  print(f"  {label}: {len(r)}; " + str([(day(e), e["shortName"], "type", e["season"]["type"], comp(e)["type"]["abbreviation"], (notes(e) or [None])[0]) for e in (r[-1:] + r[:2])]))
+              cnt = collections.Counter(c for e in ev if e["season"]["type"] == 2 and e["season"]["year"] == y - 1 for c in abbr(e) if e["date"] >= f"{y - 2}-12-01")
+              old = get(STAND + f"?season={y - 1}&seasontype=2&level=1")[2]["standings"]["entries"]
+              print(f"  {y - 1} Cup final teams in standings (82 = final not counted): " + str({e["team"]["abbreviation"]: sum(int(s["value"]) for s in e["stats"] if s["name"] in ("wins", "losses")) for e in old if e["team"]["abbreviation"] in ("NY", "SA")}))
+              later = [e for m in (f"{y - 1}12",) for e in month(m)]
+              print("  this season's knockout placeholders: " + str([(e["id"], day(e), abbr(e), comp(e)["type"]["abbreviation"], notes(e)[:1]) for e in later if any("Cup - " in (n or "") and "Group" not in n for n in notes(e))]))
+              print(f"  preseason codes outside the 30: {sorted({c for e in S['events'] if e['season']['type'] == 1 for c in abbr(e)} - {c for e in S['fin'] for c in abbr(e)})}")
+
+
+          for title, fn in (("1. scoreboard", scoreboard), ("2. summary", summaries), ("3. standings", standings), ("4. leaders", leaders), ("5. id mapping", mapping), ("7. NBA-specific", special), ("6. size / cost", cost)):
+              section(title, fn)
+          print(f"\nrequests {len(LOG)}, statuses {dict(collections.Counter(s for s, _, _ in LOG))}, {sum(n for _, n, _ in LOG) / 1e6:.0f} MB")
           PY
