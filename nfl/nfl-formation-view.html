@@ -1253,7 +1253,7 @@ function advStatHtml(p, key) {
     <div class="sb-stat">
       <div class="sb-stat-top"><span class="sb-stat-label">${m.label}${low ? ' <span class="sb-low">low sample</span>' : ''}</span><span class="sb-stat-val">${v != null ? m.fmt(v) : '—'}</span></div>
       ${pct != null ? `<div class="sb-bar-wrap"><div class="sb-bar"><div class="sb-bar-fill" style="width:${pct}%;background:${c}"></div></div><span class="sb-pct" style="color:${c}">${text}</span></div>` : ''}
-      <div class="sb-def">${m.def}</div>
+      <div class="sb-def">${m.def}${m.asOf ? ' ' + escapeHtml(m.asOf) : ''}</div>
     </div>`;
 }
 
@@ -1545,9 +1545,23 @@ async function loadAdvMeta() {
   } catch (e) { advMeta = {}; }
 }
 
+// "As of" date for QBR (nfl/data/qbr_meta.json: when ESPN's numbers last changed), added to its
+// definition line in the sidebar; the line is left as is if the file or date is missing.
+async function loadQbrMeta() {
+  try {
+    const res = await fetch('data/qbr_meta.json');
+    const meta = await res.json();
+    const [y, m, d] = meta.qbr_last_changed.split('-').map(Number);
+    const date = new Date(y, m - 1, d);
+    if (isNaN(date.getTime())) return;
+    ADV_STATS.qbr.asOf = 'As of ' + date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '.';
+  } catch (e) {}
+}
+
 async function loadAllPlayers() {
   await loadMaddenMeta();
   await loadAdvMeta();
+  await loadQbrMeta();
   try {
     const res = await fetch('data/players_master.json');
     const raw = await res.json();

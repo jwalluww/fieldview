@@ -17,7 +17,7 @@ SEASON = get_current_season()
 DB_PATH = os.path.join('nfl', 'data', 'fieldview.duckdb')
 
 # Files under nfl/data/ that are not per-team OurLads depth charts.
-NON_TEAM_FILES = {'madden.json', 'madden_meta.json', 'advanced_meta.json', 'spotrac_contracts.json', 'players_master.json'}
+NON_TEAM_FILES = {'madden.json', 'madden_meta.json', 'advanced_meta.json', 'qbr_meta.json', 'spotrac_contracts.json', 'players_master.json'}
 ADV_META_PATH = os.path.join('nfl', 'data', 'advanced_meta.json')
 
 
