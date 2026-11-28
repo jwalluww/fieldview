@@ -4,7 +4,7 @@ name: ReView recon (NFL + NBA)
 #   recon  NFL: the endpoints scrape_review.py uses (scoreboard, summary, standings,
 #          leader candidates), key fields and the leader-id crosswalk.
 #   nba    NBA, for a future nba/review.html: scoreboard by date, summary, standings and
-#          Cup, leaders, ESPN id -> NBA master mapping, sizes and special games (~75
+#          Cup, leaders, ESPN id -> NBA master mapping, sizes and special games (~50
 #          requests, 1 s apart, scrape_review.py's headers).
 on:
   workflow_dispatch:
