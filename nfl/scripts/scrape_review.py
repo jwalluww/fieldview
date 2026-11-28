@@ -9,16 +9,23 @@ Writes into nfl/data/review/:
                           any final), partial_weeks{week: games_remaining}, last_changed}
   season_<season>.json    standings (32 teams), playoff picture and stat leaders.
 The latest 2 complete weeks and any partial week are re-fetched each run (stat corrections);
-older weeks are never touched. Any failure keeps the old files (exit 0): weeks, standings and
-leaders fail independently of each other.
+older weeks are never touched unless --refetch-all is given (one-off backfill of every stored week).
+Any failure keeps the old files (exit 0): weeks, standings and leaders fail independently of each other.
 
 Highlights are ESPN links + thumbnail URLs only (never downloaded/rehosted).
 ESPN keeps clips only ~2 days, so a refetch MERGES highlights with those
 already stored. Records are computed here from final scores (W-L[-T] through
 that week) because the scoreboard's record is "as of now", not as of the week.
+
+Each game also carries box[] (player box score from the summary's boxscore.players): one entry per
+team and category with ESPN's column labels. [] when ESPN has none; a re-fetch that comes back
+without one keeps the stored box.
+
+Usage: python nfl/scripts/scrape_review.py [--refetch-all]
 """
-import json, os, re, sys, time, unicodedata
+import argparse, json, os, re, sys, time, unicodedata
 from datetime import datetime, timezone
+from functools import partial
 
 import requests
 
@@ -45,6 +52,7 @@ TEAM_MAP = {'ARI': 'ARZ', 'WSH': 'WAS'}
 STAT_KEYS = ['totalYards', 'netPassingYards', 'rushingYards', 'turnovers', 'thirdDownEff', 'possessionTime']
 LEADER_CATS = [('passingYards', 'pass'), ('rushingYards', 'rush'), ('receivingYards', 'rec'),
                ('sacks', 'sacks'), ('totalTackles', 'tackles')]
+BOX_CATS = ['passing', 'rushing', 'receiving', 'defensive', 'interceptions', 'fumbles']
 SEASON_CATS = ['passingYards', 'passingTouchdowns', 'rushingYards', 'rushingTouchdowns', 'receivingYards',
                'receptions', 'receivingTouchdowns', 'sacks', 'totalTackles', 'interceptions']
 TOP_N = 10
@@ -104,22 +112,27 @@ class Mapper:
     """ESPN athlete id -> our player_id (gsis via nflreadpy espn_id, else name+team)."""
 
     def __init__(self, season):
-        self.by_gsis, self.by_name = {}, {}
+        self.by_gsis, self.by_name, self.master_pos = {}, {}, {}
         master = load_json(MASTER) or {}
         self.teams = {p.get('team') for p in master.values()} - {None}
         for pid, p in master.items():
+            self.master_pos[pid] = p.get('standard_pos')
             if p.get('gsis_id'):
                 self.by_gsis[p['gsis_id']] = pid
             for nm in (p.get('canonical_name'), p.get('ourlads_name'), p.get('nflreadpy_name')):
                 if nm:
                     self.by_name.setdefault((norm(nm), p.get('team')), set()).add(pid)
-        self.espn_to_gsis = {}
+        self.espn_to_gsis, self.espn_pos = {}, {}
         try:
             import nflreadpy as n
             for df in (n.load_players().to_pandas(), n.load_rosters(season).to_pandas()):
-                for e, g in zip(df['espn_id'], df['gsis_id']):
-                    if e == e and g == g and e and g:
-                        self.espn_to_gsis[str(int(float(e)))] = g
+                for e, g, pos in zip(df['espn_id'], df['gsis_id'], df['position']):
+                    if e == e and e:
+                        eid = str(int(float(e)))
+                        if g == g and g:
+                            self.espn_to_gsis[eid] = g
+                        if isinstance(pos, str) and pos:
+                            self.espn_pos[eid] = pos  # the season roster (read second) wins
         except Exception as ex:
             print(f'  WARN: nflreadpy id crosswalk unavailable ({ex}); name+team only')
 
@@ -132,8 +145,33 @@ class Mapper:
             return next(iter(ids)), g
         return None, g
 
+    def position(self, espn_id, player_id):
+        """The box score has no position: the master's for a matched player, else nflverse's."""
+        return self.master_pos.get(player_id) or self.espn_pos.get(str(espn_id))
+
 
 # ---------------------------------------------------------------- weeks
+
+def parse_box(summary, mapper):
+    """boxscore.players -> [{team, category, labels, athletes}]; a category with no athletes is left out."""
+    out = []
+    for t in (summary.get('boxscore') or {}).get('players') or []:
+        tc = code(t['team']['abbreviation'])
+        cats = {c['name']: c for c in t.get('statistics') or []}
+        for cat in BOX_CATS:
+            c = cats.get(cat)
+            if not c or not c.get('athletes'):
+                continue
+            athletes = []
+            for row in c['athletes']:
+                a = row['athlete']
+                name = a.get('displayName') or ' '.join(filter(None, (a.get('firstName'), a.get('lastName'))))
+                pid, gsis = mapper.match(a['id'], name, tc)
+                athletes.append({'name': name, 'espn_id': str(a['id']), 'gsis_id': gsis, 'player_id': pid,
+                                 'pos': mapper.position(a['id'], pid), 'stats': row.get('stats') or []})
+            out.append({'team': tc, 'category': cat, 'labels': c.get('labels') or [], 'athletes': athletes})
+    return out
+
 
 def parse_game(ev, summary, mapper):
     comp = ev['competitions'][0]
@@ -185,6 +223,7 @@ def parse_game(ev, summary, mapper):
         seen.add(web)
         hl.append({'title': title, 'thumbnail': v.get('thumbnail'), 'url': web, 'duration': v.get('duration')})
     out['highlights'] = hl
+    out['box'] = parse_box(summary, mapper)
     return out
 
 
@@ -210,7 +249,7 @@ def tally(records, g):
         g[s]['record'] = f'{r[0]}-{r[1]}-{r[2]}' if r[2] else f'{r[0]}-{r[1]}'
 
 
-def update_weeks(season, mapper):
+def update_weeks(season, mapper, refetch_all=False):
     idx = load_json(os.path.join(OUT_DIR, 'index.json')) or {}
     old_idx = idx if idx.get('season') == season else {}
     written = {}
@@ -220,6 +259,8 @@ def update_weeks(season, mapper):
             written[w] = d
     complete = sorted(w for w, d in written.items() if not d.get('partial'))
     redo = set(complete[-REFETCH_LATEST:]) | {w for w, d in written.items() if d.get('partial')}
+    if refetch_all:
+        redo = set(written)
     changed = False
     records = {}
     for w in range(1, MAX_WEEK + 1):
@@ -242,9 +283,13 @@ def update_weeks(season, mapper):
         if old:  # ESPN expires and reorders clips: keep stored ones, in stored order, new ones last
             prev = {g['id']: g for g in old['games']}
             for g in games:
+                stored = prev.get(g['id']) or {}
                 fresh = {h['url']: h for h in g['highlights']}
-                kept = [fresh.pop(h['url'], h) for h in (prev.get(g['id']) or {}).get('highlights', [])]
+                kept = [fresh.pop(h['url'], h) for h in stored.get('highlights', [])]
                 g['highlights'] = kept + list(fresh.values())
+                if not g['box'] and stored.get('box'):
+                    print(f'  game {g["id"]}: no box score this time; keeping the stored one')
+                    g['box'] = stored['box']
         games.sort(key=lambda g: g['date'])
         for g in games:
             tally(records, g)
@@ -263,8 +308,11 @@ def update_weeks(season, mapper):
         changed = True
         n_l = sum(len(g['leaders']) for g in games)
         n_m = sum(1 for g in games for l in g['leaders'] if l['player_id'])
+        rows = [a for g in games for c in g['box'] for a in c['athletes']]
         print(f'week {w}: wrote {len(games)} games' + (f' (partial, {left} remaining)' if left else '')
-              + f', leaders mapped {n_m}/{n_l}, highlights {sum(len(g["highlights"]) for g in games)}')
+              + f', leaders mapped {n_m}/{n_l}, highlights {sum(len(g["highlights"]) for g in games)}'
+              + f', box rows mapped {sum(1 for a in rows if a["player_id"])}/{len(rows)}'
+              + f', games without a box {sum(1 for g in games if not g["box"])}')
     weeks = sorted(written)
     if not weeks:
         print('GUARD: no week with a final game; no week files written')
@@ -414,6 +462,9 @@ def update_season(season, mapper):
 
 
 def main():
+    ap = argparse.ArgumentParser(description='Refresh NFL ReView data.')
+    ap.add_argument('--refetch-all', action='store_true', help="re-fetch every stored week's summaries")
+    args = ap.parse_args()
     os.makedirs(OUT_DIR, exist_ok=True)
     try:
         season = get_json('scoreboard')['season']['year']
@@ -421,11 +472,11 @@ def main():
     except Exception as ex:
         print(f'GUARD: {type(ex).__name__}: {ex}; keeping existing review files')
         return
-    for step in (update_weeks, update_season):
+    for step in (partial(update_weeks, refetch_all=args.refetch_all), update_season):
         try:
             step(season, mapper)
         except Exception as ex:
-            print(f'GUARD: {step.__name__}: {type(ex).__name__}: {ex}; keeping existing files')
+            print(f'GUARD: {getattr(step, "func", step).__name__}: {type(ex).__name__}: {ex}; keeping existing files')
 
 
 if __name__ == '__main__':

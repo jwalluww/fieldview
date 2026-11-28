@@ -1,10 +1,13 @@
 """Playwright check for nfl/review.html (run from the repo root with `python -m http.server 8765` up).
-Real data, 1280x900 and 1920x1080: default week = current, week switch, no page scroll (panels scroll inside),
-combined weekly leaders recomputed independently, game sidebar (open / x / Esc / click-out / switch / ?game= reload),
-the four Season tabs against the data files, leader and draft links into FormationView, outside links.
+Real data, 1280x900 and 1920x1080: default view / week, Week | Season toggle and ?view= round trip, week select only
+in Week view, week switch, no page scroll (panels scroll inside), combined weekly leaders recomputed independently,
+game panel (open / tile / Back / x / Esc / click-out / switch / ?game= reload; full width under 800px), player box
+score tables against the week files, the four Season tabs against the data files, leader and draft links into
+FormationView, outside links.
 Total TD: every stored week's touchdown plays parse and agree with the TD counts on the rushing / receiving leader lines.
 FormationView ?player= for a leader who is not on the field (the "not in the lineup" sidebar).
-Plus: a SIMULATED partial week (route interception), escapeHtml poisoning, missing season file, credits link.
+Plus: a SIMULATED partial week (route interception), a game with no box score, escapeHtml poisoning, missing season
+file, credits link.
 Screenshots go to nfl/tests/screens/review_* (gitignored).
 Usage: fieldview_env\\Scripts\\python.exe nfl/tests/check_review.py [base_url]
 """
@@ -31,11 +34,21 @@ def load(path):
 NOSCROLL = ('document.documentElement.scrollHeight <= innerHeight && document.body.scrollHeight <= innerHeight'
             ' && document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth')
 # panels never overflow sideways; each leader card stays inside the week panel
-NOHSCROLL = ('[...document.querySelectorAll("#weekPanel, #seasonBody, #gameSidebar, .tables .card")]'
+NOHSCROLL = ('[...document.querySelectorAll("#weekPanel, #seasonBody, #gameDetail, .gd-body, .score-wrap, .tables .card, .box .card")]'
              '.every(e => e.scrollWidth <= e.clientWidth + 1)')
 SIDEBAR = ("() => { const s = document.getElementById('playerSidebar'); "
            "return { open: s.classList.contains('open'), text: s.innerText } }")
-SB_OPEN = 'document.body.classList.contains("sb-open")'
+GD_OPEN = 'document.body.classList.contains("game-open")'
+SEASON_BTN, WEEK_BTN = '#viewSeg [data-view="season"]', '#viewSeg [data-view="week"]'
+VISIBLE = ('() => Object.fromEntries(["weekPanel", "seasonPanel", "weekSel", "caption"].map(id => '
+           '[id, document.getElementById(id).getClientRects().length > 0]))')
+CATS = ['passing', 'rushing', 'receiving', 'defensive', 'interceptions', 'fumbles']
+# every box table as shown: [team, category, labels, [[name, madden chip, href, stats...]]]
+BOXES = """() => [...document.querySelectorAll('.box .card')].map(c => [c.dataset.team, c.dataset.cat,
+    [...c.querySelectorAll('th')].slice(1).map(e => e.textContent),
+    [...c.querySelectorAll('tr')].slice(1).map(r => ({ name: r.querySelector('.nm').textContent,
+      ovr: r.querySelector('.ovr').textContent, href: (r.querySelector('a.plink') || { getAttribute: () => null }).getAttribute('href'),
+      stats: [...r.querySelectorAll('td')].slice(1).map(e => e.textContent) }))])"""
 
 idx = load('nfl/data/review/index.json')
 season = load(f'nfl/data/review/season_{idx["season"]}.json')
@@ -61,6 +74,35 @@ def scorer(text):
         m = re.search(pat, text)
         if m:
             return 'Jahmyr Gibbs' if m.group(1) == 'J.Gibbs' else m.group(1)
+
+
+def check_box(page, g, master, label):
+    """The panel's box tables against the week file: away/home pairs in category order, every row, link and chip."""
+    teams = [g['away']['team'], g['home']['team']]
+    data = {(c['team'], c['category']): c for c in g['box']}
+    cats = [c for c in CATS if any((t, c) in data for t in teams)]
+    shown = page.evaluate(BOXES)
+    check([(x[0], x[1]) for x in shown] == [(t, c) for c in cats for t in teams], f'{label}: {len(cats)} categories x 2 teams')
+    bad, rows, chips = [], 0, 0
+    for team, cat, labels, got in shown:
+        c = data.get((team, cat))
+        if not c:
+            bad += [(team, cat, 'rows without data')] if got else []
+            continue
+        if labels != c['labels'] or len(got) != len(c['athletes']):
+            bad.append((team, cat, labels, len(got)))
+        for a, r in zip(c['athletes'], got):
+            rows += 1
+            m = master.get(a['player_id'] or '')
+            ovr = str(m['madden']) if m and m.get('madden') else ''
+            chips += bool(ovr)
+            href = f'nfl-formation-view.html?team={m["team"]}&player={a["player_id"]}' if m else None
+            if (r['name'], r['stats'], r['ovr'], r['href']) != (a['name'], a['stats'], ovr, href):
+                bad.append((team, cat, a['name'], r))
+    check(rows and not bad, f'{label}: {rows} box rows match the week file ({chips} Madden chips) {bad[:4]}')
+    colors = page.evaluate("() => [...document.querySelectorAll('.box .ovr:not(.none)')].every(e => "
+                           "{ const d = document.createElement('i'); d.style.color = maddenColor(+e.textContent); return d.style.color === e.style.color })")
+    check(colors, f'{label}: chips use maddenColor()')
 
 
 def expected_leaders(wk):
@@ -93,6 +135,9 @@ with sync_playwright() as pw:
         page.wait_for_selector('.tile')
         page.wait_for_load_state('networkidle')
         shot = lambda name: page.screenshot(path=os.path.join(SHOTS, f'review_{name}_{w}.png'))
+        check(page.evaluate(VISIBLE) == {'weekPanel': True, 'seasonPanel': False, 'weekSel': True, 'caption': True},
+              f'{w}: default view is Week only')
+        check(page.url.endswith(f'?view=week&week={cur}'), f'{w}: URL {page.url.split("?")[1]}')
         check(page.input_value('#weekSel') == str(cur), f'{w}: default week is current ({cur})')
         cap = page.inner_text('#caption')
         check(cap.endswith(f'as of {idx["last_changed"]}') and f'Week {cur}' in cap, f'{w}: caption "{cap}"')
@@ -137,7 +182,7 @@ with sync_playwright() as pw:
         wrong = []
         for n in idx['weeks']:
             page.select_option('#weekSel', str(n))
-            page.wait_for_function(f'document.getElementById("caption").textContent.includes("Week {n},")')
+            page.wait_for_function(f'/Week {n}( so far)?,/.test(document.getElementById("caption").textContent)')
             lst = page.evaluate(f'(() => {{ const l = weekLeaders(weekCache[{n}]); return [l.td.length, l.td.length ? l.td[l.td.length - 1].v : 0, l.tdMore.length, l.tdMore.every(e => e.v === l.td[4].v)]; }})()')
             text = page.locator('.combo .more').all_inner_texts()
             if text != ([f'+{lst[2]} more with {lst[1]} TD'] if lst[2] else []) or not lst[3]:
@@ -148,15 +193,40 @@ with sync_playwright() as pw:
         check(page.evaluate(NOSCROLL), f'{w}: no page scroll')
         check(page.evaluate(NOHSCROLL), f'{w}: no sideways overflow')
         wb = page.locator('#weekPanel').bounding_box()
-        sb = page.locator('.season').bounding_box()
-        side = sb['x'] > wb['x'] + wb['width'] - 1
-        check(side == (w >= 1500), f'{w}: layout is {"side by side" if side else "stacked"}')
+        check(wb['width'] >= w - 34, f'{w}: Week view is full width ({wb["width"]:.0f}px)')
         last = page.locator('.tile').last.bounding_box()
         check(last['y'] + last['height'] <= wb['y'] + wb['height'], f'{w}: whole scoreboard visible on load')
-        check(sb['height'] >= 190 and sb['y'] + sb['height'] <= h, f'{w}: Season area visible ({sb["height"]:.0f}px tall)')
         fold = page.evaluate("() => { const p = document.getElementById('weekPanel'); return p.scrollHeight - p.clientHeight }")
         print(f'     week panel inner overflow on load: {fold}px')
-        shot('main')
+        shot('week')
+
+        # toggle and ?view= round trip
+        page.click(SEASON_BTN)
+        check(page.evaluate(VISIBLE) == {'weekPanel': False, 'seasonPanel': True, 'weekSel': False, 'caption': False},
+              f'{w}: Season view only, week select and caption hidden')
+        check(page.url.endswith(f'?view=season&week={cur}'), f'{w}: URL {page.url.split("?")[1]}')
+        sb = page.locator('#seasonPanel').bounding_box()
+        check(sb['width'] >= w - 34 and sb['y'] + sb['height'] <= h, f'{w}: Season view is full width ({sb["width"]:.0f}px)')
+        page.reload()
+        page.wait_for_selector('#seasonBody .tables')
+        page.wait_for_load_state('networkidle')
+        check(page.evaluate(VISIBLE)['seasonPanel'] and not page.evaluate(VISIBLE)['weekSel']
+              and page.get_attribute(SEASON_BTN, 'aria-pressed') == 'true', f'{w}: reload keeps the Season view')
+        page.click(WEEK_BTN)
+        check(page.evaluate(VISIBLE)['weekPanel'] and page.url.endswith(f'?view=week&week={cur}'), f'{w}: back to Week')
+        page.goto(BASE + '/nfl/review.html?view=bogus&week=3')
+        page.wait_for_selector('.tile')
+        page.wait_for_load_state('networkidle')
+        check(page.evaluate(VISIBLE)['weekPanel'] and page.url.endswith('?view=week&week=3') and page.input_value('#weekSel') == '3',
+              f'{w}: invalid ?view= falls back to week, ?week= kept')
+        page.goto(BASE + '/nfl/review.html?view=season&week=3')
+        page.wait_for_selector('#seasonBody .tables')
+        page.wait_for_load_state('networkidle')
+        page.click(WEEK_BTN)
+        check(page.input_value('#weekSel') == '3' and page.locator('.tile').count() == 16, f'{w}: ?week= survives the Season view')
+        page.goto(BASE + '/nfl/review.html?view=season')
+        page.wait_for_selector('#seasonBody .tables')
+        page.wait_for_load_state('networkidle')
 
         # Season tabs
         check(page.locator('#seasonBody .tables .card').count() == 4 and page.locator('#seasonBody table tr').count() == 20,
@@ -196,56 +266,93 @@ with sync_playwright() as pw:
         # outside links
         links = page.locator('.links a')
         hrefs = links.evaluate_all('e => e.map(a => [a.textContent, a.href, a.target, a.rel])')
-        check(len(hrefs) == 7 and all(x[1].startswith('https://') and x[2] == '_blank' and 'noopener' in x[3] for x in hrefs),
-              f'{w}: 7 outside links {[x[0] for x in hrefs]}')
+        check(len(hrefs) == 6 and all(x[1].startswith('https://') and x[2] == '_blank' and 'noopener' in x[3] for x in hrefs),
+              f'{w}: 6 outside links {[x[0] for x in hrefs]}')
+        check('fantasy' not in page.inner_text('body').lower() and 'fantasy' not in page.content().lower(), f'{w}: no fantasy content')
         lb = links.last.bounding_box()
         check(lb['y'] + lb['height'] <= h, f'{w}: links row on screen')
 
-        # sidebar
-        page.click('[data-tab="standings"]')
+        # game panel
+        page.click(WEEK_BTN)
         finals = page.locator('button.tile')
         gid = finals.first.get_attribute('data-game')
+        game = next(g for g in week['games'] if g['id'] == gid)
         finals.first.click()
-        page.wait_for_function(SB_OPEN)
-        sbox = page.locator('#gameSidebar').bounding_box()
-        check(round(sbox['width']) == 360 and round(sbox['x'] + sbox['width']) == w, f'{w}: 360px right sidebar')
-        check(f'game={gid}' in page.url and f'week={cur}' in page.url, f'{w}: URL {page.url.split("?")[1]}')
-        check(page.locator('#gameSidebar .statrow').count() == 6, f'{w}: 6 team stat rows')
-        check(page.locator('#gameSidebar .leader').count() >= 6 and page.locator('#gameSidebar .play').count() >= 1, f'{w}: leaders + scoring')
-        check(page.locator('.tile.sel').count() == 1 and page.evaluate(NOSCROLL) and page.evaluate(NOHSCROLL), f'{w}: selected tile, no scroll / overflow with sidebar')
-        mb = page.locator('#page').bounding_box()
-        check(mb['x'] + mb['width'] <= sbox['x'] + 1, f'{w}: page makes room for the sidebar (no overlap)')
-        shot('sidebar')
+        page.wait_for_function(GD_OPEN)
+        dbox = page.locator('#gameDetail').bounding_box()
+        check(abs(dbox['width'] - 0.85 * w) < 2 and round(dbox['x'] + dbox['width']) == w
+              and round(dbox['y']) == 52 and round(dbox['y'] + dbox['height']) == h,
+              f'{w}: panel {dbox["width"]:.0f}px ({dbox["width"] / w:.0%}), full height under the header')
+        check(f'game={gid}' in page.url and f'week={cur}' in page.url and 'view=week' in page.url, f'{w}: URL {page.url.split("?")[1]}')
+        order = page.locator('#gameDetail .sec').evaluate_all('e => e.map(s => s.querySelector(".line") ? "score" : s.querySelector("h3").textContent)')
+        check(order == ['score', 'Team stats', 'Player box score', 'Scoring summary', 'Highlights'], f'{w}: section order {order}')
+        line = page.locator('#gameDetail .line tr').evaluate_all(
+            'e => e.slice(1).map(r => [r.querySelector(".rec").textContent, ...[...r.querySelectorAll("td")].slice(1).map(d => d.textContent)])')
+        check(line == [[game[t]['record'], *map(str, game[t]['linescore']), str(game[t]['score'])] for t in ('away', 'home')],
+              f'{w}: linescore and records {line}')
+        check(page.locator('#gameDetail .statrow').count() == 6 and page.locator('#gameDetail .play').count() == len(game['scoring_plays']),
+              f'{w}: team stats + scoring summary')
+        check_box(page, game, load('nfl/data/players_master.json'), f'{w}')
+        check(page.locator('.tile.sel').count() == 1 and page.evaluate(NOSCROLL) and page.evaluate(NOHSCROLL), f'{w}: selected tile, no scroll / overflow with the panel')
+        rail = page.locator('.tile').evaluate_all('e => e.map(t => { const r = t.getBoundingClientRect(); return [r.x, r.right] })')
+        check(len({round(x) for x, _ in rail}) == 1 and max(r for _, r in rail) <= dbox['x'], f'{w}: scoreboard is one column left of the panel')
+        check(not page.locator('.combo').is_visible() and not page.locator('.links').is_visible(), f'{w}: leaders and links hidden behind the panel')
+        shot('game')
+        page.locator('#boxSec').scroll_into_view_if_needed()
+        page.evaluate("() => { const b = document.querySelector('.gd-body'); b.scrollTop += document.getElementById('boxSec').getBoundingClientRect().top - b.getBoundingClientRect().top }")
+        shot('game_box')
+        two = page.locator('.box .card').evaluate_all('e => e.slice(0, 2).map(c => { const r = c.getBoundingClientRect(); return [r.x, r.y] })')
+        check(two[0][0] < two[1][0] and abs(two[0][1] - two[1][1]) < 1, f'{w}: two team columns')
+        check(page.evaluate(NOSCROLL), f'{w}: scrolling inside the panel does not scroll the page')
         page.reload()
-        page.wait_for_function(SB_OPEN)
-        check(page.locator('.tile.sel').get_attribute('data-game') == gid, f'{w}: ?game= reload reopens it')
-        page.click('#gameSidebar h3 >> nth=0')
-        check(page.evaluate(SB_OPEN), f'{w}: click inside keeps it open')
+        page.wait_for_function(GD_OPEN)
+        check(page.locator('.tile.sel').get_attribute('data-game') == gid and page.locator('#boxSec').count() == 1, f'{w}: ?game= reload reopens it')
+        page.click('#gameDetail h3 >> nth=0')
+        check(page.evaluate(GD_OPEN), f'{w}: click inside keeps it open')
         page.locator('button.tile').nth(1).click()
         gid2 = page.locator('button.tile').nth(1).get_attribute('data-game')
-        check(page.evaluate(SB_OPEN) and f'game={gid2}' in page.url, f'{w}: another tile switches games')
-        page.click('#gameSidebar .sb-close')
-        check(not page.evaluate(SB_OPEN) and 'game=' not in page.url, f'{w}: x closes and drops ?game=')
+        check(page.evaluate(GD_OPEN) and f'game={gid2}' in page.url, f'{w}: another tile switches games')
+        page.click('#gameDetail .gd-back')
+        check(not page.evaluate(GD_OPEN) and 'game=' not in page.url, f'{w}: Back closes and drops ?game=')
+        check(page.locator('.combo').is_visible(), f'{w}: Week view restored')
+        page.locator('button.tile').first.click()
+        page.click('#gameDetail .gd-close')
+        check(not page.evaluate(GD_OPEN), f'{w}: x closes')
         page.locator('button.tile').first.click()
         page.keyboard.press('Escape')
-        check(not page.evaluate(SB_OPEN), f'{w}: Esc closes')
+        check(not page.evaluate(GD_OPEN), f'{w}: Esc closes')
         page.locator('button.tile').first.click()
-        page.click('#weekPanel .panel-title')
-        check(not page.evaluate(SB_OPEN), f'{w}: click outside closes')
+        page.mouse.click(5, h - 5)
+        check(not page.evaluate(GD_OPEN), f'{w}: click outside (empty space left of the panel) closes')
+        page.locator('button.tile').first.click()
+        page.click('.logo + .header-divider', force=True)
+        check(not page.evaluate(GD_OPEN), f'{w}: click outside (header) closes')
         page.locator('button.tile').first.click()
         page.click('#fvCreditsBtn')
         page.keyboard.press('Escape')
-        check(page.evaluate(SB_OPEN) and page.locator('#fvCredits').count() == 0, f'{w}: Esc on credits popup leaves the sidebar')
+        check(page.evaluate(GD_OPEN) and page.locator('#fvCredits').count() == 0, f'{w}: Esc on credits popup leaves the panel')
         page.locator('button.tile').first.click()
-        check(not page.evaluate(SB_OPEN), f'{w}: same tile toggles closed')
+        check(not page.evaluate(GD_OPEN), f'{w}: same tile toggles closed')
+        page.locator('button.tile').first.click()
+        page.click(SEASON_BTN)
+        check(not page.evaluate(GD_OPEN) and page.url.endswith(f'?view=season&week={cur}'), f'{w}: switching view closes the panel')
+        page.goto(BASE + f'/nfl/review.html?view=season&week={cur}&game={gid}')
+        page.wait_for_function(GD_OPEN)
+        check(page.evaluate(VISIBLE)['weekPanel'] and 'view=week' in page.url, f'{w}: ?game= opens in the Week view')
+        page.click('#gameDetail .gd-back')
 
-        # week switch
+        # week switch (also: a 16-game week, the last tile stays visible in the one-column scoreboard)
         page.locator('button.tile').first.click()
         page.select_option('#weekSel', '3')
         page.wait_for_function('document.querySelectorAll(".tile").length === 16')
-        check('Week 3' in page.inner_text('#caption') and not page.evaluate(SB_OPEN) and page.url.endswith('?week=3'), f'{w}: week switch to 3')
+        check('Week 3' in page.inner_text('#caption') and not page.evaluate(GD_OPEN) and page.url.endswith('?view=week&week=3'), f'{w}: week switch to 3')
         check(page.evaluate(NOSCROLL) and page.evaluate(NOHSCROLL), f'{w}: 16-game week, no page scroll')
         page.screenshot(path=os.path.join(SHOTS, f'review_week3_{w}.png'))
+        lg = page.locator('button.tile').last.get_attribute('data-game')
+        page.goto(BASE + f'/nfl/review.html?week=3&game={lg}')
+        page.wait_for_function(GD_OPEN)
+        t, p = page.locator('.tile.sel').bounding_box(), page.locator('#weekPanel').bounding_box()
+        check(t['y'] >= p['y'] and t['y'] + t['height'] <= p['y'] + p['height'] and page.evaluate(NOSCROLL), f'{w}: last game: its tile is scrolled into view')
 
         # leader links -> FormationView sidebar (weekly passing leader, then a season leader)
         for where in ('weekly', 'season'):
@@ -254,6 +361,7 @@ with sync_playwright() as pw:
             if where == 'weekly':
                 link = page.locator('.combo [data-cat="pass"] a.plink').first
             else:
+                page.click(SEASON_BTN)
                 page.click('[data-tab="leaders"]')
                 link = page.locator('#seasonBody [data-cat="rushingYards"] a.plink').first
             name, href = link.inner_text(), link.get_attribute('href')
@@ -266,8 +374,8 @@ with sync_playwright() as pw:
         page.screenshot(path=os.path.join(SHOTS, f'review_link_{w}.png'))
 
         # draft pick -> that team's Draft panel
-        page.goto(BASE + '/nfl/review.html')
-        page.wait_for_selector('.tile')
+        page.goto(BASE + '/nfl/review.html?view=season')
+        page.wait_for_selector('#seasonBody .tables')
         page.click('[data-tab="draft"]')
         pick = page.locator('.pick').first
         team = re.search(r'team=(\w+)', pick.get_attribute('href')).group(1)
@@ -424,11 +532,48 @@ with sync_playwright() as pw:
         check(not errs, f'{w}: FormationView no page errors {errs}')
         page.close()
 
-    # SIMULATED partial week: the next week with 3 of the current week's games final and the rest pending
+    # a panel narrower than two columns, and full width under 800px
+    gid = week['games'][0]['id']
+    for (w, h) in [(1000, 800), (700, 900)]:
+        page = b.new_page(viewport={'width': w, 'height': h})
+        page.goto(BASE + f'/nfl/review.html?week={cur}&game={gid}')
+        page.wait_for_function(GD_OPEN)
+        page.wait_for_load_state('networkidle')
+        dbox = page.locator('#gameDetail').bounding_box()
+        want = w if w <= 800 else min(0.85 * w, w - 160)
+        check(abs(dbox['width'] - want) < 2, f'{w}: panel {dbox["width"]:.0f}px')
+        hb = page.locator('header.header').bounding_box()
+        check(abs(dbox['y'] - hb['y'] - hb['height']) < 1 and abs(dbox['y'] + dbox['height'] - h) < 1, f'{w}: panel fills the height under the header')
+        if w < 768:  # the shared small-screen notice adds its own height above the header until dismissed
+            page.evaluate("() => localStorage.setItem('fieldview_smallscreen_dismissed', '1')")
+            page.reload()
+            page.wait_for_function(GD_OPEN)
+            page.wait_for_load_state('networkidle')
+            check(page.locator('#fvBanner').count() == 0 and round(page.locator('#gameDetail').bounding_box()['y']) == 52, f'{w}: notice dismissed')
+        two = page.locator('.box .card').evaluate_all('e => e.slice(0, 2).map(c => c.getBoundingClientRect().x)')
+        check(two[0] == two[1], f'{w}: box tables stacked')
+        check(page.evaluate(NOSCROLL) and page.evaluate(NOHSCROLL), f'{w}: no page scroll / sideways overflow')
+        page.screenshot(path=os.path.join(SHOTS, f'review_game_{w}.png'))
+        page.click('#gameDetail .gd-back')
+        check(not page.evaluate(GD_OPEN), f'{w}: Back closes')
+        page.close()
+
+    # every stored game: a box score, two teams, one stat per label
+    games, bad = 0, []
+    for n in idx['weeks']:
+        for g in load(f'nfl/data/review/week_{idx["season"]}_{n}.json')['games']:
+            games += 1
+            if {c['team'] for c in g.get('box', [])} != {g['home']['team'], g['away']['team']}:
+                bad.append((n, g['id'], 'box teams'))
+            bad += [(n, g['id'], a['name']) for c in g.get('box', []) for a in c['athletes'] if len(a['stats']) != len(c['labels'])]
+    check(not bad, f'{games} stored games have a box score for both teams {bad[:5]}')
+
+    # SIMULATED partial week: the next week with 3 of the latest complete week's games final and 10 pending
+    full = load(f'nfl/data/review/week_{idx["season"]}_{idx["latest_week"]}.json')
     nxt = cur + 1
-    part = {'season': idx['season'], 'week': nxt, 'partial': True, 'games_remaining': 10, 'games': week['games'][:3],
+    part = {'season': idx['season'], 'week': nxt, 'partial': True, 'games_remaining': 10, 'games': full['games'][:3],
             'pending': [{'id': 'p' + g['id'], 'date': g['date'], 'state': 'pre',
-                         'home': {'team': g['home']['team']}, 'away': {'team': g['away']['team']}} for g in week['games'][3:13]]}
+                         'home': {'team': g['home']['team']}, 'away': {'team': g['away']['team']}} for g in full['games'][3:13]]}
     fake_idx = {**idx, 'weeks': idx['weeks'] + [nxt], 'current_week': nxt, 'partial_weeks': {str(nxt): 10}}
     for (w, h) in [(1280, 900), (1920, 1080)]:
         page = b.new_page(viewport={'width': w, 'height': h})
@@ -441,7 +586,7 @@ with sync_playwright() as pw:
         check(page.inner_text('#caption').startswith(f'Week {nxt} so far, as of'), f'partial {w}: caption')
         check(page.locator('button.tile').count() == 3 and page.locator('.tile.pending').count() == 10, f'partial {w}: 3 final + 10 pending tiles')
         page.locator('.tile.pending').first.click()
-        check(not page.evaluate(SB_OPEN), f'partial {w}: pending game has no sidebar')
+        check(not page.evaluate(GD_OPEN), f'partial {w}: pending game has no panel')
         check(page.evaluate(NOSCROLL), f'partial {w}: no page scroll')
         page.screenshot(path=os.path.join(SHOTS, f'review_partial_SIMULATED_{w}.png'))
         page.close()
@@ -450,14 +595,22 @@ with sync_playwright() as pw:
     page.goto(BASE + '/nfl/review.html?week=10')
     page.wait_for_selector('.tile')
     page.locator('button.tile:has(.hl-flag)').first.click()
-    page.wait_for_selector('#gameSidebar .hl')
-    a = page.locator('#gameSidebar .hl').first
+    page.wait_for_selector('#gameDetail .hl')
+    a = page.locator('#gameDetail .hl').first
     check(a.get_attribute('target') == '_blank' and 'noopener' in a.get_attribute('rel'), 'highlight opens ESPN in a new tab with noopener')
     a.scroll_into_view_if_needed()
     page.screenshot(path=os.path.join(SHOTS, 'review_highlight.png'))
     page.goto(BASE + '/nfl/review.html?week=10&game=nope')
     page.wait_for_selector('.tile')
-    check(not page.evaluate(SB_OPEN) and 'game=' not in page.url, 'unknown ?game= ignored')
+    check(not page.evaluate(GD_OPEN) and 'game=' not in page.url, 'unknown ?game= ignored')
+    w10 = load(f'nfl/data/review/week_{idx["season"]}_10.json')
+    w10['games'][0]['box'] = []
+    del w10['games'][1]['box']
+    page.route('**/data/review/week_*_10.json', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(w10)))
+    for i, what in ((0, 'empty'), (1, 'missing')):
+        page.goto(BASE + f'/nfl/review.html?week=10&game={w10["games"][i]["id"]}')
+        page.wait_for_function(GD_OPEN)
+        check(page.locator('#boxSec').count() == 0 and page.locator('#gameDetail .sec').count() == 4, f'{what} box: no box score section')
     page.close()
 
     # poisoned data everywhere
@@ -470,7 +623,12 @@ with sync_playwright() as pw:
         'team_stats': {'home': {'totalYards': poison}, 'away': {}},
         'leaders': [{'cat': 'pass', 'team': 'NYG<b>', 'name': poison, 'line': '1 YDS ' + poison, 'player_id': '__proto__', 'pos': poison}],
         'scoring_plays': [{'quarter': poison, 'clock': poison, 'team': 'WAS', 'text': poison, 'away': poison, 'home': 0}],
-        'highlights': [{'title': poison, 'thumbnail': 'javascript:alert(1)', 'url': 'javascript:alert(1)'}]}]}
+        'highlights': [{'title': poison, 'thumbnail': 'javascript:alert(1)', 'url': 'javascript:alert(1)'}],
+        'box': [{'team': t, 'category': c, 'labels': [poison, 'YDS'], 'athletes': [
+                    {'name': poison, 'espn_id': poison, 'gsis_id': poison, 'player_id': pid, 'pos': poison, 'stats': [poison, poison]}
+                    for pid in (None, '__proto__', poison)]}
+                for t in ('NYG<b>', 'WAS') for c in ('passing', 'defensive', poison)]}]}
+    bad['games'][0]['away'].update(name=poison, linescore=[poison])
     bad_season = json.loads(json.dumps(season))
     bad_season['standings_updated'] = bad_season['leaders_updated'] = poison
     for r in bad_season['standings']:
@@ -487,11 +645,16 @@ with sync_playwright() as pw:
     page.goto(BASE + '/nfl/review.html?week=10')
     page.wait_for_selector('.tile')
     page.locator('button.tile').first.click()
-    page.wait_for_function(SB_OPEN)
+    page.wait_for_function(GD_OPEN)
     clean = 'window.__pwn === undefined && !document.querySelector("img[src=x]")'
+    page.wait_for_timeout(300)
     check(page.evaluate(clean), 'poisoned week data renders as text')
+    check(page.locator('.box .card').count() == 4 and page.locator('.box tr').count() == 16
+          and poison in page.locator('.box .nm').first.inner_text() and poison in page.locator('.box th').nth(1).inner_text()
+          and page.locator('.box td:not(.who)').first.inner_text() == poison, 'poisoned box score strings escaped (unknown category ignored)')
     check(page.locator('.hl').count() == 0, 'non-https highlight URL dropped')
     page.keyboard.press('Escape')
+    page.click(SEASON_BTN)
     for tab in ('standings', 'playoffs', 'leaders', 'draft'):
         page.click(f'[data-tab="{tab}"]')
         page.wait_for_timeout(200)
@@ -505,6 +668,7 @@ with sync_playwright() as pw:
     page.route('**/data/review/season_*.json', lambda r: r.fulfill(status=404, body=''))
     page.goto(BASE + '/nfl/review.html')
     page.wait_for_selector('.tile')
+    page.click(SEASON_BTN)
     check('No data' in page.inner_text('#seasonBody') and not errs, 'missing season file: message, week still renders')
     page.click('[data-tab="draft"]')
     check(page.locator('.pick').count() == 32, 'draft order independent of the season file')

@@ -40,24 +40,20 @@ body { background: var(--bg); color: var(--text); font-family: 'Barlow', sans-se
 .week-sel { background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; color: var(--text); padding: 6px 12px;
   font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; cursor: pointer; }
 .caption { color: var(--text-muted); font-size: 13px; }
+@media (max-width: 800px) { .header { padding: 0 10px; gap: 8px; } .header .caption, .header-divider, .logo span { display: none; } .week-sel { min-width: 0; max-width: 140px; } }
 .view-toggle { margin-left: auto; display: flex; gap: 2px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 3px; }
 .view-btn { background: none; border: none; border-radius: 6px; padding: 5px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
   font-size: 12px; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 6px; }
 a.view-btn:hover { color: var(--text); }
 .view-btn.active { background: var(--border2); color: var(--text); }
 
-/* ── page: This week + Season (stacked; side by side when wide) + links row. The page never scrolls. ── */
-.page { height: calc(100vh - 52px); display: flex; flex-direction: column; padding: 12px 16px 0; container: page / inline-size; }
-body.sb-open .page { margin-right: 360px; }
-.cols { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
-.panel { background: #0f1218; border: 1px solid var(--border); border-radius: 12px; min-height: 0; }
-.week { flex: 0 1 auto; max-height: 62%; overflow-y: auto; padding: 10px 14px 12px; container: week / inline-size; }
-.season { flex: 1 1 0; min-height: 190px; display: flex; flex-direction: column; container: season / inline-size; }
-@container page (min-width: 1500px) {
-  .cols { flex-direction: row; }
-  .week { flex: 1.25 1 0; max-height: none; }
-  .season { flex: 1 1 0; }
-}
+/* ── page: one view (Week or Season) + links row. The page never scrolls; panels scroll inside. ── */
+:root { --detail-w: min(85%, calc(100% - 160px)); }
+.page { height: calc(100vh - 52px); display: flex; flex-direction: column; padding: 12px 16px 0; }
+.panel { flex: 1; min-height: 0; background: #0f1218; border: 1px solid var(--border); border-radius: 12px; }
+.panel[hidden] { display: none; }
+.week { overflow-y: auto; padding: 10px 14px 12px; container: week / inline-size; }
+.season { display: flex; flex-direction: column; container: season / inline-size; }
 .panel-title { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
 .panel-sub { color: var(--text-muted); font-size: 12px; font-weight: 400; margin-left: 10px; letter-spacing: 0; text-transform: none; font-family: 'Barlow', sans-serif; }
 .msg { color: var(--text-muted); text-align: center; padding: 36px 0; }
@@ -84,7 +80,7 @@ button.tile:hover { border-color: var(--text-muted); }
 /* combined weekly leaders */
 .combo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
 @container week (min-width: 760px) { .combo { grid-template-columns: repeat(3, 1fr); } }
-@container week (min-width: 1150px) { .combo { grid-template-columns: repeat(6, 1fr); } }
+@container week (min-width: 1500px) { .combo { grid-template-columns: repeat(6, 1fr); } }
 .card { background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 7px 9px 5px; min-width: 0; }
 .row { display: flex; align-items: center; gap: 6px; padding: 2px 0; font-size: 13px; line-height: 20px; }
 .row .rk { width: 16px; flex-shrink: 0; color: var(--text-muted); font-size: 11px; text-align: right; }
@@ -102,7 +98,7 @@ button.tile:hover { border-color: var(--text-muted); }
 .tab:hover { color: var(--text); }
 .tab.active { background: var(--border2); color: var(--text); }
 .season-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; }
-.tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; align-items: start; }
+.tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; align-items: start; }
 .tables .card { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 3px; }
 th { color: var(--text-muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; text-align: right; padding: 3px 3px; }
@@ -131,23 +127,40 @@ a.pick:hover { border-color: var(--accent); }
 .links a { color: var(--text-muted); text-decoration: none; }
 .links a:hover { color: var(--accent); }
 
-/* game sidebar */
-.sidebar { position: fixed; top: 52px; right: 0; bottom: 0; width: 360px; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--border2); display: none; }
-body.sb-open .sidebar { display: block; }
-@media (max-width: 800px) { body.sb-open .page { margin-right: 0; } .sidebar { width: 100%; } }
-.sb-close { position: absolute; top: 8px; right: 10px; background: none; border: none; color: var(--text-muted); font-size: 24px; line-height: 1; cursor: pointer; }
-.sb-close:hover { color: var(--text); }
-.sb-head { padding: 14px 16px 12px; border-bottom: 1px solid var(--border2); }
-.sb-when { color: var(--text-muted); font-size: 12px; margin: 0 28px 8px 0; }
-.team-row { display: flex; align-items: center; gap: 12px; padding: 3px 0; color: var(--text-muted); }
-.team-row img { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
-.team-row .nm { font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: .5px; flex: 1; }
-.team-row .rec { font-size: 12px; color: var(--text-muted); margin-left: 8px; font-weight: 400; }
-.team-row .sc { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; min-width: 36px; text-align: right; }
-.team-row.win { color: var(--text); }
-.team-row.win .nm, .team-row.win .sc { font-weight: 800; }
-.sec { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+/* game detail: a large panel on the right; the scoreboard becomes one column in the strip left of it */
+.detail { position: fixed; top: 52px; right: 0; bottom: 0; width: var(--detail-w); display: none; flex-direction: column; background: var(--surface); border-left: 1px solid var(--border2); z-index: 5; }
+body.game-open .detail { display: flex; }
+body.game-open .page { margin-right: var(--detail-w); padding: 12px 10px; }
+body.game-open .week { padding: 8px; }
+body.game-open .strip { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+body.game-open :is(.week .panel-title, .combo, .footnote, .links) { display: none; }
+@media (max-width: 800px) { :root { --detail-w: 100%; } body.game-open .page { margin-right: 0; } }
+.gd-bar { display: flex; align-items: center; gap: 14px; padding: 8px 16px; border-bottom: 1px solid var(--border2); }
+.gd-back { background: var(--surface2); border: 1px solid var(--border2); border-radius: 7px; color: var(--text); padding: 4px 12px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.gd-back:hover { border-color: var(--accent); }
+.gd-when { flex: 1; min-width: 0; color: var(--text-muted); font-size: 12px; }
+.gd-close { background: none; border: none; color: var(--text-muted); font-size: 26px; line-height: 1; cursor: pointer; }
+.gd-close:hover { color: var(--text); }
+.gd-body { flex: 1; min-height: 0; overflow-y: auto; }
+.gd-inner { max-width: 1320px; margin: 0 auto; container: detail / inline-size; }
+.sec { padding: 14px 20px 16px; border-bottom: 1px solid var(--border); }
 .sec h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; font-weight: 700; }
+.narrow { max-width: 780px; margin: 0 auto; }
+
+/* score header */
+.score-wrap { overflow-x: auto; }
+.line { margin: 0; font-family: 'Barlow Condensed', sans-serif; }
+.line th { font-size: 11px; padding: 2px 8px; }
+.line td { font-size: 18px; color: var(--text-muted); padding: 6px 8px; width: 42px; }
+.line td.l { width: auto; }
+.line .team { display: flex; align-items: center; gap: 12px; }
+.line img { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; }
+.line .nm { font-size: 22px; font-weight: 600; letter-spacing: .5px; }
+.line .rec { font-family: 'Barlow', sans-serif; font-size: 12px; color: var(--text-muted); font-weight: 400; margin-left: 8px; }
+.line td.tot { font-size: 30px; font-weight: 600; width: 64px; }
+.line tr.win td { color: var(--text); }
+.line tr.win .nm, .line tr.win td.tot { font-weight: 800; }
 
 .statrow { margin-bottom: 11px; }
 .statrow .lbl { text-align: center; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
@@ -159,16 +172,21 @@ body.sb-open .sidebar { display: block; }
 .bar i.lead { background: var(--accent); }
 .tabs-leg { display: flex; justify-content: space-between; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
 
-.leader { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); }
-.leader:last-child { border-bottom: none; }
-.leader .cat { width: 68px; flex-shrink: 0; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
-.leader .who { flex: 1; min-width: 0; }
-.leader .who a, .leader .who span.n { font-weight: 600; }
-.leader .pos { color: var(--text-muted); font-size: 11px; margin-left: 4px; }
-.leader .line { color: var(--text-muted); font-size: 12px; display: block; }
-.leader .ovr { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; padding: 1px 6px; border-radius: 5px; background: #0d1118; border: 1px solid var(--border2); flex-shrink: 0; }
-.team-leads + .team-leads { margin-top: 12px; }
-.team-leads h4 { color: var(--text); font-size: 14px; margin-bottom: 2px; }
+/* player box score: away team left, home team right, one table per category */
+.box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; align-items: start; }
+@container detail (max-width: 899px) { .box { grid-template-columns: minmax(0, 1fr); } }
+.box .card { overflow-x: auto; }
+.box h4 { display: flex; align-items: center; gap: 7px; }
+.box th { text-transform: none; white-space: nowrap; padding: 3px 4px; }
+.box th.l { text-transform: uppercase; }
+.box td { padding: 3px 4px; }
+.box td.who { width: 100%; max-width: 0; }
+@media (max-width: 600px) { .box td.who { max-width: none; } }
+.who-in { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.who-in .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.who-in .pos { color: var(--text-muted); font-size: 10px; flex-shrink: 0; }
+.ovr { width: 27px; flex-shrink: 0; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; line-height: 18px; border-radius: 5px; background: #0d1118; border: 1px solid var(--border2); }
+.ovr.none { border-color: transparent; background: none; }
 
 .play { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; align-items: flex-start; }
 .play:last-child { border-bottom: none; }
@@ -177,7 +195,7 @@ body.sb-open .sidebar { display: block; }
 .play .tx { flex: 1; min-width: 0; }
 .play .sco { color: var(--text-muted); font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 14px; white-space: nowrap; }
 
-.hls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hls { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
 .hl { display: block; text-decoration: none; color: var(--text); background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; overflow: hidden; }
 .hl:hover { border-color: var(--accent); }
 .hl img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
@@ -188,6 +206,10 @@ body.sb-open .sidebar { display: block; }
 <header class="header">
   <div class="logo" onclick="window.location='../index.html'">Field<span>View</span></div>
   <div class="header-divider"></div>
+  <div class="tabs" id="viewSeg" role="group" aria-label="View">
+    <button type="button" class="tab" data-view="week">Week</button>
+    <button type="button" class="tab" data-view="season">Season</button>
+  </div>
   <select class="week-sel" id="weekSel" aria-label="Week"></select>
   <span class="caption" id="caption"></span>
   <div class="view-toggle">
@@ -197,17 +219,14 @@ body.sb-open .sidebar { display: block; }
 </header>
 
 <main class="page" id="page">
-  <div class="cols">
-    <section class="panel week" id="weekPanel" aria-label="This week"><div class="msg">Loading…</div></section>
-    <section class="panel season" aria-label="Season">
-      <div class="season-head" id="seasonHead"></div>
-      <div class="season-body" id="seasonBody"><div class="msg">Loading…</div></div>
-    </section>
-  </div>
+  <section class="panel week" id="weekPanel" aria-label="This week"><div class="msg">Loading…</div></section>
+  <section class="panel season" id="seasonPanel" aria-label="Season" hidden>
+    <div class="season-head" id="seasonHead"></div>
+    <div class="season-body" id="seasonBody"><div class="msg">Loading…</div></div>
+  </section>
   <nav class="links" aria-label="Elsewhere">
     <span>Elsewhere:</span>
     <a href="https://www.reddit.com/r/nfl/" target="_blank" rel="noopener">r/nfl</a>
-    <a href="https://www.reddit.com/r/fantasyfootball/" target="_blank" rel="noopener">r/fantasyfootball</a>
     <a href="https://www.espn.com/nfl/" target="_blank" rel="noopener">ESPN NFL</a>
     <a href="https://www.nfl.com/" target="_blank" rel="noopener">NFL.com</a>
     <a href="https://www.pro-football-reference.com/" target="_blank" rel="noopener">Pro Football Reference</a>
@@ -215,7 +234,7 @@ body.sb-open .sidebar { display: block; }
     <a href="https://www.youtube.com/@NFL" target="_blank" rel="noopener">NFL YouTube</a>
   </nav>
 </main>
-<aside class="sidebar" id="gameSidebar" aria-label="Game detail"></aside>
+<aside class="detail" id="gameDetail" aria-label="Game detail"></aside>
 
 <script>
 const escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -251,6 +270,8 @@ function safeUrl(u) { return typeof u === 'string' && /^https:\/\//i.test(u) ? u
 
 let INDEX = null, MASTER = {}, SEASON = null, DRAFT = null, DRAFT_META = null;
 let currentWeek = null, openGame = null, seasonTab = 'standings', conf = 'AFC';
+let view = 'week', weekScroll = 0;
+const START = new URLSearchParams(location.search); // read before the page rewrites its URL
 let TEAM_NAMES = Object.create(null);
 const weekCache = {};
 
@@ -413,8 +434,7 @@ function weekHtml(data) {
     <div class="footnote">Yards, sacks and tackles: league-wide from each team's top performer in every final game. Total TD: rushing, receiving, return and defensive touchdowns from the scoring summaries (not passing).</div>`;
 }
 
-// ── GAME SIDEBAR ──
-const CAT_LABEL = { pass: 'Passing', rush: 'Rushing', rec: 'Receiving', sacks: 'Sacks', tackles: 'Tackles' };
+// ── GAME DETAIL ──
 const STAT_ROWS = [
   ['totalYards', 'Total yards', 'num'], ['netPassingYards', 'Passing yards', 'num'], ['rushingYards', 'Rushing yards', 'num'],
   ['turnovers', 'Turnovers', 'num'], ['thirdDownEff', '3rd down', 'frac'], ['possessionTime', 'Time of possession', 'clock'],
@@ -445,15 +465,39 @@ function statBars(g) {
   }
   return out;
 }
-function leaderRow(l) {
-  const p = masterPlayer(l.player_id);
-  const ovr = p && p.madden ? `<span class="ovr" style="color:${maddenColor(p.madden)}">${esc(p.madden)}</span>` : '';
-  return `<div class="leader"><span class="cat">${esc(CAT_LABEL[l.cat] || l.cat)}</span>
-    <span class="who">${playerName(l.name, l.player_id)}<span class="pos">${esc(l.pos || '')}</span><span class="line">${esc(l.line)}</span></span>${ovr}</div>`;
+function scoreHtml(g) {
+  const periods = Math.max(4, (g.away.linescore || []).length, (g.home.linescore || []).length);
+  const cols = Array.from({ length: periods }, (_, i) => i);
+  const label = i => i < 4 ? i + 1 : i === 4 ? 'OT' : `${i - 3}OT`;
+  const row = t => `<tr class="${t.winner ? 'win' : ''}"><td class="l"><span class="team">${logoImg(t.team)}<span><span class="nm">${esc(t.name || t.team)}</span><span class="rec">${esc(t.record)}</span></span></span></td>
+    ${cols.map(i => `<td class="q">${esc((t.linescore || [])[i])}</td>`).join('')}<td class="tot">${esc(t.score)}</td></tr>`;
+  return `<div class="score-wrap"><table class="line"><tr><th></th>${cols.map(i => `<th>${label(i)}</th>`).join('')}<th>T</th></tr>${row(g.away)}${row(g.home)}</table></div>`;
 }
-function leadersHtml(g) {
-  return [g.away.team, g.home.team].map(t => `<div class="team-leads"><h4>${logoImg(t, 'logo-sm')} ${esc(t)}</h4>${
-    g.leaders.filter(l => l.team === t).map(leaderRow).join('') || '<div class="none">No leaders listed</div>'}</div>`).join('');
+const BOX_CATS = [['passing', 'Passing'], ['rushing', 'Rushing'], ['receiving', 'Receiving'], ['defensive', 'Defense'],
+  ['interceptions', 'Interceptions'], ['fumbles', 'Fumbles']];
+function boxPlayer(a) {
+  const p = masterPlayer(a.player_id);
+  const ovr = p && p.madden
+    ? `<span class="ovr" style="color:${maddenColor(p.madden)}" title="Madden overall">${esc(p.madden)}</span>`
+    : '<span class="ovr none"></span>';
+  return `<div class="who-in">${ovr}<span class="nm">${playerName(a.name, a.player_id)}</span><span class="pos">${esc(a.pos || '')}</span></div>`;
+}
+// Away and home tables of a category share a grid row. No box score for the game: no section.
+function boxHtml(g) {
+  const box = Array.isArray(g.box) ? g.box : [];
+  const teams = [g.away.team, g.home.team];
+  const find = (team, cat) => box.find(b => b.team === team && b.category === cat && Array.isArray(b.athletes) && b.athletes.length);
+  const cats = BOX_CATS.filter(([cat]) => teams.some(t => find(t, cat)));
+  if (!cats.length) return '';
+  const card = (team, cat, label) => {
+    const b = find(team, cat);
+    const labels = b && Array.isArray(b.labels) ? b.labels : [];
+    const table = !b ? '<div class="none">None</div>' : `<table><tr><th class="l">Player</th>${labels.map(l => `<th>${esc(l)}</th>`).join('')}</tr>
+      ${b.athletes.map(a => `<tr><td class="l who">${boxPlayer(a)}</td>${labels.map((_, i) => `<td>${esc((a.stats || [])[i])}</td>`).join('')}</tr>`).join('')}</table>`;
+    return `<div class="card" data-team="${esc(team)}" data-cat="${cat}"><h4>${logoImg(team, 'logo-sm')}${esc(team)} · ${label}</h4>${table}</div>`;
+  };
+  return `<section class="sec" id="boxSec"><h3>Player box score</h3><div class="box">${
+    cats.map(([cat, label]) => teams.map(t => card(t, cat, label)).join('')).join('')}</div></section>`;
 }
 function scoringHtml(g) {
   if (!g.scoring_plays.length) return '<div class="none">No scoring plays</div>';
@@ -468,44 +512,80 @@ function highlightsHtml(g) {
     return `<a class="hl" href="${esc(h.url)}" target="_blank" rel="noopener">${th ? `<img src="${esc(th)}" alt="" loading="lazy">` : ''}<span>${esc(h.title)}</span></a>`;
   }).join('')}</div>`;
 }
-function sidebarHtml(g) {
-  const row = t => `<div class="team-row${t.winner ? ' win' : ''}">${logoImg(t.team)}<span class="nm">${esc(t.team)}<span class="rec">${esc(t.record)}</span></span><span class="sc">${esc(t.score)}</span></div>`;
-  return `<button type="button" class="sb-close" aria-label="Close">&times;</button>
-    <div class="sb-head"><div class="sb-when">${esc([g.status, dayLabel(g.date), g.venue].filter(Boolean).join(' · '))}</div>${row(g.away)}${row(g.home)}</div>
-    <div class="sec"><h3>Team stats</h3>${statBars(g)}</div>
-    <div class="sec"><h3>Top performers</h3>${leadersHtml(g)}</div>
-    <div class="sec"><h3>Scoring summary</h3>${scoringHtml(g)}</div>
-    <div class="sec"><h3>Highlights</h3>${highlightsHtml(g)}</div>`;
+function detailHtml(g) {
+  return `<div class="gd-bar"><button type="button" class="gd-back">&larr; Back</button>
+      <span class="gd-when">${esc([g.status, dayLabel(g.date), g.venue].filter(Boolean).join(' · '))}</span>
+      <button type="button" class="gd-close" aria-label="Close">&times;</button></div>
+    <div class="gd-body"><div class="gd-inner">
+      <section class="sec"><div class="narrow">${scoreHtml(g)}</div></section>
+      <section class="sec"><div class="narrow"><h3>Team stats</h3>${statBars(g)}</div></section>
+      ${boxHtml(g)}
+      <section class="sec"><div class="narrow"><h3>Scoring summary</h3>${scoringHtml(g)}</div></section>
+      <section class="sec"><h3>Highlights</h3>${highlightsHtml(g)}</section>
+    </div></div>`;
 }
 function syncUrl() {
-  const q = new URLSearchParams({ week: currentWeek });
+  const q = new URLSearchParams({ view });
+  if (currentWeek != null) q.set('week', currentWeek);
   if (openGame) q.set('game', openGame);
   try { history.replaceState(null, '', '?' + q.toString()); } catch (e) {}
 }
 function markSelected() {
   document.querySelectorAll('.tile[data-game]').forEach(t => t.classList.toggle('sel', t.dataset.game === openGame));
 }
-function openSidebar(id) {
+// Scrolls the week panel (never the page) so the open game's tile is visible in the one-column scoreboard.
+function revealSelected() {
+  const panel = document.getElementById('weekPanel'), t = panel.querySelector('.tile.sel');
+  if (!t) return;
+  const a = t.getBoundingClientRect(), b = panel.getBoundingClientRect();
+  if (a.top < b.top) panel.scrollTop += a.top - b.top - 8;
+  else if (a.bottom > b.bottom) panel.scrollTop += a.bottom - b.bottom + 8;
+}
+function applyView(v) {
+  view = v === 'season' ? 'season' : 'week';
+  document.getElementById('weekPanel').hidden = view !== 'week';
+  document.getElementById('seasonPanel').hidden = view !== 'season';
+  document.getElementById('weekSel').hidden = view !== 'week';
+  document.getElementById('caption').hidden = view !== 'week';
+  document.querySelectorAll('#viewSeg [data-view]').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === view);
+    b.setAttribute('aria-pressed', String(b.dataset.view === view));
+  });
+}
+function openDetail(id) {
   const data = weekCache[currentWeek];
   const g = data && data.games.find(x => x.id === id);
   if (!g) return;
+  applyView('week'); // a game belongs to the Week view
+  if (!openGame) weekScroll = document.getElementById('weekPanel').scrollTop;
   openGame = id;
-  const el = document.getElementById('gameSidebar');
-  el.innerHTML = sidebarHtml(g);
-  el.querySelector('.sb-close').addEventListener('click', closeSidebar);
-  el.scrollTop = 0;
-  document.body.classList.add('sb-open');
+  const el = document.getElementById('gameDetail');
+  el.innerHTML = detailHtml(g);
+  el.querySelectorAll('.gd-back, .gd-close').forEach(b => b.addEventListener('click', closeDetail));
+  el.querySelector('.gd-body').scrollTop = 0;
+  // under 768px the shared small-screen notice sits above the header, so measure where the header ends
+  el.style.top = `${Math.max(0, document.querySelector('header.header').getBoundingClientRect().bottom)}px`;
+  document.body.classList.add('game-open');
   markSelected();
+  revealSelected();
   syncUrl();
 }
-function closeSidebar() {
+function closeDetail() {
   if (!openGame) return;
   openGame = null;
-  document.body.classList.remove('sb-open');
-  document.getElementById('gameSidebar').innerHTML = '';
+  document.body.classList.remove('game-open');
+  document.getElementById('gameDetail').innerHTML = '';
   markSelected();
+  document.getElementById('weekPanel').scrollTop = weekScroll;
   syncUrl();
 }
+document.getElementById('viewSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if (!b) return;
+  closeDetail();
+  applyView(b.dataset.view);
+  syncUrl();
+});
 document.getElementById('weekPanel').addEventListener('click', e => {
   const more = e.target.closest('.more');
   if (more) { // show / hide the players tied with 5th place
@@ -517,13 +597,13 @@ document.getElementById('weekPanel').addEventListener('click', e => {
   }
   const t = e.target.closest('.tile[data-game]');
   if (!t) return;
-  if (t.dataset.game === openGame) closeSidebar(); else openSidebar(t.dataset.game);
+  if (t.dataset.game === openGame) closeDetail(); else openDetail(t.dataset.game);
 });
-// Click outside the sidebar closes it (game tiles switch games; the credits popup is left alone).
+// Click outside the game panel closes it (game tiles switch games; the credits popup is left alone).
 document.addEventListener('click', e => {
-  if (openGame && !e.target.closest('#gameSidebar, .tile[data-game], #fvCredits, #fvCreditsBtn')) closeSidebar();
+  if (openGame && !e.target.closest('#gameDetail, .tile[data-game], #fvCredits, #fvCreditsBtn')) closeDetail();
 }, true);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
 // ── SEASON ──
 const SEASON_TABS = [['standings', 'Standings'], ['playoffs', 'Playoff picture'], ['leaders', 'Leaders'], ['draft', 'Draft order']];
@@ -613,7 +693,7 @@ async function getJson(url) {
   return res.json();
 }
 async function showWeek(w, gameId) {
-  closeSidebar();
+  closeDetail();
   currentWeek = w;
   document.getElementById('weekSel').value = String(w);
   const panel = document.getElementById('weekPanel');
@@ -625,13 +705,14 @@ async function showWeek(w, gameId) {
     panel.scrollTop = 0;
     document.getElementById('caption').textContent = `${data.partial ? `Week ${w} so far` : `Through Week ${w}`}, as of ${INDEX.last_changed}`;
     syncUrl();
-    if (gameId) openSidebar(gameId);
+    if (gameId) openDetail(gameId);
   } catch (e) {
     panel.innerHTML = '<div class="msg">Could not load this week.</div>';
     document.getElementById('caption').textContent = '';
   }
 }
 (async function init() {
+  applyView(START.get('view'));
   const optional = url => getJson(url).catch(() => null);
   INDEX = await optional('data/review/index.json');
   const [master, draft, meta, season] = await Promise.all([
@@ -643,6 +724,7 @@ async function showWeek(w, gameId) {
   renderSeason();
   if (!INDEX || !INDEX.weeks || !INDEX.weeks.length) {
     document.getElementById('weekPanel').innerHTML = '<div class="msg">No ReView data yet.</div>';
+    syncUrl();
     return;
   }
   const partial = INDEX.partial_weeks || {};
@@ -650,9 +732,8 @@ async function showWeek(w, gameId) {
   sel.innerHTML = INDEX.weeks.slice().reverse().map(w =>
     `<option value="${esc(w)}">Week ${esc(w)}${partial[w] ? esc(` (in progress: ${gamesLeft(partial[w])})`) : ''}</option>`).join('');
   sel.addEventListener('change', () => showWeek(+sel.value));
-  const q = new URLSearchParams(location.search);
-  const asked = parseInt(q.get('week'), 10);
-  showWeek(INDEX.weeks.includes(asked) ? asked : (INDEX.current_week || INDEX.latest_week), q.get('game'));
+  const asked = parseInt(START.get('week'), 10);
+  showWeek(INDEX.weeks.includes(asked) ? asked : (INDEX.current_week || INDEX.latest_week), START.get('game'));
 })();
 </script>
 <script src="../shared/site.js" data-mode="popup" data-credits="ESPN · nflverse · EA Sports (Madden) · OverTheCap · Mock Draft Hero"></script>
