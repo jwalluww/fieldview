@@ -1155,22 +1155,266 @@
      "duration": 68
     }
    ]
-  }
- ],
- "partial": true,
- "games_remaining": 12,
- "pending": [
+  },
   {
    "id": "401873083",
    "date": "2026-11-27T20:00Z",
-   "state": "pre",
+   "status": "Final",
+   "venue": "Acrisure Stadium",
    "home": {
-    "team": "PIT"
+    "team": "PIT",
+    "name": "Pittsburgh Steelers",
+    "score": 27,
+    "winner": true,
+    "linescore": [
+     14,
+     10,
+     0,
+     3
+    ],
+    "record": "7-4"
    },
    "away": {
-    "team": "DEN"
-   }
-  },
+    "team": "DEN",
+    "name": "Denver Broncos",
+    "score": 5,
+    "winner": false,
+    "linescore": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "record": "8-3"
+   },
+   "team_stats": {
+    "away": {
+     "thirdDownEff": "4-15",
+     "totalYards": "205",
+     "netPassingYards": "132",
+     "rushingYards": "73",
+     "turnovers": "3",
+     "possessionTime": "33:52"
+    },
+    "home": {
+     "thirdDownEff": "6-13",
+     "totalYards": "247",
+     "netPassingYards": "130",
+     "rushingYards": "117",
+     "turnovers": "1",
+     "possessionTime": "26:08"
+    }
+   },
+   "leaders": [
+    {
+     "cat": "pass",
+     "team": "PIT",
+     "name": "Mason Rudolph",
+     "espn_id": "3116407",
+     "gsis_id": "00-0034771",
+     "player_id": "00-0034771",
+     "pos": "QB",
+     "line": "9/15, 142 YDS, 1 TD"
+    },
+    {
+     "cat": "rush",
+     "team": "PIT",
+     "name": "Rico Dowdle",
+     "espn_id": "4038815",
+     "gsis_id": "00-0036139",
+     "player_id": "00-0036139",
+     "pos": "RB",
+     "line": "11 CAR, 71 YDS"
+    },
+    {
+     "cat": "rec",
+     "team": "PIT",
+     "name": "Germie Bernard",
+     "espn_id": "4685261",
+     "gsis_id": "00-0041489",
+     "player_id": "00-0041489",
+     "pos": "WR",
+     "line": "1 REC, 58 YDS"
+    },
+    {
+     "cat": "sacks",
+     "team": "PIT",
+     "name": "Cameron Heyward",
+     "espn_id": "13977",
+     "gsis_id": "00-0027969",
+     "player_id": "00-0027969",
+     "pos": "DT",
+     "line": "1"
+    },
+    {
+     "cat": "tackles",
+     "team": "PIT",
+     "name": "Payton Wilson",
+     "espn_id": "4361652",
+     "gsis_id": "00-0039741",
+     "player_id": "00-0039741",
+     "pos": "LB",
+     "line": "8"
+    },
+    {
+     "cat": "pass",
+     "team": "DEN",
+     "name": "Bo Nix",
+     "espn_id": "4426338",
+     "gsis_id": "00-0039732",
+     "player_id": "00-0039732",
+     "pos": "QB",
+     "line": "22/40, 169 YDS, 2 INT"
+    },
+    {
+     "cat": "rush",
+     "team": "DEN",
+     "name": "Cody Schrader",
+     "espn_id": "4391845",
+     "gsis_id": "00-0039703",
+     "player_id": "00-0039703",
+     "pos": "RB",
+     "line": "7 CAR, 27 YDS"
+    },
+    {
+     "cat": "rec",
+     "team": "DEN",
+     "name": "Jaylen Waddle",
+     "espn_id": "4372016",
+     "gsis_id": "00-0036613",
+     "player_id": "00-0036613",
+     "pos": "WR",
+     "line": "5 REC, 53 YDS"
+    },
+    {
+     "cat": "sacks",
+     "team": "DEN",
+     "name": "Nik Bonitto",
+     "espn_id": "4360259",
+     "gsis_id": "00-0037249",
+     "player_id": "00-0037249",
+     "pos": "LB",
+     "line": "1"
+    },
+    {
+     "cat": "tackles",
+     "team": "DEN",
+     "name": "Alex Singleton",
+     "espn_id": "2612151",
+     "gsis_id": "00-0031898",
+     "player_id": "00-0031898",
+     "pos": "LB",
+     "line": "13"
+    }
+   ],
+   "scoring_plays": [
+    {
+     "quarter": 1,
+     "clock": "6:03",
+     "team": "PIT",
+     "type": "SFOP",
+     "text": "T.J. Watt Fumble Recovery in End Zone (Chris Boswell Kick)",
+     "away": 0,
+     "home": 7
+    },
+    {
+     "quarter": 1,
+     "clock": "1:40",
+     "team": "PIT",
+     "type": "TD",
+     "text": "DK Metcalf 22 Yd pass from Mason Rudolph (Chris Boswell Kick)",
+     "away": 0,
+     "home": 14
+    },
+    {
+     "quarter": 2,
+     "clock": "11:10",
+     "team": "DEN",
+     "type": "SF",
+     "text": "Alex Singleton Safety",
+     "away": 2,
+     "home": 14
+    },
+    {
+     "quarter": 2,
+     "clock": "5:06",
+     "team": "DEN",
+     "type": "FG",
+     "text": "Wil Lutz 44 Yd Field Goal",
+     "away": 5,
+     "home": 14
+    },
+    {
+     "quarter": 2,
+     "clock": "1:51",
+     "team": "PIT",
+     "type": "FG",
+     "text": "Chris Boswell 47 Yd Field Goal ",
+     "away": 5,
+     "home": 17
+    },
+    {
+     "quarter": 2,
+     "clock": "1:33",
+     "team": "PIT",
+     "type": "TD",
+     "text": "Jalen Ramsey 36 Yd Interception Return (Chris Boswell Kick)",
+     "away": 5,
+     "home": 24
+    },
+    {
+     "quarter": 4,
+     "clock": "11:16",
+     "team": "PIT",
+     "type": "FG",
+     "text": "Chris Boswell 33 Yd Field Goal",
+     "away": 5,
+     "home": 27
+    }
+   ],
+   "highlights": [
+    {
+     "title": "T.J. Watt recovers Bo Nix's fumble for a Steelers TD",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1127/f441c1ef-08ad-4933-ace8-2d4362bc1c25/f441c1ef-08ad-4933-ace8-2d4362bc1c25.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50613762/tj-watt-recovers-bo-nix-fumble-steelers-td",
+     "duration": 33
+    },
+    {
+     "title": "DK Metcalf makes nice TD snag",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1127/6aa2ac3bc9bf43dbbd142bd73ab5ae581080/6aa2ac3bc9bf43dbbd142bd73ab5ae581080.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50613822/dk-metcalf-makes-nice-td-snag",
+     "duration": 27
+    },
+    {
+     "title": "Broncos mock Aaron Rodgers' celebration after safety",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1127/ab060d87d1de4ab0b58881d93502ef231082/ab060d87d1de4ab0b58881d93502ef231082.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50614091/broncos-mock-aaron-rodgers-celebration-safety",
+     "duration": 39
+    },
+    {
+     "title": "Steelers get 2nd defensive TD on Ramsey's pick-six",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1127/13bda2c2163b40ae8f8ca9e8858078f31083/13bda2c2163b40ae8f8ca9e8858078f31083.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50614235/steelers-get-2nd-defensive-td-ramsey-pick-six",
+     "duration": 53
+    },
+    {
+     "title": "Bo Nix turns it over for 3rd time on 4th-and-21",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1127/0f5887090686411e87b963a1ed8220b31085/0f5887090686411e87b963a1ed8220b31085.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50615531/bo-nix-turns-3rd-4th-21",
+     "duration": 30
+    },
+    {
+     "title": "Denver Broncos vs. Pittsburgh Steelers: Game Highlights",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1127/9e2209f2-1d50-469c-a1ac-6a5cf587a5c1/9e2209f2-1d50-469c-a1ac-6a5cf587a5c1.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50615648/game-highlights",
+     "duration": 52
+    }
+   ]
+  }
+ ],
+ "partial": true,
+ "games_remaining": 11,
+ "pending": [
   {
    "id": "401873087",
    "date": "2026-11-29T18:00Z",
@@ -1293,5 +1537,5 @@
    }
   }
  ],
- "fetched_at": "2026-11-27T14:34:33Z"
+ "fetched_at": "2026-11-28T17:36:25Z"
 }
