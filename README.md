@@ -2,7 +2,7 @@
 
 FieldView shows every team's players lined up in their real positions (on the field, court, ice, diamond or pitch) with substitutions and video-game overall ratings, next to a sortable, filterable stat table for the same players.
 
-**Live:** https://jwalluww.github.io/fieldview/
+**Live:** https://fieldviewsports.com/
 
 ## Sports
 
