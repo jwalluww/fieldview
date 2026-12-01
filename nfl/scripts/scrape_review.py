@@ -12,6 +12,7 @@ The latest 2 complete weeks and any partial week are re-fetched each run (stat c
 older weeks are never touched unless --refetch-all is given (one-off backfill of every stored week).
 Any failure keeps the old files (exit 0): weeks, standings and leaders fail independently of each other.
 
+Fetching, file helpers and highlights are shared with the NBA scraper (shared/scripts/espn_review.py).
 Highlights are ESPN links + thumbnail URLs only (never downloaded/rehosted).
 ESPN keeps clips only ~2 days, so a refetch MERGES highlights with those
 already stored. Records are computed here from final scores (W-L[-T] through
@@ -23,13 +24,13 @@ without one keeps the stored box.
 
 Usage: python nfl/scripts/scrape_review.py [--refetch-all]
 """
-import argparse, json, os, re, sys, time, unicodedata
-from datetime import datetime, timezone
+import argparse, os, re, sys, unicodedata
 from functools import partial
 
-import requests
-
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'shared', 'scripts'))
+import espn_review as espn
+from espn_review import load_json, utc_now, without_stamp, write_if_changed, write_json
 OUT_DIR = os.path.join(ROOT, 'nfl', 'data', 'review')
 MASTER = os.path.join(ROOT, 'nfl', 'data', 'players_master.json')
 BASE = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/'
@@ -38,13 +39,6 @@ STANDINGS_URL = ('https://site.api.espn.com/apis/v2/sports/football/nfl/standing
 # site v3 (not sports.core): one request carries athlete names, positions and teams
 LEADERS_URL = ('https://site.api.espn.com/apis/site/v3/sports/football/nfl/leaders'
                '?season={season}&seasontype=2')
-HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
-    'Accept': 'application/json, text/plain, */*',
-    'Accept-Language': 'en-US,en;q=0.9',
-    'Referer': 'https://www.espn.com/',
-}
-GAP = 1.0
 REFETCH_LATEST = 2
 MAX_WEEK = 18
 # ESPN abbreviation -> ours (everything else is identical)
@@ -59,18 +53,8 @@ TOP_N = 10
 PLAYOFF_SEEDS = 7
 HUNT = 4  # teams listed just outside the playoff seeds
 
-_last = [0.0]
-
-
 def get_json(path):
-    wait = GAP - (time.time() - _last[0])
-    if wait > 0:
-        time.sleep(wait)
-    url = path if path.startswith('https://') else BASE + path
-    r = requests.get(url, headers=HEADERS, timeout=30)
-    _last[0] = time.time()
-    r.raise_for_status()
-    return r.json()
+    return espn.get_json(path if path.startswith('https://') else BASE + path)
 
 
 def code(abbr):
@@ -82,30 +66,6 @@ def norm(name):
     s = re.sub(r"[.'`-]", '', s)
     s = re.sub(r'\b(jr|sr|ii|iii|iv|v)\b', '', s)
     return ' '.join(re.sub(r'[^a-z ]', '', s).split())
-
-
-def load_json(path):
-    try:
-        with open(path, encoding='utf-8') as f:
-            return json.load(f)
-    except Exception:
-        return None
-
-
-def write_json(path, obj):
-    tmp = path + '.tmp'
-    with open(tmp, 'w', encoding='utf-8') as f:
-        json.dump(obj, f, indent=1, ensure_ascii=False)
-        f.write('\n')
-    os.replace(tmp, path)
-
-
-def utc_now(fmt='%Y-%m-%dT%H:%M:%SZ'):
-    return datetime.now(timezone.utc).strftime(fmt)
-
-
-def without_stamp(d):
-    return {k: v for k, v in d.items() if k != 'fetched_at'}
 
 
 class Mapper:
@@ -214,15 +174,7 @@ def parse_game(ev, summary, mapper):
          'team': code(p['team']['abbreviation']), 'type': (p.get('type') or {}).get('abbreviation'),
          'text': p.get('text'), 'away': p.get('awayScore'), 'home': p.get('homeScore')}
         for p in summary.get('scoringPlays', [])]
-    hl, seen = [], set()
-    for v in list(summary.get('videos') or []) + list(comp.get('highlights') or []):
-        web = ((v.get('links') or {}).get('web') or {}).get('href')
-        title = v.get('headline') or v.get('title')
-        if not web or not title or web in seen:
-            continue
-        seen.add(web)
-        hl.append({'title': title, 'thumbnail': v.get('thumbnail'), 'url': web, 'duration': v.get('duration')})
-    out['highlights'] = hl
+    out['highlights'] = espn.highlights(summary, comp)
     out['box'] = parse_box(summary, mapper)
     return out
 
@@ -280,13 +232,11 @@ def update_weeks(season, mapper, refetch_all=False):
             print(f'week {w}: no final games yet ({len(events)} listed), stopping')
             break
         games = [parse_game(ev, get_json(f'summary?event={ev["id"]}'), mapper) for ev in finals]
-        if old:  # ESPN expires and reorders clips: keep stored ones, in stored order, new ones last
+        if old:  # ESPN expires and reorders clips (see espn_review.merge_highlights)
             prev = {g['id']: g for g in old['games']}
             for g in games:
                 stored = prev.get(g['id']) or {}
-                fresh = {h['url']: h for h in g['highlights']}
-                kept = [fresh.pop(h['url'], h) for h in stored.get('highlights', [])]
-                g['highlights'] = kept + list(fresh.values())
+                g['highlights'] = espn.merge_highlights(stored.get('highlights', []), g['highlights'])
                 if not g['box'] and stored.get('box'):
                     print(f'  game {g["id"]}: no box score this time; keeping the stored one')
                     g['box'] = stored['box']
@@ -299,11 +249,9 @@ def update_weeks(season, mapper, refetch_all=False):
             wk['partial'] = True
             wk['games_remaining'] = left
             wk['pending'] = sorted((pending_game(e) for e in events if not is_final(e)), key=lambda g: g['date'])
-        if old and without_stamp(old) == wk:
+        if not write_if_changed(os.path.join(OUT_DIR, f'week_{season}_{w}.json'), wk, old):
             print(f'week {w}: unchanged')
             continue
-        wk['fetched_at'] = utc_now()
-        write_json(os.path.join(OUT_DIR, f'week_{season}_{w}.json'), wk)
         written[w] = wk
         changed = True
         n_l = sum(len(g['leaders']) for g in games)
@@ -453,11 +401,9 @@ def update_season(season, mapper):
         print(f'GUARD: leaders: {type(ex).__name__}: {ex}; keeping the old leaders')
     if not (new.get('standings') or new.get('leaders')):
         return
-    if new == without_stamp(old):
+    if not write_if_changed(path, new, old):
         print('season file: unchanged')
         return
-    new['fetched_at'] = utc_now()
-    write_json(path, new)
     print(f'season file: wrote {os.path.basename(path)}')
 
 

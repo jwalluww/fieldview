@@ -149,8 +149,7 @@ body {
   display: flex; align-items: center; gap: 6px;
 }
 .view-btn:hover { color: var(--text); }
-.view-btn.soon { color: var(--text-muted); opacity: .6; cursor: default; font-style: italic; }
-.view-btn.soon:hover { color: var(--text-muted); }
+a.view-btn { text-decoration: none; }
 .view-btn.active { background: var(--border2); color: var(--text); }
 
 /* ── LAYOUT ── */
@@ -425,6 +424,7 @@ body.sb-open .right-col { display: none; }
 .sb-sub-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; color: var(--text); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb-sub-pos { font-size: 11px; color: var(--text-muted); }
 .sb-empty { font-size: 12px; color: var(--text-dim); }
+.sb-bench-note { color: var(--text-muted); font-style: italic; }
 .sb-cmp-actions { display: flex; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
 .sb-btn { flex: 1; padding: 8px 0; border-radius: 6px; border: 1px solid var(--border2); background: transparent; color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
 .sb-btn:hover { background: var(--border); }
@@ -513,7 +513,7 @@ body.sb-open .right-col { display: none; }
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="2" cy="2" r="1.5" fill="currentColor" opacity=".6"/><circle cx="10" cy="2" r="1.5" fill="currentColor" opacity=".6"/><circle cx="2" cy="10" r="1.5" fill="currentColor" opacity=".6"/><circle cx="10" cy="10" r="1.5" fill="currentColor" opacity=".6"/></svg>
       CourtView
     </button>
-    <span class="view-btn soon" title="Replays, box scores and highlights">ReView: coming soon</span>
+    <a class="view-btn" href="review.html" title="Scores, box scores and highlights">ReView</a>
   </div>
 </header>
 
@@ -782,7 +782,7 @@ async function loadTeam(abbr) {
   hidePopup();
   manualStarters = {};
   subUndo = {};
-  sidebarZone = null; compareId = null;
+  sidebarZone = null; compareId = null; benchId = null;
   document.body.classList.remove('sb-open');
   teamPlayers = allPlayers.filter(p => p.team === abbr);
   naturalLineup = computeNaturalLineup(teamPlayers);
@@ -900,6 +900,7 @@ function renderCourt() {
 
   // Keep the sidebar in step with the court: refresh it (or close it if its zone has no player now).
   if (sidebarZone) renderSidebar();
+  else if (benchId) renderBenchSidebar();
   setSelectedHighlight();
   updateResetBtn();
 }
@@ -1168,6 +1169,7 @@ let sidebarOn = true; // default ON
 try { sidebarOn = localStorage.getItem(SB_KEY) !== 'off'; } catch (e) {}
 let sidebarZone = null; // court zone of the player shown in the sidebar
 let compareId = null;   // candidate substitute being previewed against the starter, if any
+let benchId = null;     // player shown "not on the court" (reached by ?player=); never set together with sidebarZone
 
 function updateSbToggle() {
   const b = document.getElementById('sbToggle');
@@ -1192,7 +1194,9 @@ function syncURL() {
   const params = new URLSearchParams(window.location.search);
   params.set('team', currentTeam);
   const sp = sidebarZone ? getStarter(sidebarZone) : null;
-  if (sp) params.set('player', sp.id); else params.delete('player');
+  if (sp) params.set('player', sp.id);
+  else if (benchId) params.set('player', benchId);
+  else params.delete('player');
   history.replaceState(null, '', '?' + params.toString());
 }
 
@@ -1205,6 +1209,7 @@ function setSelectedHighlight() {
 
 function openSidebar(zone) {
   const swapped = sidebarZone !== zone;
+  benchId = null;
   sidebarZone = zone;
   if (swapped) compareId = null;
   renderSidebar(swapped);
@@ -1212,6 +1217,7 @@ function openSidebar(zone) {
 
 function closeSidebar() {
   sidebarZone = null;
+  benchId = null;
   compareId = null;
   document.getElementById('sbScroll').innerHTML = '';
   document.body.classList.remove('sb-open');
@@ -1385,13 +1391,25 @@ function renderSidebar(resetScroll) {
   if (!p) { closeSidebar(); return; }
   if (compareId) { renderCompare(el, p); return; }
 
+  el.innerHTML = `
+    ${playerCardHtml(p)}
+    ${subsSectionHtml(p)}`;
+  document.body.classList.add('sb-open');
+  renderSortToggles();
+  if (resetScroll) el.scrollTop = 0;
+  setSelectedHighlight();
+  syncURL();
+}
+
+// Close button, header, advanced stats and season stats of a player; note = optional muted line under the header.
+function playerCardHtml(p, note) {
   const rank = positionRanks[p.id];
   const sal = fmtSalary(p.salary);
   const contract = sal ? 'Salary (avg/yr) ' + sal + (p.years_remaining ? ' · ' + p.years_remaining + ' yr' + (p.years_remaining > 1 ? 's' : '') + ' left' : '') : null;
   const bio = [p.height, p.weight != null ? p.weight + ' lbs' : null].filter(Boolean).join(' · ');
   const line1 = `<img class="sb-teamlogo" src="${teamLogoUrl(p.team)}" alt="">${escapeHtml(p.team)} · ${escapeHtml(rank ? rank : (p.pos || ''))}`;
   const pill = p.injury ? (p.injury === 'Suspension' ? '<span class="sb-pill sus">SUS</span>' : '<span class="sb-pill inj">INJ</span>') : '';
-  el.innerHTML = `
+  return `
     <button class="sb-close" onclick="closeSidebar()" aria-label="Close">&times;</button>
     <div class="sb-head">
       <div style="flex:1;min-width:0">
@@ -1403,11 +1421,27 @@ function renderSidebar(resetScroll) {
       </div>
       <div class="sb-rating"><div class="sb-rating-val" style="color:${ratingColor(p.rating)}">${p.rating != null ? p.rating : '—'}</div><div class="sb-rating-label">2K</div></div>
     </div>
+    ${note ? `<div class="sb-section sb-empty sb-bench-note">${escapeHtml(note)}</div>` : ''}
     ${advSectionHtml(p)}
-    ${seasonStatsHtml(p)}
-    ${subsSectionHtml(p)}`;
+    ${seasonStatsHtml(p)}`;
+}
+
+// A player of this team who is not on the court: his card without substitutes.
+function openBenchSidebar(id) {
+  closeSidebar();
+  benchId = id;
+  renderBenchSidebar(true);
+}
+
+function renderBenchSidebar(resetScroll) {
+  const p = teamPlayers.find(x => String(x.id) === String(benchId));
+  if (!p) { closeSidebar(); return; }
+  // If he is on the court after all (a lineup change), show the normal sidebar for that zone.
+  const zone = ZONE_ORDER.find(z => getStarter(z)?.id === p.id);
+  if (zone) { openSidebar(zone); return; }
+  const el = document.getElementById('sbScroll');
+  el.innerHTML = playerCardHtml(p, 'Not on the court in the current lineup');
   document.body.classList.add('sb-open');
-  renderSortToggles();
   if (resetScroll) el.scrollTop = 0;
   setSelectedHighlight();
   syncURL();
@@ -1525,11 +1559,11 @@ document.addEventListener('click', (e) => {
     openPopoverPos = null;
   }
   // Click on empty court closes the sidebar.
-  if (sidebarZone && e.target.closest('.court-canvas') && !e.target.closest('.player-card')) closeSidebar();
+  if ((sidebarZone || benchId) && e.target.closest('.court-canvas') && !e.target.closest('.player-card')) closeSidebar();
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && sidebarZone) closeSidebar();
+  if (e.key === 'Escape' && (sidebarZone || benchId)) closeSidebar();
 });
 
 // ══════════════════════════════════════════
@@ -1542,10 +1576,12 @@ const urlPlayer = urlParams.get('player');
 updateSbToggle();
 buildTeamsDropdown();
 loadTeam(currentTeam).then(() => {
-  // Reopen the sidebar if ?player= is someone currently on the court for this team; otherwise ignore it.
+  // Reopen the sidebar for ?player= on this team: the normal one if he is on the court, else the
+  // "not on the court" card. Another team's player or an unknown id is ignored.
   if (sidebarOn && urlPlayer) {
     const zone = ZONE_ORDER.find(z => { const st = getStarter(z); return st && String(st.id) === urlPlayer; });
     if (zone) openSidebar(zone);
+    else if (teamPlayers.some(p => String(p.id) === urlPlayer)) openBenchSidebar(urlPlayer);
   }
 });
 loadDepthChartMeta();
