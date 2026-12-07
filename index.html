@@ -450,7 +450,7 @@ body {
     </div>
     <div class="data-divider"></div>
     <div class="data-item">
-      <div class="data-val" id="sourceCount">4</div>
+      <div class="data-val" id="sourceCount">8</div>
       <div class="data-label">Data Sources</div>
     </div>
     <div class="data-divider"></div>
@@ -477,7 +477,8 @@ const SPORTS = {
     reviewDesc: 'Every game of the week: scores, top performers, scoring summary, team stats and highlights.',
     reviewFeatures: ['Weekly Recap', 'Top Performers', 'Team Stats', 'Highlights'],
     teamCount: 32,
-    sourceCount: 4,
+    // Outside sources used by the live pipeline (2026-12-07): OurLads, OverTheCap, nflverse, DynastyProcess, EA (Madden + CFB), ESPN (QBR, ReView), PFN, Mock Draft Hero.
+    sourceCount: 8,
     updateCadence: 'Weekly',
   },
   nba: {
@@ -492,11 +493,9 @@ const SPORTS = {
     reviewHref: 'nba/review.html',
     reviewDesc: 'Every game day: scores, top performers, full box scores, team stats and highlights.',
     reviewFeatures: ['Daily Recap', 'Top Performers', 'Box Scores', 'Highlights'],
-    teamCount: 3,
-    sourceCount: 1,
-    // scrape-nba has been a real automated job in scrape.yml since before
-    // this label was last touched -- was stale at 'Stub', corrected here
-    // alongside MLB/NHL's same fix so the cadence label matches reality.
+    teamCount: 30,
+    // Outside sources used by the live pipeline (2026-12-07): ESPN (stats, ReView), Basketball-Reference, nba2kapi, nbadepthcharts.com.
+    sourceCount: 4,
     updateCadence: 'Weekly',
   },
   mlb: {
@@ -509,9 +508,8 @@ const SPORTS = {
     tableDesc: 'Roster data across MLB teams. Filter, sort, and search by team, position, and role.',
     tableFeatures: ['Sortable', 'Filterable', 'Batting Stats', 'Pitching Stats'],
     teamCount: 30,
-    sourceCount: 1,
-    // scrape-mlb added to scrape.yml (roster/stats/match/export; ratings
-    // still local-only pending the ScraperAPI cloud-cost decision).
+    // Outside sources used by the live pipeline (2026-12-07): MLB Stats API, MLB The Show API.
+    sourceCount: 2,
     updateCadence: 'Weekly',
   },
   nhl: {
@@ -524,9 +522,8 @@ const SPORTS = {
     tableDesc: 'Roster data across NHL teams. Filter, sort, and search by team, position, and role.',
     tableFeatures: ['Sortable', 'Filterable', 'Skater Stats', 'Goalie Stats'],
     teamCount: 32,
-    sourceCount: 1,
-    // scrape-nhl added to scrape.yml (roster/stats/match/export; ratings
-    // still local-only pending the ScraperAPI cloud-cost decision).
+    // Outside sources used by the live pipeline (2026-12-07): NHL API, nhlratings.net.
+    sourceCount: 2,
     updateCadence: 'Weekly',
   },
   epl: {
@@ -539,10 +536,8 @@ const SPORTS = {
     tableDesc: 'Roster data across all 20 EPL clubs. Filter, sort, and search by team, position, and role.',
     tableFeatures: ['Sortable', 'Filterable', 'FPL Season Stats', 'EA FC Ratings'],
     teamCount: 20,
+    // Outside sources used by the live pipeline (2026-12-07): Fantasy Premier League, EA FC.
     sourceCount: 2,
-    // scrape-epl added to scrape.yml -- was stale at 'Stub', corrected
-    // here alongside MLS's same fix (see SPORTS.nba/mlb/nhl's
-    // updateCadence comments above for the same pattern).
     updateCadence: 'Weekly',
   },
   mls: {
@@ -555,9 +550,8 @@ const SPORTS = {
     tableDesc: 'Roster data across all 30 MLS clubs. Filter, sort, and search by team, position, and role.',
     tableFeatures: ['Sortable', 'Filterable', 'ASA xG/xA Stats', 'EA FC Ratings'],
     teamCount: 30,
+    // Outside sources used by the live pipeline (2026-12-07): ESPN, American Soccer Analysis, EA FC.
     sourceCount: 3,
-    // scrape-mls added to scrape.yml -- was stale at 'Stub', corrected
-    // here alongside EPL's same fix above.
     updateCadence: 'Weekly',
   },
 };

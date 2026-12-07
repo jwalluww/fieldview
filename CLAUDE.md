@@ -428,7 +428,6 @@ Spotrac blocked both sports and is retired (see the contracts section).
 - Add an NHL "ratings as of" caption. Sidebar polish if wanted: NHL TableView `evGoals`/`faceoffWinPct`, EPL/MLS prior-season data (no source today).
 - NHL TableView: expose `evGoals`, `evPoints`, `faceoffWinPct` (already in the data). More `nflreadpy` sources: `load_ftn_charting()`, `load_nextgen_stats()`, `load_participation()`, `load_combine()`.
 - NBA player-name accents (ESPN names have none; display only).
-- Home page NBA data strip is stale: "3 Teams" and "1 Data Sources" (`SPORTS.nba` in `index.html`; seen 2026-12-01).
 - A real raw-vs-matched ratings audit for MLB (raw snapshot exists) and NHL (needs a persisted snapshot).
 - "Genuinely evaluative metric" project (see Statistics). Confirm a full `run_all.bat` run in one foreground sitting.
 
