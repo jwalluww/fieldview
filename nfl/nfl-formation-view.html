@@ -708,6 +708,7 @@ body.sb-open .field-outer { padding-right: 384px; }
 .dp-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 0 -8px; border-radius: 6px; cursor: pointer; }
 .dp-row:hover { background: var(--border); }
 .dp-row.sel { background: rgba(245,197,66,.14); outline: 1px solid rgba(245,197,66,.5); }
+.dp-row-draft { flex: 0 0 auto; padding: 2px 10px; font-size: 12px; }
 .dp-rk { font-size: 11px; color: var(--text-muted); width: 30px; text-align: right; flex-shrink: 0; }
 .dp-nm { flex: 1; min-width: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dp-nm small { font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 11px; color: var(--text-muted); margin-left: 4px; }
@@ -1098,6 +1099,7 @@ let teamData = null;   // { base_defense, players: [...] } for the currently sel
 let currentStarters = {}; // { formationPos: playerObject }
 let autoPlaced = {};      // { formationPos: rookie } from an imported mock (see ensureAutoPlacement)
 let importRookies = [];   // the imported mock's rookies for the selected team (starting or bench)
+let manualRookies = [];   // rookies drafted by hand for the selected team; a slot in currentStarters starts him, none = bench
 let autoKey = null;       // team|off|def the current autoPlaced was computed for
 let importState = null;   // the loaded mock import (see the draft block), or null
 let activeSubDropdown = null; // currently open dropdown pos key (sidebar OFF)
@@ -1479,6 +1481,7 @@ function mapPlayer(player) {
     years_pro: player.years_pro,
     draft_year: player.draft_year,
     draft_pick: player.draft_pick,
+    draft_round: player.draft_round,
     college: player.college,
     height: player.height,
     weight: player.weight,
@@ -1593,7 +1596,7 @@ function syncURL() {
   const sbPlayer = sidebarPos ? getStarter(sidebarPos) : null;
   if (sidebarOn && sbPlayer && !sbPlayer.isRookie) params.set('player', sbPlayer.id);
   else if (sidebarOn && benchId) params.set('player', benchId);
-  const rk = Object.entries(currentStarters).filter(([, r]) => r.isRookie && !r.fromImport).map(([slot, r]) => `${r.pick}:${r.prospect_id}:${slot}`);
+  const rk = rookieEntries().map(({ slot, r }) => `${r.pick}:${r.prospect_id}:${slot || 'bench'}`);
   if (rk.length) params.set('draft', rk.join(','));
   history.replaceState(null, '', '?' + params.toString());
 }
@@ -1711,7 +1714,8 @@ function getSubCandidates(formationPos) {
   // badge in buildPlayerNode) -- INJURED_SLOTS is kept in case that's
   // revisited, but nothing currently filters on it here.
   const candidates = teamData.players.filter(p => targetPositions.includes(p.standard_pos))
-    .concat(importRookies.filter(r => targetPositions.includes(r.standard_pos))); // imported rookies are bench options too
+    .concat(importRookies.filter(r => targetPositions.includes(r.standard_pos)))  // imported rookies are bench options too
+    .concat(manualRookies.filter(r => targetPositions.includes(r.standard_pos))); // and so are hand-drafted ones
   const nl = (a, b) => (a == null) - (b == null);
   candidates.sort(subSort === 'depth'
     ? (a, b) => nl(a.depth, b.depth) || (a.depth - b.depth) || (b.madden || 0) - (a.madden || 0)
@@ -1726,7 +1730,7 @@ function getSubCandidates(formationPos) {
   });
 }
 
-const findPlayerById = id => teamData.players.find(p => p.id === id) || importRookies.find(r => r.id === id) || null;
+const findPlayerById = id => teamData.players.find(p => p.id === id) || importRookies.find(r => r.id === id) || manualRookies.find(r => r.id === id) || null;
 
 function selectSub(formationPos, playerId, event) {
   if (event) event.stopPropagation();
@@ -1739,7 +1743,12 @@ function selectSub(formationPos, playerId, event) {
 
 // Puts a player (a vet sub or a mock-draft rookie) into a slot, or restores the natural starter when p is null.
 function setStarterAt(formationPos, p) {
-  if (p) currentStarters[formationPos] = p; else delete currentStarters[formationPos];
+  if (p) {
+    // one player, one slot: drop him from any other (e.g. a slot the current personnel hides)
+    for (const k of Object.keys(currentStarters)) if (k !== formationPos && currentStarters[k].id === p.id) delete currentStarters[k];
+    currentStarters[formationPos] = p;
+  } else delete currentStarters[formationPos];
+  // A hand-drafted rookie replaced here stays in manualRookies, i.e. on the bench.
 
   // Recompute currentOnFieldIds and every slot's coords/flip from scratch --
   // cheap (no DOM work), and buildFormationSlots() already encodes all of
@@ -1780,12 +1789,14 @@ function setStarterAt(formationPos, p) {
   syncURL();
 }
 
-// Reset button is only shown while there are manual subs on either side.
-// Reset only matters while there are manual subs (manual rookies are not subs: Reset never removes them).
+// Reset only matters while there are manual subs: a vet sub, or a hand-drafted rookie moved off the slot (or bench) he was drafted to.
+// Manual rookies are not subs: Reset never removes them, it puts them back where they were drafted.
 // Clear draft shows whenever any rookie exists (manual picks or an imported mock).
 const isManualRookie = r => r && r.isRookie && !r.fromImport;
+const rookieSlot = r => Object.keys(currentStarters).find(k => currentStarters[k].id === r.id) || null;
 function updateResetBtn() {
-  document.getElementById('resetStartersBtn').style.display = Object.values(currentStarters).some(r => !isManualRookie(r)) ? '' : 'none';
+  const subs = Object.values(currentStarters).some(r => !isManualRookie(r)) || manualRookies.some(r => rookieSlot(r) !== r.draftSlot);
+  document.getElementById('resetStartersBtn').style.display = subs ? '' : 'none';
   const b = document.getElementById('clearDraftBtn');
   const any = rookieEntries().length > 0 || !!importState;
   b.style.display = any ? '' : 'none';
@@ -1813,8 +1824,9 @@ function clearDraftHeader() {
 // Clears manual subs for both offense and defense; personnel choices are untouched.
 // renderFormation() refreshes the sidebar, or closes it if its player left the field.
 function resetStarters() {
-  // Manual subs only: manual rookies stay in their slots; the import lineup is recomputed below.
-  Object.keys(currentStarters).forEach(k => { if (!isManualRookie(currentStarters[k])) delete currentStarters[k]; });
+  // Manual subs only: hand-drafted rookies go back where they were drafted (a slot or the bench); the import lineup is recomputed below.
+  currentStarters = {};
+  manualRookies.forEach(r => { if (r.draftSlot) currentStarters[r.draftSlot] = r; });
   compareId = null;
   autoKey = null;                            // back to the auto-placed import lineup (if any)
   renderFormation();
@@ -2548,6 +2560,7 @@ async function selectTeam(abbr) {
   closeSidebar();
   currentTeam = abbr;
   currentStarters = {};
+  manualRookies = [];
   localStorage.setItem('fieldview_team', abbr);
   document.getElementById('teamsDropdown').classList.remove('open');
 
@@ -2612,6 +2625,12 @@ const NEED_BUST_PCT = 20;        // years_pro >= 2 and below this percentile on 
 const NEED_INV_MIN_YEARS = 2;
 const NEED_INV_NOTE = 5;         // mention the discount in the reason line when it moves the score by this many points
 const NEED_INV_HIGH = 0.5;       // a starter at/above this counts as a "young high pick"
+// Weakest starter (groups with 2+ starters): now = MEAN x (mean term, with the investment discount) + MIN x (1 - pct of the weakest
+// UNPROTECTED starter). Protected = investment (max of draft investment and contract commitment, bust check included) >= PROTECT.
+// A missing starter is the 0th percentile and unprotected; every starter protected -> the weak term is the mean term.
+const NEED_WEAK_MIX_MEAN = 0.6, NEED_WEAK_MIX_MIN = 0.4;
+const NEED_WEAK_PROTECT = 0.5;
+const NEED_WEAK_NOTE = 5;        // reason line "weak link: <name> (<rating>)" when the weak-link term moves the score by this many points
 const NEED_DEPTH_SCALE = { QB: 0.3 };    // multiplies the depth signal per group (default 1.0): a QB2 matters less
 const NEED_HORIZON_QUALITY = 0.5;       // a flagged starter counts (1 - 0.5 x his Madden league percentile): a good expiring player half, a weak one fully
 const NEED_LAST_YEAR = 1;                 // years_remaining <= this = "on his last year" (1 = the current season is the final one)
@@ -2697,19 +2716,21 @@ function needAdvPct(p) {
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 }
 
-// Sidebar draft line: "Round 6, #203 (2025)" / "Undrafted". The master has the round (attainment) and year but no overall
-// pick number: "#N" is added only when a player carries `draft_pick`.
+// Sidebar draft line: "Round 6, #203 (2025)" / "Undrafted". Round from attainment, else the master's draft_round
+// (nflreadpy draft picks); "#N" is added only when a player carries `draft_pick`.
 function draftLine(p) {
   const a = String(p.attainment || '');
   const m = /^(\d\d)\/([1-7])\*?$/.exec(a);
   if (m) return `Round ${m[2]}${p.draft_pick ? ', #' + p.draft_pick : ''} (${p.draft_year || 2000 + Number(m[1])})`;
+  if (p.draft_round) return `Round ${p.draft_round}${p.draft_pick ? ', #' + p.draft_pick : ''}${p.draft_year ? ' (' + p.draft_year + ')' : ''}`;
   return a ? 'Undrafted' : null;
 }
-// attainment is '<yy>/<round>' (optional trailing '*'); 'U/TEAM', 'CC/TEAM', 'CF26', 'SF26', missing = undrafted.
+// attainment is '<yy>/<round>' (optional trailing '*'); when it doesn't parse ('U/TEAM', 'CC/TEAM', 'CF26', 'SF26', missing)
+// the master's draft_round decides (null = undrafted). Attainment is never rewritten.
 function draftRoundOf(p) {
   if (p.isRookie) return p.round || null;
   const m = /^(\d\d)\/([1-7])\*?$/.exec(String(p.attainment || ''));
-  return m ? Number(m[2]) : null;
+  return m ? Number(m[2]) : (p.draft_round || null);
 }
 // investment = capital x youth (halved for a bust: 2+ years in and bottom 20% on both Madden and advanced percentile)
 function needInvestment(p, g) {
@@ -2718,8 +2739,9 @@ function needInvestment(p, g) {
   // years_pro is missing for some recent picks (e.g. Cam Ward): fall back to the draft year in attainment ('25/1') vs the current season
   let yp = p.years_pro;
   if (!p.isRookie && yp == null && round) {
-    const yy = Number(String(p.attainment).slice(0, 2)), season = Math.max(...allPlayers.map(x => x.stats_season || 0));
-    if (season && !isNaN(yy)) yp = Math.max(0, season - (2000 + yy));
+    const am = /^(\d\d)\//.exec(String(p.attainment || '')), season = Math.max(...allPlayers.map(x => x.stats_season || 0));
+    const dy = am ? 2000 + Number(am[1]) : p.draft_year;
+    if (season && dy) yp = Math.max(0, season - dy);
   }
   const youth = p.isRookie ? 1 : (NEED_YOUTH[yp] != null ? NEED_YOUTH[yp] : 0);
   const draftInv = capital * youth;
@@ -2780,7 +2802,19 @@ function computeNeeds(opts) {
     const invs = starters.map(p => needInvestment(p, g));
     const invMean = invs.length ? invs.reduce((a, x) => a + x.inv, 0) / invs.length : 0;
     const invQB = invs.length ? invs[0].inv : 0;
-    const now = g === 'QB' ? now0 : now0 * (1 - NEED_INV_OTHER * invMean);
+    const meanTerm = g === 'QB' ? now0 : now0 * (1 - NEED_INV_OTHER * invMean);
+    // weakest unprotected starter (N >= 2 only)
+    let weak = null, weakTerm = meanTerm, weakTermPre = now0;
+    if (n >= 2) {
+      const cand = starters.map((p, i) => ({ p, pct: needPct(needRating(p), needsBase.start[g]), inv: invs[i].inv })).filter(x => x.inv < NEED_WEAK_PROTECT);
+      for (let i = starters.length; i < n; i++) cand.push({ p: null, pct: 0, inv: 0 });     // missing starter
+      if (cand.length) {
+        weak = cand.reduce((w, x) => x.pct < w.pct ? x : w);
+        weakTerm = weakTermPre = 1 - weak.pct / 100;
+      }
+    }
+    const mix = (m, wk) => n >= 2 ? NEED_WEAK_MIX_MEAN * m + NEED_WEAK_MIX_MIN * wk : m;
+    const now = mix(meanTerm, weakTerm);
     // performance (veterans with at least one qualified advanced percentile)
     const adv = starters.filter(p => !p.isRookie).map(needAdvPct).filter(v => v != null);
     const perf = adv.length ? 1 - (adv.reduce((a, b) => a + b, 0) / adv.length) / 100 : null;
@@ -2797,15 +2831,15 @@ function computeNeeds(opts) {
     // depth
     const depth = (backup ? 1 - needPct(needRating(backup), needsBase.back[g]) / 100 : 1) * (NEED_DEPTH_SCALE[g] != null ? NEED_DEPTH_SCALE[g] : 1);
     // combine (performance dropped + weights renormalized when nobody has an advanced value)
-    let w = NEED_WEIGHTS.now + NEED_WEIGHTS.horizon + NEED_WEIGHTS.depth;
-    let raw = NEED_WEIGHTS.now * now + NEED_WEIGHTS.horizon * horizon + NEED_WEIGHTS.depth * depth;
-    if (perf != null) { w += NEED_WEIGHTS.performance; raw += NEED_WEIGHTS.performance * perf; }
-    raw /= w;
+    const w = NEED_WEIGHTS.now + NEED_WEIGHTS.horizon + NEED_WEIGHTS.depth + (perf != null ? NEED_WEIGHTS.performance : 0);
+    const rawOf = nowV => (NEED_WEIGHTS.now * nowV + NEED_WEIGHTS.horizon * horizon + NEED_WEIGHTS.depth * depth + (perf != null ? NEED_WEIGHTS.performance * perf : 0)) / w;
+    let raw = rawOf(now);
     let rawPre = raw;
     if (g === 'QB') raw *= (1 - NEED_INV_QB * invQB);
-    else rawPre = (raw - NEED_WEIGHTS.now * now / w) + NEED_WEIGHTS.now * now0 / w; // same raw without the discount
+    else rawPre = rawOf(mix(now0, weak ? weakTermPre : now0)); // same raw without the investment discount
     const score = Math.round(100 * raw * NEED_VALUE[g]);
-    const scorePre = Math.round(100 * (g === 'QB' ? rawPre : rawPre) * NEED_VALUE[g]);
+    const scorePre = Math.round(100 * rawPre * NEED_VALUE[g]);
+    const scoreNoWeak = g === 'QB' ? score : Math.round(100 * rawOf(meanTerm) * NEED_VALUE[g]); // the old mean-only now term
     // league rank of the starters ("ranks Nth of 32"): the other teams' veteran-only values vs this team's, rookies included
     let rank = 1;
     for (const t in needsBase.teamNow) if (t !== currentTeam && needsBase.teamNow[t][g] > nowPct) rank++;
@@ -2818,6 +2852,8 @@ function computeNeeds(opts) {
     if (cliff) parts.push(`${cliff} past the age cliff (${NEED_AGE_CLIFF[g]}+)`);
     if (!backup) parts.push('no backup');
     else if (depth >= NEED_DEPTH_WARN * (NEED_DEPTH_SCALE[g] != null ? NEED_DEPTH_SCALE[g] : 1)) parts.push(`weak backup (${Math.round(needRating(backup))})`);
+    if (weak && score - scoreNoWeak >= NEED_WEAK_NOTE)
+      parts.push(weak.p ? `weak link: ${weak.p.name} (${Math.round(needRating(weak.p))})` : 'weak link: an empty starting spot');
     if (scorePre - score >= NEED_INV_NOTE) {
       const high = invs.filter(x => x.inv >= NEED_INV_HIGH).sort((a, b) => b.inv - a.inv);
       if (high.length === 1) {
@@ -2827,7 +2863,7 @@ function computeNeeds(opts) {
       } else if (high.length > 1) parts.push(high.some(x => x.byCommit) ? `${high.length} starters in the team's plan (young high picks / committed contracts)` : `${high.length} young high picks starting`);
       else parts.push('young draft picks / contracts starting');
     }
-    byGroup[g] = { g, n, rawNeed: 100 * raw, starters, invMean, scorePre, backup, now, perf, horizon, depth, raw, score, tier: tierOf(score), rank, reason: parts.join('; ') };
+    byGroup[g] = { g, n, rawNeed: 100 * raw, starters, invMean, scorePre, scoreNoWeak, weak: weak && weak.p ? weak.p.name : (weak ? null : undefined), backup, now, perf, horizon, depth, raw, score, tier: tierOf(score), rank, reason: parts.join('; ') };
   }
   const ranked = NEED_GROUPS.slice().sort((a, b) => byGroup[b].score - byGroup[a].score || NEED_VALUE[b] - NEED_VALUE[a]);
   return { byGroup, ranked };
@@ -3041,7 +3077,8 @@ function makeRookie(row, pr) {
   };
 }
 
-const rookieEntries = () => Object.entries(currentStarters).filter(([, r]) => r.isRookie && !r.fromImport).map(([slot, r]) => ({ slot, r }));
+// Hand-drafted rookies with the slot each holds now (null = bench).
+const rookieEntries = () => manualRookies.map(r => ({ slot: rookieSlot(r), r }));
 const teamDraftPicks = () => draftData ? draftData.order.filter(o => o.team === currentTeam && o.round <= DRAFT_MAX_ROUND) : [];
 
 // Same pool rules as subs: FS/SS take any S, NB takes CB or S, every other slot takes its occupant's standard_pos.
@@ -3079,24 +3116,44 @@ function nodeClick(pos, event) {
   if (sidebarOn || (p && p.isRookie)) openSidebar(pos, event); else openSubDropdown(pos, event);
 }
 
-function placeRookieFromPanel(slot) {
-  const pr = draftData.byId[draftSel.prospect];
-  const row = draftData.order.find(o => o.pick === draftSel.pick);
-  if (!pr || !row) return;
+// Draft the selected prospect with the selected pick: straight into a slot (slot given) or onto the bench (slot null).
+function draftSelected(slot) {
+  const pr = draftData && draftData.byId[draftSel.prospect];
+  const row = draftData && draftData.order.find(o => o.pick === draftSel.pick);
+  if (!pr || !row || manualRookies.some(r => r.pick === row.pick || r.prospect_id === pr.prospect_id)) return null;
   compareId = null;
   draftSel = { pick: null, prospect: null };
-  setStarterAt(slot, makeRookie(row, pr)); // refreshes the field node, the panel and the URL
+  const r = makeRookie(row, pr);
+  r.draftSlot = slot || null;
+  manualRookies.forEach(o => { if (slot && o.draftSlot === slot) o.draftSlot = null; }); // a rookie drafted over another sends him to the bench for good
+  manualRookies.push(r);
+  return r;
+}
+function placeRookieFromPanel(slot) {
+  const r = draftSelected(slot);
+  if (r) setStarterAt(slot, r); // refreshes the field node, the panel and the URL
+}
+function draftToBench(event) {
+  if (event) event.stopPropagation();
+  if (!draftSelected(null)) return;
+  renderFormation();   // new bench option: refreshes sub lists/dropdowns, needs and the panel
+  syncURL();
 }
 
-function removeRookie(slot, event) {
+// A hand-drafted rookie leaves the roster only here, via Clear draft, an import or a team switch.
+function removeRookie(id, event) {
   if (event) event.stopPropagation();
   compareId = null;
-  setStarterAt(slot, null);
+  for (const k of Object.keys(currentStarters)) if (currentStarters[k].id === id) delete currentStarters[k];
+  manualRookies = manualRookies.filter(r => r.id !== id);
+  renderFormation();
+  syncURL();
 }
 
 function clearDraft(event) {
   if (event) event.stopPropagation();
-  rookieEntries().forEach(({ slot }) => { delete currentStarters[slot]; });
+  rookieEntries().forEach(({ slot }) => { if (slot) delete currentStarters[slot]; });
+  manualRookies = [];
   compareId = null;
   draftSel = { pick: null, prospect: null };
   renderFormation();
@@ -3172,6 +3229,7 @@ function draftListHtml() {
       <span class="dp-ps">${escapeHtml(p.standard_pos)}</span>
       ${fitBadgeHtml(fitFor(p, pick, nd))}${gradeBadgeHtml(gradeFor(p, pick, ndB))}
       <span class="dp-pr" style="color:${maddenColor(proj)}" title="Projected rating if taken at #${pick}">${proj}</span>
+      ${draftSel.prospect === p.prospect_id ? '<button class="sb-btn primary dp-row-draft" onclick="draftToBench(event)" title="Add him to the bench">Draft</button>' : ''}
     </div>`;
   }).join('');
   return (html || '<div class="sb-empty">No prospects match.</div>') +
@@ -3197,10 +3255,11 @@ function pickPanelHtml() {
   let banner = '';
   if (pr) {
     const n = eligibleSlots(pr).length;
-    banner = `<div class="dp-banner"><span style="flex:1">${n
-      ? `Placing <b>${esc(pr.name)}</b> (${pr.standard_pos}) at #${draftSel.pick}: click a highlighted slot.`
-      : `No ${pr.standard_pos} slot in this personnel for <b>${esc(pr.name)}</b>; change the offense/defense package.`}</span>
-      <button class="sb-btn" onclick="selectDraftProspect('${pr.prospect_id}')">Cancel</button></div>`;
+    banner = `<div class="dp-banner"><span style="flex:1"><b>${esc(pr.name)}</b> (${esc(pr.standard_pos)}) at #${draftSel.pick}: ${n
+      ? 'Draft adds him to the bench, or click a highlighted slot to start him.'
+      : `Draft adds him to the bench (no ${esc(pr.standard_pos)} slot in this personnel).`}</span>
+      <button class="sb-btn primary" id="dpDraftBtn" onclick="draftToBench(event)">Draft</button>
+      <button class="sb-btn" onclick="selectDraftProspect('${esc(pr.prospect_id)}')">Cancel</button></div>`;
   }
   let lastRound = 0;
   const pickRows = picks.length ? picks.map(o => {
@@ -3209,8 +3268,8 @@ function pickPanelHtml() {
     lastRound = o.round;
     const from = o.original_team !== o.team ? `<span class="dp-pick-from">from ${esc((TEAMS[o.original_team] || {}).name || o.original_team)}</span>` : '';
     if (t) return hdr + `<div class="dp-pick used"><span class="dp-pick-no">R${o.round} #${o.pick}</span>
-      <span class="dp-pick-use">${esc(t.r.name)} · ${t.slot} · ${t.r.madden}</span>
-      <button class="dp-x" title="Remove this rookie" onclick="removeRookie('${t.slot}', event)">&times;</button></div>`;
+      <span class="dp-pick-use">${esc(t.r.name)} · ${t.slot ? esc(t.slot) : 'bench'} · ${t.r.madden}</span>
+      <button class="dp-x" title="Remove this rookie" onclick="removeRookie('${esc(t.r.id)}', event)">&times;</button></div>`;
     return hdr + `<div class="dp-pick${draftSel.pick === o.pick ? ' sel' : ''}" onclick="selectDraftPick(${o.pick})">
       <span class="dp-pick-no">R${o.round} #${o.pick}</span>${from}</div>`;
   }).join('') : `<div class="sb-empty">${esc(team.name)} hold no picks in rounds 1–${DRAFT_MAX_ROUND}.</div>`;
@@ -3223,10 +3282,24 @@ function pickPanelHtml() {
       </div>
       <div id="dpList">${draftListHtml()}</div></div>` : '';
   const asOf = draftData.meta && draftData.meta.board_last_changed;
+  // Drafted list: where each hand-drafted rookie is right now (a slot on the field, or the bench)
+  const drafted = manualRookies.slice().sort((a, b) => a.pick - b.pick).map(r => {
+    const slot = onFieldSlot(r.id);
+    return `<div class="dp-haul${slot ? ' go' : ''}"${slot ? ` onclick="openSidebar('${esc(slot)}', event)"` : ''} data-rookie="${esc(r.id)}">
+        <span class="dp-haul-no">R${r.round} #${r.pick}</span>
+        <span class="dp-nm">${esc(r.name)}<small>${esc(r.school)}</small></span>
+        <span class="dp-ps">${esc(r.standard_pos)}</span>
+        <span class="dp-pr" style="color:${maddenColor(r.madden)}" title="Projected rating">${r.madden}</span>
+        <span class="dp-haul-st${slot ? ' on' : ''}">${slot ? 'starting at ' + esc(slot) : 'bench'}</span>
+        <button class="dp-x" title="Remove this rookie" onclick="removeRookie('${esc(r.id)}', event)">&times;</button></div>`;
+  }).join('');
+  const draftedHtml = drafted ? `<div class="sb-section" id="dpDrafted"><div class="sb-section-title">Drafted</div>${drafted}
+      <div class="sb-caption">Bench rookies are in the substitute lists; a rookie subbed out goes back to the bench.</div></div>` : '';
   return `
     <div class="dp-head"><div class="dp-title">Mock draft · ${esc(team.name)}</div>
-      <div class="sb-meta">Pick a selection, choose a prospect, then click a highlighted slot.</div></div>
+      <div class="sb-meta">Pick a selection and choose a prospect, then Draft him to the bench or click a highlighted slot to start him.</div></div>
     ${banner}
+    ${draftedHtml}
     ${needsMiniHtml()}
     <div class="sb-section"><div class="sb-section-title sb-sort"><span>Picks · rounds 1–${DRAFT_MAX_ROUND}</span>
       ${taken.size ? `<button class="sb-btn" style="flex:0 0 auto;padding:2px 10px;font-size:12px" onclick="clearDraft(event)">Clear draft</button>` : ''}</div>${pickRows}</div>
@@ -3312,7 +3385,7 @@ function renderRookieSidebar(el, p, resetScroll) {
     <div class="sb-section" style="border-bottom:none">
       <div class="sb-section-title sb-sort"><span>Substitutes</span><span class="sort-toggle">${sortToggleHtml()}</span></div>
       ${subsHtml}
-      ${p.fromImport ? '<div class="sb-caption">Part of the imported mock: sub another player in, or Clear import in the Draft menu.</div>' : `<button class="sb-btn" style="width:100%;margin-top:10px" onclick="removeRookie('${sidebarPos}', event)">Remove rookie</button>`}
+      ${p.fromImport ? '<div class="sb-caption">Part of the imported mock: sub another player in, or Clear import in the Draft menu.</div>' : `<button class="sb-btn" style="width:100%;margin-top:10px" onclick="removeRookie('${esc(p.id)}', event)">Remove rookie</button>`}
     </div>`;
   el.classList.add('open');
   document.body.classList.add('sb-open');
@@ -3489,7 +3562,8 @@ function doImport() {
   }
   if (rookieEntries().length && !confirm('Importing a mock clears the rookies you drafted by hand. Continue?')) return;
   importError = '';
-  rookieEntries().forEach(({ slot }) => { delete currentStarters[slot]; });
+  rookieEntries().forEach(({ slot }) => { if (slot) delete currentStarters[slot]; });
+  manualRookies = [];
   compareId = null; draftSel = { pick: null, prospect: null };
   importState = Object.assign({ version: 1, imported_at: new Date().toISOString(), raw: importText }, parsed);
   saveImport();
@@ -3553,7 +3627,7 @@ function importPanelHtml() {
       <div class="sb-caption">Parsed in your browser; nothing is uploaded. Ratings are projections, not real Madden ratings.</div></div>`;
 }
 
-// ?draft=<pick>:<prospect_id>:<slotKey>,...  Unknown picks/ids/slots are ignored.
+// ?draft=<pick>:<prospect_id>:<slotKey|bench>,...  Unknown picks/ids are ignored; a slot not on the field (or not eligible) = bench.
 async function restoreDraftFromUrl(str) {
   if (!str || importState) return; // a loaded mock import disables manual picks (and their URL)
   const data = await loadDraftData();
@@ -3564,10 +3638,14 @@ async function restoreDraftFromUrl(str) {
   for (const part of str.split(',')) {
     const [pk, id, slot] = part.split(':');
     const row = teamPicks.get(Number(pk)), pr = data.byId[id];
-    if (!row || !pr || usedPicks.has(row.pick) || usedPros.has(id) || !slot) continue;
-    if (!document.querySelector(`#playersLayer .player-node[data-pos="${CSS.escape(slot)}"]`) || !slotPositions(slot).includes(pr.standard_pos)) continue;
+    if (!row || !pr || usedPicks.has(row.pick) || usedPros.has(id)) continue;
+    const onField = slot && slot !== 'bench' && !!document.querySelector(`#playersLayer .player-node[data-pos="${CSS.escape(slot)}"]`)
+      && slotPositions(slot).includes(pr.standard_pos) && !Object.prototype.hasOwnProperty.call(currentStarters, slot);
     usedPicks.add(row.pick); usedPros.add(id);
-    currentStarters[slot] = makeRookie(row, pr);
+    const r = makeRookie(row, pr);
+    r.draftSlot = onField ? slot : null;
+    manualRookies.push(r);
+    if (onField) currentStarters[slot] = r;
     any = true;
   }
   if (any) { renderFormation(); syncURL(); }

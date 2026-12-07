@@ -516,12 +516,17 @@ def find_roster_gsis_for_ol(name, team, roster_df):
     GSIS-matched; this is a secondary, bio-only recovery)."""
     if roster_df is None:
         return None
-    name_norm = normalize_for_matching(name)
-    gid, _ = _match_in_df(name_norm, 'OL', team, roster_df,
-                          pos_col='position', name_col='name_norm',
-                          team_col='team_norm', id_col='gsis_id',
-                          pos_aliases=ROSTERS_POS_ALIASES)
-    return gid
+    # Own name first; the alias tables only when it finds nothing (Vega Ioane = roster "Olaivavega Ioane").
+    for nm in (name, NAME_ALIASES.get(name), MADDEN_NAME_ALIASES.get(name)):
+        if not nm:
+            continue
+        gid, _ = _match_in_df(normalize_for_matching(nm), 'OL', team, roster_df,
+                              pos_col='position', name_col='name_norm',
+                              team_col='team_norm', id_col='gsis_id',
+                              pos_aliases=ROSTERS_POS_ALIASES)
+        if gid:
+            return gid
+    return None
 
 def find_pfr_id(name, standard_pos, team, snap_crosswalk):
     """Independent name+team fuzzy match against the import_snap_counts

@@ -142,6 +142,60 @@ def draft_pick_fallback(entry, lookup):
     return None
 
 
+def build_draft_round_lookup(con):
+    """draft_round sources from nflreadpy's draft picks table: gsis_id -> round, (season, overall pick) -> round,
+    and season -> {name_norm: [round, ...]} for the name tier. Empty dicts if the table is missing."""
+    try:
+        df = con.execute("SELECT * FROM nflreadpy_draft_picks").fetchdf()
+    except Exception:
+        return {}, {}, {}
+    by_gsis, by_pick, by_name = {}, {}, {}
+    for _, r in df.iterrows():
+        if pd.isna(r['round']):
+            continue
+        rnd = int(r['round'])
+        if isinstance(r.get('gsis_id'), str) and r['gsis_id']:
+            by_gsis.setdefault(r['gsis_id'], rnd)
+        if pd.notna(r['pick']):
+            by_pick[(int(r['season']), int(r['pick']))] = rnd
+        if r['pfr_player_name']:
+            by_name.setdefault(int(r['season']), {}).setdefault(
+                normalize_for_matching(normalize_name(str(r['pfr_player_name']))), []).append(rnd)
+    return by_gsis, by_pick, by_name
+
+
+ATTAIN_ROUND = re.compile(r'^(\d\d)/([1-7])\*?$')
+
+
+def draft_round_for(entry, gid, lookups):
+    """Draft round, independent of attainment: nflreadpy draft picks by gsis (OL: the recovered roster gsis), then
+    (draft year, overall pick), then a unique name (aliases, own name) in the draft year's class, then the round in
+    attainment. An attainment that is present but not '<yy>/<round>' (U/, P/, W/, T/, CC/, CF26, SF26: how he was acquired,
+    which says nothing reliable about being drafted -- Jedrick Wills is 'P/Buf', a 2020 first-rounder) skips the name tier,
+    so those players get a round only from an id-based source.
+    Returns (round, source) or (None, None)."""
+    by_gsis, by_pick, by_name = lookups
+    if gid and gid in by_gsis:
+        return by_gsis[gid], 'gsis'
+    year, pick = entry.get('draft_year'), entry.get('draft_pick')
+    if year and pick and (year, pick) in by_pick:
+        return by_pick[(year, pick)], 'pick'
+    att = entry.get('_attainment')
+    att = att if isinstance(att, str) and att.strip() else None
+    m = ATTAIN_ROUND.match(att or '')
+    if year and (att is None or m):
+        own = entry['canonical_name']
+        for nm in (NAME_ALIASES.get(own), MADDEN_NAME_ALIASES.get(own), own):
+            if not nm:
+                continue
+            c = by_name.get(year, {}).get(normalize_for_matching(normalize_name(nm)))
+            if c and len(set(c)) == 1:
+                return c[0], 'name'
+    if m:
+        return int(m.group(2)), 'attainment'
+    return None, None
+
+
 def load_nflreadpy_rosters_from_db(con):
     df = con.execute("SELECT * FROM nflreadpy_rosters").fetchdf()
     df = df[df['gsis_id'].notna()].copy()
@@ -432,7 +486,9 @@ def build_match():
 
     from season_utils import calculate_age
     draft_lookup = build_draft_pick_lookup(con)
+    round_lookups = build_draft_round_lookup(con)
     draft_fallback_filled = []
+    round_sources = {}
     for entry in master.values():
         gid = entry.get('gsis_id')
         # OL never has a gsis_id from our own matching (find_gsis() skips OL
@@ -444,6 +500,7 @@ def build_match():
         # GSIS-matched. Mirrors build_master.py's identical handling.
         if gid is None and entry['standard_pos'] == 'OL':
             gid = find_roster_gsis_for_ol(entry['canonical_name'], entry['team'], rosters)
+            entry['_roster_gsis'] = gid  # private: also used by the contract join below; never exported
         entry_year = entry_year_by_gsis.get(gid) if gid else None
         entry['draft_year'] = entry_year
         entry['draft_pick'] = draft_pick_by_gsis.get(gid) if gid else None
@@ -460,6 +517,8 @@ def build_match():
                 if entry['years_pro'] is None:
                     entry['years_pro'] = max(0, SEASON - fb[1])
                 draft_fallback_filled.append(entry['canonical_name'])
+        entry['draft_round'], src = draft_round_for(entry, gid, round_lookups)
+        round_sources[src] = round_sources.get(src, 0) + 1
         birth_date = birth_date_by_gsis.get(gid) if gid else None
         entry['age'] = calculate_age(birth_date)
         entry['height'] = format_height(height_by_gsis.get(gid) if gid else None)
@@ -617,8 +676,20 @@ def build_match():
     gsis_idx = {}
     if spotrac_df is not None and 'gsis_id' in spotrac_df.columns:
         gsis_idx = {g: i for i, g in zip(spotrac_df['row_idx'], spotrac_df['gsis_id']) if isinstance(g, str) and g}
+    contract_by_ol_gsis = 0
+    contract_ol_gained, contract_ol_changed = [], []
     for entry in master.values():
         row_idx = gsis_idx.get(entry.get('gsis_id'))
+        # OL keep gsis_id null by design; their roster gsis (recovered above) joins the contract before the name fallback
+        if row_idx is None and entry.get('_roster_gsis'):
+            row_idx = gsis_idx.get(entry['_roster_gsis'])
+            if row_idx is not None:
+                contract_by_ol_gsis += 1
+                by_name, _ = find_spotrac_contract(entry['canonical_name'], entry['standard_pos'], entry['team'], spotrac_df)
+                if by_name is None:
+                    contract_ol_gained.append(entry['canonical_name'])
+                elif by_name != row_idx:
+                    contract_ol_changed.append(entry['canonical_name'])
         if row_idx is None:
             row_idx, _ = find_spotrac_contract(
                 entry['canonical_name'], entry['standard_pos'], entry['team'], spotrac_df)
@@ -658,6 +729,11 @@ def build_match():
     print(f"Injured-list players kept: {int(match_df['inj_section'].sum())}")
     print(f"DEF rows resolved by label: {len(def_outcomes['label'])}, by Madden: "
           f"{len(def_outcomes['madden'])}, dropped: {len(def_outcomes['dropped'])}")
+    print(f"draft_round: {int(match_df['draft_round'].notna().sum())} of {total} "
+          f"(by source: {', '.join(f'{k}={v}' for k, v in sorted(round_sources.items(), key=lambda kv: str(kv[0])))})")
+    print(f"Contracts joined by an OL's recovered roster gsis: {contract_by_ol_gsis}")
+    print(f"  of which the name match missed: {len(contract_ol_gained)} {contract_ol_gained}")
+    print(f"  of which the name match picked another row: {len(contract_ol_changed)} {contract_ol_changed}")
 
 
 if __name__ == '__main__':
