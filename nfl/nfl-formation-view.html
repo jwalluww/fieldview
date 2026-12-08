@@ -655,6 +655,20 @@ body.sb-open .field-outer { padding-right: 384px; }
 .sb-sub-pos { font-size: 11px; color: var(--text-muted); }
 .sb-empty { font-size: 12px; color: var(--text-dim); }
 .sb-bench-note { color: var(--text-muted); font-style: italic; }
+.p-pos-bar.fill { font-style: italic; color: rgba(255,255,255,0.5); }
+.am-teams { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.am-team { background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border2); border-radius: 4px; padding: 3px 0; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.am-team.on { background: rgba(0,212,255,.15); color: var(--accent); border-color: rgba(0,212,255,.55); }
+.am-ctrls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.am-ctrls .sb-btn { flex: 1 1 45%; padding: 5px 8px; font-size: 12px; }
+.am-ctrls .sb-btn[disabled] { opacity: .4; cursor: default; }
+.sb-btn.confirm { color: #ef4444; border-color: rgba(239,68,68,.6); }
+.am-row { display: flex; align-items: center; gap: 8px; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; cursor: pointer; }
+.am-row:hover { background: var(--border); }
+.am-row.user { background: rgba(0,212,255,.10); outline: 1px solid rgba(0,212,255,.35); }
+.am-row.cur .am-tm { color: var(--accent); }
+.am-no { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 14px; color: var(--text); width: 28px; text-align: right; flex-shrink: 0; }
+.am-tm { font-size: 11px; font-weight: 800; color: var(--text-muted); width: 32px; flex-shrink: 0; }
 .sb-cmp-actions { display: flex; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
 .sb-btn { flex: 1; padding: 8px 0; border-radius: 6px; border: 1px solid var(--border2); background: transparent; color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
 .sb-btn:hover { background: var(--border); }
@@ -881,6 +895,7 @@ body.sb-open .field-outer { padding-right: 384px; }
         <button onclick="openDraftPanel('pick')">Pick players<small>Choose a pick, then a prospect</small></button>
         <a href="https://mockdrafthero.com" target="_blank" rel="noopener" onclick="closeDraftMenu()">Mock Draft Hero &#8599;<small>Outside site, opens in a new tab</small></a>
         <button onclick="openDraftPanel('import')">Import mock<small>Paste a Mock Draft Hero export</small></button>
+        <button onclick="openDraftPanel('auto')">Auto-mock<small>The computer drafts the other teams</small></button>
       </div>
     </span>
     <button class="ctrl-btn reset-btn" id="resetStartersBtn" onclick="resetStarters()" style="display:none">Reset to starters</button>
@@ -1580,6 +1595,7 @@ async function loadTeam(abbr) {
   if (!allPlayers) await loadAllPlayers();
   if (importState) { await loadDraftData(); buildImportModel(); }
   const players = allPlayers.filter(p => p.team === abbr);
+  fillIns = {};
   teamData = { base_defense: players[0]?.base_defense || '', players };
   updateHeader();
   updateDefPersonnelButtons();
@@ -1619,8 +1635,52 @@ function getStarter(formationPos) {
   if (currentStarters[formationPos]) return currentStarters[formationPos];
   const a = autoPlaced[formationPos];
   if (a && !Object.values(currentStarters).some(m => m.id === a.id)) return a; // a rookie the user moved by hand is not also auto-placed
-  return naturalStarter(formationPos);
+  return naturalStarter(formationPos) || fillIns[formationPos] || null;
 }
+
+// ── EMPTY-SLOT FILL-IN ──
+// A formation slot with no natural starter (e.g. a team with no NB row on OurLads) takes the highest-Madden healthy player allowed in
+// that slot by the sub-pool rules who is not already on the field. Bottom layer: manual subs, rookies and the depth chart all win.
+let fillIns = {};   // { formationPos: player } for the current team/personnel, rebuilt by computeFillIns()
+const fillInNote = pos => `No ${pos} listed on the depth chart; best available fill-in`;
+// Position(s) a slot takes when nobody holds it (LE/RE: 3-4 ends are interior linemen, 4-3 ends edge rushers).
+function slotDefaultPos(pos) {
+  if (['LWR', 'SWR', 'RWR'].includes(pos)) return ['WR'];
+  if (['LT', 'LG', 'C', 'RG', 'RT'].includes(pos)) return ['OL'];
+  if (pos === 'TE' || pos === 'TE2') return ['TE'];
+  if (pos === 'QB' || pos === 'RB') return [pos];
+  if (pos === 'LE' || pos === 'RE') return [(teamData && /3-4/.test(teamData.base_defense || '')) ? 'DI' : 'EDGE'];
+  if (['NT', 'LDT', 'RDT'].includes(pos)) return ['DI'];
+  if (pos === 'LOLB' || pos === 'ROLB') return ['EDGE'];
+  if (['WILL', 'MIKE', 'SAM', 'ILB_L', 'ILB_R'].includes(pos)) return ['LB'];
+  if (pos === 'LCB' || pos === 'RCB') return ['CB'];
+  return [];
+}
+function currentSlotKeys() {
+  const offMap = FORMATION_COORDS.offense[currentOffPersonnel] || FORMATION_COORDS.offense['11'];
+  const defMap = FORMATION_COORDS.defense[currentDefPersonnel] || {};
+  return [...Object.keys(offMap), ...(currentOffPersonnel === '12' ? ['TE2'] : []), ...Object.keys(defMap)];
+}
+// Returns true when the fill-in set changed (so a caller doing a one-node update knows to re-render the field).
+function computeFillIns() {
+  const prev = Object.entries(fillIns).map(([k, p]) => k + ':' + p.id).join(',');
+  fillIns = {};
+  if (teamData) {
+    const slots = currentSlotKeys();
+    const empty = slots.filter(pos => !getStarter(pos));
+    if (empty.length) {
+      const taken = new Set(slots.map(getStarter).filter(Boolean).map(p => p.id));
+      for (const pos of empty) {
+        const allowed = slotPositions(pos, null);
+        const best = teamData.players.filter(p => !p.injured && !taken.has(p.id) && allowed.includes(p.standard_pos))
+          .sort((a, b) => (a.madden == null) - (b.madden == null) || (b.madden || 0) - (a.madden || 0))[0];
+        if (best) { fillIns[pos] = best; taken.add(best.id); }
+      }
+    }
+  }
+  return Object.entries(fillIns).map(([k, p]) => k + ':' + p.id).join(',') !== prev;
+}
+const isFillIn = (pos, p) => !!p && fillIns[pos] === p && getStarter(pos) === p;
 
 function naturalStarter(formationPos) {
   if (!teamData) return null;
@@ -1701,13 +1761,11 @@ function toggleSidebarMode() {
 function getSubCandidates(formationPos) {
   if (!teamData) return [];
   // Find the standard_pos for this slot from current starter or coord map
-  const current = getStarter(formationPos);
   // S slots always draw from every safety, regardless of who holds the slot
-  // or what standard_slot a safety was filed under (e.g. an NB-row safety).
-  const targetPos = (formationPos === 'FS' || formationPos === 'SS') ? 'S' : current?.standard_pos;
-  if (!targetPos) return [];
-  // The nickel slot takes corners or safeties.
-  const targetPositions = formationPos === 'NB' ? ['CB', 'S'] : [targetPos];
+  // or what standard_slot a safety was filed under (e.g. an NB-row safety);
+  // the nickel slot takes corners or safeties; an empty slot its default position.
+  const targetPositions = slotPositions(formationPos);
+  if (!targetPositions.length) return [];
 
   // Collect all players with matching standard_pos, sorted by madden desc.
   // Injured-list players ARE eligible sub options (see the on-field INJ
@@ -1749,6 +1807,13 @@ function setStarterAt(formationPos, p) {
     currentStarters[formationPos] = p;
   } else delete currentStarters[formationPos];
   // A hand-drafted rookie replaced here stays in manualRookies, i.e. on the bench.
+  // A change that moves an empty-slot fill-in (he was subbed elsewhere, or the slot was filled) needs the whole field redrawn.
+  if (computeFillIns()) {
+    compareId = null;
+    renderFormation();
+    syncURL();
+    return;
+  }
 
   // Recompute currentOnFieldIds and every slot's coords/flip from scratch --
   // cheap (no DOM work), and buildFormationSlots() already encodes all of
@@ -1975,7 +2040,7 @@ function renderSidebar(resetScroll) {
       </div>`).join('') : '<div class="sb-empty">No other players available at this position.</div>';
 
   el.innerHTML = `
-    ${playerCardHtml(p, sidebarPos)}
+    ${playerCardHtml(p, sidebarPos, isFillIn(sidebarPos, p) ? fillInNote(sidebarPos) + '.' : null)}
     <div class="sb-section" style="border-bottom:none">
       <div class="sb-section-title sb-sort"><span>Substitutes</span><span class="sort-toggle">${sortToggleHtml()}</span></div>
       ${subsHtml}
@@ -2396,7 +2461,7 @@ function buildPlayerNode(p, pos, coords, delay, flipCard, isDef = false) {
         ${p.isRookie ? `<div class="p-proj" title="Projected from draft position, not a real Madden rating">PROJ</div>` : ''}
         ${p.madden_rank ? `<div class="p-rank">${p.madden_rank} / ${p.madden_rank_total} ${escapeHtml(p.madden_pos_label || '')}</div>` : ''}
       </div>
-      <div class="p-pos-bar${p.isRookie ? ' proj' : ''}">${pos}</div>
+      <div class="p-pos-bar${p.isRookie ? ' proj' : ''}${isFillIn(pos, p) ? ' fill' : ''}"${isFillIn(pos, p) ? ` title="${escapeHtml(fillInNote(pos))}"` : ''}>${pos}</div>
       ${sidebarOn || p.isRookie ? '' : buildSubDropdown(pos, p)}
       ${sidebarOn || p.isRookie ? buildHoverCard(p, pos) : buildFullHoverCard(p, pos)}
     </div>
@@ -2471,6 +2536,7 @@ function renderFormation() {
   const defCoordMap = FORMATION_COORDS.defense[currentDefPersonnel] || {};
 
   ensureAutoPlacement();
+  computeFillIns();
   currentOnFieldIds = new Set();
   const slots = [
     ...buildFormationSlots(offCoordMap, currentOffPersonnel),
@@ -2732,6 +2798,8 @@ function draftRoundOf(p) {
   const m = /^(\d\d)\/([1-7])\*?$/.exec(String(p.attainment || ''));
   return m ? Number(m[2]) : (p.draft_round || null);
 }
+let maxSeasonCache = null;
+const maxStatsSeason = () => maxSeasonCache != null ? maxSeasonCache : (maxSeasonCache = Math.max(0, ...allPlayers.map(x => x.stats_season || 0)));
 // investment = capital x youth (halved for a bust: 2+ years in and bottom 20% on both Madden and advanced percentile)
 function needInvestment(p, g) {
   const round = draftRoundOf(p);
@@ -2739,7 +2807,7 @@ function needInvestment(p, g) {
   // years_pro is missing for some recent picks (e.g. Cam Ward): fall back to the draft year in attainment ('25/1') vs the current season
   let yp = p.years_pro;
   if (!p.isRookie && yp == null && round) {
-    const am = /^(\d\d)\//.exec(String(p.attainment || '')), season = Math.max(...allPlayers.map(x => x.stats_season || 0));
+    const am = /^(\d\d)\//.exec(String(p.attainment || '')), season = maxStatsSeason();
     const dy = am ? 2000 + Number(am[1]) : p.draft_year;
     if (season && dy) yp = Math.max(0, season - dy);
   }
@@ -2772,18 +2840,27 @@ const needsRookies = () => { const m = new Map(); rookieEntries().forEach(({ r }
 const tierOf = s => s >= NEED_TIERS[0] ? 3 : s >= NEED_TIERS[1] ? 2 : s >= NEED_TIERS[2] ? 1 : 0;
 
 // Needs for the selected team. opts.skipId leaves one rookie out (used for the "before" half of a rookie's need change).
+// opts.team + opts.rookies compute another team's needs with its own mock rookies (the auto-mock's CPU picks).
+let teamPlayersCache = null;
+function teamPlayers(t) {
+  if (!teamPlayersCache) { teamPlayersCache = {}; allPlayers.forEach(p => { (teamPlayersCache[p.team] = teamPlayersCache[p.team] || []).push(p); }); }
+  return teamPlayersCache[t] || [];
+}
 function computeNeeds(opts) {
-  if (!allPlayers || !teamData) return null;
+  const team = (opts && opts.team) || currentTeam;
+  if (!allPlayers || (!teamData && team === currentTeam)) return null;
   if (!needsBase) buildNeedsBase();
   const skipId = opts && opts.skipId, before = opts && opts.beforePick;
+  const players = team === currentTeam && teamData ? teamData.players : teamPlayers(team);
+  const rookies = (opts && opts.rookies) || needsRookies();
   const pool = {};
   NEED_GROUPS.forEach(g => { pool[g] = []; });
-  for (const p of teamData.players) {
+  for (const p of players) {
     if (p.madden == null) continue;
     const g = needGroupOf(p);
     if (g) pool[g].push(p);
   }
-  for (const r of needsRookies()) {
+  for (const r of rookies) {
     if (r.id === skipId || (before != null && r.pick >= before)) continue;
     const g = needGroupOf(r);
     if (g) pool[g].push(r);
@@ -2842,7 +2919,7 @@ function computeNeeds(opts) {
     const scoreNoWeak = g === 'QB' ? score : Math.round(100 * rawOf(meanTerm) * NEED_VALUE[g]); // the old mean-only now term
     // league rank of the starters ("ranks Nth of 32"): the other teams' veteran-only values vs this team's, rookies included
     let rank = 1;
-    for (const t in needsBase.teamNow) if (t !== currentTeam && needsBase.teamNow[t][g] > nowPct) rank++;
+    for (const t in needsBase.teamNow) if (t !== team && needsBase.teamNow[t][g] > nowPct) rank++;
     // reason line, from the signals that drove it
     const parts = [];
     if (starters.length < n) parts.push(`only ${starters.length} rated starter${starters.length === 1 ? '' : 's'}`);
@@ -2963,7 +3040,8 @@ function fitFor(pr, pickNo, nd, posRaw) {
   return { g, need, bv, fit: need * bv };
 }
 // Pick grade: ndBefore = computeNeeds({beforePick}) (this team's earlier picks in the mock included, this one and later excluded).
-function gradeFor(pr, pickNo, ndBefore, posRaw) {
+// rookiesList: the drafting team's mock rookies (default: the selected team's).
+function gradeFor(pr, pickNo, ndBefore, posRaw, rookiesList) {
   const g = prospectNeedGroup(pr, posRaw);
   const rank = pr.consensus_rank != null ? pr.consensus_rank : pr.pfn_rank;
   const allow = (REACH_ALLOW[g] != null ? REACH_ALLOW[g] : REACH_ALLOW.default);
@@ -2973,7 +3051,7 @@ function gradeFor(pr, pickNo, ndBefore, posRaw) {
   else value = Math.max(GRADE_VALUE_FLOOR, 1 - GRADE_REACH_SLOPE * Math.min(1, (rank - pickNo * allow) / GRADE_REACH_SPAN));
   const rawNeed = g && ndBefore ? ndBefore.byGroup[g].rawNeed : 0;
   // k = this team's earlier picks (this draft) at the same group: a later pick at a group already addressed needs less.
-  const k = g ? needsRookies().filter(x => x.pick < pickNo && needGroupOf(x) === g).length : 0;
+  const k = g ? (rookiesList || needsRookies()).filter(x => x.pick < pickNo && needGroupOf(x) === g).length : 0;
   const rep = GRADE_REPEAT[Math.min(k, GRADE_REPEAT.length - 1)];
   const need = Math.min(1, rawNeed / GRADE_NEED_FULL) * rep, pv = g ? NEED_VALUE[g] : 0;
   const score = value * (GRADE_NEED_BASE + (1 - GRADE_NEED_BASE) * need) * (GRADE_PV_BASE + (1 - GRADE_PV_BASE) * pv);
@@ -3081,12 +3159,13 @@ function makeRookie(row, pr) {
 const rookieEntries = () => manualRookies.map(r => ({ slot: rookieSlot(r), r }));
 const teamDraftPicks = () => draftData ? draftData.order.filter(o => o.team === currentTeam && o.round <= DRAFT_MAX_ROUND) : [];
 
-// Same pool rules as subs: FS/SS take any S, NB takes CB or S, every other slot takes its occupant's standard_pos.
+// Same pool rules as subs: FS/SS take any S, NB takes CB or S, every other slot takes its occupant's standard_pos
+// (occupant undefined = whoever holds it now; null = nobody, i.e. the slot's default position).
 function slotPositions(pos, occupant) {
   if (pos === 'FS' || pos === 'SS') return ['S'];
   if (pos === 'NB') return ['CB', 'S'];
-  const p = occupant || getStarter(pos);
-  return p && p.standard_pos ? [p.standard_pos] : [];
+  const p = occupant === undefined ? getStarter(pos) : occupant;
+  return p && p.standard_pos ? [p.standard_pos] : slotDefaultPos(pos);
 }
 function eligibleSlots(pr) {
   return [...document.querySelectorAll('#playersLayer .player-node')].map(n => n.dataset.pos)
@@ -3130,11 +3209,13 @@ function draftSelected(slot) {
   return r;
 }
 function placeRookieFromPanel(slot) {
+  if (draftMode === 'auto') return autoUserDraft(slot);
   const r = draftSelected(slot);
   if (r) setStarterAt(slot, r); // refreshes the field node, the panel and the URL
 }
 function draftToBench(event) {
   if (event) event.stopPropagation();
+  if (draftMode === 'auto') return autoUserDraft(null);
   if (!draftSelected(null)) return;
   renderFormation();   // new bench option: refreshes sub lists/dropdowns, needs and the panel
   syncURL();
@@ -3165,7 +3246,7 @@ function updateDraftBtn() {
   if (b) b.classList.toggle('active', draftOpen);
 }
 
-let draftMode = 'pick'; // 'pick' (manual) | 'import'
+let draftMode = 'pick'; // 'pick' (manual) | 'import' | 'auto'
 function closeDraftMenu() { const m = document.getElementById('draftMenu'); if (m) m.classList.remove('open'); }
 function toggleDraftMenu(event) {
   if (event) event.stopPropagation();
@@ -3199,6 +3280,7 @@ function setDraftSort(mode) { draftSort = mode; renderDraftPanel(true); }
 
 function draftBoardRows() {
   const used = new Set(rookieEntries().map(({ r }) => r.prospect_id));
+  if (isAuto()) importState.picks.forEach(e => used.add(e.prospect_id));   // taken earlier in the auto-mock
   const q = draftSearch.trim().toLowerCase();
   const key = p => draftSort === 'pfn' ? [p.pfn_rank, p.consensus_rank] : [p.consensus_rank, p.pfn_rank];
   const cmp = (a, b) => (a == null) - (b == null) || (a - b) || 0;
@@ -3241,13 +3323,25 @@ function renderDraftList() {
   if (el) el.innerHTML = draftListHtml();
 }
 
+// The prospect board at draftSel.pick (Consensus / PFN / Fit sort, position filter, search): manual picks and the auto-mock's user picks.
+function boardSectionHtml() {
+  return `<div class="sb-section">
+      <div class="sb-section-title sb-sort"><span>Board · pick #${draftSel.pick}</span>
+        <span class="sort-toggle"><button class="${draftSort === 'consensus' ? 'active' : ''}" onclick="setDraftSort('consensus')">Consensus</button><button class="${draftSort === 'pfn' ? 'active' : ''}" onclick="setDraftSort('pfn')">PFN</button><button class="${draftSort === 'fit' ? 'active' : ''}" onclick="setDraftSort('fit')" title="Need x board value at this pick">Fit</button></span></div>
+      <div class="dp-ctrls">
+        <select onchange="draftPosFilter=this.value; renderDraftList()"><option value="">All positions</option>${DRAFT_POSITIONS.map(p => `<option value="${p}"${draftPosFilter === p ? ' selected' : ''}>${p}</option>`).join('')}</select>
+        <input type="search" placeholder="Search name or school" value="${esc(draftSearch)}" oninput="draftSearch=this.value; renderDraftList()">
+      </div>
+      <div id="dpList">${draftListHtml()}</div></div>`;
+}
+
 function pickPanelHtml() {
   const team = TEAMS[currentTeam];
   if (importState) {
     return `<div class="dp-head"><div class="dp-title">Mock draft · ${esc(team.name)}</div></div>
       <div class="sb-section"><div class="dp-note">A mock import is loaded, so picking by hand is off. Clear the import to pick players yourself.</div>
         <button class="sb-btn" style="width:100%" onclick="clearImport(event)">Clear import</button>
-        <button class="sb-btn" style="width:100%;margin-top:8px" onclick="openDraftPanel('import')">View imported mock</button></div>${needsMiniHtml()}`;
+        <button class="sb-btn" style="width:100%;margin-top:8px" onclick="openDraftPanel('${isAuto() ? 'auto' : 'import'}')">View ${isAuto() ? 'auto-mock' : 'imported mock'}</button></div>${needsMiniHtml()}`;
   }
   const picks = teamDraftPicks();
   const taken = new Map(rookieEntries().map(({ slot, r }) => [r.pick, { slot, r }]));
@@ -3273,14 +3367,7 @@ function pickPanelHtml() {
     return hdr + `<div class="dp-pick${draftSel.pick === o.pick ? ' sel' : ''}" onclick="selectDraftPick(${o.pick})">
       <span class="dp-pick-no">R${o.round} #${o.pick}</span>${from}</div>`;
   }).join('') : `<div class="sb-empty">${esc(team.name)} hold no picks in rounds 1–${DRAFT_MAX_ROUND}.</div>`;
-  const board = draftSel.pick ? `<div class="sb-section">
-      <div class="sb-section-title sb-sort"><span>Board · pick #${draftSel.pick}</span>
-        <span class="sort-toggle"><button class="${draftSort === 'consensus' ? 'active' : ''}" onclick="setDraftSort('consensus')">Consensus</button><button class="${draftSort === 'pfn' ? 'active' : ''}" onclick="setDraftSort('pfn')">PFN</button><button class="${draftSort === 'fit' ? 'active' : ''}" onclick="setDraftSort('fit')" title="Need x board value at this pick">Fit</button></span></div>
-      <div class="dp-ctrls">
-        <select onchange="draftPosFilter=this.value; renderDraftList()"><option value="">All positions</option>${DRAFT_POSITIONS.map(p => `<option value="${p}"${draftPosFilter === p ? ' selected' : ''}>${p}</option>`).join('')}</select>
-        <input type="search" placeholder="Search name or school" value="${esc(draftSearch)}" oninput="draftSearch=this.value; renderDraftList()">
-      </div>
-      <div id="dpList">${draftListHtml()}</div></div>` : '';
+  const board = draftSel.pick ? boardSectionHtml() : '';
   const asOf = draftData.meta && draftData.meta.board_last_changed;
   // Drafted list: where each hand-drafted rookie is right now (a slot on the field, or the bench)
   const drafted = manualRookies.slice().sort((a, b) => a.pick - b.pick).map(r => {
@@ -3315,7 +3402,7 @@ function renderDraftPanel(keepScroll) {
   updateDraftBtn();
   const close = '<button class="sb-close" onclick="closeSidebar()" aria-label="Close">&times;</button>';
   if (!draftData) el.innerHTML = close + '<div class="sb-section sb-empty">Draft data is unavailable right now.</div>';
-  else el.innerHTML = close + (draftMode === 'import' ? importPanelHtml() : pickPanelHtml());
+  else el.innerHTML = close + (draftMode === 'import' ? importPanelHtml() : draftMode === 'auto' ? autoPanelHtml() : pickPanelHtml());
   el.classList.add('open');
   document.body.classList.add('sb-open');
   el.scrollTop = st;
@@ -3475,9 +3562,18 @@ function loadImportFromStorage() {
     v.picks = v.picks.filter(e => e && Number.isInteger(e.pick) && e.pick >= 1 && e.pick <= MOCK_MAX_PICK
       && Object.prototype.hasOwnProperty.call(TEAMS, e.team) && Object.values(MOCK_POS).includes(e.pos)
       && typeof e.name === 'string' && typeof e.school === 'string' && typeof e.posRaw === 'string'
-      && (e.trade == null || (Array.isArray(e.trade) && e.trade.every(t => typeof t === 'string'))));
-    v.picks.forEach(e => { if (!Array.isArray(e.trade)) e.trade = []; });
+      && (e.trade == null || (Array.isArray(e.trade) && e.trade.every(t => typeof t === 'string')))
+      && (e.prospect_id == null || typeof e.prospect_id === 'string'));
+    v.picks.forEach(e => { if (!Array.isArray(e.trade)) e.trade = []; if (typeof e.g !== 'number' || !isFinite(e.g)) e.g = null; e.user = e.user === true; });
     ['skipped', 'warnings'].forEach(k => { v[k] = Array.isArray(v[k]) ? v[k].map(String) : []; });
+    if (v.source === 'auto') {   // auto-mock: seed, user teams and rounds must be sane; picks are kept in pick order with no gaps
+      if (!Number.isInteger(v.seed) || !AUTO_ROUNDS.includes(v.max_round)) return null;
+      v.user_teams = Array.isArray(v.user_teams) ? v.user_teams.filter(t => Object.prototype.hasOwnProperty.call(TEAMS, t)) : [];
+      v.picks.sort((a, b) => a.pick - b.pick);
+      v.done = v.done === true;
+      v.ranking = `FieldView auto-mock · seed ${v.seed}`;
+      return v;
+    }
     return v.picks.length ? v : null;
   } catch (e) { return null; }
 }
@@ -3501,7 +3597,7 @@ function buildImportModel() {
   });
   const entries = [], unmatched = [];
   importState.picks.forEach(e => {
-    let pr = matchProspect(e, ix), matched = !!pr;
+    let pr = (e.prospect_id && draftData.byId[e.prospect_id]) || matchProspect(e, ix), matched = !!pr;   // an auto-mock pick carries its prospect_id
     if (pr) pr = Object.assign({}, pr, { standard_pos: e.pos });   // he is drafted at the mock's position
     else {
       unmatched.push(`#${e.pick} ${e.name} (${e.posRaw}, ${e.school})`);
@@ -3516,7 +3612,8 @@ function buildImportModel() {
     const o = draftData.order.find(r => r.pick === e.pick) || {};
     const row = { pick: e.pick, round: o.round || Math.min(7, Math.ceil(e.pick / 32)), original_team: o.original_team || e.team, team: e.team };
     const r = makeRookie(row, pr);
-    r.fromImport = true; r.from = null; /* the mock's own TRADE text replaces the draft-order 'from' */ r.trade = e.trade; r.posRaw = e.posRaw; r.matched = matched;
+    r.fromImport = true; r.trade = e.trade; r.posRaw = e.posRaw; r.matched = matched;
+    if (importState.source !== 'auto') r.from = null; // an MDH mock's own TRADE text replaces the draft-order 'from'; the auto-mock uses the real order
     return r;
   }).sort((a, b) => a.pick - b.pick);
 }
@@ -3535,15 +3632,15 @@ function ensureAutoPlacement() {
   [...importRookies].sort((a, b) => b.proj.point - a.proj.point).forEach(r => {
     const open = slots.filter(pos => {
       if (placed[pos]) return false;
-      const occ = naturalStarter(pos);
-      return occ && slotPositions(pos, occ).includes(r.standard_pos);
+      return slotPositions(pos, naturalStarter(pos)).includes(r.standard_pos);   // an empty slot is open too
     });
-    const weakest = list => list.reduce((w, pos) => (!w || (naturalStarter(pos).madden || 0) < (naturalStarter(w).madden || 0)) ? pos : w, null);
+    const natR = pos => (naturalStarter(pos) || {}).madden || 0;
+    const weakest = list => list.reduce((w, pos) => (!w || natR(pos) < natR(w)) ? pos : w, null);
     const pref = MOCK_OL_PREF[r.posRaw];
     const tries = pref ? [open.filter(pos => pref.includes(pos)), open] : [open];
     for (const list of tries) {
       const pos = weakest(list);
-      if (pos && r.proj.point > (naturalStarter(pos).madden || 0)) { placed[pos] = r; break; }
+      if (pos && r.proj.point > natR(pos)) { placed[pos] = r; break; }
     }
   });
   autoPlaced = placed;
@@ -3627,6 +3724,262 @@ function importPanelHtml() {
       <div class="sb-caption">Parsed in your browser; nothing is uploaded. Ratings are projections, not real Madden ratings.</div></div>`;
 }
 
+// ── AUTO-MOCK (CPU drafts every team the user does not) ──
+// Order = data/draft_order.json (OTC). A CPU pick for team T at pick s looks at the available prospects with a board rank
+// (consensus, else PFN; unranked are skipped) inside rank <= s x REACH_ALLOW[group] + AUTO_WINDOW (empty -> the best-ranked one), scores
+//   score = (boardValue(rank, s) + steal) x (AUTO_NEED_BASE + (1 - AUTO_NEED_BASE) x needNorm) x (AUTO_PV_BASE + (1 - AUTO_PV_BASE) x NEED_VALUE[group])
+// with steal = the pick grade's steal bonus (GRADE_STEAL_MAX x (s - rank) / GRADE_STEAL_SPAN, capped; 0 when rank >= s): the Fit board
+// value is flat at 1 for everyone ranked at or above the pick, so without it the #1 prospect could slide past pick 20.
+// and needNorm = the grade's need term (T's raw need before the pick, with T's earlier mock picks counted, x GRADE_REPEAT[k]),
+// then draws from the AUTO_TOP best by softmax at temperature AUTO_TEMP with an RNG seeded by (seed, pick): the same seed and the
+// same user picks give the same draft. The mock is stored through the import path (importState, source "auto"), so auto-placement,
+// the haul, grades, team switching and Clear import all work unchanged. No trades.
+const AUTO_TEMP = 0.04;        // tuned 2026-12-07 from 0.08: with the steal bonus, low-need teams take a R1-3 QB 0.05x per draft (was 0.1x)
+const AUTO_TOP = 8;
+const AUTO_WINDOW = 24;
+const AUTO_NEED_BASE = 0.45, AUTO_PV_BASE = 0.50;
+const AUTO_ROUNDS = [3, 7];
+
+let autoSel = null;            // Set of team codes ticked in the setup (null until the setup is first shown)
+let autoSetupRounds = 3;
+let autoConfirmTimer = null;   // two-step "Start" when it would replace rookies or an import
+let autoBusy = false;
+
+const isAuto = () => !!(importState && importState.source === 'auto');
+const rankOf = p => p.consensus_rank != null ? p.consensus_rank : p.pfn_rank;
+function autoRng(seed, pick) {          // mulberry32 seeded by (seed, pick)
+  let a = (Math.imul(seed >>> 0, 2654435761) ^ Math.imul(pick + 1, 40503)) >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const autoOrder = st => draftData.order.filter(o => o.round <= st.max_round).sort((a, b) => a.pick - b.pick);
+function autoNextRow(st) {
+  const done = new Set(st.picks.map(e => e.pick));
+  return autoOrder(st).find(o => !done.has(o.pick)) || null;
+}
+// A pick entry in the import shape (+ prospect_id, user flag and the grade score at the time of the pick).
+function autoEntry(row, pr, user, gr) {
+  return { pick: row.pick, round: row.round, team: row.team, prospect_id: pr.prospect_id, name: pr.name, pos: pr.standard_pos,
+    posRaw: prospectNeedGroup(pr) || pr.standard_pos, school: pr.school || '', user: !!user, g: gr ? Math.round(gr.score * 1000) / 1000 : null, trade: [] };
+}
+function autoRookie(e) {
+  const pr = draftData.byId[e.prospect_id];
+  const o = draftData.order.find(r => r.pick === e.pick) || { pick: e.pick, round: e.round, team: e.team, original_team: e.team };
+  const r = makeRookie(o, Object.assign({}, pr, { standard_pos: e.pos }));
+  r.posRaw = e.posRaw;
+  return r;
+}
+// One CPU selection for row (pure: depends on the taken set, the team's earlier mock rookies and the seed).
+function autoChoose(row, taken, rookies, nd, seed) {
+  const s = row.pick;
+  const avail = draftData.prospects.filter(p => !taken.has(p.prospect_id));
+  let cands = avail.filter(p => {
+    const r = rankOf(p); if (r == null) return false;
+    const g = prospectNeedGroup(p), allow = REACH_ALLOW[g] != null ? REACH_ALLOW[g] : REACH_ALLOW.default;
+    return r <= s * allow + AUTO_WINDOW;
+  });
+  if (!cands.length) {
+    const ranked = avail.filter(p => rankOf(p) != null).sort((a, b) => rankOf(a) - rankOf(b));
+    cands = ranked.length ? [ranked[0]] : avail.slice(0, 1);
+  }
+  if (!cands.length) return null;
+  const scored = cands.map(p => {
+    const g = prospectNeedGroup(p);
+    const k = rookies.filter(x => needGroupOf(x) === g).length;
+    const need = Math.min(1, nd.byGroup[g].rawNeed / GRADE_NEED_FULL) * GRADE_REPEAT[Math.min(k, GRADE_REPEAT.length - 1)];
+    const r = rankOf(p), steal = r < s ? Math.min(GRADE_STEAL_MAX, GRADE_STEAL_MAX * (s - r) / GRADE_STEAL_SPAN) : 0;
+    return { p, sc: (boardValue(p, s) + steal) * (AUTO_NEED_BASE + (1 - AUTO_NEED_BASE) * need) * (AUTO_PV_BASE + (1 - AUTO_PV_BASE) * NEED_VALUE[g]) };
+  }).sort((a, b) => b.sc - a.sc || (rankOf(a.p) - rankOf(b.p)) || a.p.prospect_id.localeCompare(b.p.prospect_id)).slice(0, AUTO_TOP);
+  const w = scored.map(x => Math.exp((x.sc - scored[0].sc) / AUTO_TEMP)), tot = w.reduce((a, b) => a + b, 0);
+  let u = autoRng(seed, s)() * tot;
+  for (let i = 0; i < scored.length; i++) { u -= w[i]; if (u <= 0) return scored[i].p; }
+  return scored[scored.length - 1].p;
+}
+// Runs CPU picks on st (mutated) until the next user pick (mode 'user') or the end (mode 'end': user teams are drafted by the CPU too).
+function autoRun(st, mode) {
+  const taken = new Set(st.picks.map(e => e.prospect_id));
+  const rk = {};
+  st.picks.forEach(e => (rk[e.team] = rk[e.team] || []).push(autoRookie(e)));
+  const users = new Set(st.user_teams);
+  for (let row = autoNextRow(st); row; row = autoNextRow(st)) {
+    if (mode === 'user' && users.has(row.team)) return row;
+    const rookies = rk[row.team] = rk[row.team] || [];
+    const nd = computeNeeds({ team: row.team, rookies });
+    const pr = autoChoose(row, taken, rookies, nd, st.seed);
+    if (!pr) break;
+    const gr = gradeFor(pr, row.pick, nd, null, rookies);
+    const e = autoEntry(row, pr, false, gr);
+    st.picks.push(e); taken.add(pr.prospect_id); rookies.push(autoRookie(e));
+  }
+  st.done = !autoNextRow(st);
+  return null;
+}
+// Headless: a whole seeded draft with no user team (used by the sanity checks).
+function autoSimHeadless(seed, maxRound) {
+  const st = { seed, user_teams: [], max_round: maxRound || 7, picks: [] };
+  autoRun(st, 'end');
+  return st.picks;
+}
+
+// Rebuild the import model after the mock changed; rookies the user put in a slot by hand keep it (by id), removed ones leave it.
+function refreshImportModel() {
+  buildImportModel();
+  autoKey = null;
+  for (const k of Object.keys(currentStarters)) {
+    const m = currentStarters[k];
+    if (!m.fromImport) continue;
+    const r = importRookies.find(x => x.id === m.id);
+    if (r) currentStarters[k] = r; else delete currentStarters[k];
+  }
+}
+
+function autoCancelConfirm() {
+  if (autoConfirmTimer) { clearTimeout(autoConfirmTimer); autoConfirmTimer = null; }
+  const b = document.getElementById('amStartBtn');
+  if (b) { b.textContent = b.dataset.label; b.classList.remove('confirm'); }
+}
+// Start (or New draft): replaces hand-drafted rookies or a loaded import after a second click.
+function autoStart(event, newSeedOnly) {
+  if (event) event.stopPropagation();
+  if (autoBusy) return;
+  const replaces = manualRookies.length || (importState && !newSeedOnly);
+  if (replaces && !autoConfirmTimer) {
+    const b = document.getElementById('amStartBtn');
+    b.textContent = 'Replace current draft?'; b.classList.add('confirm');
+    autoConfirmTimer = setTimeout(autoCancelConfirm, CLEAR_CONFIRM_MS);
+    return;
+  }
+  autoCancelConfirm();
+  const teams = newSeedOnly && isAuto() ? importState.user_teams : [...(autoSel || [currentTeam])].filter(t => TEAMS[t]);
+  const rounds = newSeedOnly && isAuto() ? importState.max_round : autoSetupRounds;
+  rookieEntries().forEach(({ slot }) => { if (slot) delete currentStarters[slot]; });
+  manualRookies = [];
+  Object.keys(currentStarters).forEach(k => { if (currentStarters[k].fromImport) delete currentStarters[k]; });
+  compareId = null; draftSel = { pick: null, prospect: null };
+  importState = { version: 1, source: 'auto', imported_at: new Date().toISOString(), seed: Math.floor(Math.random() * 1e9),
+    user_teams: teams, max_round: rounds, picks: [], skipped: [], warnings: [], done: false, raw: '' };
+  autoSim('user');
+}
+// Sim CPU picks ('user' = to the next user pick, 'end' = everything left), then save, re-place and show the on-the-clock team.
+function autoSim(mode) {
+  if (!isAuto() || autoBusy) return;
+  autoBusy = true;
+  draftSel = { pick: null, prospect: null };
+  const el = document.getElementById('amStatus');
+  if (el) el.textContent = 'Simulating…';
+  setTimeout(async () => {
+    try {
+      const row = autoRun(importState, mode);
+      importState.ranking = `FieldView auto-mock · seed ${importState.seed}`;
+      saveImport();
+      refreshImportModel();
+      if (row && row.team !== currentTeam) { autoBusy = false; await autoGoTeam(row.team); return; }
+      renderFormation();
+      renderDraftPanel(true);
+      syncURL();
+    } finally { autoBusy = false; }
+  }, 20);
+}
+// The user's selection at the on-the-clock pick: to the bench (slot null) or straight into a slot (as a manual sub).
+function autoUserDraft(slot) {
+  const row = isAuto() && autoNextRow(importState);
+  const pr = draftData && draftData.byId[draftSel.prospect];
+  if (!row || !pr || row.team !== currentTeam || importState.picks.some(e => e.prospect_id === pr.prospect_id)) return;
+  const rookies = importRookies.filter(r => r.pick < row.pick);
+  const gr = gradeFor(pr, row.pick, computeNeeds({ beforePick: row.pick }), null, rookies);
+  importState.picks.push(autoEntry(row, pr, true, gr));
+  importState.done = !autoNextRow(importState);
+  draftSel = { pick: null, prospect: null };
+  compareId = null;
+  saveImport();
+  refreshImportModel();
+  if (slot) { const r = importRookies.find(x => x.prospect_id === pr.prospect_id); if (r) currentStarters[slot] = r; }
+  renderFormation();
+  renderDraftPanel(true);
+  syncURL();
+}
+// Undo back to and including the user's last pick (that pick is on the clock again).
+function autoUndo(event) {
+  if (event) event.stopPropagation();
+  if (!isAuto() || autoBusy) return;
+  let i = -1;
+  importState.picks.forEach((e, j) => { if (e.user) i = j; });
+  if (i < 0) return;
+  const row = draftData.order.find(o => o.pick === importState.picks[i].pick);
+  importState.picks = importState.picks.slice(0, i);
+  importState.done = false;
+  draftSel = { pick: null, prospect: null };
+  saveImport();
+  refreshImportModel();
+  if (row && row.team !== currentTeam) { autoGoTeam(row.team); return; }
+  renderFormation();
+  renderDraftPanel(true);
+  syncURL();
+}
+async function autoGoTeam(t) {
+  if (!TEAMS[t]) return;
+  if (t !== currentTeam) await selectTeam(t);
+  openDraftPanel('auto');
+}
+function autoToggleTeam(t) {
+  if (!autoSel) autoSel = new Set([currentTeam]);
+  if (autoSel.has(t)) autoSel.delete(t); else autoSel.add(t);
+  renderDraftPanel(true);
+}
+
+function autoPanelHtml() {
+  const team = TEAMS[currentTeam];
+  const head = `<div class="dp-head"><div class="dp-title">Auto-mock · ${esc(team.name)}</div>
+      <div class="sb-meta">The computer drafts for every team you don't pick for: best available x team need x positional value, with some randomness.</div></div>`;
+  if (!isAuto()) {
+    if (!autoSel) autoSel = new Set([currentTeam]);
+    const chips = Object.keys(TEAMS).sort().map(t => `<button class="am-team${autoSel.has(t) ? ' on' : ''}" onclick="autoToggleTeam('${t}')" title="${esc(TEAMS[t].name)}">${t}</button>`).join('');
+    const label = 'Start';
+    const warn = manualRookies.length || importState ? `<div class="dp-note">Starting replaces ${importState ? 'the loaded mock' : 'the rookies you drafted by hand'}.</div>` : '';
+    return head + `<div class="sb-section"><div class="sb-section-title">Your team(s)</div><div class="am-teams">${chips}</div>
+        <div class="sb-caption">${autoSel.size ? autoSel.size + ' team' + (autoSel.size === 1 ? '' : 's') + ': the draft pauses at each of their picks.' : 'No team: the computer drafts all 32.'}</div>
+        <div class="sb-section-title" style="margin-top:12px">Rounds</div>
+        <span class="sort-toggle">${AUTO_ROUNDS.map(n => `<button class="${autoSetupRounds === n ? 'active' : ''}" onclick="autoSetupRounds=${n}; renderDraftPanel(true)">1–${n}</button>`).join('')}</span>
+        ${warn}
+        <button class="sb-btn primary" id="amStartBtn" data-label="${label}" style="width:100%;margin-top:12px" onclick="autoStart(event)">${label}</button></div>${needsMiniHtml()}`;
+  }
+  const st = importState, total = autoOrder(st).length, row = autoNextRow(st);
+  const userPicks = st.picks.filter(e => e.user).length;
+  const onClock = row && st.user_teams.includes(row.team);
+  if (onClock && row.team === currentTeam) draftSel.pick = row.pick;
+  const status = st.done ? `Draft complete: ${st.picks.length} picks.` : (onClock ? `On the clock: R${row.round} #${row.pick} ${esc(TEAMS[row.team].name)} (you).` : `Paused at pick ${st.picks.length + 1} of ${total}.`);
+  const ctrls = `<div class="am-ctrls">
+      <button class="sb-btn" onclick="autoSim('user')" ${st.done || !st.user_teams.length ? 'disabled' : ''}>Sim to my next pick</button>
+      <button class="sb-btn" onclick="autoSim('end')" ${st.done ? 'disabled' : ''}>Sim to end</button>
+      <button class="sb-btn" onclick="autoUndo(event)" ${userPicks ? '' : 'disabled'} title="Undo back to and including your last pick">Undo last pick</button>
+      <button class="sb-btn" id="amStartBtn" data-label="New draft" onclick="autoStart(event, true)" title="Same teams and rounds, a new seed">New draft</button></div>`;
+  let board = '';
+  if (onClock && row.team === currentTeam) {
+    const pr = draftSel.prospect ? draftData.byId[draftSel.prospect] : null;
+    const n = pr ? eligibleSlots(pr).length : 0;
+    const banner = pr ? `<div class="dp-banner"><span style="flex:1"><b>${esc(pr.name)}</b> (${esc(pr.standard_pos)}) at #${row.pick}: ${n
+        ? 'Draft adds him to the bench, or click a highlighted slot to start him.' : `Draft adds him to the bench (no ${esc(pr.standard_pos)} slot in this personnel).`}</span>
+        <button class="sb-btn primary" id="dpDraftBtn" onclick="draftToBench(event)">Draft</button>
+        <button class="sb-btn" onclick="selectDraftProspect('${esc(pr.prospect_id)}')">Cancel</button></div>` : '';
+    board = banner + boardSectionHtml();
+  } else if (onClock) {
+    board = `<div class="sb-section"><button class="sb-btn primary" style="width:100%" onclick="autoGoTeam('${row.team}')">Go to ${esc(TEAMS[row.team].name)} (on the clock)</button></div>`;
+  }
+  let lastRound = 0;
+  const list = st.picks.map(e => {
+    const hdr = e.round !== lastRound ? `<div class="dp-round">Round ${e.round}</div>` : '';
+    lastRound = e.round;
+    const gr = e.g != null ? `<span class="dp-grade${gradeClass(e.g)}" title="Pick grade at the time of the pick (score ${e.g.toFixed(2)})">${letterOf(e.g)}</span>` : '';
+    return hdr + `<div class="am-row${e.user ? ' user' : ''}${e.team === currentTeam ? ' cur' : ''}" onclick="autoGoTeam('${esc(e.team)}')" title="Show ${esc((TEAMS[e.team] || {}).name || e.team)}">
+      <span class="am-no">${e.pick}</span><span class="am-tm">${esc(e.team)}</span>
+      <span class="dp-nm">${esc(e.name)}<small>${esc(e.school)}</small></span><span class="dp-ps">${esc(e.posRaw || e.pos)}</span>${gr}</div>`;
+  }).join('') || '<div class="sb-empty">No picks yet.</div>';
+  return head + `<div class="sb-section"><div class="dp-sum" id="amStatus">${status}</div>
+      <div class="sb-caption">Seed ${st.seed} · rounds 1–${st.max_round} · you: ${st.user_teams.length ? st.user_teams.map(esc).join(', ') : 'none'}. Saved in this browser; Clear draft removes it.</div>${ctrls}</div>
+    ${board}${needsMiniHtml()}
+    <div class="sb-section" style="border-bottom:none"><div class="sb-section-title">Draft</div>${list}
+      <div class="sb-caption">Your picks are highlighted. Click a pick to show that team with its rookies auto-placed. No trades.</div></div>`;
+}
+
 // ?draft=<pick>:<prospect_id>:<slotKey|bench>,...  Unknown picks/ids are ignored; a slot not on the field (or not eligible) = bench.
 async function restoreDraftFromUrl(str) {
   if (!str || importState) return; // a loaded mock import disables manual picks (and their URL)
@@ -3688,7 +4041,7 @@ loadTeam(currentTeam).then(() => {
     else if (teamData.players.some(p => p.id === urlPlayer)) openBenchSidebar(urlPlayer);
   }
   // ?panel=draft (linked from ReView's Draft Order tab) opens the Draft panel for this team.
-  if (params.get('panel') === 'draft') openDraftPanel(importState ? 'import' : 'pick');
+  if (params.get('panel') === 'draft') openDraftPanel(isAuto() ? 'auto' : importState ? 'import' : 'pick');
 });
 </script>
 <script src="../shared/site.js" data-mode="popup" data-credits="nflverse · OurLads · OverTheCap · ESPN (QBR) · EA Sports (Madden) · PFN · Mock Draft Hero"></script>
