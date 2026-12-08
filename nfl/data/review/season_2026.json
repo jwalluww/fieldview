@@ -277,12 +277,12 @@
    "conference": "NFC",
    "division": "NFC East",
    "wins": 5,
-   "losses": 7,
+   "losses": 8,
    "ties": 0,
-   "pct": 0.4167,
-   "points_for": 375,
-   "points_against": 351,
-   "streak": "L1",
+   "pct": 0.3846,
+   "points_for": 385,
+   "points_against": 387,
+   "streak": "L2",
    "seed": 11,
    "div_rank": 3
   },
@@ -358,7 +358,7 @@
    "points_for": 272,
    "points_against": 267,
    "streak": "W1",
-   "seed": 8,
+   "seed": 7,
    "div_rank": 4
   },
   {
@@ -422,6 +422,21 @@
    "div_rank": 4
   },
   {
+   "team": "ARZ",
+   "name": "Arizona Cardinals",
+   "conference": "NFC",
+   "division": "NFC West",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "pct": 0.3077,
+   "points_for": 247,
+   "points_against": 388,
+   "streak": "W1",
+   "seed": 14,
+   "div_rank": 4
+  },
+  {
    "team": "SF",
    "name": "San Francisco 49ers",
    "conference": "NFC",
@@ -437,6 +452,21 @@
    "div_rank": 1
   },
   {
+   "team": "SEA",
+   "name": "Seattle Seahawks",
+   "conference": "NFC",
+   "division": "NFC West",
+   "wins": 7,
+   "losses": 5,
+   "ties": 0,
+   "pct": 0.5833,
+   "points_for": 276,
+   "points_against": 205,
+   "streak": "W1",
+   "seed": 8,
+   "div_rank": 2
+  },
+  {
    "team": "LAR",
    "name": "Los Angeles Rams",
    "conference": "NFC",
@@ -448,38 +478,8 @@
    "points_for": 284,
    "points_against": 217,
    "streak": "L1",
-   "seed": 7,
-   "div_rank": 2
-  },
-  {
-   "team": "SEA",
-   "name": "Seattle Seahawks",
-   "conference": "NFC",
-   "division": "NFC West",
-   "wins": 6,
-   "losses": 5,
-   "ties": 0,
-   "pct": 0.5455,
-   "points_for": 240,
-   "points_against": 195,
-   "streak": "L1",
    "seed": 9,
    "div_rank": 3
-  },
-  {
-   "team": "ARZ",
-   "name": "Arizona Cardinals",
-   "conference": "NFC",
-   "division": "NFC West",
-   "wins": 4,
-   "losses": 9,
-   "ties": 0,
-   "pct": 0.3077,
-   "points_for": 247,
-   "points_against": 388,
-   "streak": "W1",
-   "seed": 14,
-   "div_rank": 4
   }
  ],
  "playoff_picture": {
@@ -510,11 +510,11 @@
     "CAR",
     "DET",
     "MIN",
-    "LAR"
+    "GB"
    ],
    "hunt": [
-    "GB",
     "SEA",
+    "LAR",
     "WAS",
     "DAL"
    ]
@@ -535,6 +535,16 @@
    },
    {
     "rank": 2,
+    "name": "Dak Prescott",
+    "team": "DAL",
+    "pos": "QB",
+    "value": 3533,
+    "espn_id": "2577417",
+    "gsis_id": "00-0033077",
+    "player_id": "00-0033077"
+   },
+   {
+    "rank": 3,
     "name": "Jordan Love",
     "team": "GB",
     "pos": "QB",
@@ -544,7 +554,7 @@
     "player_id": "00-0036264"
    },
    {
-    "rank": 3,
+    "rank": 4,
     "name": "Kirk Cousins",
     "team": "MIN",
     "pos": "QB",
@@ -552,16 +562,6 @@
     "espn_id": "14880",
     "gsis_id": "00-0029604",
     "player_id": "00-0029604"
-   },
-   {
-    "rank": 4,
-    "name": "Dak Prescott",
-    "team": "DAL",
-    "pos": "QB",
-    "value": 3340,
-    "espn_id": "2577417",
-    "gsis_id": "00-0033077",
-    "player_id": "00-0033077"
    },
    {
     "rank": 5,
@@ -640,13 +640,13 @@
     "name": "Dak Prescott",
     "team": "DAL",
     "pos": "QB",
-    "value": 27,
+    "value": 28,
     "espn_id": "2577417",
     "gsis_id": "00-0033077",
     "player_id": "00-0033077"
    },
    {
-    "rank": 2,
+    "rank": 3,
     "name": "Brock Purdy",
     "team": "SF",
     "pos": "QB",
@@ -809,6 +809,16 @@
    },
    {
     "rank": 9,
+    "name": "Javonte Williams",
+    "team": "DAL",
+    "pos": "RB",
+    "value": 892,
+    "espn_id": "4361579",
+    "gsis_id": "00-0036997",
+    "player_id": "00-0036997"
+   },
+   {
+    "rank": 10,
     "name": "Derrick Henry",
     "team": "BAL",
     "pos": "RB",
@@ -816,16 +826,6 @@
     "espn_id": "3043078",
     "gsis_id": "00-0032764",
     "player_id": "00-0032764"
-   },
-   {
-    "rank": 10,
-    "name": "Javonte Williams",
-    "team": "DAL",
-    "pos": "RB",
-    "value": 860,
-    "espn_id": "4361579",
-    "gsis_id": "00-0036997",
-    "player_id": "00-0036997"
    }
   ],
   "rushingTouchdowns": [
@@ -936,7 +936,7 @@
     "name": "Jaxon Smith-Njigba",
     "team": "SEA",
     "pos": "WR",
-    "value": 1345,
+    "value": 1377,
     "espn_id": "4430878",
     "gsis_id": "00-0038543",
     "player_id": "00-0038543"
@@ -946,7 +946,7 @@
     "name": "CeeDee Lamb",
     "team": "DAL",
     "pos": "WR",
-    "value": 1242,
+    "value": 1341,
     "espn_id": "4241389",
     "gsis_id": "00-0036358",
     "player_id": "00-0036358"
@@ -1035,6 +1035,16 @@
   "receptions": [
    {
     "rank": 1,
+    "name": "CeeDee Lamb",
+    "team": "DAL",
+    "pos": "WR",
+    "value": 100,
+    "espn_id": "4241389",
+    "gsis_id": "00-0036358",
+    "player_id": "00-0036358"
+   },
+   {
+    "rank": 2,
     "name": "Trey McBride",
     "team": "ARZ",
     "pos": "TE",
@@ -1044,21 +1054,11 @@
     "player_id": "00-0037744"
    },
    {
-    "rank": 2,
-    "name": "CeeDee Lamb",
-    "team": "DAL",
-    "pos": "WR",
-    "value": 95,
-    "espn_id": "4241389",
-    "gsis_id": "00-0036358",
-    "player_id": "00-0036358"
-   },
-   {
     "rank": 3,
     "name": "Jaxon Smith-Njigba",
     "team": "SEA",
     "pos": "WR",
-    "value": 86,
+    "value": 88,
     "espn_id": "4430878",
     "gsis_id": "00-0038543",
     "player_id": "00-0038543"
@@ -1147,6 +1147,16 @@
    },
    {
     "rank": 2,
+    "name": "CeeDee Lamb",
+    "team": "DAL",
+    "pos": "WR",
+    "value": 10,
+    "espn_id": "4241389",
+    "gsis_id": "00-0036358",
+    "player_id": "00-0036358"
+   },
+   {
+    "rank": 3,
     "name": "George Kittle",
     "team": "SF",
     "pos": "TE",
@@ -1156,17 +1166,7 @@
     "player_id": "00-0033288"
    },
    {
-    "rank": 2,
-    "name": "CeeDee Lamb",
-    "team": "DAL",
-    "pos": "WR",
-    "value": 9,
-    "espn_id": "4241389",
-    "gsis_id": "00-0036358",
-    "player_id": "00-0036358"
-   },
-   {
-    "rank": 2,
+    "rank": 3,
     "name": "Christian Watson",
     "team": "GB",
     "pos": "WR",
@@ -1381,6 +1381,16 @@
    },
    {
     "rank": 5,
+    "name": "Ernest Jones IV",
+    "team": "SEA",
+    "pos": "LB",
+    "value": 115,
+    "espn_id": "4362851",
+    "gsis_id": "00-0036994",
+    "player_id": "00-0036994"
+   },
+   {
+    "rank": 6,
     "name": "Jacob Rodriguez",
     "team": "MIA",
     "pos": "LB",
@@ -1390,7 +1400,7 @@
     "player_id": "00-0041522"
    },
    {
-    "rank": 6,
+    "rank": 7,
     "name": "Fred Warner",
     "team": "SF",
     "pos": "LB",
@@ -1400,7 +1410,7 @@
     "player_id": "00-0034815"
    },
    {
-    "rank": 6,
+    "rank": 7,
     "name": "Payton Wilson",
     "team": "PIT",
     "pos": "LB",
@@ -1410,7 +1420,7 @@
     "player_id": "00-0039741"
    },
    {
-    "rank": 6,
+    "rank": 7,
     "name": "Anthony Hill Jr.",
     "team": "TEN",
     "pos": "LB",
@@ -1420,7 +1430,7 @@
     "player_id": "00-0041479"
    },
    {
-    "rank": 9,
+    "rank": 10,
     "name": "Josiah Trotter",
     "team": "TB",
     "pos": "LB",
@@ -1428,16 +1438,6 @@
     "espn_id": "4870998",
     "gsis_id": "00-0041502",
     "player_id": "00-0041502"
-   },
-   {
-    "rank": 10,
-    "name": "Ernest Jones IV",
-    "team": "SEA",
-    "pos": "LB",
-    "value": 108,
-    "espn_id": "4362851",
-    "gsis_id": "00-0036994",
-    "player_id": "00-0036994"
    }
   ],
   "interceptions": [
@@ -1544,5 +1544,5 @@
   ]
  },
  "leaders_updated": "2026-12-08",
- "fetched_at": "2026-12-08T02:43:37Z"
+ "fetched_at": "2026-12-08T21:55:10Z"
 }
