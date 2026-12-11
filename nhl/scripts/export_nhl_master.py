@@ -51,6 +51,7 @@ def export_master(out_path=DEFAULT_OUT_PATH):
             'birth_city': clean('birth_city', r['birth_city']),
             'birth_country': clean('birth_country', r['birth_country']),
             'birth_state_province': clean('birth_state_province', r['birth_state_province']),
+            'roster_source': clean('roster_source', r['roster_source']),
             'skater_stats': r['skater_stats'] if isinstance(r['skater_stats'], dict) else None,
             'goalie_stats': r['goalie_stats'] if isinstance(r['goalie_stats'], dict) else None,
             'stats_source': clean('stats_source', r['stats_source']),

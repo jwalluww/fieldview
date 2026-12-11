@@ -9,7 +9,10 @@ there (a None value forces a no-match, for a wrong-player alias).
 import re
 import unicodedata
 
-NHL_NAME_ALIASES = {}
+NHL_NAME_ALIASES = {
+    # ESPN's box scores say Danny; NHL.com says Danil (found 2026-12-11 via the ReView mapping)
+    'Danny Zhilkin': 'Danil Zhilkin',
+}
 
 
 def normalize_name(name):

@@ -71,7 +71,7 @@ def build_match():
         SELECT player_id, team_abbr, position_group, first_name, last_name,
                sweater_number, position_code, shoots_catches,
                height_in_inches, weight_in_pounds, birth_date,
-               birth_city, birth_country, birth_state_province
+               birth_city, birth_country, birth_state_province, roster_source
         FROM nhl_roster
         ORDER BY row_id
     """).fetchdf()
@@ -135,6 +135,7 @@ def build_match():
             'birth_city': clean(r['birth_city']),
             'birth_country': clean(r['birth_country']),
             'birth_state_province': clean(r['birth_state_province']),
+            'roster_source': clean(r['roster_source']),
             'skater_stats': stats_dict(skater_row) if skater_row is not None else None,
             'goalie_stats': stats_dict(goalie_row) if goalie_row is not None else None,
             'stats_source': stats_source,

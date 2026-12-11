@@ -40,6 +40,16 @@ master = load('nba/data/nba_players_master.json')
 DATES = sorted(idx['days'])
 DAYS = {d: load(f'nba/data/review/day_{d}.json') for d in DATES}
 latest = idx['latest_day']
+# The simulated partial day below is built from a real day with 6+ finals. latest_day (and a mid-evening snapshot's
+# newest days) can have fewer, or be partial: use the most recent COMPLETE day that has 6+ finals, and fail only
+# if the stored season has none.
+RICH_MIN = 6
+rich_days = [d for d in DATES if not DAYS[d].get('partial') and len(DAYS[d]['games']) >= RICH_MIN]
+rich = rich_days[-1] if rich_days else None
+check(rich is not None, f'data: a complete day with {RICH_MIN}+ finals exists (using {rich}; latest_day {latest} has {len(DAYS[latest]["games"])})')
+if rich is None:
+    print('\nFAILS:', fails)
+    sys.exit(1)
 
 NOSCROLL = ('document.documentElement.scrollHeight <= innerHeight && document.body.scrollHeight <= innerHeight'
             ' && document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth')
@@ -119,13 +129,20 @@ check(not bad, f'data: {len(games)} stored games, box score points and linescore
 check(all(idx['days'][d] == {'final': len(DAYS[d]['games']), 'pending': len(DAYS[d].get('pending', [])),
                              'postponed': len(DAYS[d].get('postponed', []))} for d in DATES), f'data: index matches {len(DATES)} day files')
 check(sorted(os.path.basename(f)[4:-5] for f in glob.glob('nba/data/review/day_*.json')) == DATES, 'data: no unindexed day file')
-tally = {}
-for _, g in games:
+# Standings are fetched separately from the day files, so a mid-evening snapshot can have them behind or ahead of a
+# PARTIAL day's stored finals. lo = tally of complete days, hi = tally of every stored final: with no partial day
+# they must be equal to the standings; with one, each team's record must lie between them.
+lo, hi = {}, {}
+for d, g in games:
     if g['stage'] in ('regular', 'cup_group', 'cup_knockout'):
         for side in ('home', 'away'):
-            tally.setdefault(g[side]['team'], [0, 0])[0 if g[side]['winner'] else 1] += 1
-off = [(r['team'], r['wins'], r['losses'], tally.get(r['team'])) for r in season['standings'] if tally.get(r['team'], [0, 0]) != [r['wins'], r['losses']]]
-check(len(season['standings']) == 30 and not off, f'data: standings equal a tally of the stored finals {off}')
+            i = 0 if g[side]['winner'] else 1
+            hi.setdefault(g[side]['team'], [0, 0])[i] += 1
+            if not DAYS[d].get('partial'):
+                lo.setdefault(g[side]['team'], [0, 0])[i] += 1
+off = [(r['team'], r['wins'], r['losses'], lo.get(r['team']), hi.get(r['team'])) for r in season['standings']
+       if not all(lo.get(r['team'], [0, 0])[i] <= v <= hi.get(r['team'], [0, 0])[i] for i, v in enumerate((r['wins'], r['losses'])))]
+check(len(season['standings']) == 30 and not off, f'data: standings equal a tally of the stored finals (partial days: between the two tallies) {off}')
 for c in ('East', 'West'):
     rows = sorted((r for r in season['standings'] if r['conference'] == c), key=lambda r: r['seed'])
     best = max(r['wins'] - r['losses'] for r in rows)
@@ -496,7 +513,7 @@ with sync_playwright() as pw:
     serve = lambda body: (lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(body)))
 
     # SIMULATED partial day: finals, a pending game, an in-progress game, a postponed game and a Cup final
-    src = DAYS[latest]
+    src = DAYS[rich]
     fake_date = date.fromordinal(date.fromisoformat(DATES[-1]).toordinal() + 1).isoformat()
     stub = lambda g, i, **extra: {'id': f'p{i}', 'tip': f'{fake_date}T0{i}:30Z', 'stage': 'regular', 'note': None,
                                   'home': {'team': g['home']['team']}, 'away': {'team': g['away']['team']}, **extra}
@@ -513,7 +530,8 @@ with sync_playwright() as pw:
         page.goto(BASE + '/nba/review.html')
         page.wait_for_selector('.tile')
         check(page.input_value('#datePick') == latest, f'partial {w}: default stays on latest_day')
-        page.click('#nextDay')
+        # go to the simulated day directly: a real stored partial day can sit between latest_day and it
+        page.goto(BASE + f'/nba/review.html?date={fake_date}')
         page.wait_for_selector('.tile.pending')
         cap = page.inner_text('#caption')
         check(cap == f'{long_date(fake_date)}, in progress: 2 games left, as of {as_of(src["fetched_at"])}', f'partial {w}: caption "{cap}"')
