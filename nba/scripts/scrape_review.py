@@ -22,17 +22,17 @@ the standings), play-in, playoffs. Dropped: preseason, All-Star and any game wit
 (London Lions, STARS / STRIPES / WORLD, TBD placeholders).
 Player ids are ESPN athlete ids, which are our NBA player_id. Records are the scoreboard's, which ESPN
 serves as of each game.
+Day discovery, partial / postponed days, the keep-old guards and index.json are shared with the NHL
+(shared/scripts/espn_review.py, DaySport); this file holds what is NBA-specific.
 
 Usage: python nba/scripts/scrape_review.py [--refetch-all]
 """
-import argparse, glob, os, sys
-from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
+import argparse, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'shared', 'scripts'))
 import espn_review as espn
-from espn_review import load_json, utc_now, write_if_changed, write_json
+from espn_review import load_json, sides, utc_now, write_if_changed
 
 OUT_DIR = os.path.join(ROOT, 'nba', 'data', 'review')
 BASE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/'
@@ -41,14 +41,11 @@ STANDINGS_URL = ('https://site.api.espn.com/apis/v2/sports/basketball/nba/standi
 LEADERS_URL = ('https://site.api.espn.com/apis/site/v3/sports/basketball/nba/leaders'
                '?season={season}&seasontype=2')
 TIMEOUT, RETRIES = 40, 2  # month and leader documents are several MB; the leaders endpoint is flaky
-US_DAY = ZoneInfo('America/New_York')  # ESPN's ?dates= groups games by US Eastern calendar day
-REFETCH_LATEST = 2
 # ESPN abbreviation -> ours (everything else is identical)
 TEAM_MAP = {'GS': 'GSW', 'NO': 'NOP', 'NY': 'NYK', 'SA': 'SAS', 'UTAH': 'UTA', 'WSH': 'WAS'}
 TEAMS = set('ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI '
             'PHX POR SAC SAS TOR UTA WAS'.split())
 SEASON_TYPES = {2, 3, 5}  # regular, playoffs, play-in (1 = preseason)
-SETTLED_UNPLAYED = {'STATUS_POSTPONED', 'STATUS_CANCELED'}
 TEAM_STAT_KEYS = ['fieldGoalsMade-fieldGoalsAttempted', 'fieldGoalPct',
                   'threePointFieldGoalsMade-threePointFieldGoalsAttempted', 'threePointFieldGoalPct',
                   'freeThrowsMade-freeThrowsAttempted', 'freeThrowPct', 'totalRebounds', 'offensiveRebounds',
@@ -71,23 +68,7 @@ def code(abbr):
     return TEAM_MAP.get(abbr, abbr)
 
 
-def season_label(season):
-    return f'{season - 1}-{season % 100:02d}'
-
-
-def us_day(iso):
-    return datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(US_DAY).strftime('%Y-%m-%d')
-
-
-def today_us():
-    return datetime.now(US_DAY).date()
-
-
 # ---------------------------------------------------------------- games
-
-def sides(comp):
-    return {c['homeAway']: c for c in comp['competitors']}
-
 
 def note_of(comp):
     return next((n['headline'] for n in comp.get('notes') or [] if n.get('headline')), None)
@@ -112,26 +93,6 @@ def stage_of(ev):
     if 'NBA Cup' in note:
         return 'cup_group' if 'Group' in note else 'cup_knockout'
     return 'regular'
-
-
-def state_of(ev):
-    status = ev['competitions'][0]['status']['type']
-    if status.get('name') in SETTLED_UNPLAYED:
-        return 'postponed'
-    return 'final' if status.get('completed') else 'pending'
-
-
-def unplayed(ev, state=False):
-    """A pending or postponed game: matchup only (a stored live score would be stale)."""
-    comp = ev['competitions'][0]
-    teams = sides(comp)
-    out = {'id': ev['id'], 'tip': ev['date']}
-    if state:
-        out['state'] = comp['status']['type'].get('state')
-    out.update(stage=stage_of(ev), note=note_of(comp))
-    for side in ('home', 'away'):
-        out[side] = {'team': code(teams[side]['team']['abbreviation'])}
-    return out
 
 
 def parse_box(summary, home_code):
@@ -194,164 +155,40 @@ def parse_game(ev, summary):
     return labels, out
 
 
-# ---------------------------------------------------------------- days
+# ---------------------------------------------------------------- days (shared logic in espn_review)
 
-def stored_days(season):
-    out = {}
-    for path in glob.glob(os.path.join(OUT_DIR, 'day_*.json')):
-        d = load_json(path)
-        if d and d.get('season') == season and d.get('date'):
-            out[d['date']] = d
-    return out
+class NBA(espn.DaySport):
+    out_dir = OUT_DIR
+    first_month = 10
 
+    def get_json(self, path):
+        return get_json(path)
 
-def next_month(first):
-    return (first + timedelta(days=32)).replace(day=1)
+    def shown(self, ev):
+        return bool(stage_of(ev))
 
+    def unplayed_fields(self, ev):
+        return {'stage': stage_of(ev), 'note': note_of(ev['competitions'][0])}
 
-def months_between(start, end):
-    """'YYYYMM' for every month from start to end (dates), inclusive."""
-    m, out = start.replace(day=1), []
-    while m <= end:
-        out.append(m.strftime('%Y%m'))
-        m = next_month(m)
-    return out
+    def team(self, competitor):
+        return code(competitor['team']['abbreviation'])
 
+    def parse_game(self, ev, summary):
+        return parse_game(ev, summary)
 
-def fetch_month(month, season, events):
-    """Adds the month's shown games of this season to events {id: event}. False when the request fails."""
-    try:
-        found = get_json(f'scoreboard?dates={month}&limit=1000').get('events') or []
-    except Exception as ex:
-        print(f'GUARD: month {month}: {type(ex).__name__}: {ex}')
-        return False
-    kept = 0
-    for ev in found:
-        try:
-            if (ev.get('season') or {}).get('year') == season and stage_of(ev):
-                events[ev['id']] = ev
-                kept += 1
-        except (KeyError, IndexError, TypeError) as ex:
-            print(f'  WARN: unreadable event {ev.get("id")}: {type(ex).__name__}: {ex}')
-    print(f'month {month}: {len(found)} games listed, {kept} shown')
-    return True
-
-
-def build_day(season, date, events, old):
-    """The day file's content, or None when there is nothing to store yet. Raises on a failed summary or parse."""
-    by_state = {s: sorted((e for e in events if state_of(e) == s), key=lambda e: (e['date'], e['id']))
-                for s in ('final', 'postponed', 'pending')}
-    finals, postponed, pending = by_state['final'], by_state['postponed'], by_state['pending']
-    if not finals and not (postponed and not pending and date < today_us().isoformat()):
-        return None
-    stored = {g['id']: g for g in (old or {}).get('games') or []}
-    labels, games = None, []
-    for ev in finals:
-        got, game = parse_game(ev, get_json(f'summary?event={ev["id"]}'))
-        prev = stored.get(ev['id'])
-        if prev:
-            game['highlights'] = espn.merge_highlights(prev.get('highlights') or [], game['highlights'])
-        if not game['box']:
-            if not (prev and prev.get('box')):
-                raise ValueError(f'game {ev["id"]} is final but has no box score')
-            print(f'  game {ev["id"]}: no box score this time; keeping the stored one')
-            got, game['box'] = old['box_labels'], prev['box']
-        if labels and got != labels:
-            raise ValueError('box score columns differ between games')
-        labels = got
+    def check_game(self, game, labels):
         for side in ('home', 'away'):
             i = labels.index('PTS')
             total = sum(int(r['stats'][i]) for r in game['box'][side] if 'stats' in r and r['stats'][i].isdigit())
             if total != game[side]['score']:
-                print(f'  WARN: game {ev["id"]} {game[side]["team"]}: players scored {total}, final {game[side]["score"]}')
-        games.append(game)
-    day = {'season': season, 'date': date, 'box_labels': labels or [], 'games': games}
-    if pending:
-        day.update(partial=True, games_remaining=len(pending), pending=[unplayed(e, state=True) for e in pending])
-    if postponed:
-        day['postponed'] = [unplayed(e) for e in postponed]
-    return day
+                print(f'  WARN: game {game["id"]} {game[side]["team"]}: players scored {total}, final {game[side]["score"]}')
 
 
-def update_days(season, refetch_all=False):
-    days = stored_days(season)
-    complete = sorted(d for d, v in days.items() if not v.get('partial'))
-    redo = set(complete[-REFETCH_LATEST:]) | {d for d, v in days.items() if v.get('partial')}
-    today = today_us()
-    everything = refetch_all or not days
-    start = datetime(season - 1, 10, 1).date() if everything else (today.replace(day=1) - timedelta(days=1))
-    months = set(months_between(start, today)) | {d[:4] + d[5:7] for d in redo}
-    events = {}
-    fetched = {m: fetch_month(m, season, events) for m in sorted(months)}
-
-    by_day = {}
-    for ev in events.values():
-        by_day.setdefault(us_day(ev['date']), []).append(ev)
-    changed = False
-    for date in sorted(set(by_day) | redo):
-        old = days.get(date)
-        if old and date not in redo and not refetch_all:
-            continue
-        todays = by_day.get(date, [])
-        finals = sum(1 for e in todays if state_of(e) == 'final')
-        if old and finals < len(old['games']):
-            print(f'day {date}: GUARD: {finals} final games but {len(old["games"])} stored; keeping the old file')
-            continue
-        try:
-            day = build_day(season, date, todays, old)
-            if day is None:
-                continue
-            path = os.path.join(OUT_DIR, f'day_{date}.json')
-            if not write_if_changed(path, day, old, one_line_rows=True):
-                print(f'day {date}: unchanged')
-                continue
-        except Exception as ex:
-            print(f'day {date}: GUARD: {type(ex).__name__}: {ex}; nothing written for this day')
-            continue
-        days[date] = day
-        changed = True
-        rows = sum(len(g['box'][s]) for g in day['games'] for s in ('home', 'away'))
-        print(f'day {date}: wrote {len(day["games"])} final'
-              + (f', {day["games_remaining"]} remaining' if day.get('partial') else '')
-              + (f', {len(day["postponed"])} postponed' if day.get('postponed') else '')
-              + f', {rows} box rows, highlights {sum(len(g["highlights"]) for g in day["games"])}')
-
-    if not days:
-        print('GUARD: no day with a final game; no day files written')
-        return
-    write_index(season, days, events, fetched, changed)
+SPORT = NBA()
 
 
-def write_index(season, days, events, fetched, changed):
-    old = load_json(os.path.join(OUT_DIR, 'index.json')) or {}
-    old = old if old.get('season') == season else {}
-    dates = sorted(days)
-    with_final = [d for d in dates if days[d]['games']]
-    done = [d for d in with_final if not days[d].get('partial')]
-    current = with_final[-1] if with_final else None
-
-    def upcoming():
-        return min((d for d in (us_day(e['date']) for e in events.values() if state_of(e) == 'pending')
-                    if current is None or d > current), default=None)
-
-    following = upcoming()
-    if following is None:  # month boundary: look one month ahead
-        month = next_month(today_us().replace(day=1))
-        if month.strftime('%Y%m') not in fetched:
-            fetched[month.strftime('%Y%m')] = fetch_month(month.strftime('%Y%m'), season, events)
-            following = upcoming()
-    if following is None and not all(fetched.values()):
-        following = old.get('next_day')
-    new = {'season': season, 'label': season_label(season), 'latest_day': done[-1] if done else None,
-           'current_day': current, 'next_day': following,
-           'days': {d: {'final': len(days[d]['games']), 'pending': len(days[d].get('pending') or []),
-                        'postponed': len(days[d].get('postponed') or [])} for d in dates}}
-    new['last_changed'] = (utc_now('%Y-%m-%d') if changed or not old.get('last_changed') else old['last_changed'])
-    if new != old:
-        write_json(os.path.join(OUT_DIR, 'index.json'), new, one_line_rows=True)
-    print(f'index: season {season}, {len(dates)} days {dates[0]}..{dates[-1]}, '
-          f'{sum(v["final"] for v in new["days"].values())} finals, latest complete {new["latest_day"]}, '
-          f'next {new["next_day"]}, last_changed {new["last_changed"]}')
+def season_label(season):
+    return SPORT.season_label(season)
 
 
 # ---------------------------------------------------------------- season
@@ -490,7 +327,7 @@ def main():
     except Exception as ex:
         print(f'GUARD: {type(ex).__name__}: {ex}; keeping existing review files')
         return
-    for name, step in (('days', lambda: update_days(season, args.refetch_all)), ('season', lambda: update_season(season))):
+    for name, step in (('days', lambda: espn.update_days(SPORT, season, args.refetch_all)), ('season', lambda: update_season(season))):
         try:
             step()
         except Exception as ex:

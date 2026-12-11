@@ -1,0 +1,44 @@
+name: ReView (NHL) daily refresh
+
+# Picks up the previous night's games: 09:23 UTC is 3:23am Central standard time (4:23am daylight),
+# after the last West Coast game, and off the NBA job's 09:00 slot. GitHub can start scheduled runs hours late.
+on:
+  schedule:
+    - cron: '23 9 * * *'  # Every day at 09:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      # Writes only nhl/data/review/; any failed fetch keeps the old files (exit 0).
+      - name: Refresh ReView day and season data
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python nhl/scripts/scrape_review.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add nhl/data/review/
+          git diff --staged --quiet || git commit -m "auto-scrape nhl review"
+          git pull --rebase && git push

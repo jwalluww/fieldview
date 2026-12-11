@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TP0M77Z31N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TP0M77Z31N');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FieldView — NHL ReView</title>
+<meta name="description" content="NHL ReView: each day's scores, league-wide top performers, scoring summaries and box scores, plus standings, the projected playoff picture and season leaders.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FieldView">
+<meta property="og:title" content="FieldView — NHL ReView">
+<meta property="og:description" content="NHL ReView: each day's scores, league-wide top performers, scoring summaries and box scores, plus standings, the projected playoff picture and season leaders.">
+<meta property="og:url" content="https://fieldviewsports.com/nhl/review.html">
+<meta property="og:image" content="https://fieldviewsports.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #13141a; --surface: #111318; --surface2: #181c24; --border: #1e2330; --border2: #262d3d;
+  --text: #e8eaf0; --text-muted: #6b7494; --text-dim: #404660;
+  --accent: #00d4ff; --gold: #f5a623; --green: #22c55e; --red: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: 'Barlow', sans-serif; font-size: 14px; overflow: hidden; }
+
+.header { background: #0d1118; border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; align-items: center; gap: 20px; height: 52px; }
+.logo { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 20px; letter-spacing: 2px; color: var(--accent); cursor: pointer; }
+.logo span { color: var(--text-muted); font-weight: 400; }
+.header-divider { width: 1px; height: 24px; background: var(--border2); }
+.day-nav { display: flex; align-items: center; gap: 4px; }
+.day-nav[hidden] { display: none; }
+.day-btn, .day-pick { background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; color: var(--text); height: 32px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; cursor: pointer; }
+.day-btn { width: 32px; font-size: 20px; line-height: 1; }
+.day-btn:hover:not(:disabled) { border-color: var(--accent); }
+.day-btn:disabled { opacity: .35; cursor: default; }
+.day-pick { padding: 0 10px; color-scheme: dark; }
+.caption { color: var(--text-muted); font-size: 13px; }
+@media (max-width: 800px) { .header { padding: 0 10px; gap: 8px; } .header .caption, .header-divider, .logo span { display: none; } .day-pick { min-width: 0; width: 132px; padding: 0 6px; } .view-toggle .view-btn { padding: 5px 8px; } }
+.view-toggle { margin-left: auto; display: flex; gap: 2px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 3px; }
+.view-btn { background: none; border: none; border-radius: 6px; padding: 5px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 12px; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+a.view-btn:hover { color: var(--text); }
+.view-btn.active { background: var(--border2); color: var(--text); }
+
+/* ── page: one view (Day or Season) + links row. The page never scrolls; panels scroll inside. ── */
+:root { --detail-w: min(85%, calc(100% - 160px)); }
+.page { height: calc(100vh - 52px); display: flex; flex-direction: column; padding: 12px 16px 0; }
+.panel { flex: 1; min-height: 0; background: #0f1218; border: 1px solid var(--border); border-radius: 12px; }
+.panel[hidden] { display: none; }
+.day { overflow-y: auto; padding: 10px 14px 12px; container: day / inline-size; }
+.season { display: flex; flex-direction: column; container: season / inline-size; }
+.panel-title { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.panel-sub { color: var(--text-muted); font-size: 12px; font-weight: 400; margin-left: 10px; letter-spacing: 0; text-transform: none; font-family: 'Barlow', sans-serif; }
+.msg { color: var(--text-muted); text-align: center; padding: 36px 0; }
+.none { color: var(--text-muted); font-size: 12px; font-style: italic; }
+.logo-sm { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; flex-shrink: 0; }
+a.plink { color: var(--accent); text-decoration: none; }
+a.plink:hover { text-decoration: underline; }
+h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+
+/* scoreboard strip */
+.strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 7px; margin-top: 8px; }
+.tile { display: flex; flex-direction: column; width: 100%; text-align: left; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; color: inherit; font: inherit; padding: 5px 9px 4px; }
+button.tile { cursor: pointer; }
+button.tile:hover { border-color: var(--text-muted); }
+.tile.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.t-row { display: flex; align-items: center; gap: 7px; color: var(--text-muted); font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 500; line-height: 22px; }
+.t-row .code { flex: 1; }
+.t-row .pts { font-size: 18px; }
+.t-row.win { color: var(--text); font-weight: 800; }
+.t-status { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+.t-status .hl-flag { color: var(--gold); }
+.t-note { display: block; font-size: 10px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile.pending { border-style: dashed; background: none; }
+.tile.ppd { background: none; opacity: .55; }
+
+/* the day's league leaders */
+.combo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+@container day (min-width: 760px) { .combo { grid-template-columns: repeat(3, 1fr); } }
+@container day (min-width: 1500px) { .combo { grid-template-columns: repeat(6, 1fr); } }
+.card { background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 7px 9px 5px; min-width: 0; }
+.row { display: flex; align-items: center; gap: 6px; padding: 2px 0; font-size: 13px; line-height: 20px; }
+.row .rk { width: 16px; flex-shrink: 0; color: var(--text-muted); font-size: 11px; text-align: right; }
+.row .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: .3px; }
+.row .tm { color: var(--text-muted); font-size: 11px; flex-shrink: 0; }
+.row .val { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; flex-shrink: 0; }
+.footnote { color: var(--text-muted); font-size: 11px; margin-top: 7px; }
+
+/* season */
+.season-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 9px 14px; border-bottom: 1px solid var(--border); }
+.tabs { display: flex; gap: 2px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 3px; }
+.tab { background: none; border: none; border-radius: 6px; padding: 4px 12px; cursor: pointer; color: var(--text-muted); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.tab:hover { color: var(--text); }
+.tab.active { background: var(--border2); color: var(--text); }
+.season-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; }
+.tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 10px; align-items: start; }
+.tables .card { overflow-x: auto; }
+@media (max-width: 620px) { .tables { grid-template-columns: minmax(0, 1fr); } }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 3px; }
+th { color: var(--text-muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; text-align: right; padding: 3px 3px; }
+td { padding: 4px 3px; text-align: right; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.l, td.l { text-align: left; }
+td.seed { color: var(--text-muted); width: 22px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+.seed-row { display: flex; align-items: center; gap: 9px; padding: 5px 0; border-top: 1px solid var(--border); font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 600; }
+.seed-row .rk { width: 18px; color: var(--text-muted); text-align: right; }
+.seed-row .nm { flex: 1; min-width: 0; }
+.seed-row .rec { min-width: 52px; text-align: right; }
+.hunt-head { margin-top: 10px; padding-bottom: 3px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.note { color: var(--text-muted); font-size: 12px; margin-bottom: 10px; }
+.lead-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; align-items: start; }
+
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 8px 2px; font-size: 12px; color: var(--text-muted); }
+.links a { color: var(--text-muted); text-decoration: none; }
+.links a:hover { color: var(--accent); }
+
+/* game detail: a large panel on the right; the scoreboard becomes one column in the strip left of it */
+.detail { position: fixed; top: 52px; right: 0; bottom: 0; width: var(--detail-w); display: none; flex-direction: column; background: var(--surface); border-left: 1px solid var(--border2); z-index: 5; }
+body.game-open .detail { display: flex; }
+body.game-open .page { margin-right: var(--detail-w); padding: 12px 10px; }
+body.game-open .day { padding: 8px; }
+body.game-open .strip { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+body.game-open :is(.day .panel-title, .combo, .footnote, .links) { display: none; }
+@media (max-width: 800px) { :root { --detail-w: 100%; } body.game-open .page { margin-right: 0; } }
+.gd-bar { display: flex; align-items: center; gap: 14px; padding: 8px 16px; border-bottom: 1px solid var(--border2); }
+.gd-back { background: var(--surface2); border: 1px solid var(--border2); border-radius: 7px; color: var(--text); padding: 4px 12px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.gd-back:hover { border-color: var(--accent); }
+.gd-when { flex: 1; min-width: 0; color: var(--text-muted); font-size: 12px; }
+.gd-close { background: none; border: none; color: var(--text-muted); font-size: 26px; line-height: 1; cursor: pointer; }
+.gd-close:hover { color: var(--text); }
+.gd-body { flex: 1; min-height: 0; overflow-y: auto; }
+.gd-inner { max-width: 1320px; margin: 0 auto; }
+.sec { padding: 14px 20px 16px; border-bottom: 1px solid var(--border); }
+.sec h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; font-weight: 700; }
+.narrow { max-width: 780px; margin: 0 auto; }
+
+/* score header */
+.score-wrap { overflow-x: auto; }
+.line { margin: 0; font-family: 'Barlow Condensed', sans-serif; }
+.line th { font-size: 11px; padding: 2px 8px; }
+.line td { font-size: 18px; color: var(--text-muted); padding: 6px 8px; width: 42px; }
+.line td.l { width: auto; }
+.line .team { display: flex; align-items: center; gap: 12px; }
+.line img { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; }
+.line .nm { font-size: 22px; font-weight: 600; letter-spacing: .5px; }
+.line .rec { font-family: 'Barlow', sans-serif; font-size: 12px; color: var(--text-muted); font-weight: 400; margin-left: 8px; }
+.line td.tot { font-size: 30px; font-weight: 600; width: 64px; }
+.line tr.win td { color: var(--text); }
+.line tr.win .nm, .line tr.win td.tot { font-weight: 800; }
+
+.statrow { margin-bottom: 11px; }
+.statrow .lbl { text-align: center; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+.statrow .vals { display: flex; justify-content: space-between; font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 3px; }
+.bar { display: flex; height: 6px; gap: 3px; }
+.bar > div { background: var(--surface2); border-radius: 3px; display: flex; }
+.bar .a { justify-content: flex-end; } .bar .b { justify-content: flex-start; }
+.bar i { display: block; height: 100%; border-radius: 3px; background: var(--text-muted); }
+.bar i.lead { background: var(--accent); }
+.tabs-leg { display: flex; justify-content: space-between; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+
+/* player box score: one table per team (away first), split into starters, bench and did-not-play */
+.box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.box .card { overflow-x: auto; }
+.box h4 { display: flex; align-items: center; gap: 7px; }
+.box th { text-transform: none; white-space: nowrap; padding: 3px 4px; }
+.box th.l { text-transform: uppercase; }
+.box td { padding: 3px 4px; }
+.box td.who { width: 100%; max-width: 0; }
+@media (max-width: 800px) { .box td.who { max-width: none; width: auto; } }
+.box tr.grp td { text-align: left; padding-top: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+.box td.why { text-align: left; color: var(--text-muted); font-size: 11px; }
+.who-in { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.who-in .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.who-in .pos { color: var(--text-muted); font-size: 10px; flex-shrink: 0; }
+.ovr { width: 27px; flex-shrink: 0; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; line-height: 18px; border-radius: 5px; background: #0d1118; border: 1px solid var(--border2); }
+.ovr.none { border-color: transparent; background: none; }
+
+.hls { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.hl { display: block; text-decoration: none; color: var(--text); background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; overflow: hidden; }
+.hl:hover { border-color: var(--accent); }
+.hl img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
+.hl span { display: block; padding: 6px 8px; font-size: 12px; line-height: 1.3; }
+
+/* hockey additions */
+.box table + table { margin-top: 10px; }
+.scoring td { white-space: normal; text-align: left; vertical-align: top; padding: 5px 4px; }
+.scoring th:last-child, .scoring td.sc { text-align: right; }
+.scoring td.clk { width: 52px; color: var(--text-muted); }
+.scoring td.tm { width: 26px; }
+.scoring td.sc { width: 64px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; }
+.scoring .ast { color: var(--text-muted); font-size: 12px; }
+.str { display: inline-block; font-size: 10px; letter-spacing: 1px; font-weight: 700; border-radius: 4px; padding: 0 5px; margin-left: 6px; border: 1px solid var(--border2); color: var(--text-muted); }
+.str.pp { color: var(--gold); border-color: var(--gold); }
+.str.sh, .str.ps { color: var(--accent); border-color: var(--accent); }
+.str.en { color: var(--text); }
+.scoring tr.per-head td { padding-top: 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); border-top: none; }
+.clinch { color: var(--gold); font-size: 11px; margin-left: 4px; }
+.seed-row .pts { min-width: 52px; text-align: right; color: var(--text-muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo" onclick="window.location='../index.html?sport=nhl'">Field<span>View</span></div>
+  <div class="header-divider"></div>
+  <div class="tabs" id="viewSeg" role="group" aria-label="View">
+    <button type="button" class="tab" data-view="day">Day</button>
+    <button type="button" class="tab" data-view="season">Season</button>
+  </div>
+  <div class="day-nav" id="dayNav">
+    <button type="button" class="day-btn" id="prevDay" aria-label="Previous game day" disabled>&#8249;</button>
+    <input type="date" class="day-pick" id="datePick" aria-label="Date">
+    <button type="button" class="day-btn" id="nextDay" aria-label="Next game day" disabled>&#8250;</button>
+  </div>
+  <span class="caption" id="caption"></span>
+  <div class="view-toggle">
+    <a class="view-btn" href="ice-view.html">IceView</a>
+    <span class="view-btn active">ReView</span>
+  </div>
+</header>
+
+<main class="page" id="page">
+  <section class="panel day" id="dayPanel" aria-label="Day"><div class="msg">Loading…</div></section>
+  <section class="panel season" id="seasonPanel" aria-label="Season" hidden>
+    <div class="season-head" id="seasonHead"></div>
+    <div class="season-body" id="seasonBody"><div class="msg">Loading…</div></div>
+  </section>
+  <nav class="links" aria-label="Elsewhere">
+    <span>Elsewhere:</span>
+    <a href="https://www.espn.com/nhl/" target="_blank" rel="noopener">ESPN NHL</a>
+    <a href="https://www.nhl.com/" target="_blank" rel="noopener">NHL.com</a>
+    <a href="https://www.hockey-reference.com/" target="_blank" rel="noopener">Hockey-Reference</a>
+    <a href="https://www.reddit.com/r/hockey/" target="_blank" rel="noopener">r/hockey</a>
+    <a href="https://www.youtube.com/@NHL" target="_blank" rel="noopener">NHL YouTube</a>
+  </nav>
+</main>
+<aside class="detail" id="gameDetail" aria-label="Game detail"></aside>
+
+<script>
+const escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = escapeHtml;
+
+// copied from ice-view.html (ESPN's team-logo codes)
+const ESPN_TEAM_CODES = {
+  ANA: 'ana', BOS: 'bos', BUF: 'buf', CAR: 'car', CBJ: 'cbj',
+  CGY: 'cgy', CHI: 'chi', COL: 'col', DAL: 'dal', DET: 'det',
+  EDM: 'edm', FLA: 'fla', LAK: 'la', MIN: 'min', MTL: 'mtl',
+  NJD: 'njd', NSH: 'nsh', NYI: 'nyi', NYR: 'nyr', OTT: 'ott',
+  PHI: 'phi', PIT: 'pit', SEA: 'sea', SJS: 'sj', STL: 'stl',
+  TBL: 'tb', TOR: 'tor', UTA: 'uta', VAN: 'van', VGK: 'vgk',
+  WPG: 'wpg', WSH: 'wsh',
+};
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function teamLogoUrl(abbr) {
+  return has(ESPN_TEAM_CODES, abbr) ? `https://a.espncdn.com/i/teamlogos/nhl/500/${ESPN_TEAM_CODES[abbr]}.png` : '';
+}
+function logoImg(abbr, cls) {
+  const u = teamLogoUrl(abbr);
+  return u ? `<img${cls ? ` class="${cls}"` : ''} src="${esc(u)}" alt="${esc(abbr)}" loading="lazy">` : '';
+}
+// rating gradient — copied verbatim from ice-view.html
+function ratingColor(r) {
+  if (r == null) return '#6b7494';
+  if (r >= 95) return '#86efac';
+  if (r >= 90) { const t=(r-90)/5; return 'hsl('+(140+t*20)+',60%,62%)'; }
+  if (r >= 85) { const t=(r-85)/5; return 'hsl('+(100+t*40)+',55%,58%)'; }
+  if (r >= 80) { const t=(r-80)/5; return 'hsl('+(75+t*25)+',55%,58%)'; }
+  if (r >= 75) { const t=(r-75)/5; return 'hsl('+(55+t*20)+',60%,58%)'; }
+  if (r >= 70) { const t=(r-70)/5; return 'hsl('+(38+t*17)+',65%,55%)'; }
+  if (r >= 65) { const t=(r-65)/5; return 'hsl('+(25+t*13)+',65%,52%)'; }
+  return 'hsl('+Math.max(0,(r-55)*2)+',70%,48%)';
+}
+function safeUrl(u) { return typeof u === 'string' && /^https:\/\//i.test(u) ? u : ''; }
+
+let INDEX = null, MASTER = {}, SEASON = null;
+let DATES = []; // stored game days, ascending
+let currentDate = null, openGame = null, seasonTab = 'standings', seasonConf = 'East';
+let view = 'day', dayScroll = 0;
+const START = new URLSearchParams(location.search); // read before the page rewrites its URL
+const dayCache = {};
+
+// The master is keyed by our NHL player_id (NHL API id); day files carry it as player_id beside ESPN's id.
+const masterPlayer = pid => (pid != null && has(MASTER, String(pid))) ? MASTER[String(pid)] : null;
+// A matched player's name links to IceView on the team the master has them on now (not the box score's team).
+function playerName(name, pid) {
+  const p = masterPlayer(pid);
+  return p
+    ? `<a class="plink" href="ice-view.html?team=${encodeURIComponent(p.team_abbr)}&player=${encodeURIComponent(p.player_id)}" title="${esc(name)}: open in IceView">${esc(name)}</a>`
+    : `<span class="n" title="${esc(name)}">${esc(name)}</span>`;
+}
+const who = x => x ? playerName(x.name, x.player_id) : '<span class="none">unknown</span>';
+
+// ── DAY ──
+// 'YYYY-MM-DD' -> a local Date, or null when it is not a real date
+function parseDate(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+  if (!m) return null;
+  const d = new Date(+m[1], m[2] - 1, +m[3]);
+  return d.getFullYear() === +m[1] && d.getMonth() === m[2] - 1 && d.getDate() === +m[3] ? d : null;
+}
+function dayLabel(date) {
+  const d = parseDate(date);
+  return d ? d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '';
+}
+// Only ISO timestamps: Date() reads a date out of almost any string
+const timeOf = s => new Date(/^\d{4}-\d{2}-\d{2}T/.test(s || '') ? s : NaN);
+function asOf(stamp) {
+  const d = timeOf(stamp);
+  return isNaN(d) ? 'unknown' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function startTime(iso) {
+  const d = timeOf(iso);
+  return isNaN(d) ? '' : d.toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) + ' CT';
+}
+// Outdoor / international games carry ESPN's note (Global Series, Winter Classic...); any other neutral site says so.
+function gameNote(g) {
+  return g.note ? String(g.note) : g.neutral ? 'Neutral site' : '';
+}
+function tileRow(t, final) {
+  return `<span class="t-row${final && t.winner ? ' win' : ''}">${logoImg(t.team, 'logo-sm')}<span class="code">${esc(t.team)}</span>
+    <span class="pts">${final ? esc(t.score) : ''}</span></span>`;
+}
+function stripHtml(data) {
+  const all = data.games.map(g => ({ g, kind: 'final' }))
+    .concat((data.pending || []).map(g => ({ g, kind: 'pending' })), (data.postponed || []).map(g => ({ g, kind: 'ppd' })));
+  all.sort((a, b) => String(a.g.start).localeCompare(String(b.g.start)));
+  return all.map(({ g, kind }) => {
+    const note = gameNote(g);
+    const noteHtml = note ? `<span class="t-note" title="${esc(note)}">${esc(note)}</span>` : '';
+    if (kind === 'final') {
+      const n = (g.highlights || []).length;
+      return `<button type="button" class="tile${openGame === g.id ? ' sel' : ''}" data-game="${esc(g.id)}" title="${esc(g.away.name || g.away.team)} at ${esc(g.home.name || g.home.team)}">
+        ${tileRow(g.away, true)}${tileRow(g.home, true)}
+        <span class="t-status"><span>${esc(g.status)}</span>${n ? `<span class="hl-flag" title="${n} highlight${n > 1 ? 's' : ''}">&#9654; ${n}</span>` : ''}</span>${noteHtml}</button>`;
+    }
+    const status = kind === 'ppd' ? 'PPD' : g.state === 'in' ? 'In progress at update' : g.state === 'post' ? 'Not final' : startTime(g.start);
+    const title = kind === 'ppd' ? ` title="${esc(g.note || 'Postponed')}"` : '';
+    return `<div class="tile ${kind}"${title}>${tileRow(g.away, false)}${tileRow(g.home, false)}<span class="t-status"><span>${esc(status)}</span></span>${noteHtml}</div>`;
+  }).join('');
+}
+// The day's top 5s come from the box scores, whose goals never include shootout goals.
+const DAY_CATS = [
+  { key: 'g', label: 'Goals', kind: 'skaters', cols: ['G'] },
+  { key: 'a', label: 'Assists', kind: 'skaters', cols: ['A'] },
+  { key: 'pts', label: 'Points', kind: 'skaters', cols: ['G', 'A'] },
+  { key: 'sog', label: 'Shots on goal', kind: 'skaters', cols: ['S'] },
+  { key: 'sv', label: 'Saves', kind: 'goalies', cols: ['SV'] },
+];
+const SKATER_GROUPS = ['forwards', 'defense'];
+function boxRows(g, side, kind) {
+  const b = (g.box || {})[side] || {};
+  return (kind === 'goalies' ? (b.goalies || []) : SKATER_GROUPS.flatMap(k => b[k] || [])).filter(r => Array.isArray(r.stats));
+}
+// ESPN's goalie lines have no G or A column: a goalie's goals and assists come from the scoring plays.
+function goalieScoring(data, cols) {
+  const count = (g, id) => {
+    const plays = g.scoring || [];
+    const goals = plays.filter(p => p.scorer && p.scorer.id === id).length;
+    const assists = plays.filter(p => (p.assists || []).some(a => a && a.id === id)).length;
+    return (cols.includes('G') ? goals : 0) + (cols.includes('A') ? assists : 0);
+  };
+  return data.games.flatMap(g => ['away', 'home'].flatMap(side => boxRows(g, side, 'goalies').filter(r => r.id != null)
+    .map(r => ({ pid: r.player_id, name: r.name, team: g[side].team, v: count(g, r.id) }))));
+}
+// League-wide top 5s from every box score of the day's final games; equal values are listed alphabetically.
+function dayLeaders(data) {
+  const labels = data.box_labels || {};
+  return Object.fromEntries(DAY_CATS.map(c => {
+    const idx = c.cols.map(col => (labels[c.kind] || []).indexOf(col));
+    const players = data.games.flatMap(g => ['away', 'home'].flatMap(side => boxRows(g, side, c.kind).map(r => ({ r, team: g[side].team }))));
+    const list = idx.includes(-1) ? [] : players
+      .map(({ r, team }) => ({ pid: r.player_id, name: r.name, team, v: idx.reduce((s, i) => s + (parseInt(r.stats[i], 10) || 0), 0) }))
+      .concat(c.kind === 'skaters' ? goalieScoring(data, c.cols) : [])
+      .filter(e => e.v > 0)
+      .sort((a, b) => b.v - a.v || String(a.name).localeCompare(String(b.name)));
+    return [c.key, list.slice(0, 5)];
+  }));
+}
+function comboHtml(data) {
+  const lists = dayLeaders(data);
+  return DAY_CATS.map(c => `<div class="card" data-cat="${c.key}"><h4>${c.label}</h4>${
+    lists[c.key].map((l, i) => `<div class="row"><span class="rk">${i + 1}</span>${logoImg(l.team, 'logo-sm')}<span class="nm">${playerName(l.name, l.pid)}</span><span class="val">${esc(l.v)}</span></div>`).join('')
+    || '<div class="none">None yet</div>'}</div>`).join('');
+}
+const gamesLeft = n => `${n} game${n === 1 ? '' : 's'} left`;
+function dayHtml(data) {
+  const n = data.games.length, ppd = (data.postponed || []).length;
+  const sub = [`${n} final`, data.partial ? gamesLeft(data.games_remaining) : '', ppd ? `${ppd} postponed` : ''].filter(Boolean).join(', ');
+  return `<h2 class="panel-title">Games<span class="panel-sub">${esc(sub)}${n ? ' · click a final game for details' : ''}</span></h2>
+    <div class="strip">${stripHtml(data)}</div>
+    <div class="combo">${comboHtml(data)}</div>
+    <div class="footnote">Top fives from every player's box score in the day's final games (goalies' goals and assists from the scoring plays; shootout goals never count); ties are listed alphabetically. Start times are Central.</div>`;
+}
+
+// ── GAME DETAIL ──
+// [stat compared, label, how it is shown, lower is better]
+const STAT_ROWS = [
+  ['shotsTotal', 'Shots on goal'],
+  ['powerPlayGoals', 'Power play', s => s.powerPlayGoals == null ? '—' : `${s.powerPlayGoals}/${s.powerPlayOpportunities == null ? '—' : s.powerPlayOpportunities}`],
+  ['faceoffPercent', 'Faceoffs won', s => s.faceoffPercent == null ? '—' : `${s.faceoffsWon == null ? '—' : s.faceoffsWon} (${s.faceoffPercent}%)`],
+  ['hits', 'Hits'], ['blockedShots', 'Blocked shots'], ['takeaways', 'Takeaways'],
+  ['giveaways', 'Giveaways', null, true], ['penaltyMinutes', 'Penalty minutes', null, true],
+];
+function statNum(v) {
+  const n = parseFloat(v); return isNaN(n) ? null : n;
+}
+function statBars(g) {
+  const h = g.team_stats.home || {}, a = g.team_stats.away || {};
+  let out = `<div class="tabs-leg"><span>${esc(g.away.team)}</span><span>${esc(g.home.team)}</span></div>`;
+  for (const [key, label, show, lower] of STAT_ROWS) {
+    const av = statNum(a[key]), hv = statNum(h[key]);
+    const tot = (av || 0) + (hv || 0);
+    const aw = tot ? 100 * (av || 0) / tot : 50, hw = tot ? 100 * (hv || 0) / tot : 50;
+    const lead = av === hv ? '' : ((lower ? av < hv : av > hv) ? 'a' : 'b');
+    const disp = s => show ? show(s) : (s[key] == null ? '—' : s[key]);
+    out += `<div class="statrow" data-stat="${key}"><div class="lbl">${esc(label)}</div>
+      <div class="vals"><span>${esc(disp(a))}</span><span>${esc(disp(h))}</span></div>
+      <div class="bar"><div class="a" style="flex:1"><i class="${lead === 'a' ? 'lead' : ''}" style="width:${aw.toFixed(1)}%"></i></div>
+      <div class="b" style="flex:1"><i class="${lead === 'b' ? 'lead' : ''}" style="width:${hw.toFixed(1)}%"></i></div></div></div>`;
+  }
+  return out;
+}
+// Periods 1-3, then OT; a shootout is ESPN's last linescore entry (1 for the winner) and is labelled SO.
+function periodLabel(i, count, decided) {
+  if (decided === 'so' && i === count - 1 && i >= 3) return 'SO';
+  return i < 3 ? String(i + 1) : i === 3 ? 'OT' : `${i - 2}OT`;
+}
+function scoreHtml(g) {
+  const periods = Math.max(3, (g.away.linescore || []).length, (g.home.linescore || []).length);
+  const cols = Array.from({ length: periods }, (_, i) => i);
+  const row = t => `<tr class="${t.winner ? 'win' : ''}"><td class="l"><span class="team">${logoImg(t.team)}<span><span class="nm">${esc(t.name || t.team)}</span><span class="rec">${esc(t.record)}</span></span></span></td>
+    ${cols.map(i => `<td class="q">${esc((t.linescore || [])[i])}</td>`).join('')}<td class="tot">${esc(t.score)}</td></tr>`;
+  return `<div class="score-wrap"><table class="line"><tr><th></th>${cols.map(i => `<th>${periodLabel(i, periods, g.decided)}</th>`).join('')}<th>T</th></tr>${row(g.away)}${row(g.home)}</table></div>`
+    + (g.decided === 'so' ? '<div class="footnote">The shootout winner is credited with one goal in the final score; shootout goals are not player goals.</div>' : '');
+}
+function boxPlayer(r) {
+  const p = masterPlayer(r.player_id);
+  const rating = p && p.overall_rating != null ? Math.round(p.overall_rating) : null;
+  const ovr = rating != null
+    ? `<span class="ovr" style="color:${ratingColor(rating)}" title="Overall rating">${esc(rating)}</span>`
+    : '<span class="ovr none"></span>';
+  return `<div class="who-in">${ovr}<span class="nm">${playerName(r.name, r.player_id)}</span><span class="pos">${esc(r.pos || '')}</span></div>`;
+}
+// Columns shown (ESPN's labels; a missing one is skipped). YTDG (season goals) and ESPN's always-zero SOG are left out.
+const SKATER_COLS = [['G', 'Goals'], ['A', 'Assists'], ['+/-', 'Plus/minus'], ['S', 'Shots on goal'], ['SM', 'Shots missed'],
+  ['BS', 'Blocked shots'], ['HT', 'Hits'], ['TK', 'Takeaways'], ['GV', 'Giveaways'], ['PIM', 'Penalty minutes'],
+  ['FW', 'Faceoffs won'], ['FL', 'Faceoffs lost'], ['FO%', 'Faceoff %'], ['SHFT', 'Shifts'], ['PPTOI', 'Power-play time on ice'],
+  ['SHTOI', 'Short-handed time on ice'], ['TOI', 'Time on ice']];
+const GOALIE_COLS = [['SA', 'Shots against'], ['GA', 'Goals against'], ['SV', 'Saves'], ['SV%', 'Save %'], ['ESSV', 'Even-strength saves'],
+  ['PPSV', 'Power-play saves'], ['SHSV', 'Short-handed saves'], ['SOS', 'Shootout saves'], ['SOSA', 'Shootout shots against'],
+  ['TOI', 'Time on ice'], ['PIM', 'Penalty minutes']];
+function boxTable(groups, cols, labels) {
+  const shown = cols.map(([c, t]) => [labels.indexOf(c), c, t]).filter(([i]) => i >= 0);
+  const body = groups.map(([title, rows]) => {
+    const played = rows.filter(r => Array.isArray(r.stats));
+    return !played.length ? '' : `<tr class="grp"><td colspan="${shown.length + 1}">${title}</td></tr>` + played.map(r =>
+      `<tr class="p"><td class="l who">${boxPlayer(r)}</td>${shown.map(([i]) => `<td>${esc(r.stats[i])}</td>`).join('')}</tr>`).join('');
+  }).join('');
+  return body ? `<table><tr><th class="l">Player</th>${shown.map(([, c, t]) => `<th title="${esc(t)}">${esc(c)}</th>`).join('')}</tr>${body}</table>` : '';
+}
+// Away team first, then home. No box score for the game: no section.
+function boxHtml(g, labels) {
+  if (!g.box || !labels || !Array.isArray(labels.skaters) || !Array.isArray(labels.goalies)) return '';
+  const card = side => {
+    const b = g.box[side] || {}, team = g[side].team;
+    return `<div class="card" data-side="${side}" data-team="${esc(team)}"><h4>${logoImg(team, 'logo-sm')}${esc(g[side].name || team)}</h4>
+      ${boxTable([['Forwards', b.forwards || []], ['Defense', b.defense || []]], SKATER_COLS, labels.skaters)}
+      ${boxTable([['Goalies', b.goalies || []]], GOALIE_COLS, labels.goalies)}</div>`;
+  };
+  return `<section class="sec" id="boxSec"><h3>Player box score</h3><div class="box">${card('away')}${card('home')}</div></section>`;
+}
+// ESPN's strength values -> the usual hockey tags
+const STRENGTH = { 'even-strength': ['EV', 'Even strength'], 'power-play': ['PP', 'Power-play goal'], 'short-handed': ['SH', 'Short-handed goal'],
+  'empty-net': ['EN', 'Empty-net goal'], 'penalty-shot': ['PS', 'Penalty shot'] };
+function strengthTag(s) {
+  if (!s) return '';
+  const [tag, title] = has(STRENGTH, s) ? STRENGTH[s] : [String(s).toUpperCase(), String(s)];
+  return `<span class="str ${esc(tag.toLowerCase())}" title="${esc(title)}">${esc(tag)}</span>`;
+}
+function scoringHtml(g) {
+  const plays = g.scoring || [];
+  const periodName = n => n === 1 ? '1st period' : n === 2 ? '2nd period' : n === 3 ? '3rd period' : n === 4 ? 'Overtime' : `${n - 3}OT`;
+  let last = null, rows = '';
+  for (const s of plays) {
+    if (s.period !== last) { rows += `<tr class="per-head"><td colspan="4">${esc(periodName(s.period))}</td></tr>`; last = s.period; }
+    const assists = (s.assists || []).length ? 'Assists: ' + s.assists.map(who).join(', ') : 'Unassisted';
+    rows += `<tr class="goal"><td class="clk">${esc(s.clock)}</td><td class="tm">${logoImg(s.team, 'logo-sm')}</td>
+      <td>${who(s.scorer)}${strengthTag(s.strength)}<div class="ast">${s.scorer ? assists : esc(s.text)}</div></td>
+      <td class="sc">${esc(s.away)}-${esc(s.home)}</td></tr>`;
+  }
+  let soHtml = '';
+  if (g.decided === 'so') {
+    const so = g.shootout || [];
+    const count = t => so.filter(x => x.team === t).length;
+    soHtml = `<div class="hunt-head" id="shootoutHead">Shootout: ${esc(g.away.team)} ${count(g.away.team)}, ${esc(g.home.team)} ${count(g.home.team)}</div>`
+      + (so.length ? `<table class="scoring">${so.map(x => `<tr><td class="tm">${logoImg(x.team, 'logo-sm')}</td><td>${who(x.scorer)}</td></tr>`).join('')}</table>` : '');
+  }
+  if (!rows && !soHtml) return '<div class="none">No scoring plays.</div>';
+  return (rows ? `<table class="scoring"><tr><th class="l">Time</th><th></th><th class="l">Goal</th><th>${esc(g.away.team)}-${esc(g.home.team)}</th></tr>${rows}</table>` : '') + soHtml;
+}
+function highlightsHtml(g) {
+  const items = (g.highlights || []).filter(h => safeUrl(h.url));
+  if (!items.length) return '<div class="none">No highlights for this game.</div>';
+  return `<div class="hls">${items.map(h => {
+    const th = safeUrl(h.thumbnail);
+    return `<a class="hl" href="${esc(h.url)}" target="_blank" rel="noopener">${th ? `<img src="${esc(th)}" alt="" loading="lazy">` : ''}<span>${esc(h.title)}</span></a>`;
+  }).join('')}</div>`;
+}
+function detailHtml(g, data) {
+  return `<div class="gd-bar"><button type="button" class="gd-back">&larr; Back</button>
+      <span class="gd-when">${esc([g.status, dayLabel(data.date), g.venue, gameNote(g)].filter(Boolean).join(' · '))}</span>
+      <button type="button" class="gd-close" aria-label="Close">&times;</button></div>
+    <div class="gd-body"><div class="gd-inner">
+      <section class="sec"><div class="narrow">${scoreHtml(g)}</div></section>
+      <section class="sec"><div class="narrow"><h3>Team stats</h3>${statBars(g)}</div></section>
+      <section class="sec" id="scoringSec"><div class="narrow"><h3>Scoring summary</h3>${scoringHtml(g)}</div></section>
+      ${boxHtml(g, data.box_labels)}
+      <section class="sec"><h3>Highlights</h3>${highlightsHtml(g)}</section>
+    </div></div>`;
+}
+function syncUrl() {
+  const q = new URLSearchParams({ view });
+  if (currentDate) q.set('date', currentDate);
+  if (openGame) q.set('game', openGame);
+  try { history.replaceState(null, '', '?' + q.toString()); } catch (e) {}
+}
+function markSelected() {
+  document.querySelectorAll('.tile[data-game]').forEach(t => t.classList.toggle('sel', t.dataset.game === openGame));
+}
+// Scrolls the day panel (never the page) so the open game's tile is visible in the one-column scoreboard.
+function revealSelected() {
+  const panel = document.getElementById('dayPanel'), t = panel.querySelector('.tile.sel');
+  if (!t) return;
+  const a = t.getBoundingClientRect(), b = panel.getBoundingClientRect();
+  if (a.top < b.top) panel.scrollTop += a.top - b.top - 8;
+  else if (a.bottom > b.bottom) panel.scrollTop += a.bottom - b.bottom + 8;
+}
+function applyView(v) {
+  view = v === 'season' ? 'season' : 'day';
+  document.getElementById('dayPanel').hidden = view !== 'day';
+  document.getElementById('seasonPanel').hidden = view !== 'season';
+  document.getElementById('dayNav').hidden = view !== 'day';
+  document.getElementById('caption').hidden = view !== 'day';
+  document.querySelectorAll('#viewSeg [data-view]').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === view);
+    b.setAttribute('aria-pressed', String(b.dataset.view === view));
+  });
+}
+function openDetail(id) {
+  const data = dayCache[currentDate];
+  const g = data && data.games.find(x => x.id === id);
+  if (!g) return;
+  applyView('day'); // a game belongs to the Day view
+  if (!openGame) dayScroll = document.getElementById('dayPanel').scrollTop;
+  openGame = id;
+  const el = document.getElementById('gameDetail');
+  el.innerHTML = detailHtml(g, data);
+  el.querySelectorAll('.gd-back, .gd-close').forEach(b => b.addEventListener('click', closeDetail));
+  el.querySelector('.gd-body').scrollTop = 0;
+  // under 768px the shared small-screen notice sits above the header, so measure where the header ends
+  el.style.top = `${Math.max(0, document.querySelector('header.header').getBoundingClientRect().bottom)}px`;
+  document.body.classList.add('game-open');
+  markSelected();
+  revealSelected();
+  syncUrl();
+}
+function closeDetail() {
+  if (!openGame) return;
+  openGame = null;
+  document.body.classList.remove('game-open');
+  document.getElementById('gameDetail').innerHTML = '';
+  markSelected();
+  document.getElementById('dayPanel').scrollTop = dayScroll;
+  syncUrl();
+}
+document.getElementById('viewSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if (!b) return;
+  closeDetail();
+  applyView(b.dataset.view);
+  syncUrl();
+});
+document.getElementById('dayPanel').addEventListener('click', e => {
+  const t = e.target.closest('.tile[data-game]');
+  if (!t) return;
+  if (t.dataset.game === openGame) closeDetail(); else openDetail(t.dataset.game);
+});
+// Click outside the game panel closes it (game tiles switch games; the credits popup is left alone).
+document.addEventListener('click', e => {
+  if (openGame && !e.target.closest('#gameDetail, .tile[data-game], #fvCredits, #fvCreditsBtn')) closeDetail();
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+// ── SEASON ──
+const SEASON_TABS = [['standings', 'Standings'], ['playoffs', 'Playoff picture'], ['leaders', 'Leaders']];
+const CONFERENCES = ['East', 'West'];
+const record = r => `${r.wins}-${r.losses}-${r.otl}`;
+const signed = v => (Number(v) > 0 ? '+' : '') + Number(v);
+// Same order as the scraper's rank_key: points, points %, RW, ROW, W, goal differential, then team code.
+const rankCmp = (a, b) => b.points - a.points || b.points_pct - a.points_pct || b.rw - a.rw || b.row - a.row || b.wins - a.wins || b.diff - a.diff || String(a.team).localeCompare(String(b.team));
+function confToggle() {
+  return `<div class="tabs" role="group" aria-label="Conference">${CONFERENCES.map(c => `<button type="button" class="tab${c === seasonConf ? ' active' : ''}" data-conf-btn="${c}">${c}</button>`).join('')}</div>`;
+}
+function standingsHtml() {
+  const rows = SEASON.standings.filter(r => r.conference === seasonConf);
+  const divs = [...new Set(rows.map(r => r.division))].sort();
+  return `<div class="tables">${divs.map(d => `<div class="card" data-div="${esc(d)}"><h4>${esc(d)}</h4><table>
+    <tr><th></th><th class="l">Team</th><th title="Games played">GP</th><th>W</th><th>L</th><th title="Overtime / shootout losses">OTL</th><th title="Points">PTS</th><th title="Points percentage">P%</th>
+      <th title="Regulation wins">RW</th><th title="Regulation + overtime wins">ROW</th><th title="Goals for">GF</th><th title="Goals against">GA</th><th title="Goal differential">Diff</th>
+      <th title="Last ten games">L10</th><th title="Streak">Strk</th><th>Home</th><th>Road</th></tr>
+    ${rows.filter(r => r.division === d).sort(rankCmp).map((r, i) => `<tr data-team="${esc(r.team)}"><td class="seed">${i + 1}</td><td class="l">${logoImg(r.team, 'logo-sm')} ${esc(r.name || r.team)}${r.clincher ? `<span class="clinch" title="ESPN clinch code">${esc(r.clincher)}</span>` : ''}</td>
+      <td>${esc(r.gp)}</td><td>${esc(r.wins)}</td><td>${esc(r.losses)}</td><td>${esc(r.otl)}</td><td><b>${esc(r.points)}</b></td><td>${esc(Number(r.points_pct).toFixed(3).replace(/^0/, ''))}</td>
+      <td>${esc(r.rw)}</td><td>${esc(r.row)}</td><td>${esc(r.gf)}</td><td>${esc(r.ga)}</td><td>${esc(signed(r.diff))}</td>
+      <td>${esc(r.l10 || '—')}</td><td>${esc(r.streak || '—')}</td><td>${esc(r.home || '—')}</td><td>${esc(r.road || '—')}</td></tr>`).join('')}
+  </table></div>`).join('')}</div>`;
+}
+function playoffsHtml() {
+  const byTeam = Object.create(null);
+  SEASON.standings.forEach(r => { byTeam[r.team] = r; });
+  const row = (t, seed) => {
+    const r = byTeam[t] || { team: t };
+    return `<div class="seed-row" data-team="${esc(t)}"><span class="rk">${esc(seed)}</span>${logoImg(t, 'logo-sm')}<span class="nm">${esc(r.name || t)}</span>
+      <span class="pts">${r.points == null ? '' : `${esc(r.points)} pts`}</span><span class="rec">${r.wins == null ? '' : esc(record(r))}</span></div>`;
+  };
+  const p = SEASON.picture[seasonConf];
+  if (!p) return '<div class="msg">No data for this conference yet.</div>';
+  const divs = Object.keys(p.divisions || {}).sort();
+  return `<div class="note">Projected: computed by FieldView from the standings (top 3 of each division plus 2 wild cards; ties by points %, regulation wins, regulation + OT wins, wins, then goal differential, not the full NHL tiebreakers).</div>
+    <div class="two">${divs.map(d => `<div class="card" data-div="${esc(d)}"><h4>${esc(d)} · top 3</h4>${(p.divisions[d] || []).map((t, i) => row(t, i + 1)).join('')}</div>`).join('')}
+    <div class="card" data-wild="${esc(seasonConf)}"><h4>${esc(seasonConf)} · wild cards</h4>${(p.wild_card || []).map((t, i) => row(t, 'WC' + (i + 1))).join('')}
+      <div class="hunt-head">In the hunt</div>${(p.hunt || []).map(t => row(t, '')).join('')}</div></div>`;
+}
+const SEASON_CATS = ['goals', 'assists', 'points', 'plusMinus', 'avgGoalsAgainst', 'savePct', 'wins', 'shutouts', 'penaltyMinutes'];
+function leadersTabHtml() {
+  const L = SEASON.leaders || {};
+  return `<div class="note">Top 10 per category, qualified players as ESPN ranks them.</div><div class="lead-grid">${SEASON_CATS.filter(k => has(L, k)).map(key => `<div class="card" data-cat="${esc(key)}"><h4>${esc(L[key].label || key)}</h4>${
+    (L[key].rows || []).map(r => `<div class="row"><span class="rk">${esc(r.rank)}</span>${logoImg(r.team, 'logo-sm')}
+      <span class="nm">${playerName(r.name, r.player_id)}</span><span class="tm">${esc(r.pos || '')}</span><span class="val">${esc(r.display != null ? r.display : r.value)}</span></div>`).join('')
+    || '<div class="none">No data</div>'}</div>`).join('')}</div>`;
+}
+function renderSeason() {
+  const head = document.getElementById('seasonHead'), body = document.getElementById('seasonBody');
+  const updated = !SEASON ? null : seasonTab === 'leaders' ? SEASON.leaders_updated : SEASON.standings_updated;
+  head.innerHTML = `<h2 class="panel-title">Season${SEASON && SEASON.label ? `<span class="panel-sub">${esc(SEASON.label)}</span>` : ''}</h2>
+    <div class="tabs" role="tablist">${SEASON_TABS.map(([k, label]) => `<button type="button" class="tab${k === seasonTab ? ' active' : ''}" role="tab" aria-selected="${k === seasonTab}" data-tab="${k}">${label}</button>`).join('')}</div>
+    ${seasonTab !== 'leaders' ? confToggle() : ''}
+    ${updated ? `<span class="caption">To date, updated ${esc(updated)}</span>` : ''}`;
+  const ready = seasonTab === 'leaders' ? !!(SEASON && SEASON.leaders) : !!(SEASON && SEASON.standings && SEASON.picture);
+  const render = { standings: standingsHtml, playoffs: playoffsHtml, leaders: leadersTabHtml }[seasonTab];
+  body.innerHTML = ready ? render() : '<div class="msg">No data for this tab yet.</div>';
+  body.scrollTop = 0;
+}
+document.getElementById('seasonHead').addEventListener('click', e => {
+  const t = e.target.closest('button[data-tab]'), c = e.target.closest('button[data-conf-btn]');
+  if (t) seasonTab = t.dataset.tab;
+  else if (c) seasonConf = c.dataset.confBtn;
+  else return;
+  renderSeason();
+});
+
+// ── LOAD ──
+async function getJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url);
+  return res.json();
+}
+// The nearest stored game day before (-1) or after (+1) the shown date: days without games are skipped.
+function neighbour(step) {
+  const list = step < 0 ? DATES.filter(d => d < currentDate) : DATES.filter(d => d > currentDate);
+  return (step < 0 ? list[list.length - 1] : list[0]) || null;
+}
+async function showDay(date, gameId) {
+  closeDetail();
+  currentDate = date;
+  const pick = document.getElementById('datePick');
+  if (pick.value !== date) pick.value = date;
+  document.getElementById('prevDay').disabled = !neighbour(-1);
+  document.getElementById('nextDay').disabled = !neighbour(1);
+  const panel = document.getElementById('dayPanel'), caption = document.getElementById('caption');
+  panel.scrollTop = 0;
+  if (!has(INDEX.days, date)) {
+    panel.innerHTML = `<div class="msg">No games stored for ${esc(dayLabel(date))}. Use the arrows or pick another date.</div>`;
+    caption.textContent = dayLabel(date);
+    syncUrl();
+    return;
+  }
+  try {
+    if (!dayCache[date]) dayCache[date] = await getJson(`data/review/day_${date}.json`);
+    if (currentDate !== date) return; // a later switch won
+    const data = dayCache[date];
+    panel.innerHTML = dayHtml(data);
+    caption.textContent = `${dayLabel(date)}${data.partial ? `, in progress: ${gamesLeft(data.games_remaining)}` : ''}, as of ${asOf(data.fetched_at)}`;
+    syncUrl();
+    if (gameId) openDetail(gameId);
+  } catch (e) {
+    if (currentDate !== date) return;
+    panel.innerHTML = '<div class="msg">Could not load this day.</div>';
+    caption.textContent = dayLabel(date);
+    syncUrl();
+  }
+}
+document.getElementById('prevDay').addEventListener('click', () => { const d = neighbour(-1); if (d) showDay(d); });
+document.getElementById('nextDay').addEventListener('click', () => { const d = neighbour(1); if (d) showDay(d); });
+document.getElementById('datePick').addEventListener('change', e => {
+  const d = e.target.value;
+  // typing a year fires a change for every digit: ignore dates from before the season
+  if (INDEX && parseDate(d) && d >= `${Number(INDEX.season) - 1}-01-01` && d !== currentDate) showDay(d);
+});
+(async function init() {
+  applyView(START.get('view'));
+  const optional = url => getJson(url).catch(() => null);
+  INDEX = await optional('data/review/index.json');
+  const [master, season] = await Promise.all([
+    optional('data/nhl_players_master.json'),
+    INDEX ? optional(`data/review/season_${Number(INDEX.season)}.json`) : null,
+  ]);
+  MASTER = master || {}; SEASON = season;
+  renderSeason();
+  DATES = INDEX && INDEX.days ? Object.keys(INDEX.days).filter(parseDate).sort() : [];
+  if (!DATES.length) {
+    document.getElementById('dayPanel').innerHTML = '<div class="msg">No ReView data yet.</div>';
+    document.getElementById('dayNav').style.display = 'none';
+    syncUrl();
+    return;
+  }
+  const pick = document.getElementById('datePick');
+  pick.min = DATES[0];
+  pick.max = DATES[DATES.length - 1];
+  const asked = START.get('date');
+  const fallback = has(INDEX.days, INDEX.latest_day) ? INDEX.latest_day : DATES[DATES.length - 1];
+  showDay(parseDate(asked) ? asked : fallback, START.get('game'));
+})();
+</script>
+<script src="../shared/site.js" data-mode="popup" data-credits="ESPN · NHL API · nhlratings.net"></script>
+</body>
+</html>
