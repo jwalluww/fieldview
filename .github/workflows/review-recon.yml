@@ -1,6 +1,9 @@
-name: ReView recon (NFL + NBA)
+name: ReView recon
 
 # Manual only; commits nothing. Probes ESPN once from a GitHub-hosted runner.
+#   sports NHL / EPL / MLS / MLB (input `sport`): shared/scripts/recon_review_sports.py, which
+#          prints scoreboard, summary, standings + leaders, team codes, ESPN id -> master
+#          mapping, offseason schedule and sizes (~50 requests per sport, 1 s apart).
 #   recon  NFL: the endpoints scrape_review.py uses (scoreboard, summary, standings,
 #          leader candidates), key fields and the leader-id crosswalk.
 #   nba    NBA, for a future nba/review.html: scoreboard by date, summary, standings and
@@ -8,12 +11,42 @@ name: ReView recon (NFL + NBA)
 #          requests, 1 s apart, scrape_review.py's headers).
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Which probe to run'
+        type: choice
+        options: [sports, nfl-nba]
+        default: sports
+      sport:
+        description: 'For target=sports'
+        type: choice
+        options: [all, nhl, epl, mls, mlb]
+        default: all
 
 permissions:
   contents: read
 
 jobs:
+  sports:
+    if: inputs.target == 'sports'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests
+      - name: Probe ESPN (${{ inputs.sport }})
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python shared/scripts/recon_review_sports.py --sport ${{ inputs.sport }}
+
   recon:
+    if: inputs.target == 'nfl-nba'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -71,6 +104,7 @@ jobs:
           PY
 
   nba:
+    if: inputs.target == 'nfl-nba'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
