@@ -135,3 +135,19 @@ def normalize_for_matching(name):
     name = ' '.join(tokens)
     name = re.sub(r'[^a-z]', '', name)
     return name
+
+
+# ESPN-side spellings (ReView's player mapping): keys are the FPL master's full name, values the spelling ESPN uses.
+# Added from the real unmatched list of the EPL ReView backfill (dotless i, ss/ß and similar are folded by fold()).
+ESPN_NAME_ALIASES = {
+    'José María Andrés Baixauli': 'Chema Andrés',  # Brighton
+}
+
+_EXTRA_FOLD = str.maketrans({'ı': 'i', 'İ': 'i', 'ø': 'o', 'Ø': 'o', 'ß': 'ss', 'æ': 'ae', 'Æ': 'ae', 'œ': 'oe',
+                             'đ': 'd', 'Đ': 'd', 'ł': 'l', 'Ł': 'l', 'þ': 'th'})
+
+
+def fold(name):
+    """normalize_for_matching with the letters NFKD does not decompose (dotless i, o-slash, ss-sharp...) folded too,
+    so ESPN's "Ferdi Kadioglu" and FPL's "Ferdi Kadıoğlu" agree."""
+    return normalize_for_matching((name or '').translate(_EXTRA_FOLD))

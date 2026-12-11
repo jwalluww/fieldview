@@ -1,0 +1,2474 @@
+{
+ "season": 2026,
+ "gw": 14,
+ "box_labels": ["G", "A", "SH", "SOT", "FC", "FA", "OFF", "YC", "RC", "OG", "SV"],
+ "games": [
+  {
+   "id": "401879213",
+   "kickoff": "2026-12-05T12:30Z",
+   "status": "FT",
+   "venue": "Stamford Bridge",
+   "home": {"team": "CHE", "name": "Chelsea", "score": 3, "winner": true, "record": "7-1-6"},
+   "away": {"team": "LIV", "name": "Liverpool", "score": 0, "winner": false, "record": "7-4-3"},
+   "team_stats": {
+    "home": {"possessionPct": 53.9, "totalShots": 23, "shotsOnTarget": 10, "blockedShots": 6, "wonCorners": 7, "foulsCommitted": 13, "offsides": 1, "yellowCards": 4, "redCards": 0, "saves": 2, "totalPasses": 488, "accuratePasses": 411},
+    "away": {"possessionPct": 46.1, "totalShots": 9, "shotsOnTarget": 2, "blockedShots": 4, "wonCorners": 3, "foulsCommitted": 13, "offsides": 2, "yellowCards": 3, "redCards": 1, "saves": 7, "totalPasses": 420, "accuratePasses": 341}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "158626", "player_id": 28, "name": "Emiliano Martínez", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "362486", "player_id": 152, "name": "Marco Palestra", "jersey": 2, "off": "73"},
+      {"place": 3, "pos": "LB", "id": "300331", "player_id": 583, "name": "Pep Chavarría", "jersey": 29, "off": null},
+      {"place": 4, "pos": "LM", "id": "308217", "player_id": 161, "name": "Romeo Lavia", "jersey": 45, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "368317", "player_id": 151, "name": "Josh Acheampong", "jersey": 34, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "296410", "player_id": 149, "name": "Levi Colwill", "jersey": 6, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "296395", "player_id": 154, "name": "Cole Palmer", "jersey": 10, "off": "83"},
+      {"place": 8, "pos": "RM", "id": "289877", "player_id": 159, "name": "Moisés Caicedo", "jersey": 25, "off": null},
+      {"place": 9, "pos": "F", "id": "115271", "player_id": 136, "name": "Danny Welbeck", "jersey": 18, "off": "61"},
+      {"place": 10, "pos": "AM", "id": "265653", "player_id": 40, "name": "Morgan Rogers", "jersey": 17, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "256115", "player_id": 156, "name": "Pedro Neto", "jersey": 7, "off": "83"}
+     ],
+     "subs": [
+      {"id": "304871", "player_id": 170, "name": "Emmanuel Emegha", "jersey": 22, "on": "61", "for": "Danny Welbeck", "off": null},
+      {"id": "376481", "player_id": 157, "name": "Estêvão", "jersey": 41, "on": "83", "for": "Cole Palmer", "off": null},
+      {"id": "308947", "player_id": 144, "name": "Malo Gusto", "jersey": 27, "on": "73", "for": "Marco Palestra", "off": null},
+      {"id": "320760", "player_id": 568, "name": "Valentín Barco", "jersey": 4, "on": "83", "for": "Pedro Neto", "off": null},
+      {"id": "376274", "player_id": 164, "name": "Geovany Quenda", "jersey": 23, "on": null, "for": null, "off": null},
+      {"id": "339879", "player_id": 158, "name": "Jamie Gittens", "jersey": 11, "on": null, "for": null, "off": null},
+      {"id": "127262", "player_id": 101, "name": "Jordan Henderson", "jersey": 14, "on": null, "for": null, "off": null},
+      {"id": "332343", "player_id": 560, "name": "Mike Penders", "jersey": 39, "on": null, "for": null, "off": null},
+      {"id": "270190", "player_id": 145, "name": "Wesley Fofana", "jersey": 3, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "196876", "player_id": 350, "name": "Alisson Becker", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "270821", "player_id": 579, "name": "Ronald Araujo", "jersey": 33, "off": "83"},
+      {"place": 3, "pos": "LB", "id": "323110", "player_id": 358, "name": "Milos Kerkez", "jersey": 6, "off": null},
+      {"place": 4, "pos": "LM", "id": "257206", "player_id": 368, "name": "Dominik Szoboszlai", "jersey": 8, "off": "90+1"},
+      {"place": 5, "pos": "CD-R", "id": "355980", "player_id": 362, "name": "Jérémy Jacquet", "jersey": 5, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "157892", "player_id": 356, "name": "Virgil van Dijk", "jersey": 4, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "397545", "player_id": 377, "name": "Víctor Muñoz", "jersey": 23, "off": null},
+      {"place": 8, "pos": "RM", "id": "249299", "player_id": 372, "name": "Alexis Mac Allister", "jersey": 10, "off": "64"},
+      {"place": 9, "pos": "F", "id": "235662", "player_id": 379, "name": "Alexander Isak", "jersey": 9, "off": "64"},
+      {"place": 10, "pos": "AM", "id": "303748", "player_id": 366, "name": "Florian Wirtz", "jersey": 7, "off": "83"},
+      {"place": 11, "pos": "AM-L", "id": "328238", "player_id": 627, "name": "Bradley Barcola", "jersey": 29, "off": null}
+     ],
+     "subs": [
+      {"id": "326230", "player_id": 378, "name": "James McConnell", "jersey": 53, "on": "90+1", "for": "Dominik Szoboszlai", "off": null},
+      {"id": "102053", "player_id": 359, "name": "Joe Gomez", "jersey": 2, "on": "83", "for": "Ronald Araujo", "off": null},
+      {"id": "350661", "player_id": 381, "name": "Lewis Koumas", "jersey": 67, "on": "64", "for": "Alexander Isak", "off": null},
+      {"id": "379588", "player_id": 369, "name": "Rio Ngumoha", "jersey": 73, "on": "83", "for": "Florian Wirtz", "off": null},
+      {"id": "356075", "player_id": 375, "name": "Trey Nyoni", "jersey": 42, "on": "64", "for": "Alexis Mac Allister", "off": null},
+      {"id": "234306", "player_id": 370, "name": "Federico Chiesa", "jersey": 14, "on": null, "for": null, "off": null},
+      {"id": "274742", "player_id": 351, "name": "Giorgi Mamardashvili", "jersey": 25, "on": null, "for": null, "off": null},
+      {"id": "226177", "player_id": 364, "name": "Kostas Tsimikas", "jersey": 21, "on": null, "for": null, "off": null},
+      {"id": "32572", "player_id": 678, "name": "Luke Chambers", "jersey": 44, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "13",
+     "type": "yellow",
+     "team": "LIV",
+     "player": {"id": "270821", "player_id": 579, "name": "Ronald Araujo"},
+     "assist": null,
+     "text": "Ronald Araujo (Liverpool) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "17",
+     "type": "goal",
+     "team": "CHE",
+     "player": {"id": "289877", "player_id": 159, "name": "Moisés Caicedo"},
+     "assist": {"id": "256115", "player_id": 156, "name": "Pedro Neto"},
+     "text": "Goal! Chelsea 1, Liverpool 0. Moisés Caicedo (Chelsea) header from the centre of the box to the high centre of the goal. Assisted by Pedro Neto with a cross following a corner."
+    },
+    {
+     "minute": "27",
+     "type": "yellow",
+     "team": "CHE",
+     "player": {"id": "296410", "player_id": 149, "name": "Levi Colwill"},
+     "assist": null,
+     "text": "Levi Colwill (Chelsea) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "32",
+     "type": "yellow",
+     "team": "CHE",
+     "player": {"id": "296395", "player_id": 154, "name": "Cole Palmer"},
+     "assist": null,
+     "text": "Cole Palmer (Chelsea) is shown the yellow card."
+    },
+    {
+     "minute": "33",
+     "type": "yellow",
+     "team": "LIV",
+     "player": {"id": "249299", "player_id": 372, "name": "Alexis Mac Allister"},
+     "assist": null,
+     "text": "Alexis Mac Allister (Liverpool) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "51",
+     "type": "yellow",
+     "team": "LIV",
+     "player": {"id": "328238", "player_id": 627, "name": "Bradley Barcola"},
+     "assist": null,
+     "text": "Bradley Barcola (Liverpool) is shown the yellow card."
+    },
+    {
+     "minute": "60",
+     "type": "second_yellow",
+     "team": "LIV",
+     "player": {"id": "328238", "player_id": 627, "name": "Bradley Barcola"},
+     "assist": null,
+     "text": "Second yellow card to Bradley Barcola (Liverpool) for a bad foul."
+    },
+    {
+     "minute": "61",
+     "type": "sub",
+     "team": "CHE",
+     "player": {"id": "304871", "player_id": 170, "name": "Emmanuel Emegha"},
+     "for": {"id": "115271", "player_id": 136, "name": "Danny Welbeck"},
+     "assist": null,
+     "text": "Substitution, Chelsea. Emmanuel Emegha replaces Danny Welbeck."
+    },
+    {
+     "minute": "64",
+     "type": "sub",
+     "team": "LIV",
+     "player": {"id": "356075", "player_id": 375, "name": "Trey Nyoni"},
+     "for": {"id": "249299", "player_id": 372, "name": "Alexis Mac Allister"},
+     "assist": null,
+     "text": "Substitution, Liverpool. Trey Nyoni replaces Alexis Mac Allister."
+    },
+    {
+     "minute": "64",
+     "type": "sub",
+     "team": "LIV",
+     "player": {"id": "350661", "player_id": 381, "name": "Lewis Koumas"},
+     "for": {"id": "235662", "player_id": 379, "name": "Alexander Isak"},
+     "assist": null,
+     "text": "Substitution, Liverpool. Lewis Koumas replaces Alexander Isak."
+    },
+    {
+     "minute": "73",
+     "type": "sub",
+     "team": "CHE",
+     "player": {"id": "308947", "player_id": 144, "name": "Malo Gusto"},
+     "for": {"id": "362486", "player_id": 152, "name": "Marco Palestra"},
+     "assist": null,
+     "text": "Substitution, Chelsea. Malo Gusto replaces Marco Palestra."
+    },
+    {
+     "minute": "82",
+     "type": "goal",
+     "team": "CHE",
+     "player": {"id": "304871", "player_id": 170, "name": "Emmanuel Emegha"},
+     "assist": null,
+     "text": "Goal! Chelsea 2, Liverpool 0. Emmanuel Emegha (Chelsea) right footed shot from very close range to the centre of the goal following a fast break."
+    },
+    {
+     "minute": "83",
+     "type": "sub",
+     "team": "LIV",
+     "player": {"id": "102053", "player_id": 359, "name": "Joe Gomez"},
+     "for": {"id": "270821", "player_id": 579, "name": "Ronald Araujo"},
+     "assist": null,
+     "text": "Substitution, Liverpool. Joe Gomez replaces Ronald Araujo."
+    },
+    {
+     "minute": "83",
+     "type": "sub",
+     "team": "CHE",
+     "player": {"id": "376481", "player_id": 157, "name": "Estêvão"},
+     "for": {"id": "296395", "player_id": 154, "name": "Cole Palmer"},
+     "assist": null,
+     "text": "Substitution, Chelsea. Estêvão replaces Cole Palmer."
+    },
+    {
+     "minute": "83",
+     "type": "sub",
+     "team": "CHE",
+     "player": {"id": "320760", "player_id": 568, "name": "Valentín Barco"},
+     "for": {"id": "256115", "player_id": 156, "name": "Pedro Neto"},
+     "assist": null,
+     "text": "Substitution, Chelsea. Valentín Barco replaces Pedro Neto."
+    },
+    {
+     "minute": "83",
+     "type": "sub",
+     "team": "LIV",
+     "player": {"id": "379588", "player_id": 369, "name": "Rio Ngumoha"},
+     "for": {"id": "303748", "player_id": 366, "name": "Florian Wirtz"},
+     "assist": null,
+     "text": "Substitution, Liverpool. Rio Ngumoha replaces Florian Wirtz."
+    },
+    {
+     "minute": "85",
+     "type": "yellow",
+     "team": "CHE",
+     "player": {"id": "158626", "player_id": 28, "name": "Emiliano Martínez"},
+     "assist": null,
+     "text": "Emiliano Martínez (Chelsea) is shown the yellow card."
+    },
+    {
+     "minute": "85",
+     "type": "yellow",
+     "team": "CHE",
+     "player": {"id": "304871", "player_id": 170, "name": "Emmanuel Emegha"},
+     "assist": null,
+     "text": "Emmanuel Emegha (Chelsea) is shown the yellow card."
+    },
+    {
+     "minute": "86",
+     "type": "yellow",
+     "team": "LIV",
+     "player": {"id": "397545", "player_id": 377, "name": "Víctor Muñoz"},
+     "assist": null,
+     "text": "Víctor Muñoz (Liverpool) is shown the yellow card."
+    },
+    {
+     "minute": "87",
+     "type": "goal",
+     "team": "CHE",
+     "player": {"id": "376481", "player_id": 157, "name": "Estêvão"},
+     "assist": {"id": "289877", "player_id": 159, "name": "Moisés Caicedo"},
+     "text": "Goal! Chelsea 3, Liverpool 0. Estêvão (Chelsea) left footed shot from the right side of the box to the bottom right corner. Assisted by Moisés Caicedo."
+    },
+    {
+     "minute": "90+1",
+     "type": "sub",
+     "team": "LIV",
+     "player": {"id": "326230", "player_id": 378, "name": "James McConnell"},
+     "for": {"id": "257206", "player_id": 368, "name": "Dominik Szoboszlai"},
+     "assist": null,
+     "text": "Substitution, Liverpool. James McConnell replaces Dominik Szoboszlai."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "158626", "player_id": 28, "name": "Emiliano Martínez", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 1, 0, 0, 2]},
+     {"id": "296410", "player_id": 149, "name": "Levi Colwill", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "368317", "player_id": 151, "name": "Josh Acheampong", "pos": "CD-R", "starter": true, "stats": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "300331", "player_id": 583, "name": "Pep Chavarría", "pos": "LB", "starter": true, "stats": [0, 0, 2, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "362486", "player_id": 152, "name": "Marco Palestra", "pos": "RB", "starter": true, "stats": [0, 0, 3, 1, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "265653", "player_id": 40, "name": "Morgan Rogers", "pos": "AM", "starter": true, "stats": [0, 0, 4, 3, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "308217", "player_id": 161, "name": "Romeo Lavia", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 1, 6, 0, 0, 0, 0, null]},
+     {"id": "289877", "player_id": 159, "name": "Moisés Caicedo", "pos": "RM", "starter": true, "stats": [1, 1, 1, 1, 3, 0, 0, 0, 0, 0, null]},
+     {"id": "115271", "player_id": 136, "name": "Danny Welbeck", "pos": "F", "starter": true, "stats": [0, 0, 1, 1, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "256115", "player_id": 156, "name": "Pedro Neto", "pos": "AM-L", "starter": true, "stats": [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "296395", "player_id": 154, "name": "Cole Palmer", "pos": "AM-R", "starter": true, "stats": [0, 0, 5, 1, 1, 3, 0, 1, 0, 0, null]},
+     {"id": "320760", "player_id": 568, "name": "Valentín Barco", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "304871", "player_id": 170, "name": "Emmanuel Emegha", "pos": "SUB", "starter": false, "stats": [1, 0, 3, 2, 1, 0, 1, 1, 0, 0, null]},
+     {"id": "376481", "player_id": 157, "name": "Estêvão", "pos": "SUB", "starter": false, "stats": [1, 0, 1, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "308947", "player_id": 144, "name": "Malo Gusto", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "196876", "player_id": 350, "name": "Alisson Becker", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 7]},
+     {"id": "157892", "player_id": 356, "name": "Virgil van Dijk", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "355980", "player_id": 362, "name": "Jérémy Jacquet", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "323110", "player_id": 358, "name": "Milos Kerkez", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 3, 2, 1, 0, 0, 0, null]},
+     {"id": "270821", "player_id": 579, "name": "Ronald Araujo", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, null]},
+     {"id": "303748", "player_id": 366, "name": "Florian Wirtz", "pos": "AM", "starter": true, "stats": [0, 0, 1, 1, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "257206", "player_id": 368, "name": "Dominik Szoboszlai", "pos": "LM", "starter": true, "stats": [0, 0, 4, 1, 2, 2, 1, 0, 0, 0, null]},
+     {"id": "249299", "player_id": 372, "name": "Alexis Mac Allister", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 2, 2, 0, 1, 0, 0, null]},
+     {"id": "235662", "player_id": 379, "name": "Alexander Isak", "pos": "F", "starter": true, "stats": [0, 0, 1, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "328238", "player_id": 627, "name": "Bradley Barcola", "pos": "AM-L", "starter": true, "stats": [0, 0, 1, 0, 1, 1, 0, 0, 1, 0, null]},
+     {"id": "397545", "player_id": 377, "name": "Víctor Muñoz", "pos": "AM-R", "starter": true, "stats": [0, 0, 1, 0, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "356075", "player_id": 375, "name": "Trey Nyoni", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "379588", "player_id": 369, "name": "Rio Ngumoha", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "326230", "player_id": 378, "name": "James McConnell", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "350661", "player_id": 381, "name": "Lewis Koumas", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "102053", "player_id": 359, "name": "Joe Gomez", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Nicol: Chelsea were better than Liverpool in every department", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1205/dm_261205_COM_SOC_Analysis_Nicol3A_Chelsea_were_better_than_Liverpool_in_every_department__GLOBAL_2026-12-04/dm_261205_COM_SOC_Analysis_Nicol3A_Chelsea_were_better_than_Liverpool_in_every_department__GLOBAL_2026-12-04.jpg", "url": "https://www.espn.com/video/clip/_/id/50692312/chelsea-were-better-liverpool-every-department", "duration": 126},
+    {"title": "Alonso labels Chelsea's win vs. Liverpool as 'complete'", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1205/dm_261205_COM_SOC_Analysis_Alonso_labels_ChelseaE28099s_win_vs_Liverpool_as_E28098completeE28099_GLOBAL_2026-12-05/dm_261205_COM_SOC_Analysis_Alonso_labels_ChelseaE28099s_win_vs_Liverpool_as_E28098completeE28099_GLOBAL_2026-12-05.jpg", "url": "https://www.espn.com/video/clip/_/id/50693161/alonso-labels-chelsea-win-vs-liverpool-complete", "duration": 44}
+   ],
+   "gw": 14
+  },
+  {
+   "id": "401879211",
+   "kickoff": "2026-12-05T15:00Z",
+   "status": "FT",
+   "venue": "Elland Road",
+   "home": {"team": "LEE", "name": "Leeds United", "score": 2, "winner": true, "record": "6-5-3"},
+   "away": {"team": "IPS", "name": "Ipswich Town", "score": 1, "winner": false, "record": "3-3-8"},
+   "team_stats": {
+    "home": {"possessionPct": 57.8, "totalShots": 10, "shotsOnTarget": 3, "blockedShots": 3, "wonCorners": 3, "foulsCommitted": 14, "offsides": 1, "yellowCards": 2, "redCards": 0, "saves": 0, "totalPasses": 541, "accuratePasses": 441},
+    "away": {"possessionPct": 42.2, "totalShots": 6, "shotsOnTarget": 1, "blockedShots": 1, "wonCorners": 2, "foulsCommitted": 12, "offsides": 1, "yellowCards": 3, "redCards": 0, "saves": 1, "totalPasses": 399, "accuratePasses": 304}
+   },
+   "lineups": {
+    "home": {
+     "formation": "3-4-2-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "307118", "player_id": 385, "name": "James Trafford", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RM", "id": "243408", "player_id": 330, "name": "Jayden Bogle", "jersey": 2, "off": null},
+      {"place": 3, "pos": "LM", "id": "250166", "player_id": 331, "name": "Gabriel Gudmundsson", "jersey": 3, "off": null},
+      {"place": 4, "pos": "CD-L", "id": "318390", "player_id": 334, "name": "Tarik Muharemovic", "jersey": 5, "off": null},
+      {"place": 5, "pos": "CD", "id": "212237", "player_id": 598, "name": "Nico Elvedi", "jersey": 30, "off": null},
+      {"place": 6, "pos": "CD-R", "id": "231863", "player_id": 332, "name": "James Justin", "jersey": 24, "off": "76"},
+      {"place": 7, "pos": "CM-R", "id": "241317", "player_id": 338, "name": "Ethan Ampadu", "jersey": 4, "off": null},
+      {"place": 8, "pos": "CM-L", "id": "253173", "player_id": 345, "name": "Ao Tanaka", "jersey": 22, "off": "76"},
+      {"place": 9, "pos": "F", "id": "197717", "player_id": 346, "name": "Dominic Calvert-Lewin", "jersey": 9, "off": null},
+      {"place": 10, "pos": "CF-R", "id": "251658", "player_id": 339, "name": "Sean Longstaff", "jersey": 8, "off": "64"},
+      {"place": 11, "pos": "CF-L", "id": "270641", "player_id": 336, "name": "Noah Okafor", "jersey": 19, "off": "45"}
+     ],
+     "subs": [
+      {"id": "304802", "player_id": 335, "name": "Anton Stach", "jersey": 18, "on": "64", "for": "Sean Longstaff", "off": null},
+      {"id": "259653", "player_id": 337, "name": "Brenden Aaronson", "jersey": 11, "on": "45", "for": "Noah Okafor", "off": "90+3"},
+      {"id": "194801", "player_id": 260, "name": "Harry Wilson", "jersey": 10, "on": "76", "for": "Ao Tanaka", "off": null},
+      {"id": "274649", "player_id": 327, "name": "Jaka Bijol", "jersey": 15, "on": "90+3", "for": "Brenden Aaronson", "off": null},
+      {"id": "258956", "player_id": 347, "name": "Lukas Nmecha", "jersey": 14, "on": "76", "for": "James Justin", "off": null},
+      {"id": "30116", "player_id": 344, "name": "Ilia Gruev", "jersey": 44, "on": null, "for": null, "off": null},
+      {"id": "232325", "player_id": 329, "name": "Joe Rodon", "jersey": 6, "on": null, "for": null, "off": null},
+      {"id": "265923", "player_id": 641, "name": "Melvin Bard", "jersey": 26, "on": null, "for": null, "off": null},
+      {"id": "184550", "player_id": 629, "name": "Michael Zetterer", "jersey": 16, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "3-4-2-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "168746", "player_id": 300, "name": "Christian Walton", "jersey": 28, "off": null},
+      {"place": 2, "pos": "RM", "id": "336794", "player_id": 592, "name": "Abdoul Ouattara", "jersey": 42, "off": "88"},
+      {"place": 3, "pos": "LM", "id": "283086", "player_id": 305, "name": "Leif Davis", "jersey": 3, "off": null},
+      {"place": 4, "pos": "CD-L", "id": "291174", "player_id": 306, "name": "Jacob Greaves", "jersey": 24, "off": null},
+      {"place": 5, "pos": "CD", "id": "230963", "player_id": 259, "name": "Issa Diop", "jersey": 6, "off": null},
+      {"place": 6, "pos": "CD-R", "id": "243440", "player_id": 304, "name": "Dara O'Shea", "jersey": 26, "off": null},
+      {"place": 7, "pos": "CM-R", "id": "256607", "player_id": 571, "name": "Florentino", "jersey": 12, "off": null},
+      {"place": 8, "pos": "CM-L", "id": "222300", "player_id": 267, "name": "Sasa Lukic", "jersey": 23, "off": "75"},
+      {"place": 9, "pos": "F", "id": "322654", "player_id": 316, "name": "Emersonn", "jersey": 19, "off": "75"},
+      {"place": 10, "pos": "CF-R", "id": "318680", "player_id": null, "name": "Fatawu Issahaku", "jersey": 7, "off": "64"},
+      {"place": 11, "pos": "CF-L", "id": "20975", "player_id": 591, "name": "Julio Enciso", "jersey": 10, "off": "64"}
+     ],
+     "subs": [
+      {"id": "246825", "player_id": 310, "name": "Azor Matusiwa", "jersey": 5, "on": "75", "for": "Sasa Lukic", "off": null},
+      {"id": "243648", "player_id": 303, "name": "Cedric Kipre", "jersey": 4, "on": "88", "for": "Abdoul Ouattara", "off": null},
+      {"id": "286347", "player_id": 562, "name": "Daizen Maeda", "jersey": 38, "on": "64", "for": "Fatawu Issahaku", "off": null},
+      {"id": "269343", "player_id": 313, "name": "Jack Clarke", "jersey": 47, "on": "64", "for": "Julio Enciso", "off": null},
+      {"id": "261598", "player_id": 640, "name": "Zian Flemming", "jersey": 9, "on": "75", "for": "Emersonn", "off": null},
+      {"id": "181092", "player_id": 320, "name": "Chuba Akpom", "jersey": 29, "on": null, "for": null, "off": null},
+      {"id": "295370", "player_id": 318, "name": "Jaden Philogene", "jersey": 11, "on": null, "for": null, "off": null},
+      {"id": "246244", "player_id": 564, "name": "Kjell Scherpen", "jersey": 37, "on": null, "for": null, "off": null},
+      {"id": "301554", "player_id": 309, "name": "Marcelino Núñez", "jersey": 32, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "4",
+     "type": "goal",
+     "team": "LEE",
+     "player": {"id": "197717", "player_id": 346, "name": "Dominic Calvert-Lewin"},
+     "assist": {"id": "212237", "player_id": 598, "name": "Nico Elvedi"},
+     "text": "Goal! Leeds United 1, Ipswich Town 0. Dominic Calvert-Lewin (Leeds United) left footed shot from the left side of the six yard box to the centre of the goal. Assisted by Nico Elvedi with a headed pass."
+    },
+    {
+     "minute": "6",
+     "type": "yellow",
+     "team": "IPS",
+     "player": {"id": "336794", "player_id": 592, "name": "Abdoul Ouattara"},
+     "assist": null,
+     "text": "Abdoul Ouattara (Ipswich Town) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "45+1",
+     "type": "yellow",
+     "team": "IPS",
+     "player": {"id": "20975", "player_id": 591, "name": "Julio Enciso"},
+     "assist": null,
+     "text": "Julio Enciso (Ipswich Town) is shown the yellow card."
+    },
+    {
+     "minute": "45+1",
+     "type": "yellow",
+     "team": "LEE",
+     "player": {"id": "231863", "player_id": 332, "name": "James Justin"},
+     "assist": null,
+     "text": "James Justin (Leeds United) is shown the yellow card."
+    },
+    {
+     "minute": "45",
+     "type": "sub",
+     "team": "LEE",
+     "player": {"id": "259653", "player_id": 337, "name": "Brenden Aaronson"},
+     "for": {"id": "270641", "player_id": 336, "name": "Noah Okafor"},
+     "assist": null,
+     "text": "Substitution, Leeds United. Brenden Aaronson replaces Noah Okafor."
+    },
+    {
+     "minute": "64",
+     "type": "sub",
+     "team": "IPS",
+     "player": {"id": "269343", "player_id": 313, "name": "Jack Clarke"},
+     "for": {"id": "20975", "player_id": 591, "name": "Julio Enciso"},
+     "assist": null,
+     "text": "Substitution, Ipswich Town. Jack Clarke replaces Julio Enciso."
+    },
+    {
+     "minute": "64",
+     "type": "sub",
+     "team": "IPS",
+     "player": {"id": "286347", "player_id": 562, "name": "Daizen Maeda"},
+     "for": {"id": "318680", "player_id": null, "name": "Fatawu Issahaku"},
+     "assist": null,
+     "text": "Substitution, Ipswich Town. Daizen Maeda replaces Abdul Fatawu Issahaku."
+    },
+    {
+     "minute": "64",
+     "type": "sub",
+     "team": "LEE",
+     "player": {"id": "304802", "player_id": 335, "name": "Anton Stach"},
+     "for": {"id": "251658", "player_id": 339, "name": "Sean Longstaff"},
+     "assist": null,
+     "text": "Substitution, Leeds United. Anton Stach replaces Sean Longstaff."
+    },
+    {
+     "minute": "68",
+     "type": "goal",
+     "team": "IPS",
+     "player": {"id": "256607", "player_id": 571, "name": "Florentino"},
+     "assist": {"id": "269343", "player_id": 313, "name": "Jack Clarke"},
+     "text": "Goal! Leeds United 1, Ipswich Town 1. Florentino (Ipswich Town) right footed shot from the centre of the box to the centre of the goal. Assisted by Jack Clarke."
+    },
+    {
+     "minute": "71",
+     "type": "yellow",
+     "team": "IPS",
+     "player": {"id": "222300", "player_id": 267, "name": "Sasa Lukic"},
+     "assist": null,
+     "text": "Sasa Lukic (Ipswich Town) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "75",
+     "type": "sub",
+     "team": "IPS",
+     "player": {"id": "246825", "player_id": 310, "name": "Azor Matusiwa"},
+     "for": {"id": "222300", "player_id": 267, "name": "Sasa Lukic"},
+     "assist": null,
+     "text": "Substitution, Ipswich Town. Azor Matusiwa replaces Sasa Lukic."
+    },
+    {
+     "minute": "75",
+     "type": "sub",
+     "team": "IPS",
+     "player": {"id": "261598", "player_id": 640, "name": "Zian Flemming"},
+     "for": {"id": "322654", "player_id": 316, "name": "Emersonn"},
+     "assist": null,
+     "text": "Substitution, Ipswich Town. Zian Flemming replaces Emersonn."
+    },
+    {
+     "minute": "76",
+     "type": "sub",
+     "team": "LEE",
+     "player": {"id": "258956", "player_id": 347, "name": "Lukas Nmecha"},
+     "for": {"id": "231863", "player_id": 332, "name": "James Justin"},
+     "assist": null,
+     "text": "Substitution, Leeds United. Lukas Nmecha replaces James Justin."
+    },
+    {
+     "minute": "76",
+     "type": "sub",
+     "team": "LEE",
+     "player": {"id": "194801", "player_id": 260, "name": "Harry Wilson"},
+     "for": {"id": "253173", "player_id": 345, "name": "Ao Tanaka"},
+     "assist": null,
+     "text": "Substitution, Leeds United. Harry Wilson replaces Ao Tanaka."
+    },
+    {
+     "minute": "86",
+     "type": "yellow",
+     "team": "LEE",
+     "player": {"id": "194801", "player_id": 260, "name": "Harry Wilson"},
+     "assist": null,
+     "text": "Harry Wilson (Leeds United) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "88",
+     "type": "sub",
+     "team": "IPS",
+     "player": {"id": "243648", "player_id": 303, "name": "Cedric Kipre"},
+     "for": {"id": "336794", "player_id": 592, "name": "Abdoul Ouattara"},
+     "assist": null,
+     "text": "Substitution, Ipswich Town. Cédric Kipré replaces Abdoul Ouattara."
+    },
+    {
+     "minute": "90+1",
+     "type": "goal",
+     "team": "LEE",
+     "player": {"id": "197717", "player_id": 346, "name": "Dominic Calvert-Lewin"},
+     "assist": {"id": "258956", "player_id": 347, "name": "Lukas Nmecha"},
+     "text": "Goal! Leeds United 2, Ipswich Town 1. Dominic Calvert-Lewin (Leeds United) header from the centre of the box to the bottom right corner. Assisted by Lukas Nmecha with a cross."
+    },
+    {
+     "minute": "90+3",
+     "type": "sub",
+     "team": "LEE",
+     "player": {"id": "274649", "player_id": 327, "name": "Jaka Bijol"},
+     "for": {"id": "259653", "player_id": 337, "name": "Brenden Aaronson"},
+     "assist": null,
+     "text": "Substitution, Leeds United. Jaka Bijol replaces Brenden Aaronson."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "307118", "player_id": 385, "name": "James Trafford", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 0]},
+     {"id": "212237", "player_id": 598, "name": "Nico Elvedi", "pos": "CD", "starter": true, "stats": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "318390", "player_id": 334, "name": "Tarik Muharemovic", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "231863", "player_id": 332, "name": "James Justin", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, null]},
+     {"id": "253173", "player_id": 345, "name": "Ao Tanaka", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "241317", "player_id": 338, "name": "Ethan Ampadu", "pos": "CM-R", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "250166", "player_id": 331, "name": "Gabriel Gudmundsson", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 0, 4, 0, 0, 0, 0, null]},
+     {"id": "243408", "player_id": 330, "name": "Jayden Bogle", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 3, 4, 0, 0, 0, 0, null]},
+     {"id": "197717", "player_id": 346, "name": "Dominic Calvert-Lewin", "pos": "F", "starter": true, "stats": [2, 0, 4, 2, 1, 2, 1, 0, 0, 0, null]},
+     {"id": "270641", "player_id": 336, "name": "Noah Okafor", "pos": "CF-L", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "251658", "player_id": 339, "name": "Sean Longstaff", "pos": "CF-R", "starter": true, "stats": [0, 0, 0, 0, 4, 1, 0, 0, 0, 0, null]},
+     {"id": "194801", "player_id": 260, "name": "Harry Wilson", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 2, 0, 0, 1, 0, 0, null]},
+     {"id": "304802", "player_id": 335, "name": "Anton Stach", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "274649", "player_id": 327, "name": "Jaka Bijol", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "259653", "player_id": 337, "name": "Brenden Aaronson", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "258956", "player_id": 347, "name": "Lukas Nmecha", "pos": "SUB", "starter": false, "stats": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "168746", "player_id": 300, "name": "Christian Walton", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 1]},
+     {"id": "230963", "player_id": 259, "name": "Issa Diop", "pos": "CD", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "291174", "player_id": 306, "name": "Jacob Greaves", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 4, 0, 0, 0, 0, null]},
+     {"id": "243440", "player_id": 304, "name": "Dara O'Shea", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "222300", "player_id": 267, "name": "Sasa Lukic", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 1, 2, 0, 1, 0, 0, null]},
+     {"id": "256607", "player_id": 571, "name": "Florentino", "pos": "CM-R", "starter": true, "stats": [1, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "283086", "player_id": 305, "name": "Leif Davis", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 2, 4, 0, 0, 0, 0, null]},
+     {"id": "336794", "player_id": 592, "name": "Abdoul Ouattara", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "322654", "player_id": 316, "name": "Emersonn", "pos": "F", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "20975", "player_id": 591, "name": "Julio Enciso", "pos": "CF-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "318680", "player_id": null, "name": "Fatawu Issahaku", "pos": "CF-R", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 1, 0, 0, 0, null]},
+     {"id": "243648", "player_id": 303, "name": "Cedric Kipre", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "286347", "player_id": 562, "name": "Daizen Maeda", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "269343", "player_id": 313, "name": "Jack Clarke", "pos": "SUB", "starter": false, "stats": [0, 1, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "261598", "player_id": 640, "name": "Zian Flemming", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "246825", "player_id": 310, "name": "Azor Matusiwa", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [],
+   "gw": 14
+  },
+  {
+   "id": "401879215",
+   "kickoff": "2026-12-05T15:00Z",
+   "status": "FT",
+   "venue": "Villa Park",
+   "home": {"team": "AVL", "name": "Aston Villa", "score": 3, "winner": false, "record": "4-7-3"},
+   "away": {"team": "CRY", "name": "Crystal Palace", "score": 3, "winner": false, "record": "2-2-10"},
+   "team_stats": {
+    "home": {"possessionPct": 67.7, "totalShots": 22, "shotsOnTarget": 7, "blockedShots": 6, "wonCorners": 12, "foulsCommitted": 9, "offsides": 1, "yellowCards": 1, "redCards": 0, "saves": 1, "totalPasses": 620, "accuratePasses": 545},
+    "away": {"possessionPct": 32.3, "totalShots": 5, "shotsOnTarget": 4, "blockedShots": 0, "wonCorners": 0, "foulsCommitted": 12, "offsides": 2, "yellowCards": 5, "redCards": 0, "saves": 4, "totalPasses": 306, "accuratePasses": 234}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "265958", "player_id": 597, "name": "Zion Suzuki", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "234698", "player_id": 32, "name": "Matty Cash", "jersey": 2, "off": "45"},
+      {"place": 3, "pos": "LB", "id": "281125", "player_id": 36, "name": "Ian Maatsen", "jersey": 22, "off": null},
+      {"place": 4, "pos": "LM", "id": "301524", "player_id": 54, "name": "João Gomes", "jersey": 35, "off": "60"},
+      {"place": 5, "pos": "CD-R", "id": "204679", "player_id": 37, "name": "Victor Lindelöf", "jersey": 3, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "251100", "player_id": 34, "name": "Pau Torres", "jersey": 14, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "162843", "player_id": 45, "name": "John McGinn", "jersey": 7, "off": "78"},
+      {"place": 8, "pos": "RM", "id": "281121", "player_id": 630, "name": "Taylor Harwood-Bellis", "jersey": 4, "off": null},
+      {"place": 9, "pos": "F", "id": "308524", "player_id": 166, "name": "Nicolas Jackson", "jersey": 11, "off": "60"},
+      {"place": 10, "pos": "AM", "id": "386992", "player_id": 53, "name": "Johan Manzambi", "jersey": 44, "off": "45"},
+      {"place": 11, "pos": "AM-L", "id": "214375", "player_id": 41, "name": "Emiliano Buendía", "jersey": 10, "off": null}
+     ],
+     "subs": [
+      {"id": "382839", "player_id": 52, "name": "Alysson", "jersey": 47, "on": "45", "for": "Johan Manzambi", "off": null},
+      {"id": "401451", "player_id": 582, "name": "Brian Madjo", "jersey": 39, "on": "60", "for": "Nicolas Jackson", "off": null},
+      {"id": "388522", "player_id": 631, "name": "Ibrahim Mbaye", "jersey": 19, "on": "45", "for": "Matty Cash", "off": null},
+      {"id": "174550", "player_id": 618, "name": "Leon Goretzka", "jersey": 27, "on": "60", "for": "João Gomes", "off": null},
+      {"id": "152469", "player_id": 46, "name": "Ross Barkley", "jersey": 6, "on": "78", "for": "John McGinn", "off": null},
+      {"id": "250945", "player_id": 611, "name": "Aaron Wan-Bissaka", "jersey": 29, "on": null, "for": null, "off": null},
+      {"id": "250936", "player_id": 47, "name": "Boubacar Kamara", "jersey": 8, "on": null, "for": null, "off": null},
+      {"id": "132233", "player_id": 29, "name": "Marco Bizot", "jersey": 40, "on": null, "for": null, "off": null},
+      {"id": "392682", "player_id": 672, "name": "Modou Cissé", "jersey": 48, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "3-4-2-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "234172", "player_id": 198, "name": "Dean Henderson", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RM", "id": "276546", "player_id": 207, "name": "Óscar Mingueza", "jersey": 30, "off": null},
+      {"place": 3, "pos": "LM", "id": "225426", "player_id": 643, "name": "Ben Chilwell", "jersey": 33, "off": "77"},
+      {"place": 4, "pos": "CD-L", "id": "386252", "player_id": 203, "name": "Jaydee Canvot", "jersey": 6, "off": null},
+      {"place": 5, "pos": "CD", "id": "231718", "player_id": 153, "name": "Axel Disasi", "jersey": 5, "off": null},
+      {"place": 6, "pos": "CD-R", "id": "272585", "player_id": 202, "name": "Chris Richards", "jersey": 26, "off": null},
+      {"place": 7, "pos": "CM-R", "id": "333419", "player_id": 210, "name": "Adam Wharton", "jersey": 20, "off": "88"},
+      {"place": 8, "pos": "CM-L", "id": "219362", "player_id": 214, "name": "Daichi Kamada", "jersey": 18, "off": null},
+      {"place": 9, "pos": "F", "id": "241187", "player_id": 223, "name": "Jean-Philippe Mateta", "jersey": 14, "off": "78"},
+      {"place": 10, "pos": "CF-R", "id": "315668", "player_id": 647, "name": "Darío Osorio", "jersey": 24, "off": "69"},
+      {"place": 11, "pos": "CF-L", "id": "297370", "player_id": 211, "name": "Yéremy Pino", "jersey": 10, "off": "77"}
+     ],
+     "subs": [
+      {"id": "332648", "player_id": 588, "name": "Anan Khalaili", "jersey": 25, "on": "77", "for": "Ben Chilwell", "off": null},
+      {"id": "273495", "player_id": 241, "name": "Dwight McNeil", "jersey": 11, "on": "69", "for": "Darío Osorio", "off": null},
+      {"id": "197399", "player_id": 213, "name": "Jefferson Lerma", "jersey": 8, "on": "88", "for": "Adam Wharton", "off": null},
+      {"id": "252747", "player_id": 222, "name": "Jørgen Strand Larsen", "jersey": 22, "on": "78", "for": "Jean-Philippe Mateta", "off": null},
+      {"id": "282230", "player_id": 644, "name": "Quinten Timber", "jersey": 23, "on": "77", "for": "Yéremy Pino", "off": null},
+      {"id": "259486", "player_id": 224, "name": "Eddie Nketiah", "jersey": 9, "on": null, "for": null, "off": null},
+      {"id": "195738", "player_id": 199, "name": "Walter Benítez", "jersey": 44, "on": null, "for": null, "off": null},
+      {"id": "168421", "player_id": 212, "name": "Will Hughes", "jersey": 19, "on": null, "for": null, "off": null},
+      {"id": "374519", "player_id": 595, "name": "Zavier Gozo", "jersey": 12, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "13",
+     "type": "goal",
+     "team": "CRY",
+     "player": {"id": "241187", "player_id": 223, "name": "Jean-Philippe Mateta"},
+     "assist": {"id": "231718", "player_id": 153, "name": "Axel Disasi"},
+     "text": "Goal! Aston Villa 0, Crystal Palace 1. Jean-Philippe Mateta (Crystal Palace) right footed shot from outside the box to the bottom right corner. Assisted by Axel Disasi."
+    },
+    {
+     "minute": "35",
+     "type": "goal",
+     "team": "CRY",
+     "player": {"id": "297370", "player_id": 211, "name": "Yéremy Pino"},
+     "assist": {"id": "315668", "player_id": 647, "name": "Darío Osorio"},
+     "text": "Goal! Aston Villa 0, Crystal Palace 2. Yéremy Pino (Crystal Palace) right footed shot from the right side of the box to the bottom left corner. Assisted by Darío Osorio."
+    },
+    {
+     "minute": "38",
+     "type": "yellow",
+     "team": "CRY",
+     "player": {"id": "297370", "player_id": 211, "name": "Yéremy Pino"},
+     "assist": null,
+     "text": "Yéremy Pino (Crystal Palace) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "42",
+     "type": "goal",
+     "team": "CRY",
+     "player": {"id": "241187", "player_id": 223, "name": "Jean-Philippe Mateta"},
+     "assist": {"id": "297370", "player_id": 211, "name": "Yéremy Pino"},
+     "text": "Goal! Aston Villa 0, Crystal Palace 3. Jean-Philippe Mateta (Crystal Palace) header from the centre of the box to the bottom right corner. Assisted by Yéremy Pino with a cross."
+    },
+    {
+     "minute": "45",
+     "type": "sub",
+     "team": "AVL",
+     "player": {"id": "382839", "player_id": 52, "name": "Alysson"},
+     "for": {"id": "386992", "player_id": 53, "name": "Johan Manzambi"},
+     "assist": null,
+     "text": "Substitution, Aston Villa. Alysson replaces Johan Manzambi."
+    },
+    {
+     "minute": "45",
+     "type": "sub",
+     "team": "AVL",
+     "player": {"id": "388522", "player_id": 631, "name": "Ibrahim Mbaye"},
+     "for": {"id": "234698", "player_id": 32, "name": "Matty Cash"},
+     "assist": null,
+     "text": "Substitution, Aston Villa. Ibrahim Mbaye replaces Matty Cash."
+    },
+    {
+     "minute": "52",
+     "type": "yellow",
+     "team": "CRY",
+     "player": {"id": "386252", "player_id": 203, "name": "Jaydee Canvot"},
+     "assist": null,
+     "text": "Jaydee Canvot (Crystal Palace) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "60",
+     "type": "sub",
+     "team": "AVL",
+     "player": {"id": "174550", "player_id": 618, "name": "Leon Goretzka"},
+     "for": {"id": "301524", "player_id": 54, "name": "João Gomes"},
+     "assist": null,
+     "text": "Substitution, Aston Villa. Leon Goretzka replaces João Gomes."
+    },
+    {
+     "minute": "60",
+     "type": "sub",
+     "team": "AVL",
+     "player": {"id": "401451", "player_id": 582, "name": "Brian Madjo"},
+     "for": {"id": "308524", "player_id": 166, "name": "Nicolas Jackson"},
+     "assist": null,
+     "text": "Substitution, Aston Villa. Brian Madjo replaces Nicolas Jackson."
+    },
+    {
+     "minute": "62",
+     "type": "yellow",
+     "team": "CRY",
+     "player": {"id": "315668", "player_id": 647, "name": "Darío Osorio"},
+     "assist": null,
+     "text": "Darío Osorio (Crystal Palace) is shown the yellow card."
+    },
+    {
+     "minute": "69",
+     "type": "sub",
+     "team": "CRY",
+     "player": {"id": "273495", "player_id": 241, "name": "Dwight McNeil"},
+     "for": {"id": "315668", "player_id": 647, "name": "Darío Osorio"},
+     "assist": null,
+     "text": "Substitution, Crystal Palace. Dwight McNeil replaces Darío Osorio."
+    },
+    {
+     "minute": "70",
+     "type": "yellow",
+     "team": "CRY",
+     "player": {"id": "225426", "player_id": 643, "name": "Ben Chilwell"},
+     "assist": null,
+     "text": "Ben Chilwell (Crystal Palace) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "77",
+     "type": "sub",
+     "team": "CRY",
+     "player": {"id": "282230", "player_id": 644, "name": "Quinten Timber"},
+     "for": {"id": "297370", "player_id": 211, "name": "Yéremy Pino"},
+     "assist": null,
+     "text": "Substitution, Crystal Palace. Quinten Timber replaces Yéremy Pino."
+    },
+    {
+     "minute": "77",
+     "type": "sub",
+     "team": "CRY",
+     "player": {"id": "332648", "player_id": 588, "name": "Anan Khalaili"},
+     "for": {"id": "225426", "player_id": 643, "name": "Ben Chilwell"},
+     "assist": null,
+     "text": "Substitution, Crystal Palace. Anan Khalaili replaces Ben Chilwell."
+    },
+    {
+     "minute": "78",
+     "type": "sub",
+     "team": "CRY",
+     "player": {"id": "252747", "player_id": 222, "name": "Jørgen Strand Larsen"},
+     "for": {"id": "241187", "player_id": 223, "name": "Jean-Philippe Mateta"},
+     "assist": null,
+     "text": "Substitution, Crystal Palace. Jørgen Strand Larsen replaces Jean-Philippe Mateta."
+    },
+    {
+     "minute": "78",
+     "type": "sub",
+     "team": "AVL",
+     "player": {"id": "152469", "player_id": 46, "name": "Ross Barkley"},
+     "for": {"id": "162843", "player_id": 45, "name": "John McGinn"},
+     "assist": null,
+     "text": "Substitution, Aston Villa. Ross Barkley replaces John McGinn."
+    },
+    {
+     "minute": "79",
+     "type": "goal",
+     "team": "AVL",
+     "player": {"id": "382839", "player_id": 52, "name": "Alysson"},
+     "assist": null,
+     "text": "Goal! Aston Villa 1, Crystal Palace 3. Alysson (Aston Villa) right footed shot from a difficult angle on the right to the top right corner."
+    },
+    {
+     "minute": "84",
+     "type": "goal",
+     "team": "AVL",
+     "player": {"id": "401451", "player_id": 582, "name": "Brian Madjo"},
+     "assist": {"id": "388522", "player_id": 631, "name": "Ibrahim Mbaye"},
+     "text": "Goal! Aston Villa 2, Crystal Palace 3. Brian Madjo (Aston Villa) header from very close range to the centre of the goal. Assisted by Ibrahim Mbaye with a cross."
+    },
+    {
+     "minute": "88",
+     "type": "sub",
+     "team": "CRY",
+     "player": {"id": "197399", "player_id": 213, "name": "Jefferson Lerma"},
+     "for": {"id": "333419", "player_id": 210, "name": "Adam Wharton"},
+     "assist": null,
+     "text": "Substitution, Crystal Palace. Jefferson Lerma replaces Adam Wharton."
+    },
+    {
+     "minute": "90",
+     "type": "yellow",
+     "team": "CRY",
+     "player": {"id": "332648", "player_id": 588, "name": "Anan Khalaili"},
+     "assist": null,
+     "text": "Anan Khalaili (Crystal Palace) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "90+4",
+     "type": "yellow",
+     "team": "AVL",
+     "player": {"id": "281125", "player_id": 36, "name": "Ian Maatsen"},
+     "assist": null,
+     "text": "Ian Maatsen (Aston Villa) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "90+5",
+     "type": "goal",
+     "team": "AVL",
+     "player": {"id": "388522", "player_id": 631, "name": "Ibrahim Mbaye"},
+     "assist": null,
+     "text": "Goal! Aston Villa 3, Crystal Palace 3. Ibrahim Mbaye (Aston Villa) right footed shot from the left side of the box to the bottom right corner following a corner."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "265958", "player_id": 597, "name": "Zion Suzuki", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 1]},
+     {"id": "251100", "player_id": 34, "name": "Pau Torres", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "204679", "player_id": 37, "name": "Victor Lindelöf", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "281125", "player_id": 36, "name": "Ian Maatsen", "pos": "LB", "starter": true, "stats": [0, 0, 1, 1, 2, 0, 0, 1, 0, 0, null]},
+     {"id": "234698", "player_id": 32, "name": "Matty Cash", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "386992", "player_id": 53, "name": "Johan Manzambi", "pos": "AM", "starter": true, "stats": [0, 0, 1, 0, 1, 3, 0, 0, 0, 0, null]},
+     {"id": "301524", "player_id": 54, "name": "João Gomes", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "281121", "player_id": 630, "name": "Taylor Harwood-Bellis", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "308524", "player_id": 166, "name": "Nicolas Jackson", "pos": "F", "starter": true, "stats": [0, 0, 3, 0, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "214375", "player_id": 41, "name": "Emiliano Buendía", "pos": "AM-L", "starter": true, "stats": [0, 0, 3, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "162843", "player_id": 45, "name": "John McGinn", "pos": "AM-R", "starter": true, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "174550", "player_id": 618, "name": "Leon Goretzka", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 1, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "382839", "player_id": 52, "name": "Alysson", "pos": "SUB", "starter": false, "stats": [1, 0, 3, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "152469", "player_id": 46, "name": "Ross Barkley", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "401451", "player_id": 582, "name": "Brian Madjo", "pos": "SUB", "starter": false, "stats": [1, 0, 1, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "388522", "player_id": 631, "name": "Ibrahim Mbaye", "pos": "SUB", "starter": false, "stats": [1, 1, 3, 1, 0, 2, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "234172", "player_id": 198, "name": "Dean Henderson", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 4]},
+     {"id": "231718", "player_id": 153, "name": "Axel Disasi", "pos": "CD", "starter": true, "stats": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "386252", "player_id": 203, "name": "Jaydee Canvot", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 3, 1, 0, 1, 0, 0, null]},
+     {"id": "272585", "player_id": 202, "name": "Chris Richards", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "219362", "player_id": 214, "name": "Daichi Kamada", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "333419", "player_id": 210, "name": "Adam Wharton", "pos": "CM-R", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "225426", "player_id": 643, "name": "Ben Chilwell", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "276546", "player_id": 207, "name": "Óscar Mingueza", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "241187", "player_id": 223, "name": "Jean-Philippe Mateta", "pos": "F", "starter": true, "stats": [2, 0, 3, 3, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "297370", "player_id": 211, "name": "Yéremy Pino", "pos": "CF-L", "starter": true, "stats": [1, 1, 1, 1, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "315668", "player_id": 647, "name": "Darío Osorio", "pos": "CF-R", "starter": true, "stats": [0, 1, 1, 0, 1, 3, 1, 1, 0, 0, null]},
+     {"id": "332648", "player_id": 588, "name": "Anan Khalaili", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "197399", "player_id": 213, "name": "Jefferson Lerma", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "282230", "player_id": 644, "name": "Quinten Timber", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "273495", "player_id": 241, "name": "Dwight McNeil", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "252747", "player_id": 222, "name": "Jørgen Strand Larsen", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [],
+   "gw": 14
+  },
+  {
+   "id": "401879216",
+   "kickoff": "2026-12-05T15:00Z",
+   "status": "FT",
+   "venue": "Vitality Stadium",
+   "home": {"team": "BOU", "name": "AFC Bournemouth", "score": 0, "winner": false, "record": "6-4-4"},
+   "away": {"team": "HUL", "name": "Hull City", "score": 2, "winner": true, "record": "5-6-3"},
+   "team_stats": {
+    "home": {"possessionPct": 72.8, "totalShots": 24, "shotsOnTarget": 8, "blockedShots": 8, "wonCorners": 13, "foulsCommitted": 10, "offsides": 4, "yellowCards": 1, "redCards": 0, "saves": 2, "totalPasses": 596, "accuratePasses": 512},
+    "away": {"possessionPct": 27.2, "totalShots": 6, "shotsOnTarget": 4, "blockedShots": 0, "wonCorners": 2, "foulsCommitted": 8, "offsides": 2, "yellowCards": 2, "redCards": 0, "saves": 8, "totalPasses": 220, "accuratePasses": 136}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "289824", "player_id": 57, "name": "Djordje Petrovic", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "122268", "player_id": 64, "name": "Adam Smith", "jersey": 15, "off": "71"},
+      {"place": 3, "pos": "LB", "id": "305684", "player_id": 61, "name": "Adrien Truffert", "jersey": 3, "off": null},
+      {"place": 4, "pos": "LM", "id": "314790", "player_id": 69, "name": "Alex Scott", "jersey": 8, "off": "63"},
+      {"place": 5, "pos": "CD-R", "id": "279155", "player_id": 60, "name": "James Hill", "jersey": 5, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "346588", "player_id": 566, "name": "António Silva", "jersey": 14, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "357719", "player_id": 67, "name": "Rayan", "jersey": 37, "off": "63"},
+      {"place": 8, "pos": "RM", "id": "222776", "player_id": 73, "name": "Tyler Adams", "jersey": 12, "off": "63"},
+      {"place": 9, "pos": "F", "id": "102368", "player_id": 79, "name": "Evanilson", "jersey": 9, "off": null},
+      {"place": 10, "pos": "AM", "id": "245916", "player_id": 70, "name": "Justin Kluivert", "jersey": 19, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "243364", "player_id": 68, "name": "Marcus Tavernier", "jersey": 16, "off": "76"}
+     ],
+     "subs": [
+      {"id": "291613", "player_id": 77, "name": "Amine Adli", "jersey": 21, "on": "76", "for": "Marcus Tavernier", "off": null},
+      {"id": "72487", "player_id": 74, "name": "David Brooks", "jersey": 7, "on": "71", "for": "Adam Smith", "off": null},
+      {"id": "361809", "player_id": 78, "name": "Junior Kroupi", "jersey": 22, "on": "63", "for": "Rayan", "off": null},
+      {"id": "223452", "player_id": 71, "name": "Lewis Cook", "jersey": 4, "on": "63", "for": "Alex Scott", "off": null},
+      {"id": "93435", "player_id": 75, "name": "Ryan Christie", "jersey": 10, "on": "63", "for": "Tyler Adams", "off": null},
+      {"id": "282675", "player_id": 62, "name": "Bafodé Diakité", "jersey": 18, "on": null, "for": null, "off": null},
+      {"id": "339797", "player_id": 66, "name": "Julio Soler", "jersey": 6, "on": null, "for": null, "off": null},
+      {"id": "240055", "player_id": 615, "name": "Michele Di Gregorio", "jersey": 20, "on": null, "for": null, "off": null},
+      {"id": "353151", "player_id": 81, "name": "Álvaro Rodríguez", "jersey": 30, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "5-4-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "284199", "player_id": 572, "name": "Konstantinos Tzolakis", "jersey": 19, "off": null},
+      {"place": 2, "pos": "RB", "id": "311173", "player_id": 638, "name": "Brooke Norton-Cuffy", "jersey": 18, "off": "71"},
+      {"place": 3, "pos": "LB", "id": "243576", "player_id": 282, "name": "Ryan Giles", "jersey": 3, "off": "89"},
+      {"place": 4, "pos": "CD-L", "id": "356212", "player_id": 586, "name": "Nobel Mendy", "jersey": 32, "off": null},
+      {"place": 5, "pos": "CD", "id": "168424", "player_id": 277, "name": "John Egan", "jersey": 15, "off": null},
+      {"place": 6, "pos": "CD-R", "id": "178051", "player_id": 279, "name": "Semi Ajayi", "jersey": 6, "off": null},
+      {"place": 7, "pos": "RM", "id": "153613", "player_id": 289, "name": "Matt Crooks", "jersey": 25, "off": null},
+      {"place": 8, "pos": "CM-R", "id": "303338", "player_id": 589, "name": "Lucas Gourna-Douath", "jersey": 29, "off": "64"},
+      {"place": 9, "pos": "F", "id": "306557", "player_id": 617, "name": "Mohamed-Ali Cho", "jersey": 50, "off": "64"},
+      {"place": 10, "pos": "CM-L", "id": "249851", "player_id": 290, "name": "Regan Slater", "jersey": 27, "off": null},
+      {"place": 11, "pos": "LM", "id": "250478", "player_id": 642, "name": "Sorba Thomas", "jersey": 7, "off": "71"}
+     ],
+     "subs": [
+      {"id": "366363", "player_id": 632, "name": "Ilyas Ansah", "jersey": 28, "on": "71", "for": "Sorba Thomas", "off": null},
+      {"id": "354149", "player_id": 574, "name": "Jens Hjerto Dahl", "jersey": 14, "on": "64", "for": "Lucas Gourna-Douath", "off": null},
+      {"id": "231826", "player_id": 280, "name": "Lewie Coyle", "jersey": 2, "on": "71", "for": "Brooke Norton-Cuffy", "off": null},
+      {"id": "320417", "player_id": 286, "name": "Mohamed Belloumi", "jersey": 10, "on": "64", "for": "Mohamed-Ali Cho", "off": null},
+      {"id": "210139", "player_id": 285, "name": "Paddy McNair", "jersey": 17, "on": "89", "for": "Ryan Giles", "off": null},
+      {"id": "326187", "player_id": 278, "name": "Charlie Hughes", "jersey": 4, "on": null, "for": null, "off": null},
+      {"id": "387657", "player_id": 645, "name": "Christos Mouzakitis", "jersey": 36, "on": null, "for": null, "off": null},
+      {"id": "157933", "player_id": 274, "name": "Jack Butland", "jersey": 1, "on": null, "for": null, "off": null},
+      {"id": "392320", "player_id": 585, "name": "Lucas Herrington", "jersey": 22, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "11",
+     "type": "yellow",
+     "team": "HUL",
+     "player": {"id": "303338", "player_id": 589, "name": "Lucas Gourna-Douath"},
+     "assist": null,
+     "text": "Lucas Gourna-Douath (Hull City) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "29",
+     "type": "goal",
+     "team": "HUL",
+     "player": {"id": "303338", "player_id": 589, "name": "Lucas Gourna-Douath"},
+     "assist": null,
+     "text": "Goal! Bournemouth 0, Hull City 1. Lucas Gourna-Douath (Hull City) right footed shot from outside the box to the bottom right corner."
+    },
+    {
+     "minute": "52",
+     "type": "yellow",
+     "team": "BOU",
+     "player": {"id": "314790", "player_id": 69, "name": "Alex Scott"},
+     "assist": null,
+     "text": "Alex Scott (Bournemouth) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "BOU",
+     "player": {"id": "361809", "player_id": 78, "name": "Junior Kroupi"},
+     "for": {"id": "357719", "player_id": 67, "name": "Rayan"},
+     "assist": null,
+     "text": "Substitution, Bournemouth. Junior Kroupi replaces Rayan."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "BOU",
+     "player": {"id": "93435", "player_id": 75, "name": "Ryan Christie"},
+     "for": {"id": "222776", "player_id": 73, "name": "Tyler Adams"},
+     "assist": null,
+     "text": "Substitution, Bournemouth. Ryan Christie replaces Tyler Adams."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "BOU",
+     "player": {"id": "223452", "player_id": 71, "name": "Lewis Cook"},
+     "for": {"id": "314790", "player_id": 69, "name": "Alex Scott"},
+     "assist": null,
+     "text": "Substitution, Bournemouth. Lewis Cook replaces Alex Scott."
+    },
+    {
+     "minute": "64",
+     "type": "sub",
+     "team": "HUL",
+     "player": {"id": "320417", "player_id": 286, "name": "Mohamed Belloumi"},
+     "for": {"id": "306557", "player_id": 617, "name": "Mohamed-Ali Cho"},
+     "assist": null,
+     "text": "Substitution, Hull City. Mohamed Belloumi replaces Mohamed-Ali Cho."
+    },
+    {
+     "minute": "64",
+     "type": "sub",
+     "team": "HUL",
+     "player": {"id": "354149", "player_id": 574, "name": "Jens Hjerto Dahl"},
+     "for": {"id": "303338", "player_id": 589, "name": "Lucas Gourna-Douath"},
+     "assist": null,
+     "text": "Substitution, Hull City. Jens Hjertø-Dahl replaces Lucas Gourna-Douath."
+    },
+    {
+     "minute": "67",
+     "type": "goal",
+     "team": "HUL",
+     "player": {"id": "320417", "player_id": 286, "name": "Mohamed Belloumi"},
+     "assist": null,
+     "text": "Goal! Bournemouth 0, Hull City 2. Mohamed Belloumi (Hull City) left footed shot from the centre of the box to the top left corner."
+    },
+    {
+     "minute": "71",
+     "type": "sub",
+     "team": "HUL",
+     "player": {"id": "366363", "player_id": 632, "name": "Ilyas Ansah"},
+     "for": {"id": "250478", "player_id": 642, "name": "Sorba Thomas"},
+     "assist": null,
+     "text": "Substitution, Hull City. Ilyas Ansah replaces Sorba Thomas."
+    },
+    {
+     "minute": "71",
+     "type": "sub",
+     "team": "HUL",
+     "player": {"id": "231826", "player_id": 280, "name": "Lewie Coyle"},
+     "for": {"id": "311173", "player_id": 638, "name": "Brooke Norton-Cuffy"},
+     "assist": null,
+     "text": "Substitution, Hull City. Lewie Coyle replaces Brooke Norton-Cuffy."
+    },
+    {
+     "minute": "71",
+     "type": "sub",
+     "team": "BOU",
+     "player": {"id": "72487", "player_id": 74, "name": "David Brooks"},
+     "for": {"id": "122268", "player_id": 64, "name": "Adam Smith"},
+     "assist": null,
+     "text": "Substitution, Bournemouth. David Brooks replaces Adam Smith."
+    },
+    {
+     "minute": "73",
+     "type": "yellow",
+     "team": "HUL",
+     "player": {"id": "153613", "player_id": 289, "name": "Matt Crooks"},
+     "assist": null,
+     "text": "Matt Crooks (Hull City) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "76",
+     "type": "sub",
+     "team": "BOU",
+     "player": {"id": "291613", "player_id": 77, "name": "Amine Adli"},
+     "for": {"id": "243364", "player_id": 68, "name": "Marcus Tavernier"},
+     "assist": null,
+     "text": "Substitution, Bournemouth. Amine Adli replaces Marcus Tavernier."
+    },
+    {
+     "minute": "89",
+     "type": "sub",
+     "team": "HUL",
+     "player": {"id": "210139", "player_id": 285, "name": "Paddy McNair"},
+     "for": {"id": "243576", "player_id": 282, "name": "Ryan Giles"},
+     "assist": null,
+     "text": "Substitution, Hull City. Paddy McNair replaces Ryan Giles."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "289824", "player_id": 57, "name": "Djordje Petrovic", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 2]},
+     {"id": "346588", "player_id": 566, "name": "António Silva", "pos": "CD-L", "starter": true, "stats": [0, 0, 3, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "279155", "player_id": 60, "name": "James Hill", "pos": "CD-R", "starter": true, "stats": [0, 0, 2, 1, 3, 0, 0, 0, 0, 0, null]},
+     {"id": "305684", "player_id": 61, "name": "Adrien Truffert", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "122268", "player_id": 64, "name": "Adam Smith", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "245916", "player_id": 70, "name": "Justin Kluivert", "pos": "AM", "starter": true, "stats": [0, 0, 4, 1, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "314790", "player_id": 69, "name": "Alex Scott", "pos": "LM", "starter": true, "stats": [0, 0, 2, 0, 2, 4, 0, 1, 0, 0, null]},
+     {"id": "222776", "player_id": 73, "name": "Tyler Adams", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "102368", "player_id": 79, "name": "Evanilson", "pos": "F", "starter": true, "stats": [0, 0, 2, 2, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "243364", "player_id": 68, "name": "Marcus Tavernier", "pos": "AM-L", "starter": true, "stats": [0, 0, 5, 2, 1, 1, 1, 0, 0, 0, null]},
+     {"id": "357719", "player_id": 67, "name": "Rayan", "pos": "AM-R", "starter": true, "stats": [0, 0, 2, 1, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "361809", "player_id": 78, "name": "Junior Kroupi", "pos": "SUB", "starter": false, "stats": [0, 0, 3, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "223452", "player_id": 71, "name": "Lewis Cook", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "93435", "player_id": 75, "name": "Ryan Christie", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "291613", "player_id": 77, "name": "Amine Adli", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "72487", "player_id": 74, "name": "David Brooks", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "284199", "player_id": 572, "name": "Konstantinos Tzolakis", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 1, null, 0, 0, 0, 8]},
+     {"id": "168424", "player_id": 277, "name": "John Egan", "pos": "CD", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "356212", "player_id": 586, "name": "Nobel Mendy", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "178051", "player_id": 279, "name": "Semi Ajayi", "pos": "CD-R", "starter": true, "stats": [0, 0, 2, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "243576", "player_id": 282, "name": "Ryan Giles", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "311173", "player_id": 638, "name": "Brooke Norton-Cuffy", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "249851", "player_id": 290, "name": "Regan Slater", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "303338", "player_id": 589, "name": "Lucas Gourna-Douath", "pos": "CM-R", "starter": true, "stats": [1, 0, 1, 1, 1, 1, 0, 1, 0, 0, null]},
+     {"id": "250478", "player_id": 642, "name": "Sorba Thomas", "pos": "LM", "starter": true, "stats": [0, 0, 1, 1, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "153613", "player_id": 289, "name": "Matt Crooks", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 3, 0, 0, 1, 0, 0, null]},
+     {"id": "306557", "player_id": 617, "name": "Mohamed-Ali Cho", "pos": "F", "starter": true, "stats": [0, 0, 1, 0, 0, 1, 1, 0, 0, 0, null]},
+     {"id": "354149", "player_id": 574, "name": "Jens Hjerto Dahl", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "366363", "player_id": 632, "name": "Ilyas Ansah", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 1, 0, 0, 0, null]},
+     {"id": "320417", "player_id": 286, "name": "Mohamed Belloumi", "pos": "SUB", "starter": false, "stats": [1, 0, 1, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "210139", "player_id": 285, "name": "Paddy McNair", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "231826", "player_id": 280, "name": "Lewie Coyle", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [],
+   "gw": 14
+  },
+  {
+   "id": "401879210",
+   "kickoff": "2026-12-05T16:35Z",
+   "status": "FT",
+   "venue": "Old Trafford",
+   "home": {"team": "MUN", "name": "Manchester United", "score": 3, "winner": true, "record": "2-5-7"},
+   "away": {"team": "COV", "name": "Coventry City", "score": 1, "winner": false, "record": "5-0-9"},
+   "team_stats": {
+    "home": {"possessionPct": 56.5, "totalShots": 24, "shotsOnTarget": 10, "blockedShots": 4, "wonCorners": 4, "foulsCommitted": 14, "offsides": 2, "yellowCards": 1, "redCards": 0, "saves": 6, "totalPasses": 529, "accuratePasses": 435},
+    "away": {"possessionPct": 43.5, "totalShots": 10, "shotsOnTarget": 6, "blockedShots": 4, "wonCorners": 5, "foulsCommitted": 10, "offsides": 1, "yellowCards": 2, "redCards": 0, "saves": 8, "totalPasses": 382, "accuratePasses": 307}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "301425", "player_id": 412, "name": "Senne Lammens", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "238902", "player_id": 417, "name": "Diogo Dalot", "jersey": 2, "off": null},
+      {"place": 3, "pos": "LB", "id": "167127", "player_id": 423, "name": "Luke Shaw", "jersey": 23, "off": "45"},
+      {"place": 4, "pos": "LM", "id": "314858", "player_id": 162, "name": "Andrey Santos", "jersey": 17, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "340206", "player_id": 420, "name": "Leny Yoro", "jersey": 15, "off": "4"},
+      {"place": 6, "pos": "CD-L", "id": "157073", "player_id": 418, "name": "Harry Maguire", "jersey": 5, "off": "76"},
+      {"place": 7, "pos": "AM-R", "id": "271170", "player_id": 427, "name": "Bryan Mbeumo", "jersey": 19, "off": "76"},
+      {"place": 8, "pos": "RM", "id": "193297", "player_id": 43, "name": "Youri Tielemans", "jersey": 18, "off": null},
+      {"place": 9, "pos": "F", "id": "259902", "player_id": 428, "name": "Matheus Cunha", "jersey": 10, "off": "69"},
+      {"place": 10, "pos": "AM", "id": "124091", "player_id": 426, "name": "Bruno Fernandes", "jersey": 8, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "231167", "player_id": 430, "name": "Mason Mount", "jersey": 7, "off": null}
+     ],
+     "subs": [
+      {"id": "356044", "player_id": 421, "name": "Ayden Heaven", "jersey": 26, "on": "45", "for": "Luke Shaw", "off": null},
+      {"id": "276327", "player_id": 440, "name": "Joshua Zirkzee", "jersey": 11, "on": "76", "for": "Bryan Mbeumo", "off": null},
+      {"id": "239349", "player_id": 416, "name": "Matthijs de Ligt", "jersey": 4, "on": "4", "for": "Leny Yoro", "off": null},
+      {"id": "239350", "player_id": 422, "name": "Noussair Mazraoui", "jersey": 3, "on": "76", "for": "Harry Maguire", "off": null},
+      {"id": "366781", "player_id": 415, "name": "Patrick Dorgu", "jersey": 13, "on": "69", "for": "Matheus Cunha", "off": null},
+      {"id": "291630", "player_id": 431, "name": "Amad Diallo", "jersey": 16, "on": null, "for": null, "off": null},
+      {"id": "130877", "player_id": 325, "name": "Karl Darlow", "jersey": 12, "on": null, "for": null, "off": null},
+      {"id": "358180", "player_id": 435, "name": "Shea Lacey", "jersey": 31, "on": null, "for": null, "off": null},
+      {"id": "393138", "player_id": 438, "name": "Tyler Fletcher", "jersey": 39, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "307069", "player_id": 110, "name": "Carl Rushworth", "jersey": 19, "off": null},
+      {"place": 2, "pos": "RB", "id": "281139", "player_id": 175, "name": "Milan van Ewijk", "jersey": 27, "off": "62"},
+      {"place": 3, "pos": "LB", "id": "374220", "player_id": 656, "name": "Stephen Mfuni", "jersey": 12, "off": null},
+      {"place": 4, "pos": "LM", "id": "191337", "player_id": 184, "name": "Matt Grimes", "jersey": 6, "off": "62"},
+      {"place": 5, "pos": "CD-R", "id": "303931", "player_id": 173, "name": "Bobby Thomas", "jersey": 4, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "241093", "player_id": 91, "name": "Ethan Pinnock", "jersey": 2, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "302002", "player_id": 185, "name": "Tatsuhiro Sakamoto", "jersey": 7, "off": null},
+      {"place": 8, "pos": "RM", "id": "256015", "player_id": 188, "name": "Victor Torp", "jersey": 29, "off": null},
+      {"place": 9, "pos": "F", "id": "240495", "player_id": 194, "name": "Brandon Thomas-Asante", "jersey": 23, "off": "79"},
+      {"place": 10, "pos": "AM", "id": "286967", "player_id": 183, "name": "Jack Rudoni", "jersey": 5, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "277383", "player_id": 655, "name": "Yann Gboho", "jersey": 34, "off": "45"}
+     ],
+     "subs": [
+      {"id": "246954", "player_id": 186, "name": "Ephron Mason-Clark", "jersey": 10, "on": "62", "for": "Milan van Ewijk", "off": null},
+      {"id": "236912", "player_id": 584, "name": "Gustavo Hamer", "jersey": 38, "on": "62", "for": "Matt Grimes", "off": null},
+      {"id": "206172", "player_id": 176, "name": "Jay Da Silva", "jersey": 3, "on": "45", "for": "Yann Gboho", "off": null},
+      {"id": "366817", "player_id": 599, "name": "Sidiki Cherif", "jersey": 49, "on": "79", "for": "Brandon Thomas-Asante", "off": null},
+      {"id": "143007", "player_id": 623, "name": "Daniel Bentley", "jersey": 25, "on": null, "for": null, "off": null},
+      {"id": "282647", "player_id": 195, "name": "Ellis Simms", "jersey": 9, "on": null, "for": null, "off": null},
+      {"id": "258491", "player_id": 104, "name": "Frank Onyeka", "jersey": 16, "on": null, "for": null, "off": null},
+      {"id": "260168", "player_id": 179, "name": "Joel Latibeaudiere", "jersey": 22, "on": null, "for": null, "off": null},
+      {"id": "324541", "player_id": 190, "name": "Loum Tchaouna", "jersey": 17, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "4",
+     "type": "sub",
+     "team": "MUN",
+     "player": {"id": "239349", "player_id": 416, "name": "Matthijs de Ligt"},
+     "for": {"id": "340206", "player_id": 420, "name": "Leny Yoro"},
+     "assist": null,
+     "text": "Substitution, Manchester United. Matthijs de Ligt replaces Leny Yoro because of an injury."
+    },
+    {
+     "minute": "8",
+     "type": "goal",
+     "team": "MUN",
+     "player": {"id": "259902", "player_id": 428, "name": "Matheus Cunha"},
+     "assist": {"id": "124091", "player_id": 426, "name": "Bruno Fernandes"},
+     "text": "Goal! Manchester United 1, Coventry City 0. Matheus Cunha (Manchester United) right footed shot from the right side of the box to the bottom right corner. Assisted by Bruno Fernandes with a through ball following a fast break."
+    },
+    {
+     "minute": "10",
+     "type": "goal",
+     "team": "MUN",
+     "player": {"id": "259902", "player_id": 428, "name": "Matheus Cunha"},
+     "assist": {"id": "124091", "player_id": 426, "name": "Bruno Fernandes"},
+     "text": "Goal! Manchester United 2, Coventry City 0. Matheus Cunha (Manchester United) right footed shot from the centre of the box to the centre of the goal. Assisted by Bruno Fernandes."
+    },
+    {
+     "minute": "30",
+     "type": "goal",
+     "team": "MUN",
+     "player": {"id": "124091", "player_id": 426, "name": "Bruno Fernandes"},
+     "assist": {"id": "238902", "player_id": 417, "name": "Diogo Dalot"},
+     "text": "Goal! Manchester United 3, Coventry City 0. Bruno Fernandes (Manchester United) right footed shot from the right side of the six yard box to the top right corner. Assisted by Diogo Dalot."
+    },
+    {
+     "minute": "45",
+     "type": "sub",
+     "team": "MUN",
+     "player": {"id": "356044", "player_id": 421, "name": "Ayden Heaven"},
+     "for": {"id": "167127", "player_id": 423, "name": "Luke Shaw"},
+     "assist": null,
+     "text": "Substitution, Manchester United. Ayden Heaven replaces Luke Shaw."
+    },
+    {
+     "minute": "45",
+     "type": "sub",
+     "team": "COV",
+     "player": {"id": "206172", "player_id": 176, "name": "Jay Da Silva"},
+     "for": {"id": "277383", "player_id": 655, "name": "Yann Gboho"},
+     "assist": null,
+     "text": "Substitution, Coventry City. Jay Dasilva replaces Yann Gboho."
+    },
+    {
+     "minute": "53",
+     "type": "penalty_goal",
+     "team": "COV",
+     "player": {"id": "286967", "player_id": 183, "name": "Jack Rudoni"},
+     "assist": null,
+     "text": "Goal! Manchester United 3, Coventry City 1. Jack Rudoni (Coventry City) converts the penalty with a left footed shot to the high centre of the goal."
+    },
+    {
+     "minute": "62",
+     "type": "sub",
+     "team": "COV",
+     "player": {"id": "236912", "player_id": 584, "name": "Gustavo Hamer"},
+     "for": {"id": "191337", "player_id": 184, "name": "Matt Grimes"},
+     "assist": null,
+     "text": "Substitution, Coventry City. Gustavo Hamer replaces Matt Grimes."
+    },
+    {
+     "minute": "62",
+     "type": "sub",
+     "team": "COV",
+     "player": {"id": "246954", "player_id": 186, "name": "Ephron Mason-Clark"},
+     "for": {"id": "281139", "player_id": 175, "name": "Milan van Ewijk"},
+     "assist": null,
+     "text": "Substitution, Coventry City. Ephron Mason-Clark replaces Milan van Ewijk."
+    },
+    {
+     "minute": "67",
+     "type": "yellow",
+     "team": "COV",
+     "player": {"id": "241093", "player_id": 91, "name": "Ethan Pinnock"},
+     "assist": null,
+     "text": "Ethan Pinnock (Coventry City) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "69",
+     "type": "sub",
+     "team": "MUN",
+     "player": {"id": "366781", "player_id": 415, "name": "Patrick Dorgu"},
+     "for": {"id": "259902", "player_id": 428, "name": "Matheus Cunha"},
+     "assist": null,
+     "text": "Substitution, Manchester United. Patrick Dorgu replaces Matheus Cunha."
+    },
+    {
+     "minute": "76",
+     "type": "sub",
+     "team": "MUN",
+     "player": {"id": "276327", "player_id": 440, "name": "Joshua Zirkzee"},
+     "for": {"id": "271170", "player_id": 427, "name": "Bryan Mbeumo"},
+     "assist": null,
+     "text": "Substitution, Manchester United. Joshua Zirkzee replaces Bryan Mbeumo."
+    },
+    {
+     "minute": "76",
+     "type": "sub",
+     "team": "MUN",
+     "player": {"id": "239350", "player_id": 422, "name": "Noussair Mazraoui"},
+     "for": {"id": "157073", "player_id": 418, "name": "Harry Maguire"},
+     "assist": null,
+     "text": "Substitution, Manchester United. Noussair Mazraoui replaces Harry Maguire because of an injury."
+    },
+    {
+     "minute": "79",
+     "type": "sub",
+     "team": "COV",
+     "player": {"id": "366817", "player_id": 599, "name": "Sidiki Cherif"},
+     "for": {"id": "240495", "player_id": 194, "name": "Brandon Thomas-Asante"},
+     "assist": null,
+     "text": "Substitution, Coventry City. Sidiki Cherif replaces Brandon Thomas-Asante."
+    },
+    {
+     "minute": "90+2",
+     "type": "yellow",
+     "team": "COV",
+     "player": {"id": "236912", "player_id": 584, "name": "Gustavo Hamer"},
+     "assist": null,
+     "text": "Gustavo Hamer (Coventry City) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "90+5",
+     "type": "yellow",
+     "team": "MUN",
+     "player": {"id": "366781", "player_id": 415, "name": "Patrick Dorgu"},
+     "assist": null,
+     "text": "Patrick Dorgu (Manchester United) is shown the yellow card for a bad foul."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "301425", "player_id": 412, "name": "Senne Lammens", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 1, null, 0, 0, 0, 6]},
+     {"id": "157073", "player_id": 418, "name": "Harry Maguire", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "340206", "player_id": 420, "name": "Leny Yoro", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "167127", "player_id": 423, "name": "Luke Shaw", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "238902", "player_id": 417, "name": "Diogo Dalot", "pos": "RB", "starter": true, "stats": [0, 1, 2, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "124091", "player_id": 426, "name": "Bruno Fernandes", "pos": "AM", "starter": true, "stats": [1, 2, 5, 3, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "314858", "player_id": 162, "name": "Andrey Santos", "pos": "LM", "starter": true, "stats": [0, 0, 2, 1, 1, 3, 0, 0, 0, 0, null]},
+     {"id": "193297", "player_id": 43, "name": "Youri Tielemans", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "259902", "player_id": 428, "name": "Matheus Cunha", "pos": "F", "starter": true, "stats": [2, 0, 3, 2, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "231167", "player_id": 430, "name": "Mason Mount", "pos": "AM-L", "starter": true, "stats": [0, 0, 4, 0, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "271170", "player_id": 427, "name": "Bryan Mbeumo", "pos": "AM-R", "starter": true, "stats": [0, 0, 3, 2, 1, 0, 1, 0, 0, 0, null]},
+     {"id": "356044", "player_id": 421, "name": "Ayden Heaven", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "239349", "player_id": 416, "name": "Matthijs de Ligt", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "276327", "player_id": 440, "name": "Joshua Zirkzee", "pos": "SUB", "starter": false, "stats": [0, 0, 3, 1, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "239350", "player_id": 422, "name": "Noussair Mazraoui", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "366781", "player_id": 415, "name": "Patrick Dorgu", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "307069", "player_id": 110, "name": "Carl Rushworth", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 8]},
+     {"id": "241093", "player_id": 91, "name": "Ethan Pinnock", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "303931", "player_id": 173, "name": "Bobby Thomas", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 1, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "374220", "player_id": 656, "name": "Stephen Mfuni", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "281139", "player_id": 175, "name": "Milan van Ewijk", "pos": "RB", "starter": true, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "286967", "player_id": 183, "name": "Jack Rudoni", "pos": "AM", "starter": true, "stats": [1, 0, 2, 2, 1, 4, 0, 0, 0, 0, null]},
+     {"id": "191337", "player_id": 184, "name": "Matt Grimes", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "256015", "player_id": 188, "name": "Victor Torp", "pos": "RM", "starter": true, "stats": [0, 0, 2, 1, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "240495", "player_id": 194, "name": "Brandon Thomas-Asante", "pos": "F", "starter": true, "stats": [0, 0, 2, 2, 3, 0, 0, 0, 0, 0, null]},
+     {"id": "277383", "player_id": 655, "name": "Yann Gboho", "pos": "AM-L", "starter": true, "stats": [0, 0, 1, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "302002", "player_id": 185, "name": "Tatsuhiro Sakamoto", "pos": "AM-R", "starter": true, "stats": [0, 0, 1, 0, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "366817", "player_id": 599, "name": "Sidiki Cherif", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "206172", "player_id": 176, "name": "Jay Da Silva", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "236912", "player_id": 584, "name": "Gustavo Hamer", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, null]},
+     {"id": "246954", "player_id": 186, "name": "Ephron Mason-Clark", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Man United claim much-needed win after fan protests", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1205/dm_261205_EPL_Highlight_Man_United_claim_muchneeded_win_after_fan_protests___20261226_AUS_ONLY/dm_261205_EPL_Highlight_Man_United_claim_muchneeded_win_after_fan_protests___20261226_AUS_ONLY.jpg", "url": "https://www.espn.com/video/clip/_/id/50697379/man-united-claim-much-needed-win-fan-protests", "duration": 83},
+    {"title": "Nicol: Man Utd proved what they're capable of in Coventry win", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1205/dm_261205_Nicol_Man_Utd_proved_what_theyre_capable_of_in_Coventry_win/dm_261205_Nicol_Man_Utd_proved_what_theyre_capable_of_in_Coventry_win.jpg", "url": "https://www.espn.com/video/clip/_/id/50693947/man-utd-proved-capable-coventry-win", "duration": 71},
+    {"title": "Burley has sympathy for protesting Manchester United fans", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1205/dm_261205_Burnley_has_sympathy_for_protesting_Manchester_United_fans/dm_261205_Burnley_has_sympathy_for_protesting_Manchester_United_fans.jpg", "url": "https://www.espn.com/video/clip/_/id/50694331/burley-sympathy-protesting-manchester-united-fans", "duration": 89},
+    {"title": "Pochettino: I want to be the bridge between Man United and the fans", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1205/dm_261205_COM_SOC_Press_Conference_Pochettino3A_I_want_to_be_the_bridge_between_Man_United_and_the_fans_GLOBA/dm_261205_COM_SOC_Press_Conference_Pochettino3A_I_want_to_be_the_bridge_between_Man_United_and_the_fans_GLOBA.jpg", "url": "https://www.espn.com/video/clip/_/id/50696088/want-bridge-man-united-fans", "duration": 82},
+    {"title": "Will Man United face punishment from the Premier League after fan protest?", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1205/dm_261205_COM_SOC_Analysis_Will_Man_United_face_punishment_from_the_Premier_League_after_fan_protest3F_GLOBAL/dm_261205_COM_SOC_Analysis_Will_Man_United_face_punishment_from_the_Premier_League_after_fan_protest3F_GLOBAL.jpg", "url": "https://www.espn.com/video/clip/_/id/50696623/will-man-united-face-punishment-premier-league-fan-protest", "duration": 186}
+   ],
+   "gw": 14
+  },
+  {
+   "id": "401878747",
+   "kickoff": "2026-12-05T17:30Z",
+   "status": "FT",
+   "venue": "The City Ground",
+   "home": {"team": "NFO", "name": "Nottingham Forest", "score": 0, "winner": false, "record": "3-5-6"},
+   "away": {"team": "BHA", "name": "Brighton & Hove Albion", "score": 0, "winner": false, "record": "7-3-4"},
+   "team_stats": {
+    "home": {"possessionPct": 36.3, "totalShots": 14, "shotsOnTarget": 2, "blockedShots": 5, "wonCorners": 5, "foulsCommitted": 9, "offsides": 0, "yellowCards": 1, "redCards": 0, "saves": 1, "totalPasses": 359, "accuratePasses": 255},
+    "away": {"possessionPct": 63.7, "totalShots": 16, "shotsOnTarget": 1, "blockedShots": 8, "wonCorners": 4, "foulsCommitted": 10, "offsides": 1, "yellowCards": 2, "redCards": 0, "saves": 2, "totalPasses": 638, "accuratePasses": 532}
+   },
+   "lineups": {
+    "home": {
+     "formation": "3-4-2-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "179497", "player_id": 467, "name": "Matz Sels", "jersey": 26, "off": null},
+      {"place": 2, "pos": "RM", "id": "146679", "player_id": 201, "name": "Daniel Muñoz", "jersey": 27, "off": null},
+      {"place": 3, "pos": "LM", "id": "291638", "player_id": 469, "name": "Neco Williams", "jersey": 3, "off": "69"},
+      {"place": 4, "pos": "CD-L", "id": "338894", "player_id": 472, "name": "Murillo", "jersey": 5, "off": null},
+      {"place": 5, "pos": "CD", "id": "343964", "player_id": 581, "name": "Ousmane Diomande", "jersey": 2, "off": null},
+      {"place": 6, "pos": "CD-R", "id": "338876", "player_id": 474, "name": "Jair Cunha", "jersey": 23, "off": null},
+      {"place": 7, "pos": "CM-R", "id": "238886", "player_id": 558, "name": "Xaver Schlager", "jersey": 21, "off": null},
+      {"place": 8, "pos": "CM-L", "id": "241253", "player_id": 489, "name": "Ryan Yates", "jersey": 22, "off": "57"},
+      {"place": 9, "pos": "F", "id": "287869", "player_id": 491, "name": "Igor Jesus", "jersey": 11, "off": "79"},
+      {"place": 10, "pos": "CF-R", "id": "275842", "player_id": 483, "name": "Dan Ndoye", "jersey": 14, "off": "57"},
+      {"place": 11, "pos": "CF-L", "id": "243396", "player_id": 480, "name": "Morgan Gibbs-White", "jersey": 10, "off": null}
+     ],
+     "subs": [
+      {"id": "261419", "player_id": 482, "name": "Callum Hudson-Odoi", "jersey": 7, "on": "79", "for": "Igor Jesus", "off": null},
+      {"id": "134190", "player_id": 490, "name": "Chris Wood", "jersey": 9, "on": "57", "for": "Dan Ndoye", "off": null},
+      {"id": "213718", "player_id": 488, "name": "Ibrahim Sangaré", "jersey": 6, "on": "57", "for": "Ryan Yates", "off": null},
+      {"id": "303765", "player_id": 478, "name": "Luca Netz", "jersey": 25, "on": "69", "for": "Neco Williams", "off": null},
+      {"id": "296321", "player_id": 493, "name": "Arnaud Kalimuendo", "jersey": 15, "on": null, "for": null, "off": null},
+      {"id": "413887", "player_id": 679, "name": "Grady Mcdonnell", "jersey": 49, "on": null, "for": null, "off": null},
+      {"id": "233241", "player_id": 468, "name": "John Victor", "jersey": 12, "on": null, "for": null, "off": null},
+      {"id": "238990", "player_id": 471, "name": "Nikola Milenkovic", "jersey": 31, "on": null, "for": null, "off": null},
+      {"id": "206227", "player_id": 473, "name": "Ola Aina", "jersey": 34, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "291609", "player_id": 109, "name": "Bart Verbruggen", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "274285", "player_id": 119, "name": "Costinha", "jersey": 20, "off": null},
+      {"place": 3, "pos": "LB", "id": "238318", "player_id": 113, "name": "Ferdi Kadioglu", "jersey": 24, "off": "68"},
+      {"place": 4, "pos": "LM", "id": "387489", "player_id": 639, "name": "Chema Andrés", "jersey": 14, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "364962", "player_id": 504, "name": "Luka Vuskovic", "jersey": 44, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "246771", "player_id": 328, "name": "Pascal Struijk", "jersey": 4, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "192278", "player_id": 127, "name": "Diego Gómez", "jersey": 25, "off": "79"},
+      {"place": 8, "pos": "RM", "id": "132659", "player_id": 124, "name": "Pascal Gross", "jersey": 13, "off": null},
+      {"place": 9, "pos": "F", "id": "278061", "player_id": 125, "name": "Georginio Rutter", "jersey": 10, "off": "79"},
+      {"place": 10, "pos": "AM", "id": "304242", "player_id": 129, "name": "Yasin Ayari", "jersey": 26, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "301327", "player_id": 115, "name": "Maxim De Cuyper", "jersey": 29, "off": "68"}
+     ],
+     "subs": [
+      {"id": "387655", "player_id": 138, "name": "Charalambos Kostoulas", "jersey": 19, "on": "79", "for": "Georginio Rutter", "off": null},
+      {"id": "328011", "player_id": 123, "name": "Jack Hinshelwood", "jersey": 8, "on": "79", "for": "Diego Gómez", "off": null},
+      {"id": "306033", "player_id": 614, "name": "Jaouen Hadjam", "jersey": 3, "on": "68", "for": "Ferdi Kadioglu", "off": null},
+      {"id": "348787", "player_id": 122, "name": "Yankuba Minteh", "jersey": 11, "on": "68", "for": "Maxim De Cuyper", "off": null},
+      {"id": "308402", "player_id": 652, "name": "Femi Azeez", "jersey": 39, "on": null, "for": null, "off": null},
+      {"id": "111114", "player_id": 111, "name": "Jason Steele", "jersey": 23, "on": null, "for": null, "off": null},
+      {"id": "282186", "player_id": 130, "name": "Mats Wieffer", "jersey": 27, "on": null, "for": null, "off": null},
+      {"id": "289942", "player_id": 120, "name": "Michael Svoboda", "jersey": 30, "on": null, "for": null, "off": null},
+      {"id": "216017", "player_id": 114, "name": "Olivier Boscagli", "jersey": 21, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "57",
+     "type": "sub",
+     "team": "NFO",
+     "player": {"id": "134190", "player_id": 490, "name": "Chris Wood"},
+     "for": {"id": "275842", "player_id": 483, "name": "Dan Ndoye"},
+     "assist": null,
+     "text": "Substitution, Nottingham Forest. Chris Wood replaces Dan Ndoye."
+    },
+    {
+     "minute": "57",
+     "type": "sub",
+     "team": "NFO",
+     "player": {"id": "213718", "player_id": 488, "name": "Ibrahim Sangaré"},
+     "for": {"id": "241253", "player_id": 489, "name": "Ryan Yates"},
+     "assist": null,
+     "text": "Substitution, Nottingham Forest. Ibrahim Sangaré replaces Ryan Yates."
+    },
+    {
+     "minute": "68",
+     "type": "sub",
+     "team": "BHA",
+     "player": {"id": "348787", "player_id": 122, "name": "Yankuba Minteh"},
+     "for": {"id": "301327", "player_id": 115, "name": "Maxim De Cuyper"},
+     "assist": null,
+     "text": "Substitution, Brighton and Hove Albion. Yankuba Minteh replaces Maxim De Cuyper."
+    },
+    {
+     "minute": "68",
+     "type": "sub",
+     "team": "BHA",
+     "player": {"id": "306033", "player_id": 614, "name": "Jaouen Hadjam"},
+     "for": {"id": "238318", "player_id": 113, "name": "Ferdi Kadioglu"},
+     "assist": null,
+     "text": "Substitution, Brighton and Hove Albion. Jaouen Hadjam replaces Ferdi Kadıoğlu."
+    },
+    {
+     "minute": "69",
+     "type": "sub",
+     "team": "NFO",
+     "player": {"id": "303765", "player_id": 478, "name": "Luca Netz"},
+     "for": {"id": "291638", "player_id": 469, "name": "Neco Williams"},
+     "assist": null,
+     "text": "Substitution, Nottingham Forest. Luca Netz replaces Neco Williams."
+    },
+    {
+     "minute": "79",
+     "type": "sub",
+     "team": "BHA",
+     "player": {"id": "328011", "player_id": 123, "name": "Jack Hinshelwood"},
+     "for": {"id": "192278", "player_id": 127, "name": "Diego Gómez"},
+     "assist": null,
+     "text": "Substitution, Brighton and Hove Albion. Jack Hinshelwood replaces Diego Gómez."
+    },
+    {
+     "minute": "79",
+     "type": "sub",
+     "team": "BHA",
+     "player": {"id": "387655", "player_id": 138, "name": "Charalambos Kostoulas"},
+     "for": {"id": "278061", "player_id": 125, "name": "Georginio Rutter"},
+     "assist": null,
+     "text": "Substitution, Brighton and Hove Albion. Charalampos Kostoulas replaces Georginio Rutter."
+    },
+    {
+     "minute": "79",
+     "type": "sub",
+     "team": "NFO",
+     "player": {"id": "261419", "player_id": 482, "name": "Callum Hudson-Odoi"},
+     "for": {"id": "287869", "player_id": 491, "name": "Igor Jesus"},
+     "assist": null,
+     "text": "Substitution, Nottingham Forest. Callum Hudson-Odoi replaces Igor Jesus."
+    },
+    {
+     "minute": "81",
+     "type": "yellow",
+     "team": "BHA",
+     "player": {"id": "387489", "player_id": 639, "name": "Chema Andrés"},
+     "assist": null,
+     "text": "Chema Andrés (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "90+2",
+     "type": "yellow",
+     "team": "BHA",
+     "player": {"id": "306033", "player_id": 614, "name": "Jaouen Hadjam"},
+     "assist": null,
+     "text": "Jaouen Hadjam (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "90+2",
+     "type": "yellow",
+     "team": "NFO",
+     "player": {"id": "343964", "player_id": 581, "name": "Ousmane Diomande"},
+     "assist": null,
+     "text": "Ousmane Diomande (Nottingham Forest) is shown the yellow card."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "179497", "player_id": 467, "name": "Matz Sels", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 1, null, 0, 0, 0, 1]},
+     {"id": "343964", "player_id": 581, "name": "Ousmane Diomande", "pos": "CD", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, null]},
+     {"id": "338894", "player_id": 472, "name": "Murillo", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "338876", "player_id": 474, "name": "Jair Cunha", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "241253", "player_id": 489, "name": "Ryan Yates", "pos": "CM-L", "starter": true, "stats": [0, 0, 1, 0, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "238886", "player_id": 558, "name": "Xaver Schlager", "pos": "CM-R", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "291638", "player_id": 469, "name": "Neco Williams", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "146679", "player_id": 201, "name": "Daniel Muñoz", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "287869", "player_id": 491, "name": "Igor Jesus", "pos": "F", "starter": true, "stats": [0, 0, 2, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "243396", "player_id": 480, "name": "Morgan Gibbs-White", "pos": "CF-L", "starter": true, "stats": [0, 0, 3, 1, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "275842", "player_id": 483, "name": "Dan Ndoye", "pos": "CF-R", "starter": true, "stats": [0, 0, 2, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "261419", "player_id": 482, "name": "Callum Hudson-Odoi", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "303765", "player_id": 478, "name": "Luca Netz", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "213718", "player_id": 488, "name": "Ibrahim Sangaré", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "134190", "player_id": 490, "name": "Chris Wood", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 0, 0, 1, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "291609", "player_id": 109, "name": "Bart Verbruggen", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 2]},
+     {"id": "246771", "player_id": 328, "name": "Pascal Struijk", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "364962", "player_id": 504, "name": "Luka Vuskovic", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "238318", "player_id": 113, "name": "Ferdi Kadioglu", "pos": "LB", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "274285", "player_id": 119, "name": "Costinha", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 0, 4, 0, 0, 0, 0, null]},
+     {"id": "304242", "player_id": 129, "name": "Yasin Ayari", "pos": "AM", "starter": true, "stats": [0, 0, 4, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "387489", "player_id": 639, "name": "Chema Andrés", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "132659", "player_id": 124, "name": "Pascal Gross", "pos": "RM", "starter": true, "stats": [0, 0, 2, 0, 3, 0, 0, 0, 0, 0, null]},
+     {"id": "278061", "player_id": 125, "name": "Georginio Rutter", "pos": "F", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "301327", "player_id": 115, "name": "Maxim De Cuyper", "pos": "AM-L", "starter": true, "stats": [0, 0, 3, 0, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "192278", "player_id": 127, "name": "Diego Gómez", "pos": "AM-R", "starter": true, "stats": [0, 0, 2, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "328011", "player_id": 123, "name": "Jack Hinshelwood", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "306033", "player_id": 614, "name": "Jaouen Hadjam", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 1, 0, 1, 0, 0, null]},
+     {"id": "387655", "player_id": 138, "name": "Charalambos Kostoulas", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "348787", "player_id": 122, "name": "Yankuba Minteh", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [],
+   "gw": 14
+  },
+  {
+   "id": "401879214",
+   "kickoff": "2026-12-05T20:00Z",
+   "status": "FT",
+   "venue": "Gtech Community Stadium",
+   "home": {"team": "BRE", "name": "Brentford", "score": 1, "winner": false, "record": "5-7-2"},
+   "away": {"team": "MCI", "name": "Manchester City", "score": 1, "winner": false, "record": "8-3-3"},
+   "team_stats": {
+    "home": {"possessionPct": 54.1, "totalShots": 14, "shotsOnTarget": 4, "blockedShots": 2, "wonCorners": 7, "foulsCommitted": 19, "offsides": 3, "yellowCards": 1, "redCards": 0, "saves": 6, "totalPasses": 467, "accuratePasses": 403},
+    "away": {"possessionPct": 45.9, "totalShots": 17, "shotsOnTarget": 7, "blockedShots": 8, "wonCorners": 4, "foulsCommitted": 15, "offsides": 1, "yellowCards": 1, "redCards": 0, "saves": 3, "totalPasses": 406, "accuratePasses": 341}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "275599", "player_id": 82, "name": "Caoimhín Kelleher", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "356640", "player_id": 88, "name": "Michael Kayode", "jersey": 33, "off": null},
+      {"place": 3, "pos": "LB", "id": "284490", "player_id": 86, "name": "Keane Lewis-Potter", "jersey": 23, "off": "67"},
+      {"place": 4, "pos": "LM", "id": "225564", "player_id": 98, "name": "Vitaly Janelt", "jersey": 27, "off": "80"},
+      {"place": 5, "pos": "CD-R", "id": "206173", "player_id": 87, "name": "Kristoffer Ajer", "jersey": 20, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "270507", "player_id": 85, "name": "Sepp van den Berg", "jersey": 4, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "307657", "player_id": 105, "name": "Jaidon Anthony", "jersey": 19, "off": "67"},
+      {"place": 8, "pos": "RM", "id": "228547", "player_id": 565, "name": "Mamadou Sangare", "jersey": 18, "off": "67"},
+      {"place": 9, "pos": "F", "id": "301894", "player_id": 106, "name": "Igor Thiago", "jersey": 9, "off": null},
+      {"place": 10, "pos": "AM", "id": "308932", "player_id": 96, "name": "Mikkel Damsgaard", "jersey": 24, "off": "85"},
+      {"place": 11, "pos": "AM-L", "id": "315530", "player_id": 95, "name": "Dango Ouattara", "jersey": 11, "off": null}
+     ],
+     "subs": [
+      {"id": "359796", "player_id": 620, "name": "El Hadji Malick Diouf", "jersey": 25, "on": "67", "for": "Keane Lewis-Potter", "off": null},
+      {"id": "231049", "player_id": 100, "name": "Fábio Carvalho", "jersey": 14, "on": "85", "for": "Mikkel Damsgaard", "off": null},
+      {"id": "310958", "player_id": 94, "name": "Kevin Schade", "jersey": 7, "on": "67", "for": "Jaidon Anthony", "off": null},
+      {"id": "227472", "player_id": 97, "name": "Mathias Jensen", "jersey": 8, "on": "80", "for": "Vitaly Janelt", "off": null},
+      {"id": "342029", "player_id": 102, "name": "Yehor Yarmoliuk", "jersey": 6, "on": "67", "for": "Mamadou Sangare", "off": null},
+      {"id": "366004", "player_id": 657, "name": "Gustavo Nunes", "jersey": 39, "on": null, "for": null, "off": null},
+      {"id": "311527", "player_id": 83, "name": "Hákon Valdimarsson", "jersey": 12, "on": null, "for": null, "off": null},
+      {"id": "376683", "player_id": 93, "name": "Jannik Schuster", "jersey": 44, "on": null, "for": null, "off": null},
+      {"id": "246309", "player_id": 103, "name": "Josh Dasilva", "jersey": 10, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "217092", "player_id": 384, "name": "Gianluigi Donnarumma", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "303785", "player_id": 389, "name": "Matheus Nunes", "jersey": 27, "off": null},
+      {"place": 3, "pos": "LB", "id": "328464", "player_id": 387, "name": "Nico O'Reilly", "jersey": 33, "off": "77"},
+      {"place": 4, "pos": "LM", "id": "154595", "player_id": 406, "name": "Mateo Kovacic", "jersey": 8, "off": "55"},
+      {"place": 5, "pos": "CD-R", "id": "234878", "player_id": 390, "name": "Rúben Dias", "jersey": 3, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "265907", "player_id": 388, "name": "Marc Guéhi", "jersey": 6, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "268641", "player_id": 237, "name": "Iliman Ndiaye", "jersey": 7, "off": "55"},
+      {"place": 8, "pos": "RM", "id": "238472", "player_id": 481, "name": "Elliot Anderson", "jersey": 5, "off": null},
+      {"place": 9, "pos": "F", "id": "253989", "player_id": 411, "name": "Erling Haaland", "jersey": 9, "off": null},
+      {"place": 10, "pos": "AM", "id": "285450", "player_id": 155, "name": "Enzo Fernández", "jersey": 17, "off": "66"},
+      {"place": 11, "pos": "AM-L", "id": "273292", "player_id": 397, "name": "Antoine Semenyo", "jersey": 42, "off": "66"}
+     ],
+     "subs": [
+      {"id": "373927", "player_id": 616, "name": "Ayyoub Bouaddi", "jersey": 32, "on": "55", "for": "Mateo Kovacic", "off": null},
+      {"id": "299910", "player_id": 391, "name": "Josko Gvardiol", "jersey": 24, "on": "66", "for": "Enzo Fernández", "off": null},
+      {"id": "283672", "player_id": 400, "name": "Jérémy Doku", "jersey": 11, "on": "66", "for": "Antoine Semenyo", "off": null},
+      {"id": "250787", "player_id": 398, "name": "Phil Foden", "jersey": 47, "on": "55", "for": "Iliman Ndiaye", "off": null},
+      {"id": "298008", "player_id": 399, "name": "Rayan Cherki", "jersey": 10, "on": "77", "for": "Nico O'Reilly", "off": null},
+      {"id": "362211", "player_id": 393, "name": "Abdukodir Khusanov", "jersey": 45, "on": null, "for": null, "off": null},
+      {"id": "382966", "player_id": 628, "name": "Allan Elias", "jersey": 37, "on": null, "for": null, "off": null},
+      {"id": "167192", "player_id": 587, "name": "Gerónimo Rulli", "jersey": 28, "on": null, "for": null, "off": null},
+      {"id": "361434", "player_id": 396, "name": "Vitor Reis", "jersey": 22, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "45",
+     "type": "penalty_goal",
+     "team": "MCI",
+     "player": {"id": "253989", "player_id": 411, "name": "Erling Haaland"},
+     "assist": null,
+     "text": "Goal! Brentford 0, Manchester City 1. Erling Haaland (Manchester City) converts the penalty with a left footed shot to the bottom right corner."
+    },
+    {
+     "minute": "55",
+     "type": "sub",
+     "team": "MCI",
+     "player": {"id": "250787", "player_id": 398, "name": "Phil Foden"},
+     "for": {"id": "268641", "player_id": 237, "name": "Iliman Ndiaye"},
+     "assist": null,
+     "text": "Substitution, Manchester City. Phil Foden replaces Iliman Ndiaye."
+    },
+    {
+     "minute": "55",
+     "type": "sub",
+     "team": "MCI",
+     "player": {"id": "373927", "player_id": 616, "name": "Ayyoub Bouaddi"},
+     "for": {"id": "154595", "player_id": 406, "name": "Mateo Kovacic"},
+     "assist": null,
+     "text": "Substitution, Manchester City. Ayyoub Bouaddi replaces Mateo Kovacic because of an injury."
+    },
+    {
+     "minute": "66",
+     "type": "sub",
+     "team": "MCI",
+     "player": {"id": "283672", "player_id": 400, "name": "Jérémy Doku"},
+     "for": {"id": "273292", "player_id": 397, "name": "Antoine Semenyo"},
+     "assist": null,
+     "text": "Substitution, Manchester City. Jérémy Doku replaces Antoine Semenyo."
+    },
+    {
+     "minute": "66",
+     "type": "sub",
+     "team": "MCI",
+     "player": {"id": "299910", "player_id": 391, "name": "Josko Gvardiol"},
+     "for": {"id": "285450", "player_id": 155, "name": "Enzo Fernández"},
+     "assist": null,
+     "text": "Substitution, Manchester City. Josko Gvardiol replaces Enzo Fernández."
+    },
+    {
+     "minute": "67",
+     "type": "sub",
+     "team": "BRE",
+     "player": {"id": "342029", "player_id": 102, "name": "Yehor Yarmoliuk"},
+     "for": {"id": "228547", "player_id": 565, "name": "Mamadou Sangare"},
+     "assist": null,
+     "text": "Substitution, Brentford. Yehor Yarmoliuk replaces Mamadou Sangaré."
+    },
+    {
+     "minute": "67",
+     "type": "sub",
+     "team": "BRE",
+     "player": {"id": "310958", "player_id": 94, "name": "Kevin Schade"},
+     "for": {"id": "307657", "player_id": 105, "name": "Jaidon Anthony"},
+     "assist": null,
+     "text": "Substitution, Brentford. Kevin Schade replaces Jaidon Anthony."
+    },
+    {
+     "minute": "67",
+     "type": "sub",
+     "team": "BRE",
+     "player": {"id": "359796", "player_id": 620, "name": "El Hadji Malick Diouf"},
+     "for": {"id": "284490", "player_id": 86, "name": "Keane Lewis-Potter"},
+     "assist": null,
+     "text": "Substitution, Brentford. El Hadji Malick Diouf replaces Keane Lewis-Potter."
+    },
+    {
+     "minute": "77",
+     "type": "sub",
+     "team": "MCI",
+     "player": {"id": "298008", "player_id": 399, "name": "Rayan Cherki"},
+     "for": {"id": "328464", "player_id": 387, "name": "Nico O'Reilly"},
+     "assist": null,
+     "text": "Substitution, Manchester City. Rayan Cherki replaces Nico O'Reilly."
+    },
+    {
+     "minute": "78",
+     "type": "yellow",
+     "team": "MCI",
+     "player": {"id": "238472", "player_id": 481, "name": "Elliot Anderson"},
+     "assist": null,
+     "text": "Elliot Anderson (Manchester City) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "80",
+     "type": "sub",
+     "team": "BRE",
+     "player": {"id": "227472", "player_id": 97, "name": "Mathias Jensen"},
+     "for": {"id": "225564", "player_id": 98, "name": "Vitaly Janelt"},
+     "assist": null,
+     "text": "Substitution, Brentford. Mathias Jensen replaces Vitaly Janelt."
+    },
+    {
+     "minute": "85",
+     "type": "sub",
+     "team": "BRE",
+     "player": {"id": "231049", "player_id": 100, "name": "Fábio Carvalho"},
+     "for": {"id": "308932", "player_id": 96, "name": "Mikkel Damsgaard"},
+     "assist": null,
+     "text": "Substitution, Brentford. Fábio Carvalho replaces Mikkel Damsgaard."
+    },
+    {
+     "minute": "88",
+     "type": "goal",
+     "team": "BRE",
+     "player": {"id": "301894", "player_id": 106, "name": "Igor Thiago"},
+     "assist": null,
+     "text": "Goal! Brentford 1, Manchester City 1. Igor Thiago (Brentford) right footed shot from very close range to the centre of the goal."
+    },
+    {
+     "minute": "90+6",
+     "type": "yellow",
+     "team": "BRE",
+     "player": {"id": "342029", "player_id": 102, "name": "Yehor Yarmoliuk"},
+     "assist": null,
+     "text": "Yehor Yarmoliuk (Brentford) is shown the yellow card for a bad foul."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "275599", "player_id": 82, "name": "Caoimhín Kelleher", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 1, null, 0, 0, 0, 6]},
+     {"id": "270507", "player_id": 85, "name": "Sepp van den Berg", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "206173", "player_id": 87, "name": "Kristoffer Ajer", "pos": "CD-R", "starter": true, "stats": [0, 0, 2, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "284490", "player_id": 86, "name": "Keane Lewis-Potter", "pos": "LB", "starter": true, "stats": [0, 0, 3, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "356640", "player_id": 88, "name": "Michael Kayode", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 4, 3, 1, 0, 0, 0, null]},
+     {"id": "308932", "player_id": 96, "name": "Mikkel Damsgaard", "pos": "AM", "starter": true, "stats": [0, 0, 1, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "225564", "player_id": 98, "name": "Vitaly Janelt", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 1, 0, 0, 0, null]},
+     {"id": "228547", "player_id": 565, "name": "Mamadou Sangare", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "301894", "player_id": 106, "name": "Igor Thiago", "pos": "F", "starter": true, "stats": [1, 0, 3, 1, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "315530", "player_id": 95, "name": "Dango Ouattara", "pos": "AM-L", "starter": true, "stats": [0, 0, 1, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "307657", "player_id": 105, "name": "Jaidon Anthony", "pos": "AM-R", "starter": true, "stats": [0, 0, 2, 2, 2, 1, 1, 0, 0, 0, null]},
+     {"id": "310958", "player_id": 94, "name": "Kevin Schade", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "359796", "player_id": 620, "name": "El Hadji Malick Diouf", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "227472", "player_id": 97, "name": "Mathias Jensen", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "342029", "player_id": 102, "name": "Yehor Yarmoliuk", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 3, 1, 0, 1, 0, 0, null]},
+     {"id": "231049", "player_id": 100, "name": "Fábio Carvalho", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "217092", "player_id": 384, "name": "Gianluigi Donnarumma", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 3]},
+     {"id": "265907", "player_id": 388, "name": "Marc Guéhi", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 2, 2, 0, 0, 0, 0, null]},
+     {"id": "234878", "player_id": 390, "name": "Rúben Dias", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "328464", "player_id": 387, "name": "Nico O'Reilly", "pos": "LB", "starter": true, "stats": [0, 0, 1, 0, 3, 2, 0, 0, 0, 0, null]},
+     {"id": "303785", "player_id": 389, "name": "Matheus Nunes", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "285450", "player_id": 155, "name": "Enzo Fernández", "pos": "AM", "starter": true, "stats": [0, 0, 3, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "154595", "player_id": 406, "name": "Mateo Kovacic", "pos": "LM", "starter": true, "stats": [0, 0, 2, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "238472", "player_id": 481, "name": "Elliot Anderson", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 2, 2, 0, 1, 0, 0, null]},
+     {"id": "253989", "player_id": 411, "name": "Erling Haaland", "pos": "F", "starter": true, "stats": [1, 0, 1, 1, 3, 0, 0, 0, 0, 0, null]},
+     {"id": "273292", "player_id": 397, "name": "Antoine Semenyo", "pos": "AM-L", "starter": true, "stats": [0, 0, 5, 3, 1, 3, 0, 0, 0, 0, null]},
+     {"id": "268641", "player_id": 237, "name": "Iliman Ndiaye", "pos": "AM-R", "starter": true, "stats": [0, 0, 2, 1, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "298008", "player_id": 399, "name": "Rayan Cherki", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "373927", "player_id": 616, "name": "Ayyoub Bouaddi", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "299910", "player_id": 391, "name": "Josko Gvardiol", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "283672", "player_id": 400, "name": "Jérémy Doku", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 3, 1, 0, 0, 0, null]},
+     {"id": "250787", "player_id": 398, "name": "Phil Foden", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 0, 0, 1, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Are Man City out of the Premier League title race after draw vs. Brentford?", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1205/dm_261205_COM_SOC_Analysis_Are_Man_City_out_of_the_Premier_League_title_race_after_draw_vs_Brentford3F_GLOBA/dm_261205_COM_SOC_Analysis_Are_Man_City_out_of_the_Premier_League_title_race_after_draw_vs_Brentford3F_GLOBA.jpg", "url": "https://www.espn.com/video/clip/_/id/50696658/are-man-city-premier-league-title-race-draw-vs-brentford", "duration": 114},
+    {"title": "Maresca: Manchester City were 'unlucky' to concede late", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1206/dm_261206_Maresca_Manchester_City_were_unlucky_to_concede_late/dm_261206_Maresca_Manchester_City_were_unlucky_to_concede_late.jpg", "url": "https://www.espn.com/video/clip/_/id/50702197/manchester-city-were-unlucky-concede-late", "duration": 65}
+   ],
+   "gw": 14
+  },
+  {
+   "id": "401878748",
+   "kickoff": "2026-12-06T14:00Z",
+   "status": "FT",
+   "venue": "St. James' Park",
+   "home": {"team": "NEW", "name": "Newcastle United", "score": 0, "winner": false, "record": "5-4-5"},
+   "away": {"team": "SUN", "name": "Sunderland", "score": 1, "winner": true, "record": "3-3-8"},
+   "team_stats": {
+    "home": {"possessionPct": 69, "totalShots": 20, "shotsOnTarget": 4, "blockedShots": 8, "wonCorners": 16, "foulsCommitted": 13, "offsides": 2, "yellowCards": 1, "redCards": 1, "saves": 2, "totalPasses": 491, "accuratePasses": 382},
+    "away": {"possessionPct": 31, "totalShots": 5, "shotsOnTarget": 3, "blockedShots": 0, "wonCorners": 0, "foulsCommitted": 16, "offsides": 0, "yellowCards": 3, "redCards": 0, "saves": 4, "totalPasses": 232, "accuratePasses": 136}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "319267", "player_id": 567, "name": "Lukás Hornícek", "jersey": 21, "off": null},
+      {"place": 2, "pos": "RB", "id": "299641", "player_id": 450, "name": "Tino Livramento", "jersey": 2, "off": "22"},
+      {"place": 3, "pos": "LB", "id": "106139", "player_id": 449, "name": "Lewis Hall", "jersey": 3, "off": null},
+      {"place": 4, "pos": "LM", "id": "286090", "player_id": 456, "name": "Jacob Ramsey", "jersey": 41, "off": "80"},
+      {"place": 5, "pos": "CD-R", "id": "303444", "player_id": 445, "name": "Malick Thiaw", "jersey": 12, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "198138", "player_id": 448, "name": "Dan Burn", "jersey": 33, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "296622", "player_id": 454, "name": "Anthony Elanga", "jersey": 19, "off": "80"},
+      {"place": 8, "pos": "RM", "id": "349078", "player_id": 459, "name": "Lewis Miley", "jersey": 67, "off": null},
+      {"place": 9, "pos": "F", "id": "319431", "player_id": 465, "name": "William Osula", "jersey": 10, "off": "80"},
+      {"place": 10, "pos": "AM", "id": "259517", "player_id": 460, "name": "Joe Willock", "jersey": 28, "off": "63"},
+      {"place": 11, "pos": "AM-L", "id": "243386", "player_id": 453, "name": "Harvey Barnes", "jersey": 11, "off": null}
+     ],
+     "subs": [
+      {"id": "308979", "player_id": 593, "name": "Amar Dedic", "jersey": 37, "on": "22", "for": "Tino Livramento", "off": null},
+      {"id": "172836", "player_id": 457, "name": "Jacob Murphy", "jersey": 23, "on": "80", "for": "Anthony Elanga", "off": null},
+      {"id": "202232", "player_id": 458, "name": "Joelinton", "jersey": 7, "on": "63", "for": "Joe Willock", "off": null},
+      {"id": "359651", "player_id": 634, "name": "Matias Fernandez-Pardo", "jersey": 20, "on": "80", "for": "William Osula", "off": null},
+      {"id": "323986", "player_id": 405, "name": "Nico González", "jersey": 6, "on": "80", "for": "Jacob Ramsey", "off": null},
+      {"id": "179233", "player_id": 446, "name": "Fabian Schär", "jersey": 5, "on": null, "for": null, "off": null},
+      {"id": "161715", "player_id": 442, "name": "Nick Pope", "jersey": 1, "on": null, "for": null, "off": null},
+      {"id": "274633", "player_id": 447, "name": "Sven Botman", "jersey": 4, "on": null, "for": null, "off": null},
+      {"id": "224077", "player_id": 464, "name": "Yoane Wissa", "jersey": 9, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "301449", "player_id": 529, "name": "Robin Roefs", "jersey": 22, "off": null},
+      {"place": 2, "pos": "RB", "id": "214188", "player_id": 533, "name": "Nordi Mukiele", "jersey": 20, "off": null},
+      {"place": 3, "pos": "LB", "id": "230081", "player_id": 536, "name": "Reinildo Mandava", "jersey": 17, "off": null},
+      {"place": 4, "pos": "LM", "id": "340240", "player_id": 545, "name": "Noah Sadiki", "jersey": 27, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "250543", "player_id": 501, "name": "Kevin Danso", "jersey": 4, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "191574", "player_id": 539, "name": "Luke O'Nien", "jersey": 13, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "290207", "player_id": 534, "name": "Trai Hume", "jersey": 32, "off": null},
+      {"place": 8, "pos": "RM", "id": "410687", "player_id": 613, "name": "Jules Ahoka", "jersey": 29, "off": null},
+      {"place": 9, "pos": "F", "id": "265915", "player_id": 553, "name": "Wilson Isidor", "jersey": 18, "off": "81"},
+      {"place": 10, "pos": "AM", "id": "356295", "player_id": 548, "name": "Chris Rigg", "jersey": 11, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "360062", "player_id": 549, "name": "Chemsdine Talbi", "jersey": 7, "off": "63"}
+     ],
+     "subs": [
+      {"id": "318090", "player_id": 551, "name": "Nilson Angulo", "jersey": 10, "on": "63", "for": "Chemsdine Talbi", "off": null},
+      {"id": "387460", "player_id": 668, "name": "Tymur Tutierov", "jersey": 57, "on": "81", "for": "Wilson Isidor", "off": null},
+      {"id": "388070", "player_id": 612, "name": "Dayann Methalie", "jersey": 6, "on": null, "for": null, "off": null},
+      {"id": "243578", "player_id": 677, "name": "Jenson Arron Jones", "jersey": 48, "on": null, "for": null, "off": null},
+      {"id": "417825", "player_id": 550, "name": "Jocelin Ta Bi", "jersey": 37, "on": null, "for": null, "off": null},
+      {"id": "48106", "player_id": 651, "name": "Juan Angulo", "jersey": 50, "on": null, "for": null, "off": null},
+      {"id": "340645", "player_id": 646, "name": "Malick Fofana", "jersey": 39, "on": null, "for": null, "off": null},
+      {"id": "307800", "player_id": 531, "name": "Melker Ellborg", "jersey": 31, "on": null, "for": null, "off": null},
+      {"id": "3111010", "player_id": 675, "name": "Tom Proctor", "jersey": 77, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "22",
+     "type": "sub",
+     "team": "NEW",
+     "player": {"id": "308979", "player_id": 593, "name": "Amar Dedic"},
+     "for": {"id": "299641", "player_id": 450, "name": "Tino Livramento"},
+     "assist": null,
+     "text": "Substitution, Newcastle United. Amar Dedic replaces Tino Livramento because of an injury."
+    },
+    {
+     "minute": "45+4",
+     "type": "yellow",
+     "team": "NEW",
+     "player": {"id": "308979", "player_id": 593, "name": "Amar Dedic"},
+     "assist": null,
+     "text": "Amar Dedic (Newcastle United) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "45+5",
+     "type": "penalty_goal",
+     "team": "SUN",
+     "player": {"id": "290207", "player_id": 534, "name": "Trai Hume"},
+     "assist": null,
+     "text": "Goal! Newcastle United 0, Sunderland 1. Trai Hume (Sunderland) converts the penalty with a right footed shot to the top left corner."
+    },
+    {
+     "minute": "45+6",
+     "type": "yellow",
+     "team": "SUN",
+     "player": {"id": "214188", "player_id": 533, "name": "Nordi Mukiele"},
+     "assist": null,
+     "text": "Nordi Mukiele (Sunderland) is shown the yellow card."
+    },
+    {
+     "minute": "45+7",
+     "type": "second_yellow",
+     "team": "NEW",
+     "player": {"id": "308979", "player_id": 593, "name": "Amar Dedic"},
+     "assist": null,
+     "text": "Second yellow card to Amar Dedic (Newcastle United) for a bad foul."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "SUN",
+     "player": {"id": "318090", "player_id": 551, "name": "Nilson Angulo"},
+     "for": {"id": "360062", "player_id": 549, "name": "Chemsdine Talbi"},
+     "assist": null,
+     "text": "Substitution, Sunderland. Nilson Angulo replaces Chemsdine Talbi."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "NEW",
+     "player": {"id": "202232", "player_id": 458, "name": "Joelinton"},
+     "for": {"id": "259517", "player_id": 460, "name": "Joe Willock"},
+     "assist": null,
+     "text": "Substitution, Newcastle United. Joelinton replaces Joe Willock."
+    },
+    {
+     "minute": "64",
+     "type": "yellow",
+     "team": "SUN",
+     "player": {"id": "250543", "player_id": 501, "name": "Kevin Danso"},
+     "assist": null,
+     "text": "Kevin Danso (Sunderland) is shown the yellow card."
+    },
+    {
+     "minute": "80",
+     "type": "sub",
+     "team": "NEW",
+     "player": {"id": "323986", "player_id": 405, "name": "Nico González"},
+     "for": {"id": "286090", "player_id": 456, "name": "Jacob Ramsey"},
+     "assist": null,
+     "text": "Substitution, Newcastle United. Nico González replaces Jacob Ramsey."
+    },
+    {
+     "minute": "80",
+     "type": "sub",
+     "team": "NEW",
+     "player": {"id": "359651", "player_id": 634, "name": "Matias Fernandez-Pardo"},
+     "for": {"id": "319431", "player_id": 465, "name": "William Osula"},
+     "assist": null,
+     "text": "Substitution, Newcastle United. Matias Fernandez-Pardo replaces William Osula."
+    },
+    {
+     "minute": "80",
+     "type": "sub",
+     "team": "NEW",
+     "player": {"id": "172836", "player_id": 457, "name": "Jacob Murphy"},
+     "for": {"id": "296622", "player_id": 454, "name": "Anthony Elanga"},
+     "assist": null,
+     "text": "Substitution, Newcastle United. Jacob Murphy replaces Anthony Elanga."
+    },
+    {
+     "minute": "81",
+     "type": "sub",
+     "team": "SUN",
+     "player": {"id": "387460", "player_id": 668, "name": "Tymur Tutierov"},
+     "for": {"id": "265915", "player_id": 553, "name": "Wilson Isidor"},
+     "assist": null,
+     "text": "Substitution, Sunderland. Tymur Tutierov replaces Wilson Isidor."
+    },
+    {
+     "minute": "89",
+     "type": "yellow",
+     "team": "NEW",
+     "player": {"id": "198138", "player_id": 448, "name": "Dan Burn"},
+     "assist": null,
+     "text": "Dan Burn (Newcastle United) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "89",
+     "type": "yellow",
+     "team": "SUN",
+     "player": {"id": "290207", "player_id": 534, "name": "Trai Hume"},
+     "assist": null,
+     "text": "Trai Hume (Sunderland) is shown the yellow card."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "319267", "player_id": 567, "name": "Lukás Hornícek", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 2]},
+     {"id": "198138", "player_id": 448, "name": "Dan Burn", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 3, 1, 1, 1, 0, 0, null]},
+     {"id": "303444", "player_id": 445, "name": "Malick Thiaw", "pos": "CD-R", "starter": true, "stats": [0, 0, 2, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "106139", "player_id": 449, "name": "Lewis Hall", "pos": "LB", "starter": true, "stats": [0, 0, 2, 1, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "299641", "player_id": 450, "name": "Tino Livramento", "pos": "RB", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "259517", "player_id": 460, "name": "Joe Willock", "pos": "AM", "starter": true, "stats": [0, 0, 2, 1, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "286090", "player_id": 456, "name": "Jacob Ramsey", "pos": "LM", "starter": true, "stats": [0, 0, 2, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "349078", "player_id": 459, "name": "Lewis Miley", "pos": "RM", "starter": true, "stats": [0, 0, 3, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "319431", "player_id": 465, "name": "William Osula", "pos": "F", "starter": true, "stats": [0, 0, 1, 0, 1, 3, 1, 0, 0, 0, null]},
+     {"id": "243386", "player_id": 453, "name": "Harvey Barnes", "pos": "AM-L", "starter": true, "stats": [0, 0, 4, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "296622", "player_id": 454, "name": "Anthony Elanga", "pos": "AM-R", "starter": true, "stats": [0, 0, 2, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "359651", "player_id": 634, "name": "Matias Fernandez-Pardo", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "308979", "player_id": 593, "name": "Amar Dedic", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 3, 0, 0, 0, 1, 0, null]},
+     {"id": "202232", "player_id": 458, "name": "Joelinton", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "172836", "player_id": 457, "name": "Jacob Murphy", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "323986", "player_id": 405, "name": "Nico González", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "301449", "player_id": 529, "name": "Robin Roefs", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 1, null, 0, 0, 0, 4]},
+     {"id": "191574", "player_id": 539, "name": "Luke O'Nien", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "250543", "player_id": 501, "name": "Kevin Danso", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, null]},
+     {"id": "230081", "player_id": 536, "name": "Reinildo Mandava", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "214188", "player_id": 533, "name": "Nordi Mukiele", "pos": "RB", "starter": true, "stats": [0, 0, 2, 2, 3, 0, 0, 1, 0, 0, null]},
+     {"id": "356295", "player_id": 548, "name": "Chris Rigg", "pos": "AM", "starter": true, "stats": [0, 0, 0, 0, 2, 2, 0, 0, 0, 0, null]},
+     {"id": "340240", "player_id": 545, "name": "Noah Sadiki", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "410687", "player_id": 613, "name": "Jules Ahoka", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "265915", "player_id": 553, "name": "Wilson Isidor", "pos": "F", "starter": true, "stats": [0, 0, 0, 0, 3, 2, 0, 0, 0, 0, null]},
+     {"id": "360062", "player_id": 549, "name": "Chemsdine Talbi", "pos": "AM-L", "starter": true, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "290207", "player_id": 534, "name": "Trai Hume", "pos": "AM-R", "starter": true, "stats": [1, 0, 1, 1, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "318090", "player_id": 551, "name": "Nilson Angulo", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "387460", "player_id": 668, "name": "Tymur Tutierov", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Sunderland punish 10-man Newcastle 1-0", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1206/dm_261206_EPL_Highlight_Sunderland_punish_10man_Newcastle_10_2026127_AUS_ONLY/dm_261206_EPL_Highlight_Sunderland_punish_10man_Newcastle_10_2026127_AUS_ONLY.jpg", "url": "https://www.espn.com/video/clip/_/id/50708850/sunderland-punish-10-man-newcastle-1-0", "duration": 81}
+   ],
+   "gw": 14
+  },
+  {
+   "id": "401879212",
+   "kickoff": "2026-12-06T14:00Z",
+   "status": "FT",
+   "venue": "Hill Dickinson Stadium",
+   "home": {"team": "EVE", "name": "Everton", "score": 2, "winner": false, "record": "4-6-4"},
+   "away": {"team": "FUL", "name": "Fulham", "score": 2, "winner": false, "record": "2-7-5"},
+   "team_stats": {
+    "home": {"possessionPct": 48.8, "totalShots": 20, "shotsOnTarget": 6, "blockedShots": 10, "wonCorners": 11, "foulsCommitted": 5, "offsides": 0, "yellowCards": 1, "redCards": 0, "saves": 4, "totalPasses": 438, "accuratePasses": 368},
+    "away": {"possessionPct": 51.2, "totalShots": 15, "shotsOnTarget": 6, "blockedShots": 5, "wonCorners": 5, "foulsCommitted": 12, "offsides": 0, "yellowCards": 2, "redCards": 0, "saves": 4, "totalPasses": 484, "accuratePasses": 422}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "159443", "player_id": 226, "name": "Jordan Pickford", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "311963", "player_id": 246, "name": "Merlin Röhl", "jersey": 34, "off": null},
+      {"place": 3, "pos": "LB", "id": "262594", "player_id": 233, "name": "Vitaliy Mykolenko", "jersey": 16, "off": null},
+      {"place": 4, "pos": "LM", "id": "276220", "player_id": 239, "name": "James Garner", "jersey": 37, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "4946", "player_id": 231, "name": "Michael Keane", "jersey": 5, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "286965", "player_id": 230, "name": "Jarrad Branthwaite", "jersey": 4, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "340640", "player_id": 245, "name": "Tyler Dibling", "jersey": 20, "off": "86"},
+      {"place": 8, "pos": "RM", "id": "282978", "player_id": 247, "name": "Hayden Hackney", "jersey": 30, "off": "86"},
+      {"place": 9, "pos": "F", "id": "301166", "player_id": 249, "name": "Thierno Barry", "jersey": 11, "off": null},
+      {"place": 10, "pos": "AM", "id": "252389", "player_id": 236, "name": "Kiernan Dewsbury-Hall", "jersey": 8, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "172850", "player_id": 238, "name": "Jack Grealish", "jersey": 10, "off": null}
+     ],
+     "subs": [
+      {"id": "378458", "player_id": 244, "name": "Harrison Armstrong", "jersey": 45, "on": "86", "for": "Hayden Hackney", "off": null},
+      {"id": "368864", "player_id": 242, "name": "Tyrique George", "jersey": 19, "on": "86", "for": "Tyler Dibling", "off": null},
+      {"id": "214402", "player_id": 649, "name": "Ainsley Maitland-Niles", "jersey": 2, "on": null, "for": null, "off": null},
+      {"id": "367559", "player_id": 654, "name": "Braiden Graham", "jersey": 58, "on": null, "for": null, "off": null},
+      {"id": "291307", "player_id": 209, "name": "Brennan Johnson", "jersey": 22, "on": null, "for": null, "off": null},
+      {"id": "302162", "player_id": 243, "name": "Charly Alcaraz", "jersey": 24, "on": null, "for": null, "off": null},
+      {"id": "283586", "player_id": 232, "name": "Jake O'Brien", "jersey": 15, "on": null, "for": null, "off": null},
+      {"id": "7441", "player_id": 227, "name": "Mark Travers", "jersey": 12, "on": null, "for": null, "off": null},
+      {"id": "148515", "player_id": 228, "name": "Tom King", "jersey": 31, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "153765", "player_id": 250, "name": "Bernd Leno", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "197163", "player_id": 258, "name": "Timothy Castagne", "jersey": 21, "off": "59"},
+      {"place": 3, "pos": "LB", "id": "222396", "player_id": 254, "name": "Antonee Robinson", "jersey": 33, "off": null},
+      {"place": 4, "pos": "LM", "id": "324164", "player_id": 580, "name": "Shea Charles", "jersey": 19, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "313230", "player_id": 650, "name": "David Affengruber", "jersey": 22, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "263110", "player_id": 257, "name": "Calvin Bassey", "jersey": 3, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "241328", "player_id": 269, "name": "Ryan Sessegnon", "jersey": 30, "off": "14"},
+      {"place": 8, "pos": "RM", "id": "218998", "player_id": 265, "name": "Sander Berge", "jersey": 16, "off": null},
+      {"place": 9, "pos": "F", "id": "301525", "player_id": 271, "name": "Rodrigo Muniz", "jersey": 9, "off": null},
+      {"place": 10, "pos": "AM", "id": "336460", "player_id": 635, "name": "Hugo Larsson", "jersey": 15, "off": "30"},
+      {"place": 11, "pos": "AM-L", "id": "12172", "player_id": 570, "name": "César Palacios", "jersey": 8, "off": "59"}
+     ],
+     "subs": [
+      {"id": "175063", "player_id": 261, "name": "Alex Iwobi", "jersey": 17, "on": "59", "for": "César Palacios", "off": null},
+      {"id": "409541", "player_id": 268, "name": "Josh King", "jersey": 24, "on": "30", "for": "Hugo Larsson", "off": "59"},
+      {"id": "190974", "player_id": 256, "name": "Kenny Tete", "jersey": 2, "on": "59", "for": "Timothy Castagne", "off": null},
+      {"id": "330764", "player_id": 263, "name": "Kevin", "jersey": 11, "on": "14", "for": "Ryan Sessegnon", "off": null},
+      {"id": "140033", "player_id": 266, "name": "Tom Cairney", "jersey": 10, "on": "59", "for": "Josh King", "off": null},
+      {"id": "379392", "player_id": 674, "name": "Dino Kaiser", "jersey": 37, "on": null, "for": null, "off": null},
+      {"id": "87297", "player_id": 569, "name": "Gonzalo García", "jersey": 7, "on": null, "for": null, "off": null},
+      {"id": "252031", "player_id": 255, "name": "Jorge Cuenca", "jersey": 4, "on": null, "for": null, "off": null},
+      {"id": "364812", "player_id": 636, "name": "Manuel Ángel", "jersey": 20, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "10",
+     "type": "yellow",
+     "team": "FUL",
+     "player": {"id": "263110", "player_id": 257, "name": "Calvin Bassey"},
+     "assist": null,
+     "text": "Calvin Bassey (Fulham) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "14",
+     "type": "sub",
+     "team": "FUL",
+     "player": {"id": "330764", "player_id": 263, "name": "Kevin"},
+     "for": {"id": "241328", "player_id": 269, "name": "Ryan Sessegnon"},
+     "assist": null,
+     "text": "Substitution, Fulham. Kevin replaces Ryan Sessegnon because of an injury."
+    },
+    {
+     "minute": "19",
+     "type": "goal",
+     "team": "EVE",
+     "player": {"id": "301166", "player_id": 249, "name": "Thierno Barry"},
+     "assist": null,
+     "text": "Goal! Everton 1, Fulham 0. Thierno Barry (Everton) left footed shot from very close range to the high centre of the goal following a corner."
+    },
+    {
+     "minute": "22",
+     "type": "goal",
+     "team": "FUL",
+     "player": {"id": "336460", "player_id": 635, "name": "Hugo Larsson"},
+     "assist": {"id": "301525", "player_id": 271, "name": "Rodrigo Muniz"},
+     "text": "Goal! Everton 1, Fulham 1. Hugo Larsson (Fulham) right footed shot from the centre of the box to the centre of the goal. Assisted by Rodrigo Muniz."
+    },
+    {
+     "minute": "24",
+     "type": "yellow",
+     "team": "EVE",
+     "player": {"id": "340640", "player_id": 245, "name": "Tyler Dibling"},
+     "assist": null,
+     "text": "Tyler Dibling (Everton) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "30",
+     "type": "sub",
+     "team": "FUL",
+     "player": {"id": "409541", "player_id": 268, "name": "Josh King"},
+     "for": {"id": "336460", "player_id": 635, "name": "Hugo Larsson"},
+     "assist": null,
+     "text": "Substitution, Fulham. Josh King replaces Hugo Larsson because of an injury."
+    },
+    {
+     "minute": "59",
+     "type": "sub",
+     "team": "FUL",
+     "player": {"id": "140033", "player_id": 266, "name": "Tom Cairney"},
+     "for": {"id": "409541", "player_id": 268, "name": "Josh King"},
+     "assist": null,
+     "text": "Substitution, Fulham. Tom Cairney replaces Josh King."
+    },
+    {
+     "minute": "59",
+     "type": "sub",
+     "team": "FUL",
+     "player": {"id": "190974", "player_id": 256, "name": "Kenny Tete"},
+     "for": {"id": "197163", "player_id": 258, "name": "Timothy Castagne"},
+     "assist": null,
+     "text": "Substitution, Fulham. Kenny Tete replaces Timothy Castagne."
+    },
+    {
+     "minute": "59",
+     "type": "sub",
+     "team": "FUL",
+     "player": {"id": "175063", "player_id": 261, "name": "Alex Iwobi"},
+     "for": {"id": "12172", "player_id": 570, "name": "César Palacios"},
+     "assist": null,
+     "text": "Substitution, Fulham. Alex Iwobi replaces César Palacios."
+    },
+    {
+     "minute": "68",
+     "type": "goal",
+     "team": "EVE",
+     "player": {"id": "252389", "player_id": 236, "name": "Kiernan Dewsbury-Hall"},
+     "assist": null,
+     "text": "Goal! Everton 2, Fulham 1. Kiernan Dewsbury-Hall (Everton) right footed shot from very close range to the centre of the goal."
+    },
+    {
+     "minute": "73",
+     "type": "yellow",
+     "team": "FUL",
+     "player": {"id": "301525", "player_id": 271, "name": "Rodrigo Muniz"},
+     "assist": null,
+     "text": "Rodrigo Muniz (Fulham) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "82",
+     "type": "goal",
+     "team": "FUL",
+     "player": {"id": "190974", "player_id": 256, "name": "Kenny Tete"},
+     "assist": {"id": "324164", "player_id": 580, "name": "Shea Charles"},
+     "text": "Goal! Everton 2, Fulham 2. Kenny Tete (Fulham) header from very close range to the high centre of the goal. Assisted by Shea Charles with a cross following a corner."
+    },
+    {
+     "minute": "86",
+     "type": "sub",
+     "team": "EVE",
+     "player": {"id": "378458", "player_id": 244, "name": "Harrison Armstrong"},
+     "for": {"id": "282978", "player_id": 247, "name": "Hayden Hackney"},
+     "assist": null,
+     "text": "Substitution, Everton. Harrison Armstrong replaces Hayden Hackney."
+    },
+    {
+     "minute": "86",
+     "type": "sub",
+     "team": "EVE",
+     "player": {"id": "368864", "player_id": 242, "name": "Tyrique George"},
+     "for": {"id": "340640", "player_id": 245, "name": "Tyler Dibling"},
+     "assist": null,
+     "text": "Substitution, Everton. Tyrique George replaces Tyler Dibling."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "159443", "player_id": 226, "name": "Jordan Pickford", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 4]},
+     {"id": "286965", "player_id": 230, "name": "Jarrad Branthwaite", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "4946", "player_id": 231, "name": "Michael Keane", "pos": "CD-R", "starter": true, "stats": [0, 0, 2, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "262594", "player_id": 233, "name": "Vitaliy Mykolenko", "pos": "LB", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "311963", "player_id": 246, "name": "Merlin Röhl", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "252389", "player_id": 236, "name": "Kiernan Dewsbury-Hall", "pos": "AM", "starter": true, "stats": [1, 0, 4, 4, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "276220", "player_id": 239, "name": "James Garner", "pos": "LM", "starter": true, "stats": [0, 0, 4, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "282978", "player_id": 247, "name": "Hayden Hackney", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "301166", "player_id": 249, "name": "Thierno Barry", "pos": "F", "starter": true, "stats": [1, 0, 4, 1, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "172850", "player_id": 238, "name": "Jack Grealish", "pos": "AM-L", "starter": true, "stats": [0, 0, 1, 0, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "340640", "player_id": 245, "name": "Tyler Dibling", "pos": "AM-R", "starter": true, "stats": [0, 0, 2, 1, 1, 3, 0, 1, 0, 0, null]},
+     {"id": "368864", "player_id": 242, "name": "Tyrique George", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "378458", "player_id": 244, "name": "Harrison Armstrong", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "153765", "player_id": 250, "name": "Bernd Leno", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 4]},
+     {"id": "263110", "player_id": 257, "name": "Calvin Bassey", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 3, 0, 1, 0, 0, null]},
+     {"id": "313230", "player_id": 650, "name": "David Affengruber", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "222396", "player_id": 254, "name": "Antonee Robinson", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "197163", "player_id": 258, "name": "Timothy Castagne", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "336460", "player_id": 635, "name": "Hugo Larsson", "pos": "AM", "starter": true, "stats": [1, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "324164", "player_id": 580, "name": "Shea Charles", "pos": "LM", "starter": true, "stats": [0, 1, 1, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "218998", "player_id": 265, "name": "Sander Berge", "pos": "RM", "starter": true, "stats": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "301525", "player_id": 271, "name": "Rodrigo Muniz", "pos": "F", "starter": true, "stats": [0, 1, 3, 1, 3, 1, 0, 1, 0, 0, null]},
+     {"id": "12172", "player_id": 570, "name": "César Palacios", "pos": "AM-L", "starter": true, "stats": [0, 0, 1, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "241328", "player_id": 269, "name": "Ryan Sessegnon", "pos": "AM-R", "starter": true, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "140033", "player_id": 266, "name": "Tom Cairney", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "409541", "player_id": 268, "name": "Josh King", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "175063", "player_id": 261, "name": "Alex Iwobi", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "190974", "player_id": 256, "name": "Kenny Tete", "pos": "SUB", "starter": false, "stats": [1, 0, 2, 2, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "330764", "player_id": 263, "name": "Kevin", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 1, 2, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [],
+   "gw": 14
+  },
+  {
+   "id": "401879209",
+   "kickoff": "2026-12-06T16:30Z",
+   "status": "FT",
+   "venue": "Tottenham Hotspur Stadium",
+   "home": {"team": "TOT", "name": "Tottenham Hotspur", "score": 1, "winner": false, "record": "5-5-4"},
+   "away": {"team": "ARS", "name": "Arsenal", "score": 1, "winner": false, "record": "9-4-1"},
+   "team_stats": {
+    "home": {"possessionPct": 38.9, "totalShots": 13, "shotsOnTarget": 4, "blockedShots": 4, "wonCorners": 3, "foulsCommitted": 16, "offsides": 2, "yellowCards": 2, "redCards": 0, "saves": 3, "totalPasses": 330, "accuratePasses": 273},
+    "away": {"possessionPct": 61.1, "totalShots": 10, "shotsOnTarget": 4, "blockedShots": 2, "wonCorners": 3, "foulsCommitted": 12, "offsides": 4, "yellowCards": 1, "redCards": 0, "saves": 3, "totalPasses": 522, "accuratePasses": 477}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "324393", "player_id": 496, "name": "Antonín Kinsky", "jersey": 31, "off": null},
+      {"place": 2, "pos": "RB", "id": "268533", "player_id": 499, "name": "Pedro Porro", "jersey": 23, "off": null},
+      {"place": 3, "pos": "LB", "id": "104943", "player_id": 502, "name": "Andy Robertson", "jersey": 3, "off": null},
+      {"place": 4, "pos": "LM", "id": "215772", "player_id": 516, "name": "Rodrigo Bentancur", "jersey": 30, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "282583", "player_id": 112, "name": "Jan Paul van Hecke", "jersey": 6, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "296512", "player_id": 503, "name": "Micky van de Ven", "jersey": 37, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "266599", "player_id": 512, "name": "Mohammed Kudus", "jersey": 20, "off": "89"},
+      {"place": 8, "pos": "RM", "id": "261047", "player_id": 455, "name": "Sandro Tonali", "jersey": 16, "off": "90+2"},
+      {"place": 9, "pos": "F", "id": "194115", "player_id": 526, "name": "Dominic Solanke", "jersey": 19, "off": null},
+      {"place": 10, "pos": "AM", "id": "194450", "player_id": 515, "name": "James Maddison", "jersey": 10, "off": "71"},
+      {"place": 11, "pos": "AM-L", "id": "395939", "player_id": 601, "name": "Luca Williams-Barnett", "jersey": 68, "off": "89"}
+     ],
+     "subs": [
+      {"id": "328050", "player_id": 522, "name": "Archie Gray", "jersey": 14, "on": "90+2", "for": "Sandro Tonali", "off": null},
+      {"id": "272695", "player_id": 521, "name": "Dejan Kulusevski", "jersey": 21, "on": "89", "for": "Mohammed Kudus", "off": null},
+      {"id": "356379", "player_id": 520, "name": "Lucas Bergvall", "jersey": 15, "on": "71", "for": "James Maddison", "off": null},
+      {"id": "303745", "player_id": 401, "name": "Omar Marmoush", "jersey": 22, "on": "89", "for": "Luca Williams-Barnett", "off": null},
+      {"id": "266696", "player_id": 519, "name": "Conor Gallagher", "jersey": 8, "on": null, "for": null, "off": null},
+      {"id": "233945", "player_id": 498, "name": "Marcos Senesi", "jersey": 5, "on": null, "for": null, "off": null},
+      {"id": "126703", "player_id": 497, "name": "Martin Dúbravka", "jersey": 39, "on": null, "for": null, "off": null},
+      {"id": "346820", "player_id": 525, "name": "Mateus Fernandes", "jersey": 18, "on": null, "for": null, "off": null},
+      {"id": "231198", "player_id": 147, "name": "Tosin Adarabioyo", "jersey": 4, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "196176", "player_id": 1, "name": "David Raya", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "282716", "player_id": 5, "name": "Jurriën Timber", "jersey": 12, "off": null},
+      {"place": 3, "pos": "LB", "id": "298329", "player_id": 8, "name": "Riccardo Calafiori", "jersey": 33, "off": "61"},
+      {"place": 4, "pos": "LM", "id": "218522", "player_id": 452, "name": "Bruno Guimarães", "jersey": 39, "off": "81"},
+      {"place": 5, "pos": "CD-R", "id": "231859", "player_id": 31, "name": "Ezri Konsa", "jersey": 15, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "236322", "player_id": 4, "name": "Gabriel Magalhães", "jersey": 6, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "293236", "player_id": 16, "name": "Noni Madueke", "jersey": 20, "off": "70"},
+      {"place": 8, "pos": "RM", "id": "238262", "player_id": 13, "name": "Declan Rice", "jersey": 41, "off": null},
+      {"place": 9, "pos": "F", "id": "231182", "player_id": 26, "name": "Kai Havertz", "jersey": 29, "off": "61"},
+      {"place": 10, "pos": "AM", "id": "203669", "player_id": 15, "name": "Martin Ødegaard", "jersey": 8, "off": "62"},
+      {"place": 11, "pos": "AM-L", "id": "251400", "player_id": 14, "name": "Eberechi Eze", "jersey": 10, "off": null}
+     ],
+     "subs": [
+      {"id": "397263", "player_id": 20, "name": "Max Dowman", "jersey": 56, "on": "70", "for": "Noni Madueke", "off": null},
+      {"id": "209581", "player_id": 17, "name": "Mikel Merino", "jersey": 23, "on": "62", "for": "Martin Ødegaard", "off": null},
+      {"id": "352758", "player_id": 7, "name": "Myles Lewis-Skelly", "jersey": 49, "on": "81", "for": "Bruno Guimarães", "off": null},
+      {"id": "292062", "player_id": 9, "name": "Piero Hincapié", "jersey": 5, "on": "61", "for": "Riccardo Calafiori", "off": null},
+      {"id": "258906", "player_id": 25, "name": "Viktor Gyökeres", "jersey": 14, "on": "61", "for": "Kai Havertz", "off": null},
+      {"id": "241077", "player_id": 10, "name": "Ben White", "jersey": 4, "on": null, "for": null, "off": null},
+      {"id": "303793", "player_id": 557, "name": "Christos Tzolis", "jersey": 17, "on": null, "for": null, "off": null},
+      {"id": "169532", "player_id": 2, "name": "Kepa Arrizabalaga", "jersey": 13, "on": null, "for": null, "off": null},
+      {"id": "277385", "player_id": 6, "name": "William Saliba", "jersey": 2, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "28",
+     "type": "yellow",
+     "team": "TOT",
+     "player": {"id": "194450", "player_id": 515, "name": "James Maddison"},
+     "assist": null,
+     "text": "James Maddison (Tottenham Hotspur) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "37",
+     "type": "goal",
+     "team": "TOT",
+     "player": {"id": "266599", "player_id": 512, "name": "Mohammed Kudus"},
+     "assist": {"id": "104943", "player_id": 502, "name": "Andy Robertson"},
+     "text": "Goal! Tottenham Hotspur 1, Arsenal 0. Mohammed Kudus (Tottenham Hotspur) left footed shot from the centre of the box to the centre of the goal. Assisted by Andy Robertson with a cross."
+    },
+    {
+     "minute": "38",
+     "type": "yellow",
+     "team": "TOT",
+     "player": {"id": "261047", "player_id": 455, "name": "Sandro Tonali"},
+     "assist": null,
+     "text": "Sandro Tonali (Tottenham Hotspur) is shown the yellow card for excessive celebration."
+    },
+    {
+     "minute": "43",
+     "type": "yellow",
+     "team": "ARS",
+     "player": {"id": "231859", "player_id": 31, "name": "Ezri Konsa"},
+     "assist": null,
+     "text": "Ezri Konsa (Arsenal) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "61",
+     "type": "sub",
+     "team": "ARS",
+     "player": {"id": "258906", "player_id": 25, "name": "Viktor Gyökeres"},
+     "for": {"id": "231182", "player_id": 26, "name": "Kai Havertz"},
+     "assist": null,
+     "text": "Substitution, Arsenal. Viktor Gyökeres replaces Kai Havertz."
+    },
+    {
+     "minute": "61",
+     "type": "sub",
+     "team": "ARS",
+     "player": {"id": "292062", "player_id": 9, "name": "Piero Hincapié"},
+     "for": {"id": "298329", "player_id": 8, "name": "Riccardo Calafiori"},
+     "assist": null,
+     "text": "Substitution, Arsenal. Piero Hincapié replaces Riccardo Calafiori."
+    },
+    {
+     "minute": "62",
+     "type": "sub",
+     "team": "ARS",
+     "player": {"id": "209581", "player_id": 17, "name": "Mikel Merino"},
+     "for": {"id": "203669", "player_id": 15, "name": "Martin Ødegaard"},
+     "assist": null,
+     "text": "Substitution, Arsenal. Mikel Merino replaces Martin Ødegaard."
+    },
+    {
+     "minute": "70",
+     "type": "sub",
+     "team": "ARS",
+     "player": {"id": "397263", "player_id": 20, "name": "Max Dowman"},
+     "for": {"id": "293236", "player_id": 16, "name": "Noni Madueke"},
+     "assist": null,
+     "text": "Substitution, Arsenal. Max Dowman replaces Noni Madueke."
+    },
+    {
+     "minute": "71",
+     "type": "sub",
+     "team": "TOT",
+     "player": {"id": "356379", "player_id": 520, "name": "Lucas Bergvall"},
+     "for": {"id": "194450", "player_id": 515, "name": "James Maddison"},
+     "assist": null,
+     "text": "Substitution, Tottenham Hotspur. Lucas Bergvall replaces James Maddison."
+    },
+    {
+     "minute": "74",
+     "type": "goal",
+     "team": "ARS",
+     "player": {"id": "236322", "player_id": 4, "name": "Gabriel Magalhães"},
+     "assist": {"id": "238262", "player_id": 13, "name": "Declan Rice"},
+     "text": "Goal! Tottenham Hotspur 1, Arsenal 1. Gabriel Magalhães (Arsenal) header from the centre of the box to the bottom left corner. Assisted by Declan Rice with a cross following a set piece situation."
+    },
+    {
+     "minute": "81",
+     "type": "sub",
+     "team": "ARS",
+     "player": {"id": "352758", "player_id": 7, "name": "Myles Lewis-Skelly"},
+     "for": {"id": "218522", "player_id": 452, "name": "Bruno Guimarães"},
+     "assist": null,
+     "text": "Substitution, Arsenal. Myles Lewis-Skelly replaces Bruno Guimarães."
+    },
+    {
+     "minute": "89",
+     "type": "sub",
+     "team": "TOT",
+     "player": {"id": "303745", "player_id": 401, "name": "Omar Marmoush"},
+     "for": {"id": "395939", "player_id": 601, "name": "Luca Williams-Barnett"},
+     "assist": null,
+     "text": "Substitution, Tottenham Hotspur. Omar Marmoush replaces Luca Williams-Barnett because of an injury."
+    },
+    {
+     "minute": "89",
+     "type": "sub",
+     "team": "TOT",
+     "player": {"id": "272695", "player_id": 521, "name": "Dejan Kulusevski"},
+     "for": {"id": "266599", "player_id": 512, "name": "Mohammed Kudus"},
+     "assist": null,
+     "text": "Substitution, Tottenham Hotspur. Dejan Kulusevski replaces Mohammed Kudus."
+    },
+    {
+     "minute": "90+2",
+     "type": "sub",
+     "team": "TOT",
+     "player": {"id": "328050", "player_id": 522, "name": "Archie Gray"},
+     "for": {"id": "261047", "player_id": 455, "name": "Sandro Tonali"},
+     "assist": null,
+     "text": "Substitution, Tottenham Hotspur. Archie Gray replaces Sandro Tonali."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "324393", "player_id": 496, "name": "Antonín Kinsky", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 3]},
+     {"id": "296512", "player_id": 503, "name": "Micky van de Ven", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "282583", "player_id": 112, "name": "Jan Paul van Hecke", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "104943", "player_id": 502, "name": "Andy Robertson", "pos": "LB", "starter": true, "stats": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "268533", "player_id": 499, "name": "Pedro Porro", "pos": "RB", "starter": true, "stats": [0, 0, 4, 0, 3, 0, 0, 0, 0, 0, null]},
+     {"id": "194450", "player_id": 515, "name": "James Maddison", "pos": "AM", "starter": true, "stats": [0, 0, 2, 2, 2, 2, 0, 1, 0, 0, null]},
+     {"id": "215772", "player_id": 516, "name": "Rodrigo Bentancur", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 2, 2, 0, 0, 0, 0, null]},
+     {"id": "261047", "player_id": 455, "name": "Sandro Tonali", "pos": "RM", "starter": true, "stats": [0, 0, 1, 1, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "194115", "player_id": 526, "name": "Dominic Solanke", "pos": "F", "starter": true, "stats": [0, 0, 1, 0, 4, 1, 1, 0, 0, 0, null]},
+     {"id": "395939", "player_id": 601, "name": "Luca Williams-Barnett", "pos": "AM-L", "starter": true, "stats": [0, 0, 2, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "266599", "player_id": 512, "name": "Mohammed Kudus", "pos": "AM-R", "starter": true, "stats": [1, 0, 1, 1, 0, 2, 1, 0, 0, 0, null]},
+     {"id": "328050", "player_id": 522, "name": "Archie Gray", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "303745", "player_id": 401, "name": "Omar Marmoush", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "272695", "player_id": 521, "name": "Dejan Kulusevski", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "356379", "player_id": 520, "name": "Lucas Bergvall", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "196176", "player_id": 1, "name": "David Raya", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 3]},
+     {"id": "236322", "player_id": 4, "name": "Gabriel Magalhães", "pos": "CD-L", "starter": true, "stats": [1, 0, 2, 2, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "231859", "player_id": 31, "name": "Ezri Konsa", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 2, 2, 0, 1, 0, 0, null]},
+     {"id": "298329", "player_id": 8, "name": "Riccardo Calafiori", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, null]},
+     {"id": "282716", "player_id": 5, "name": "Jurriën Timber", "pos": "RB", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "203669", "player_id": 15, "name": "Martin Ødegaard", "pos": "AM", "starter": true, "stats": [0, 0, 2, 1, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "218522", "player_id": 452, "name": "Bruno Guimarães", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 4, 3, 0, 0, 0, 0, null]},
+     {"id": "238262", "player_id": 13, "name": "Declan Rice", "pos": "RM", "starter": true, "stats": [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "231182", "player_id": 26, "name": "Kai Havertz", "pos": "F", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 3, 0, 0, 0, null]},
+     {"id": "251400", "player_id": 14, "name": "Eberechi Eze", "pos": "AM-L", "starter": true, "stats": [0, 0, 1, 0, 0, 4, 0, 0, 0, 0, null]},
+     {"id": "293236", "player_id": 16, "name": "Noni Madueke", "pos": "AM-R", "starter": true, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "397263", "player_id": 20, "name": "Max Dowman", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "209581", "player_id": 17, "name": "Mikel Merino", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "352758", "player_id": 7, "name": "Myles Lewis-Skelly", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "258906", "player_id": 25, "name": "Viktor Gyökeres", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "292062", "player_id": 9, "name": "Piero Hincapié", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Did Tottenham deserve to win the North London derby?", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1206/dm_261206_COM_SOC_Analysis_Did_Tottenham_deserve_to_win_the_North_London_derby_20261206_GLOBAL/dm_261206_COM_SOC_Analysis_Did_Tottenham_deserve_to_win_the_North_London_derby_20261206_GLOBAL.jpg", "url": "https://www.espn.com/video/clip/_/id/50704964/did-tottenham-deserve-win-north-london-derby", "duration": 130}
+   ],
+   "gw": 14
+  }
+ ],
+ "fetched_at": "2026-12-11T20:52:10Z"
+}
