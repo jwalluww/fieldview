@@ -141,6 +141,7 @@ class DaySport:
     first_month = 10       # discovery starts on the 1st of this month in the season's first calendar year
     time_key = 'tip'       # the game's start-time key in day files
     empty_labels = []      # box_labels of a day with no final game
+    max_age_days = None    # re-fetch complete days only while they are at most this many days old (None = always the latest 2)
 
     def get_json(self, path):
         raise NotImplementedError
@@ -169,6 +170,10 @@ class DaySport:
 
     def season_label(self, season):
         return f'{season - 1}-{season % 100:02d}'
+
+    def first_date(self, season):
+        """Where a full discovery starts: the 1st of first_month in the season's first calendar year."""
+        return datetime(season - 1, self.first_month, 1).date()
 
 
 def us_day(iso):
@@ -279,11 +284,12 @@ def build_day(sp, season, date, events, old):
 def update_days(sp, season, refetch_all=False):
     days = stored_days(sp, season)
     complete = sorted(d for d, v in days.items() if not v.get('partial'))
-    redo = set(complete[-REFETCH_LATEST:]) | {d for d, v in days.items() if v.get('partial')}
     today = today_us()
+    latest = [d for d in complete[-REFETCH_LATEST:]
+              if sp.max_age_days is None or (today - datetime.fromisoformat(d).date()).days <= sp.max_age_days]
+    redo = set(latest) | {d for d, v in days.items() if v.get('partial')}
     everything = refetch_all or not days
-    start = (datetime(season - 1, sp.first_month, 1).date() if everything
-             else (today.replace(day=1) - timedelta(days=1)))
+    start = sp.first_date(season) if everything else (today.replace(day=1) - timedelta(days=1))
     months = set(months_between(start, today)) | {d[:4] + d[5:7] for d in redo}
     events = {}
     fetched = {m: fetch_month(sp, m, season, events) for m in sorted(months)}

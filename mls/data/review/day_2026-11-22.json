@@ -1,0 +1,757 @@
+{
+ "season": 2026,
+ "date": "2026-11-22",
+ "box_labels": ["G", "A", "SH", "SOT", "FC", "FA", "OFF", "YC", "RC", "OG", "SV"],
+ "games": [
+  {
+   "id": "401933731",
+   "kickoff": "2026-11-22T21:00Z",
+   "status": "FT",
+   "venue": "GEODIS Park",
+   "home": {"team": "NSH", "name": "Nashville SC", "score": 0, "winner": false, "record": null},
+   "away": {"team": "CIN", "name": "FC Cincinnati", "score": 1, "winner": true, "record": null},
+   "team_stats": {
+    "home": {"possessionPct": 68.7, "totalShots": 23, "shotsOnTarget": 6, "blockedShots": 6, "wonCorners": 9, "foulsCommitted": 7, "offsides": 4, "yellowCards": 1, "redCards": 0, "saves": 2, "totalPasses": 594, "accuratePasses": 533},
+    "away": {"possessionPct": 31.3, "totalShots": 5, "shotsOnTarget": 2, "blockedShots": 0, "wonCorners": 2, "foulsCommitted": 13, "offsides": 0, "yellowCards": 5, "redCards": 0, "saves": 6, "totalPasses": 278, "accuratePasses": 214}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-3-3",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "296695", "player_id": "296695", "name": "Brian Schwake", "jersey": 99, "off": null},
+      {"place": 2, "pos": "RB", "id": "146355", "player_id": "146355", "name": "Andy Nájar", "jersey": 31, "off": null},
+      {"place": 3, "pos": "LB", "id": "304120", "player_id": "304120", "name": "Reed Baker-Whiting", "jersey": 27, "off": "89"},
+      {"place": 4, "pos": "CM", "id": "318341", "player_id": "318341", "name": "Matthew Corcoran", "jersey": 16, "off": "75"},
+      {"place": 5, "pos": "CD-R", "id": "167061", "player_id": "167061", "name": "Jeisson Palacios", "jersey": 4, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "290031", "player_id": "290031", "name": "Maxwell Woledzi", "jersey": 3, "off": "56"},
+      {"place": 7, "pos": "RM", "id": "315524", "player_id": "315524", "name": "Patrick Yazbek", "jersey": 8, "off": "45"},
+      {"place": 8, "pos": "LM", "id": "323950", "player_id": "323950", "name": "Elias Saad", "jersey": 11, "off": null},
+      {"place": 9, "pos": "F", "id": "174548", "player_id": "174548", "name": "Hany Mukhtar", "jersey": 10, "off": null},
+      {"place": 10, "pos": "RF", "id": "73200", "player_id": "73200", "name": "Cristian Espinoza", "jersey": 7, "off": "86"},
+      {"place": 11, "pos": "LF", "id": "227627", "player_id": "227627", "name": "Sam Surridge", "jersey": 9, "off": null}
+     ],
+     "subs": [
+      {"id": "233041", "player_id": "233041", "name": "Alex Muyl", "jersey": 19, "on": "89", "for": "Reed Baker-Whiting", "off": null},
+      {"id": "201136", "player_id": "201136", "name": "Bryan Acosta", "jersey": 6, "on": "45", "for": "Patrick Yazbek", "off": null},
+      {"id": "255501", "player_id": "255501", "name": "Jack Maher", "jersey": 5, "on": "56", "for": "Maxwell Woledzi", "off": null},
+      {"id": "325936", "player_id": "325936", "name": "Shakur Mohammed", "jersey": 14, "on": "86", "for": "Cristian Espinoza", "off": null},
+      {"id": "310068", "player_id": "310068", "name": "Warren Madrigal", "jersey": 41, "on": "75", "for": "Matthew Corcoran", "off": null},
+      {"id": "201353", "player_id": "201353", "name": "Daniel Lovitz", "jersey": 2, "on": null, "for": null, "off": null},
+      {"id": "290109", "player_id": "290109", "name": "Edvard Tagseth", "jersey": 20, "on": null, "for": null, "off": null},
+      {"id": "156217", "player_id": "156217", "name": "Joe Willis", "jersey": 1, "on": null, "for": null, "off": null},
+      {"id": "266454", "player_id": "266454", "name": "Josh Bauer", "jersey": 22, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "3-1-4-2",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "315972", "player_id": "315972", "name": "Roman Celentano", "jersey": 18, "off": null},
+      {"place": 2, "pos": "RM", "id": "343937", "player_id": "343937", "name": "David Doudera", "jersey": 23, "off": "89"},
+      {"place": 3, "pos": "LM", "id": "236049", "player_id": "236049", "name": "Bryan Ramirez", "jersey": 29, "off": "61"},
+      {"place": 4, "pos": "CD", "id": "309487", "player_id": "309487", "name": "Julian Malatini", "jersey": 6, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "249768", "player_id": "249768", "name": "Miles Robinson", "jersey": 12, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "236641", "player_id": "236641", "name": "Kyle Smith", "jersey": 24, "off": null},
+      {"place": 7, "pos": "CM-R", "id": "287014", "player_id": "287014", "name": "José Andrés Martínez", "jersey": 70, "off": "61"},
+      {"place": 8, "pos": "SW", "id": "275106", "player_id": "275106", "name": "Obinna Nwobodo", "jersey": 5, "off": null},
+      {"place": 9, "pos": "CF-R", "id": "86436", "player_id": "86436", "name": "Evander", "jersey": 10, "off": "67"},
+      {"place": 10, "pos": "CF-L", "id": "251694", "player_id": "251694", "name": "Kévin Denkey", "jersey": 9, "off": null},
+      {"place": 11, "pos": "CM-L", "id": "363908", "player_id": "363908", "name": "Samuel Gidi", "jersey": 11, "off": "75"}
+     ],
+     "subs": [
+      {"id": "305664", "player_id": "305664", "name": "Ayoub Jabbari", "jersey": 99, "on": "89", "for": "David Doudera", "off": null},
+      {"id": "388854", "player_id": "388854", "name": "Kenji Mboma Dem", "jersey": 17, "on": "75", "for": "Samuel Gidi", "off": null},
+      {"id": "279180", "player_id": "279180", "name": "Pavel Bucha", "jersey": 20, "on": "61", "for": "José Andrés Martínez", "off": null},
+      {"id": "249926", "player_id": "249926", "name": "Tom Barlow", "jersey": 16, "on": "67", "for": "Evander", "off": null},
+      {"id": "259863", "player_id": "259863", "name": "Tyrell Malacia", "jersey": 3, "on": "61", "for": "Bryan Ramirez", "off": null},
+      {"id": "159296", "player_id": "159296", "name": "Alvas Powell", "jersey": 2, "on": null, "for": null, "off": null},
+      {"id": "192111", "player_id": "192111", "name": "Connor Dale", "jersey": 89, "on": null, "for": null, "off": null},
+      {"id": "361138", "player_id": "361138", "name": "Ender Echenique", "jersey": 66, "on": null, "for": null, "off": null},
+      {"id": "362895", "player_id": "362895", "name": "Gerardo Valenzuela", "jersey": 22, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "7",
+     "type": "own_goal",
+     "team": "CIN",
+     "player": {"id": "315524", "player_id": "315524", "name": "Patrick Yazbek"},
+     "assist": null,
+     "text": "Own Goal by Patrick Yazbek, Nashville SC. Nashville SC 0, FC Cincinnati 1."
+    },
+    {
+     "minute": "39",
+     "type": "yellow",
+     "team": "CIN",
+     "player": {"id": "249768", "player_id": "249768", "name": "Miles Robinson"},
+     "assist": null,
+     "text": "Miles Robinson (FC Cincinnati) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "45",
+     "type": "yellow",
+     "team": "CIN",
+     "player": {"id": "287014", "player_id": "287014", "name": "José Andrés Martínez"},
+     "assist": null,
+     "text": "José Martínez (FC Cincinnati) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "45+2",
+     "type": "yellow",
+     "team": "NSH",
+     "player": {"id": "315524", "player_id": "315524", "name": "Patrick Yazbek"},
+     "assist": null,
+     "text": "Patrick Yazbek (Nashville SC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "45",
+     "type": "sub",
+     "team": "NSH",
+     "player": {"id": "201136", "player_id": "201136", "name": "Bryan Acosta"},
+     "for": {"id": "315524", "player_id": "315524", "name": "Patrick Yazbek"},
+     "assist": null,
+     "text": "Substitution, Nashville SC. Bryan Acosta replaces Patrick Yazbek."
+    },
+    {
+     "minute": "56",
+     "type": "sub",
+     "team": "NSH",
+     "player": {"id": "255501", "player_id": "255501", "name": "Jack Maher"},
+     "for": {"id": "290031", "player_id": "290031", "name": "Maxwell Woledzi"},
+     "assist": null,
+     "text": "Substitution, Nashville SC. Jack Maher replaces Maxwell Woledzi because of an injury."
+    },
+    {
+     "minute": "61",
+     "type": "sub",
+     "team": "CIN",
+     "player": {"id": "259863", "player_id": "259863", "name": "Tyrell Malacia"},
+     "for": {"id": "236049", "player_id": "236049", "name": "Bryan Ramirez"},
+     "assist": null,
+     "text": "Substitution, FC Cincinnati. Tyrell Malacia replaces Bryan Ramírez."
+    },
+    {
+     "minute": "61",
+     "type": "sub",
+     "team": "CIN",
+     "player": {"id": "279180", "player_id": "279180", "name": "Pavel Bucha"},
+     "for": {"id": "287014", "player_id": "287014", "name": "José Andrés Martínez"},
+     "assist": null,
+     "text": "Substitution, FC Cincinnati. Pavel Bucha replaces José Martínez."
+    },
+    {
+     "minute": "67",
+     "type": "sub",
+     "team": "CIN",
+     "player": {"id": "249926", "player_id": "249926", "name": "Tom Barlow"},
+     "for": {"id": "86436", "player_id": "86436", "name": "Evander"},
+     "assist": null,
+     "text": "Substitution, FC Cincinnati. Tom Barlow replaces Evander."
+    },
+    {
+     "minute": "75",
+     "type": "sub",
+     "team": "NSH",
+     "player": {"id": "310068", "player_id": "310068", "name": "Warren Madrigal"},
+     "for": {"id": "318341", "player_id": "318341", "name": "Matthew Corcoran"},
+     "assist": null,
+     "text": "Substitution, Nashville SC. Warren Madrigal replaces Matthew Corcoran."
+    },
+    {
+     "minute": "75",
+     "type": "sub",
+     "team": "CIN",
+     "player": {"id": "388854", "player_id": "388854", "name": "Kenji Mboma Dem"},
+     "for": {"id": "363908", "player_id": "363908", "name": "Samuel Gidi"},
+     "assist": null,
+     "text": "Substitution, FC Cincinnati. Kenji Mboma Dem replaces Samuel Gidi."
+    },
+    {
+     "minute": "78",
+     "type": "yellow",
+     "team": "CIN",
+     "player": {"id": "259863", "player_id": "259863", "name": "Tyrell Malacia"},
+     "assist": null,
+     "text": "Tyrell Malacia (FC Cincinnati) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "85",
+     "type": "yellow",
+     "team": "CIN",
+     "player": {"id": "343937", "player_id": "343937", "name": "David Doudera"},
+     "assist": null,
+     "text": "David Doudera (FC Cincinnati) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "86",
+     "type": "sub",
+     "team": "NSH",
+     "player": {"id": "325936", "player_id": "325936", "name": "Shakur Mohammed"},
+     "for": {"id": "73200", "player_id": "73200", "name": "Cristian Espinoza"},
+     "assist": null,
+     "text": "Substitution, Nashville SC. Shak Mohammed replaces Cristian Espinoza."
+    },
+    {
+     "minute": "89",
+     "type": "sub",
+     "team": "NSH",
+     "player": {"id": "233041", "player_id": "233041", "name": "Alex Muyl"},
+     "for": {"id": "304120", "player_id": "304120", "name": "Reed Baker-Whiting"},
+     "assist": null,
+     "text": "Substitution, Nashville SC. Alex Muyl replaces Reed Baker-Whiting."
+    },
+    {
+     "minute": "89",
+     "type": "sub",
+     "team": "CIN",
+     "player": {"id": "305664", "player_id": "305664", "name": "Ayoub Jabbari"},
+     "for": {"id": "343937", "player_id": "343937", "name": "David Doudera"},
+     "assist": null,
+     "text": "Substitution, FC Cincinnati. Ayoub Jabbari replaces David Doudera."
+    },
+    {
+     "minute": "90",
+     "type": "yellow",
+     "team": "CIN",
+     "player": {"id": "305664", "player_id": "305664", "name": "Ayoub Jabbari"},
+     "assist": null,
+     "text": "Ayoub Jabbari (FC Cincinnati) is shown the yellow card."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "296695", "player_id": "296695", "name": "Brian Schwake", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 2]},
+     {"id": "290031", "player_id": "290031", "name": "Maxwell Woledzi", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "167061", "player_id": "167061", "name": "Jeisson Palacios", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 0, 2, 2, 0, 0, 0, 0, null]},
+     {"id": "304120", "player_id": "304120", "name": "Reed Baker-Whiting", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, null]},
+     {"id": "146355", "player_id": "146355", "name": "Andy Nájar", "pos": "RB", "starter": true, "stats": [0, 0, 2, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "318341", "player_id": "318341", "name": "Matthew Corcoran", "pos": "CM", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "323950", "player_id": "323950", "name": "Elias Saad", "pos": "LM", "starter": true, "stats": [0, 0, 4, 2, 1, 4, 0, 0, 0, 0, null]},
+     {"id": "315524", "player_id": "315524", "name": "Patrick Yazbek", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 1, 1, 0, 1, null]},
+     {"id": "174548", "player_id": "174548", "name": "Hany Mukhtar", "pos": "F", "starter": true, "stats": [0, 0, 7, 3, 0, 1, 1, 0, 0, 0, null]},
+     {"id": "227627", "player_id": "227627", "name": "Sam Surridge", "pos": "LF", "starter": true, "stats": [0, 0, 2, 1, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "73200", "player_id": "73200", "name": "Cristian Espinoza", "pos": "RF", "starter": true, "stats": [0, 0, 3, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "310068", "player_id": "310068", "name": "Warren Madrigal", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "255501", "player_id": "255501", "name": "Jack Maher", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "325936", "player_id": "325936", "name": "Shakur Mohammed", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "201136", "player_id": "201136", "name": "Bryan Acosta", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "233041", "player_id": "233041", "name": "Alex Muyl", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "388854", "player_id": "388854", "name": "Kenji Mboma Dem", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "305664", "player_id": "305664", "name": "Ayoub Jabbari", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "279180", "player_id": "279180", "name": "Pavel Bucha", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "259863", "player_id": "259863", "name": "Tyrell Malacia", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 1, 0, 1, 0, 0, null]},
+     {"id": "249926", "player_id": "249926", "name": "Tom Barlow", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "315972", "player_id": "315972", "name": "Roman Celentano", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 6]},
+     {"id": "309487", "player_id": "309487", "name": "Julian Malatini", "pos": "CD", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "236641", "player_id": "236641", "name": "Kyle Smith", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "249768", "player_id": "249768", "name": "Miles Robinson", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "275106", "player_id": "275106", "name": "Obinna Nwobodo", "pos": "SW", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "363908", "player_id": "363908", "name": "Samuel Gidi", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "287014", "player_id": "287014", "name": "José Andrés Martínez", "pos": "CM-R", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 1, 0, 0, null]},
+     {"id": "236049", "player_id": "236049", "name": "Bryan Ramirez", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "343937", "player_id": "343937", "name": "David Doudera", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 3, 2, 0, 1, 0, 0, null]},
+     {"id": "251694", "player_id": "251694", "name": "Kévin Denkey", "pos": "CF-L", "starter": true, "stats": [0, 0, 2, 0, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "86436", "player_id": "86436", "name": "Evander", "pos": "CF-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Patrick Yazbek scores own goal", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1122/424f5092-c10d-4553-8be4-ed7fb88d27f8/424f5092-c10d-4553-8be4-ed7fb88d27f8.jpg", "url": "https://www.espn.com/video/clip/_/id/50565406/patrick-yazbek-scores-own-goal", "duration": 55}
+   ],
+   "stage": "round_one",
+   "conf": "East",
+   "note": "CIN leads series 1-0",
+   "decided": "reg"
+  },
+  {
+   "id": "401933730",
+   "kickoff": "2026-11-22T23:30Z",
+   "status": "FT",
+   "venue": "SeatGeek Stadium",
+   "home": {"team": "CHI", "name": "Chicago Fire FC", "score": 1, "winner": false, "record": null},
+   "away": {"team": "CLT", "name": "Charlotte FC", "score": 2, "winner": true, "record": null},
+   "team_stats": {
+    "home": {"possessionPct": 58.1, "totalShots": 27, "shotsOnTarget": 4, "blockedShots": 9, "wonCorners": 5, "foulsCommitted": 14, "offsides": 1, "yellowCards": 1, "redCards": 0, "saves": 3, "totalPasses": 460, "accuratePasses": 380},
+    "away": {"possessionPct": 41.9, "totalShots": 19, "shotsOnTarget": 5, "blockedShots": 6, "wonCorners": 8, "foulsCommitted": 14, "offsides": 0, "yellowCards": 2, "redCards": 0, "saves": 4, "totalPasses": 332, "accuratePasses": 259}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-4-2",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "303693", "player_id": "303693", "name": "Chris Brady", "jersey": 1, "off": "90+5"},
+      {"place": 2, "pos": "RB", "id": "293671", "player_id": "293671", "name": "Jonathan Dean", "jersey": 24, "off": null},
+      {"place": 3, "pos": "LB", "id": "245068", "player_id": "245068", "name": "Andrew Gutman", "jersey": 15, "off": null},
+      {"place": 4, "pos": "CM-R", "id": "193105", "player_id": "193105", "name": "Anton Saletros", "jersey": 6, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "233813", "player_id": "233813", "name": "Jack Elliott", "jersey": 3, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "400594", "player_id": "400594", "name": "Mbekezeli Mbokazi", "jersey": 4, "off": null},
+      {"place": 7, "pos": "RM", "id": "186466", "player_id": "186466", "name": "Philip Zinckernagel", "jersey": 11, "off": null},
+      {"place": 8, "pos": "CM-L", "id": "335605", "player_id": "335605", "name": "D'Avilla Dje Tah", "jersey": 42, "off": "90"},
+      {"place": 9, "pos": "CF-L", "id": "259951", "player_id": "259951", "name": "Maren Haile-Selassie", "jersey": 7, "off": "67"},
+      {"place": 10, "pos": "CF-R", "id": "125824", "player_id": "125824", "name": "Robert Lewandowski", "jersey": 9, "off": null},
+      {"place": 11, "pos": "LM", "id": "210538", "player_id": "210538", "name": "Jonathan Bamba", "jersey": 19, "off": "90"}
+     ],
+     "subs": [
+      {"id": "305447", "player_id": "305447", "name": "Anzor Mekvabishvili", "jersey": 23, "on": "90", "for": "D'Avilla Dje Tah", "off": null},
+      {"id": "364592", "player_id": "364592", "name": "Johan Gómez", "jersey": 18, "on": "90", "for": "Jonathan Bamba", "off": null},
+      {"id": "254291", "player_id": "254291", "name": "Josh Cohen", "jersey": 44, "on": "90+5", "for": "Chris Brady", "off": null},
+      {"id": "195992", "player_id": "195992", "name": "Robin Lod", "jersey": 17, "on": "67", "for": "Maren Haile-Selassie", "off": null},
+      {"id": "218646", "player_id": "218646", "name": "Andreas Hanche-Olsen", "jersey": 21, "on": null, "for": null, "off": null},
+      {"id": "321363", "player_id": "321363", "name": "André Franco", "jersey": 10, "on": null, "for": null, "off": null},
+      {"id": "399516", "player_id": "399516", "name": "Leonardo Barroso", "jersey": 2, "on": null, "for": null, "off": null},
+      {"id": "160971", "player_id": "160971", "name": "Mauricio Pineda", "jersey": 22, "on": null, "for": null, "off": null},
+      {"id": "365549", "player_id": "365549", "name": "Puso Dithejane", "jersey": 12, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "221408", "player_id": "221408", "name": "Kristijan Kahlina", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "156506", "player_id": "156506", "name": "Nathan Byrne", "jersey": 14, "off": "77"},
+      {"place": 3, "pos": "LB", "id": "172833", "player_id": "172833", "name": "Harry Toffolo", "jersey": 15, "off": "77"},
+      {"place": 4, "pos": "CM-R", "id": "7567", "player_id": "7567", "name": "Ashley Westwood", "jersey": 8, "off": "76"},
+      {"place": 5, "pos": "CD-R", "id": "419242", "player_id": "419242", "name": "Morrison Agyemang", "jersey": 44, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "294222", "player_id": "294222", "name": "Henry Kessler", "jersey": 22, "off": null},
+      {"place": 7, "pos": "RM", "id": "312976", "player_id": "312976", "name": "Liel Abada", "jersey": 11, "off": "67"},
+      {"place": 8, "pos": "CM-L", "id": "282755", "player_id": "282755", "name": "Djibril Diani", "jersey": 28, "off": null},
+      {"place": 9, "pos": "CF-L", "id": "340698", "player_id": "340698", "name": "Idan Toklomati", "jersey": 9, "off": null},
+      {"place": 10, "pos": "CF-R", "id": "268604", "player_id": "268604", "name": "Pep Biel", "jersey": 16, "off": null},
+      {"place": 11, "pos": "LM", "id": "193281", "player_id": "193281", "name": "Allan Saint-Maximin", "jersey": 10, "off": null}
+     ],
+     "subs": [
+      {"id": "176562", "player_id": "176562", "name": "Abdoulaye Doucouré", "jersey": 6, "on": "76", "for": "Ashley Westwood", "off": null},
+      {"id": "271242", "player_id": "271242", "name": "David Schnegg", "jersey": 23, "on": "77", "for": "Harry Toffolo", "off": null},
+      {"id": "405394", "player_id": "405394", "name": "Rodolfo Aloko", "jersey": 37, "on": "67", "for": "Liel Abada", "off": null},
+      {"id": "419194", "player_id": "419194", "name": "Will Cleary", "jersey": 35, "on": "77", "for": "Nathan Byrne", "off": null},
+      {"id": "319014", "player_id": "319014", "name": "Andrew Privett", "jersey": 4, "on": null, "for": null, "off": null},
+      {"id": "246371", "player_id": "246371", "name": "Brandt Bronico", "jersey": 13, "on": null, "for": null, "off": null},
+      {"id": "225609", "player_id": "225609", "name": "Luca de la Torre", "jersey": 17, "on": null, "for": null, "off": null},
+      {"id": "383890", "player_id": "383890", "name": "Tyger Smalls", "jersey": 25, "on": null, "for": null, "off": null},
+      {"id": "219661", "player_id": "219661", "name": "Tyler Miller", "jersey": 21, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "48",
+     "type": "goal",
+     "team": "CLT",
+     "player": {"id": "312976", "player_id": "312976", "name": "Liel Abada"},
+     "assist": {"id": "294222", "player_id": "294222", "name": "Henry Kessler"},
+     "text": "Goal! Chicago Fire FC 0, Charlotte FC 1. Liel Abada (Charlotte FC) header from very close range to the top left corner. Assisted by Henry Kessler following a set piece situation."
+    },
+    {
+     "minute": "67",
+     "type": "sub",
+     "team": "CLT",
+     "player": {"id": "405394", "player_id": "405394", "name": "Rodolfo Aloko"},
+     "for": {"id": "312976", "player_id": "312976", "name": "Liel Abada"},
+     "assist": null,
+     "text": "Substitution, Charlotte FC. Rodolfo Aloko replaces Liel Abada."
+    },
+    {
+     "minute": "67",
+     "type": "sub",
+     "team": "CHI",
+     "player": {"id": "195992", "player_id": "195992", "name": "Robin Lod"},
+     "for": {"id": "259951", "player_id": "259951", "name": "Maren Haile-Selassie"},
+     "assist": null,
+     "text": "Substitution, Chicago Fire FC. Robin Lod replaces Maren Haile-Selassie."
+    },
+    {
+     "minute": "68",
+     "type": "goal",
+     "team": "CHI",
+     "player": {"id": "125824", "player_id": "125824", "name": "Robert Lewandowski"},
+     "assist": {"id": "293671", "player_id": "293671", "name": "Jonathan Dean"},
+     "text": "Goal! Chicago Fire FC 1, Charlotte FC 1. Robert Lewandowski (Chicago Fire FC) header from very close range to the top left corner. Assisted by Jonathan Dean."
+    },
+    {
+     "minute": "74",
+     "type": "yellow",
+     "team": "CLT",
+     "player": {"id": "172833", "player_id": "172833", "name": "Harry Toffolo"},
+     "assist": null,
+     "text": "Harry Toffolo (Charlotte FC) is shown the yellow card."
+    },
+    {
+     "minute": "76",
+     "type": "sub",
+     "team": "CLT",
+     "player": {"id": "176562", "player_id": "176562", "name": "Abdoulaye Doucouré"},
+     "for": {"id": "7567", "player_id": "7567", "name": "Ashley Westwood"},
+     "assist": null,
+     "text": "Substitution, Charlotte FC. Abdoulaye Doucouré replaces Ashley Westwood."
+    },
+    {
+     "minute": "77",
+     "type": "sub",
+     "team": "CLT",
+     "player": {"id": "419194", "player_id": "419194", "name": "Will Cleary"},
+     "for": {"id": "156506", "player_id": "156506", "name": "Nathan Byrne"},
+     "assist": null,
+     "text": "Substitution, Charlotte FC. Will Cleary replaces Nathan Byrne because of an injury."
+    },
+    {
+     "minute": "77",
+     "type": "sub",
+     "team": "CLT",
+     "player": {"id": "271242", "player_id": "271242", "name": "David Schnegg"},
+     "for": {"id": "172833", "player_id": "172833", "name": "Harry Toffolo"},
+     "assist": null,
+     "text": "Substitution, Charlotte FC. David Schnegg replaces Harry Toffolo."
+    },
+    {
+     "minute": "81",
+     "type": "yellow",
+     "team": "CLT",
+     "player": {"id": "419242", "player_id": "419242", "name": "Morrison Agyemang"},
+     "assist": null,
+     "text": "Morrison Agyemang (Charlotte FC) is shown the yellow card."
+    },
+    {
+     "minute": "85",
+     "type": "yellow",
+     "team": "CHI",
+     "player": {"id": "210538", "player_id": "210538", "name": "Jonathan Bamba"},
+     "assist": null,
+     "text": "Jonathan Bamba (Chicago Fire FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "90",
+     "type": "sub",
+     "team": "CHI",
+     "player": {"id": "305447", "player_id": "305447", "name": "Anzor Mekvabishvili"},
+     "for": {"id": "335605", "player_id": "335605", "name": "D'Avilla Dje Tah"},
+     "assist": null,
+     "text": "Substitution, Chicago Fire FC. Anzor Mekvabishvili replaces Djé D'Avilla."
+    },
+    {
+     "minute": "90",
+     "type": "sub",
+     "team": "CHI",
+     "player": {"id": "364592", "player_id": "364592", "name": "Johan Gómez"},
+     "for": {"id": "210538", "player_id": "210538", "name": "Jonathan Bamba"},
+     "assist": null,
+     "text": "Substitution, Chicago Fire FC. Johan Gómez replaces Jonathan Bamba."
+    },
+    {
+     "minute": "90+5",
+     "type": "sub",
+     "team": "CHI",
+     "player": {"id": "254291", "player_id": "254291", "name": "Josh Cohen"},
+     "for": {"id": "303693", "player_id": "303693", "name": "Chris Brady"},
+     "assist": null,
+     "text": "Substitution, Chicago Fire FC. Josh Cohen replaces Chris Brady."
+    },
+    {
+     "minute": "90+12",
+     "type": "penalty_miss",
+     "team": "CLT",
+     "player": {"id": "268604", "player_id": "268604", "name": "Pep Biel"},
+     "assist": null,
+     "text": "Penalty saved. Pep Biel (Charlotte FC) left footed shot saved in the bottom right corner by Josh Cohen (Chicago Fire FC)."
+    },
+    {
+     "minute": "90+12",
+     "type": "goal",
+     "team": "CLT",
+     "player": {"id": "268604", "player_id": "268604", "name": "Pep Biel"},
+     "assist": null,
+     "text": "Goal! Chicago Fire FC 1, Charlotte FC 2. Pep Biel (Charlotte FC) left footed shot from the centre of the box to the centre of the goal following a set piece situation."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "303693", "player_id": "303693", "name": "Chris Brady", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 1, null, 0, 0, 0, 2]},
+     {"id": "400594", "player_id": "400594", "name": "Mbekezeli Mbokazi", "pos": "CD-L", "starter": true, "stats": [0, 0, 4, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "233813", "player_id": "233813", "name": "Jack Elliott", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 1, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "245068", "player_id": "245068", "name": "Andrew Gutman", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 2, 2, 0, 0, 0, 0, null]},
+     {"id": "293671", "player_id": "293671", "name": "Jonathan Dean", "pos": "RB", "starter": true, "stats": [0, 1, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "335605", "player_id": "335605", "name": "D'Avilla Dje Tah", "pos": "CM-L", "starter": true, "stats": [0, 0, 2, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "193105", "player_id": "193105", "name": "Anton Saletros", "pos": "CM-R", "starter": true, "stats": [0, 0, 4, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "210538", "player_id": "210538", "name": "Jonathan Bamba", "pos": "LM", "starter": true, "stats": [0, 0, 2, 0, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "186466", "player_id": "186466", "name": "Philip Zinckernagel", "pos": "RM", "starter": true, "stats": [0, 0, 5, 1, 2, 3, 0, 0, 0, 0, null]},
+     {"id": "259951", "player_id": "259951", "name": "Maren Haile-Selassie", "pos": "CF-L", "starter": true, "stats": [0, 0, 2, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "125824", "player_id": "125824", "name": "Robert Lewandowski", "pos": "CF-R", "starter": true, "stats": [1, 0, 5, 1, 2, 3, 1, 0, 0, 0, null]},
+     {"id": "195992", "player_id": "195992", "name": "Robin Lod", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "364592", "player_id": "364592", "name": "Johan Gómez", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "254291", "player_id": "254291", "name": "Josh Cohen", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 1]},
+     {"id": "305447", "player_id": "305447", "name": "Anzor Mekvabishvili", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "221408", "player_id": "221408", "name": "Kristijan Kahlina", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 1, null, 0, 0, 0, 4]},
+     {"id": "294222", "player_id": "294222", "name": "Henry Kessler", "pos": "CD-L", "starter": true, "stats": [0, 1, 3, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "419242", "player_id": "419242", "name": "Morrison Agyemang", "pos": "CD-R", "starter": true, "stats": [0, 0, 2, 0, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "172833", "player_id": "172833", "name": "Harry Toffolo", "pos": "LB", "starter": true, "stats": [0, 0, 1, 0, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "156506", "player_id": "156506", "name": "Nathan Byrne", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "282755", "player_id": "282755", "name": "Djibril Diani", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "7567", "player_id": "7567", "name": "Ashley Westwood", "pos": "CM-R", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "193281", "player_id": "193281", "name": "Allan Saint-Maximin", "pos": "LM", "starter": true, "stats": [0, 0, 3, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "312976", "player_id": "312976", "name": "Liel Abada", "pos": "RM", "starter": true, "stats": [1, 0, 1, 1, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "340698", "player_id": "340698", "name": "Idan Toklomati", "pos": "CF-L", "starter": true, "stats": [0, 0, 6, 2, 2, 2, 0, 0, 0, 0, null]},
+     {"id": "268604", "player_id": "268604", "name": "Pep Biel", "pos": "CF-R", "starter": true, "stats": [1, 0, 3, 2, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "271242", "player_id": "271242", "name": "David Schnegg", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "405394", "player_id": "405394", "name": "Rodolfo Aloko", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "176562", "player_id": "176562", "name": "Abdoulaye Doucouré", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "419194", "player_id": "419194", "name": "Will Cleary", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Liel Abada finds the back of the net for Charlotte FC", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1123/8c36fbff-f3a1-48f8-ad1b-bb13e3dd4155/8c36fbff-f3a1-48f8-ad1b-bb13e3dd4155.jpg", "url": "https://www.espn.com/video/clip/_/id/50567610/liel-abada-finds-back-net-charlotte-fc", "duration": 26},
+    {"title": "Pep Biel scores in the 90 + 12'", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1123/ac125a62-fda4-40e1-88a1-54ec54423b5b/ac125a62-fda4-40e1-88a1-54ec54423b5b.jpg", "url": "https://www.espn.com/video/clip/_/id/50568440/pep-biel-scores-90-12", "duration": 43},
+    {"title": "Robert Lewandowski scores equalizer for Chicago Fire", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1123/f15296bd-78d2-4b19-8d85-dca74b162b93/f15296bd-78d2-4b19-8d85-dca74b162b93.jpg", "url": "https://www.espn.com/video/clip/_/id/50568490/robert-lewandowski-scores-equalizer-chicago-fire", "duration": 39}
+   ],
+   "stage": "round_one",
+   "conf": "East",
+   "note": "CLT leads series 1-0",
+   "decided": "reg"
+  },
+  {
+   "id": "401933729",
+   "kickoff": "2026-11-23T01:30Z",
+   "status": "FT",
+   "venue": "BC Place",
+   "home": {"team": "VAN", "name": "Vancouver Whitecaps", "score": 2, "winner": true, "record": null},
+   "away": {"team": "RSL", "name": "Real Salt Lake", "score": 0, "winner": false, "record": null},
+   "team_stats": {
+    "home": {"possessionPct": 63.1, "totalShots": 22, "shotsOnTarget": 7, "blockedShots": 5, "wonCorners": 7, "foulsCommitted": 9, "offsides": 3, "yellowCards": 2, "redCards": 0, "saves": 5, "totalPasses": 601, "accuratePasses": 540},
+    "away": {"possessionPct": 36.9, "totalShots": 14, "shotsOnTarget": 5, "blockedShots": 5, "wonCorners": 8, "foulsCommitted": 8, "offsides": 1, "yellowCards": 2, "redCards": 0, "saves": 5, "totalPasses": 347, "accuratePasses": 271}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "272338", "player_id": "272338", "name": "Yohei Takaoka", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "341727", "player_id": "341727", "name": "Édier Ocampo", "jersey": 18, "off": null},
+      {"place": 3, "pos": "LB", "id": "338836", "player_id": "338836", "name": "Tate Johnson", "jersey": 28, "off": null},
+      {"place": 4, "pos": "LM", "id": "202501", "player_id": "202501", "name": "Andrés Cubas", "jersey": 20, "off": "74"},
+      {"place": 5, "pos": "CD-R", "id": "256476", "player_id": "256476", "name": "Tristan Blackmon", "jersey": 33, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "297118", "player_id": "297118", "name": "Ralph Priso-Mbongue", "jersey": 6, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "256209", "player_id": "256209", "name": "Emmanuel Sabbi", "jersey": 11, "off": "60"},
+      {"place": 8, "pos": "RM", "id": "315920", "player_id": "315920", "name": "Oliver Larraz", "jersey": 8, "off": "63"},
+      {"place": 9, "pos": "F", "id": "249490", "player_id": "249490", "name": "Brian White", "jersey": 24, "off": "63"},
+      {"place": 10, "pos": "AM", "id": "173404", "player_id": "173404", "name": "Ryan Gauld", "jersey": 25, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "365154", "player_id": "365154", "name": "Bruno Caicedo", "jersey": 14, "off": null}
+     ],
+     "subs": [
+      {"id": "3111934", "player_id": "3111934", "name": "Aleksa Cvetković", "jersey": 23, "on": "74", "for": "Andrés Cubas", "off": null},
+      {"id": "371482", "player_id": "371482", "name": "Jeevan Badwal", "jersey": 59, "on": "63", "for": "Oliver Larraz", "off": null},
+      {"id": "405591", "player_id": "405591", "name": "Rayan Elloumi", "jersey": 19, "on": "63", "for": "Brian White", "off": null},
+      {"id": "123465", "player_id": "123465", "name": "Thomas Müller", "jersey": 13, "on": "60", "for": "Emmanuel Sabbi", "off": null},
+      {"id": "276451", "player_id": "276451", "name": "Cheick Sabaly", "jersey": 7, "on": null, "for": null, "off": null},
+      {"id": "305783", "player_id": "305783", "name": "Isaac Boehmer", "jersey": 32, "on": null, "for": null, "off": null},
+      {"id": "286523", "player_id": "286523", "name": "Mathías Laborda", "jersey": 2, "on": null, "for": null, "off": null},
+      {"id": "365829", "player_id": "365829", "name": "Mihail Gherasimencov", "jersey": 29, "on": null, "for": null, "off": null},
+      {"id": "331644", "player_id": "331644", "name": "Yadaly Diaby", "jersey": 77, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "5-4-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "134307", "player_id": "134307", "name": "Rafael", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "183778", "player_id": "183778", "name": "DeAndre Yedlin", "jersey": 2, "off": null},
+      {"place": 3, "pos": "LB", "id": "287497", "player_id": "287497", "name": "Juan Manuel Sanabria", "jersey": 8, "off": "63"},
+      {"place": 4, "pos": "CD-L", "id": "311520", "player_id": "311520", "name": "Lukas Engel", "jersey": 4, "off": null},
+      {"place": 5, "pos": "CD", "id": "294874", "player_id": "294874", "name": "Philip Quinton", "jersey": 26, "off": null},
+      {"place": 6, "pos": "CD-R", "id": "203329", "player_id": "203329", "name": "Justen Glad", "jersey": 15, "off": "71"},
+      {"place": 7, "pos": "RM", "id": "221128", "player_id": "221128", "name": "Saba Lobjanidze", "jersey": 12, "off": null},
+      {"place": 8, "pos": "CM-R", "id": "388445", "player_id": "388445", "name": "Colin Guske", "jersey": 25, "off": null},
+      {"place": 9, "pos": "F", "id": "418187", "player_id": "418187", "name": "Sergi Solans", "jersey": 22, "off": "85"},
+      {"place": 10, "pos": "CM-L", "id": "362114", "player_id": "362114", "name": "Noel Caliskan", "jersey": 92, "off": "71"},
+      {"place": 11, "pos": "LM", "id": "305777", "player_id": "305777", "name": "Morgan Guilavogui", "jersey": 9, "off": "71"}
+     ],
+     "subs": [
+      {"id": "399190", "player_id": "399190", "name": "Aiden Hezarkhani", "jersey": 39, "on": "71", "for": "Morgan Guilavogui", "off": null},
+      {"id": "401803", "player_id": "401803", "name": "Lineker Rodrigues", "jersey": 70, "on": "85", "for": "Sergi Solans", "off": null},
+      {"id": "365345", "player_id": "365345", "name": "Luc de Fougerolles", "jersey": 44, "on": "71", "for": "Justen Glad", "off": null},
+      {"id": "256489", "player_id": "256489", "name": "Samuel Junqua", "jersey": 29, "on": "63", "for": "Juan Manuel Sanabria", "off": null},
+      {"id": "216288", "player_id": "216288", "name": "Stijn Spierings", "jersey": 6, "on": "71", "for": "Noel Caliskan", "off": null},
+      {"id": "243168", "player_id": "243168", "name": "Alexandros Katranis", "jersey": 98, "on": null, "for": null, "off": null},
+      {"id": "304126", "player_id": "304126", "name": "Kobi Henry", "jersey": 3, "on": null, "for": null, "off": null},
+      {"id": "231193", "player_id": "231193", "name": "Mason Stajduhar", "jersey": 31, "on": null, "for": null, "off": null},
+      {"id": "399119", "player_id": "399119", "name": "Owen Anderson", "jersey": 30, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "44",
+     "type": "goal",
+     "team": "VAN",
+     "player": {"id": "341727", "player_id": "341727", "name": "Édier Ocampo"},
+     "assist": {"id": "256209", "player_id": "256209", "name": "Emmanuel Sabbi"},
+     "text": "Goal! Vancouver Whitecaps FC 1, Real Salt Lake 0. Édier Ocampo (Vancouver Whitecaps FC) right footed shot from a difficult angle on the right to the top right corner. Assisted by Emmanuel Sabbi."
+    },
+    {
+     "minute": "45+1",
+     "type": "yellow",
+     "team": "VAN",
+     "player": {"id": "202501", "player_id": "202501", "name": "Andrés Cubas"},
+     "assist": null,
+     "text": "Andrés Cubas (Vancouver Whitecaps FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "46",
+     "type": "yellow",
+     "team": "RSL",
+     "player": {"id": "287497", "player_id": "287497", "name": "Juan Manuel Sanabria"},
+     "assist": null,
+     "text": "Juan Manuel Sanabria (Real Salt Lake) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "55",
+     "type": "goal",
+     "team": "VAN",
+     "player": {"id": "365154", "player_id": "365154", "name": "Bruno Caicedo"},
+     "assist": {"id": "341727", "player_id": "341727", "name": "Édier Ocampo"},
+     "text": "Goal! Vancouver Whitecaps FC 2, Real Salt Lake 0. Bruno Caicedo (Vancouver Whitecaps FC) header from the centre of the box to the centre of the goal. Assisted by Édier Ocampo with a cross."
+    },
+    {
+     "minute": "59",
+     "type": "yellow",
+     "team": "VAN",
+     "player": {"id": "315920", "player_id": "315920", "name": "Oliver Larraz"},
+     "assist": null,
+     "text": "Oliver Larraz (Vancouver Whitecaps FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "60",
+     "type": "sub",
+     "team": "VAN",
+     "player": {"id": "123465", "player_id": "123465", "name": "Thomas Müller"},
+     "for": {"id": "256209", "player_id": "256209", "name": "Emmanuel Sabbi"},
+     "assist": null,
+     "text": "Substitution, Vancouver Whitecaps FC. Thomas Müller replaces Emmanuel Sabbi."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "VAN",
+     "player": {"id": "405591", "player_id": "405591", "name": "Rayan Elloumi"},
+     "for": {"id": "249490", "player_id": "249490", "name": "Brian White"},
+     "assist": null,
+     "text": "Substitution, Vancouver Whitecaps FC. Rayan Elloumi replaces Brian White."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "VAN",
+     "player": {"id": "371482", "player_id": "371482", "name": "Jeevan Badwal"},
+     "for": {"id": "315920", "player_id": "315920", "name": "Oliver Larraz"},
+     "assist": null,
+     "text": "Substitution, Vancouver Whitecaps FC. Jeevan Badwal replaces Oliver Larraz."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "RSL",
+     "player": {"id": "256489", "player_id": "256489", "name": "Samuel Junqua"},
+     "for": {"id": "287497", "player_id": "287497", "name": "Juan Manuel Sanabria"},
+     "assist": null,
+     "text": "Substitution, Real Salt Lake. Samuel Junqua replaces Juan Manuel Sanabria."
+    },
+    {
+     "minute": "71",
+     "type": "sub",
+     "team": "RSL",
+     "player": {"id": "399190", "player_id": "399190", "name": "Aiden Hezarkhani"},
+     "for": {"id": "305777", "player_id": "305777", "name": "Morgan Guilavogui"},
+     "assist": null,
+     "text": "Substitution, Real Salt Lake. Aiden Hezarkhani replaces Morgan Guilavogui."
+    },
+    {
+     "minute": "71",
+     "type": "sub",
+     "team": "RSL",
+     "player": {"id": "365345", "player_id": "365345", "name": "Luc de Fougerolles"},
+     "for": {"id": "203329", "player_id": "203329", "name": "Justen Glad"},
+     "assist": null,
+     "text": "Substitution, Real Salt Lake. Luc De Fougerolles replaces Justen Glad."
+    },
+    {
+     "minute": "71",
+     "type": "sub",
+     "team": "RSL",
+     "player": {"id": "216288", "player_id": "216288", "name": "Stijn Spierings"},
+     "for": {"id": "362114", "player_id": "362114", "name": "Noel Caliskan"},
+     "assist": null,
+     "text": "Substitution, Real Salt Lake. Stijn Spierings replaces Noel Caliskan."
+    },
+    {
+     "minute": "74",
+     "type": "sub",
+     "team": "VAN",
+     "player": {"id": "3111934", "player_id": "3111934", "name": "Aleksa Cvetković"},
+     "for": {"id": "202501", "player_id": "202501", "name": "Andrés Cubas"},
+     "assist": null,
+     "text": "Substitution, Vancouver Whitecaps FC. Aleksa Cvetkovic replaces Andrés Cubas."
+    },
+    {
+     "minute": "84",
+     "type": "yellow",
+     "team": "RSL",
+     "player": {"id": "183778", "player_id": "183778", "name": "DeAndre Yedlin"},
+     "assist": null,
+     "text": "DeAndre Yedlin (Real Salt Lake) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "85",
+     "type": "sub",
+     "team": "RSL",
+     "player": {"id": "401803", "player_id": "401803", "name": "Lineker Rodrigues"},
+     "for": {"id": "418187", "player_id": "418187", "name": "Sergi Solans"},
+     "assist": null,
+     "text": "Substitution, Real Salt Lake. Lineker Rodrigues replaces Sergi Solans."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "272338", "player_id": "272338", "name": "Yohei Takaoka", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 1, null, 0, 0, 0, 5]},
+     {"id": "297118", "player_id": "297118", "name": "Ralph Priso-Mbongue", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "256476", "player_id": "256476", "name": "Tristan Blackmon", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "338836", "player_id": "338836", "name": "Tate Johnson", "pos": "LB", "starter": true, "stats": [0, 0, 1, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "341727", "player_id": "341727", "name": "Édier Ocampo", "pos": "RB", "starter": true, "stats": [1, 1, 3, 2, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "173404", "player_id": "173404", "name": "Ryan Gauld", "pos": "AM", "starter": true, "stats": [0, 0, 2, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "202501", "player_id": "202501", "name": "Andrés Cubas", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 2, 0, 0, 1, 0, 0, null]},
+     {"id": "315920", "player_id": "315920", "name": "Oliver Larraz", "pos": "RM", "starter": true, "stats": [0, 0, 2, 0, 2, 1, 1, 1, 0, 0, null]},
+     {"id": "249490", "player_id": "249490", "name": "Brian White", "pos": "F", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "365154", "player_id": "365154", "name": "Bruno Caicedo", "pos": "AM-L", "starter": true, "stats": [1, 0, 6, 4, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "256209", "player_id": "256209", "name": "Emmanuel Sabbi", "pos": "AM-R", "starter": true, "stats": [0, 1, 3, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "3111934", "player_id": "3111934", "name": "Aleksa Cvetković", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "405591", "player_id": "405591", "name": "Rayan Elloumi", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "371482", "player_id": "371482", "name": "Jeevan Badwal", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "123465", "player_id": "123465", "name": "Thomas Müller", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "134307", "player_id": "134307", "name": "Rafael", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 5]},
+     {"id": "294874", "player_id": "294874", "name": "Philip Quinton", "pos": "CD", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "311520", "player_id": "311520", "name": "Lukas Engel", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "203329", "player_id": "203329", "name": "Justen Glad", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "287497", "player_id": "287497", "name": "Juan Manuel Sanabria", "pos": "LB", "starter": true, "stats": [0, 0, 1, 0, 2, 0, 0, 1, 0, 0, null]},
+     {"id": "183778", "player_id": "183778", "name": "DeAndre Yedlin", "pos": "RB", "starter": true, "stats": [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, null]},
+     {"id": "362114", "player_id": "362114", "name": "Noel Caliskan", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "388445", "player_id": "388445", "name": "Colin Guske", "pos": "CM-R", "starter": true, "stats": [0, 0, 1, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "305777", "player_id": "305777", "name": "Morgan Guilavogui", "pos": "LM", "starter": true, "stats": [0, 0, 2, 1, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "221128", "player_id": "221128", "name": "Saba Lobjanidze", "pos": "RM", "starter": true, "stats": [0, 0, 2, 1, 0, 1, 1, 0, 0, 0, null]},
+     {"id": "418187", "player_id": "418187", "name": "Sergi Solans", "pos": "F", "starter": true, "stats": [0, 0, 2, 2, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "399190", "player_id": "399190", "name": "Aiden Hezarkhani", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "401803", "player_id": "401803", "name": "Lineker Rodrigues", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "216288", "player_id": "216288", "name": "Stijn Spierings", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "256489", "player_id": "256489", "name": "Samuel Junqua", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "365345", "player_id": "365345", "name": "Luc de Fougerolles", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Vancouver Whitecaps vs. Real Salt Lake - Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1123/c6f7bc61-7151-4d3a-8ce8-f32b6afaeae5/c6f7bc61-7151-4d3a-8ce8-f32b6afaeae5.jpg", "url": "https://www.espn.com/video/clip/_/id/50569414/vancouver-whitecaps-vs-real-salt-lake-game-highlights", "duration": 73},
+    {"title": "Édier Ocampo with a Spectacular Goal vs. Real Salt Lake", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1123/57241045-eb1d-4146-bf0e-80afc50051d7/57241045-eb1d-4146-bf0e-80afc50051d7.jpg", "url": "https://www.espn.com/video/clip/_/id/50568775/edier-ocampo-spectacular-goal-vs-real-salt-lake", "duration": 68},
+    {"title": "Bruno Quiñonez finds the back of the net for Vancouver Whitecaps", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1123/bd8ee115-16dc-406a-8b20-8420252be578/bd8ee115-16dc-406a-8b20-8420252be578.jpg", "url": "https://www.espn.com/video/clip/_/id/50569021/bruno-quinonez-finds-back-net-vancouver-whitecaps", "duration": 47}
+   ],
+   "stage": "round_one",
+   "conf": "West",
+   "note": "VAN leads series 1-0",
+   "decided": "reg"
+  }
+ ],
+ "fetched_at": "2026-12-12T00:36:14Z"
+}

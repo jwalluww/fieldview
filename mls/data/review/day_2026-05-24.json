@@ -1,0 +1,806 @@
+{
+ "season": 2026,
+ "date": "2026-05-24",
+ "box_labels": ["G", "A", "SH", "SOT", "FC", "FA", "OFF", "YC", "RC", "OG", "SV"],
+ "games": [
+  {
+   "id": "761656",
+   "kickoff": "2026-05-24T21:00Z",
+   "status": "FT",
+   "venue": "ScottsMiracle-Gro Field",
+   "home": {"team": "CLB", "name": "Columbus Crew", "score": 2, "winner": true, "record": "4-4-7"},
+   "away": {"team": "ATL", "name": "Atlanta United FC", "score": 0, "winner": false, "record": "3-2-9"},
+   "team_stats": {
+    "home": {"possessionPct": 58, "totalShots": 10, "shotsOnTarget": 4, "blockedShots": 0, "wonCorners": 2, "foulsCommitted": 9, "offsides": 1, "yellowCards": 3, "redCards": 0, "saves": 2, "totalPasses": 646, "accuratePasses": 591},
+    "away": {"possessionPct": 42, "totalShots": 16, "shotsOnTarget": 2, "blockedShots": 9, "wonCorners": 3, "foulsCommitted": 13, "offsides": 2, "yellowCards": 3, "redCards": 0, "saves": 2, "totalPasses": 456, "accuratePasses": 397}
+   },
+   "lineups": {
+    "home": {
+     "formation": "3-4-1-2",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "275080", "player_id": "275080", "name": "Patrick Schulte", "jersey": 28, "off": null},
+      {"place": 2, "pos": "RM", "id": "317021", "player_id": "317021", "name": "Mohamed Farsi", "jersey": 23, "off": "78"},
+      {"place": 3, "pos": "LM", "id": "359542", "player_id": null, "name": "Max Arfsten", "jersey": 27, "off": "69"},
+      {"place": 4, "pos": "CD-L", "id": "296221", "player_id": "296221", "name": "Sean Zawadzki", "jersey": 25, "off": null},
+      {"place": 5, "pos": "CD", "id": "152660", "player_id": "152660", "name": "Rudy Camacho", "jersey": 4, "off": null},
+      {"place": 6, "pos": "CD-R", "id": "180113", "player_id": "180113", "name": "Steven Moreira", "jersey": 31, "off": "69"},
+      {"place": 7, "pos": "CM-R", "id": "346869", "player_id": "346869", "name": "Sékou Tidiany Bangoura", "jersey": 17, "off": "82"},
+      {"place": 8, "pos": "CM-L", "id": "175108", "player_id": "175108", "name": "André Gomes", "jersey": 20, "off": null},
+      {"place": 9, "pos": "AM", "id": "362812", "player_id": "362812", "name": "Taha Habroune", "jersey": 16, "off": "69"},
+      {"place": 10, "pos": "CF-R", "id": "257844", "player_id": "257844", "name": "Dániel Gazdag", "jersey": 8, "off": null},
+      {"place": 11, "pos": "CF-L", "id": "235817", "player_id": null, "name": "Diego Rossi", "jersey": 10, "off": null}
+     ],
+     "subs": [
+      {"id": "231052", "player_id": "231052", "name": "Amar Sejdic", "jersey": 14, "on": "82", "for": "Sékou Tidiany Bangoura", "off": null},
+      {"id": "286389", "player_id": "286389", "name": "Andrés Herrera", "jersey": 2, "on": "78", "for": "Mohamed Farsi", "off": null},
+      {"id": "270189", "player_id": "270189", "name": "Dylan Chambost", "jersey": 7, "on": "69", "for": "Taha Habroune", "off": null},
+      {"id": "351379", "player_id": "351379", "name": "Hugo Picard", "jersey": 30, "on": "69", "for": "Max Arfsten", "off": null},
+      {"id": "264469", "player_id": "264469", "name": "Yevhen Cheberko", "jersey": 21, "on": "69", "for": "Steven Moreira", "off": null},
+      {"id": "392011", "player_id": "392011", "name": "Cesar Ruvalcaba", "jersey": 12, "on": null, "for": null, "off": null},
+      {"id": "346634", "player_id": "346634", "name": "Nariman Akhundzade", "jersey": 90, "on": null, "for": null, "off": null},
+      {"id": "224640", "player_id": "224640", "name": "Nicholas Hagen", "jersey": 1, "on": null, "for": null, "off": null},
+      {"id": "391430", "player_id": "391430", "name": "Owen Presthus", "jersey": 45, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-1-4-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "109193", "player_id": "109193", "name": "Lucas Hoyos", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "330082", "player_id": "330082", "name": "Tomás Jacob", "jersey": 55, "off": null},
+      {"place": 3, "pos": "LB", "id": "361498", "player_id": "361498", "name": "Elías Baez", "jersey": 3, "off": null},
+      {"place": 4, "pos": "DM", "id": "255802", "player_id": "255802", "name": "Tristan Muyumba", "jersey": 8, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "243195", "player_id": "243195", "name": "Enea Mihaj", "jersey": 4, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "262061", "player_id": "262061", "name": "Juan Berrocal", "jersey": 6, "off": null},
+      {"place": 7, "pos": "RM", "id": "221128", "player_id": "221128", "name": "Saba Lobjanidze", "jersey": 11, "off": "69"},
+      {"place": 8, "pos": "CM-R", "id": "402315", "player_id": "402315", "name": "Cooper Sanchez", "jersey": 48, "off": null},
+      {"place": 9, "pos": "F", "id": "185897", "player_id": "185897", "name": "Alexey Miranchuk", "jersey": 59, "off": null},
+      {"place": 10, "pos": "CM-L", "id": "304153", "player_id": "304153", "name": "Jay Fortune", "jersey": 35, "off": null},
+      {"place": 11, "pos": "LM", "id": "308892", "player_id": "308892", "name": "Luke Brennan", "jersey": 20, "off": "60"}
+     ],
+     "subs": [
+      {"id": "48128", "player_id": "48128", "name": "Miguel Almirón", "jersey": 10, "on": "60", "for": "Luke Brennan", "off": null},
+      {"id": "214446", "player_id": "214446", "name": "Sergio Santos", "jersey": 19, "on": "69", "for": "Saba Lobjanidze", "off": null},
+      {"id": "235093", "player_id": "235093", "name": "Cayman Togashi", "jersey": 30, "on": null, "for": null, "off": null},
+      {"id": "385044", "player_id": "385044", "name": "Jayden Hibbert", "jersey": 42, "on": null, "for": null, "off": null},
+      {"id": "138636", "player_id": "138636", "name": "Matt Edwards", "jersey": 47, "on": null, "for": null, "off": null},
+      {"id": "303125", "player_id": "303125", "name": "Pedro Amador", "jersey": 18, "on": null, "for": null, "off": null},
+      {"id": "240783", "player_id": "240783", "name": "Ronald Hernández", "jersey": 2, "on": null, "for": null, "off": null},
+      {"id": "188454", "player_id": "188454", "name": "Stian Gregersen", "jersey": 5, "on": null, "for": null, "off": null},
+      {"id": "290024", "player_id": "290024", "name": "Will Reilly", "jersey": 28, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "23",
+     "type": "yellow",
+     "team": "CLB",
+     "player": {"id": "296221", "player_id": "296221", "name": "Sean Zawadzki"},
+     "assist": null,
+     "text": "Sean Zawadzki (Columbus Crew) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "24",
+     "type": "goal",
+     "team": "CLB",
+     "player": {"id": "346869", "player_id": "346869", "name": "Sékou Tidiany Bangoura"},
+     "assist": {"id": "317021", "player_id": "317021", "name": "Mohamed Farsi"},
+     "text": "Goal! Columbus Crew 1, Atlanta United 0. Sékou Bangoura (Columbus Crew) left footed shot from very close range to the centre of the goal. Assisted by Mohamed Farsi following a fast break."
+    },
+    {
+     "minute": "45+2",
+     "type": "goal",
+     "team": "CLB",
+     "player": {"id": "235817", "player_id": null, "name": "Diego Rossi"},
+     "assist": {"id": "317021", "player_id": "317021", "name": "Mohamed Farsi"},
+     "text": "Goal! Columbus Crew 2, Atlanta United 0. Diego Rossi (Columbus Crew) right footed shot from the centre of the box to the bottom left corner. Assisted by Mohamed Farsi."
+    },
+    {
+     "minute": "50",
+     "type": "yellow",
+     "team": "ATL",
+     "player": {"id": "361498", "player_id": "361498", "name": "Elías Baez"},
+     "assist": null,
+     "text": "Elías Báez (Atlanta United) is shown the yellow card."
+    },
+    {
+     "minute": "60",
+     "type": "sub",
+     "team": "ATL",
+     "player": {"id": "48128", "player_id": "48128", "name": "Miguel Almirón"},
+     "for": {"id": "308892", "player_id": "308892", "name": "Luke Brennan"},
+     "assist": null,
+     "text": "Substitution, Atlanta United. Miguel Almirón replaces Luke Brennan."
+    },
+    {
+     "minute": "64",
+     "type": "yellow",
+     "team": "CLB",
+     "player": {"id": "346869", "player_id": "346869", "name": "Sékou Tidiany Bangoura"},
+     "assist": null,
+     "text": "Sékou Bangoura (Columbus Crew) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "69",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "351379", "player_id": "351379", "name": "Hugo Picard"},
+     "for": {"id": "359542", "player_id": null, "name": "Max Arfsten"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Hugo Picard replaces Max Arfsten."
+    },
+    {
+     "minute": "69",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "264469", "player_id": "264469", "name": "Yevhen Cheberko"},
+     "for": {"id": "180113", "player_id": "180113", "name": "Steven Moreira"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Yevhen Cheberko replaces Steven Moreira."
+    },
+    {
+     "minute": "69",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "270189", "player_id": "270189", "name": "Dylan Chambost"},
+     "for": {"id": "362812", "player_id": "362812", "name": "Taha Habroune"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Dylan Chambost replaces Taha Habroune."
+    },
+    {
+     "minute": "69",
+     "type": "sub",
+     "team": "ATL",
+     "player": {"id": "214446", "player_id": "214446", "name": "Sergio Santos"},
+     "for": {"id": "221128", "player_id": "221128", "name": "Saba Lobjanidze"},
+     "assist": null,
+     "text": "Substitution, Atlanta United. Sérgio Santos replaces Saba Lobjanidze."
+    },
+    {
+     "minute": "78",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "286389", "player_id": "286389", "name": "Andrés Herrera"},
+     "for": {"id": "317021", "player_id": "317021", "name": "Mohamed Farsi"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Andrés Herrera replaces Mohamed Farsi."
+    },
+    {
+     "minute": "82",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "231052", "player_id": "231052", "name": "Amar Sejdic"},
+     "for": {"id": "346869", "player_id": "346869", "name": "Sékou Tidiany Bangoura"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Amar Sejdic replaces Sékou Bangoura."
+    },
+    {
+     "minute": "90+3",
+     "type": "yellow",
+     "team": "ATL",
+     "player": {"id": "243195", "player_id": "243195", "name": "Enea Mihaj"},
+     "assist": null,
+     "text": "Enea Mihaj (Atlanta United) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "90+3",
+     "type": "yellow",
+     "team": "CLB",
+     "player": {"id": "152660", "player_id": "152660", "name": "Rudy Camacho"},
+     "assist": null,
+     "text": "Rudy Camacho (Columbus Crew) is shown the yellow card."
+    },
+    {
+     "minute": "90+4",
+     "type": "yellow",
+     "team": "ATL",
+     "player": {"id": "255802", "player_id": "255802", "name": "Tristan Muyumba"},
+     "assist": null,
+     "text": "Tristan Muyumba (Atlanta United) is shown the yellow card for a bad foul."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "275080", "player_id": "275080", "name": "Patrick Schulte", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 2]},
+     {"id": "152660", "player_id": "152660", "name": "Rudy Camacho", "pos": "CD", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 0, 1, 0, 0, null]},
+     {"id": "296221", "player_id": "296221", "name": "Sean Zawadzki", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 1, 0, 0, null]},
+     {"id": "180113", "player_id": "180113", "name": "Steven Moreira", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "175108", "player_id": "175108", "name": "André Gomes", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "346869", "player_id": "346869", "name": "Sékou Tidiany Bangoura", "pos": "CM-R", "starter": true, "stats": [1, 0, 1, 1, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "362812", "player_id": "362812", "name": "Taha Habroune", "pos": "AM", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 1, 0, 0, 0, null]},
+     {"id": "359542", "player_id": null, "name": "Max Arfsten", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "317021", "player_id": "317021", "name": "Mohamed Farsi", "pos": "RM", "starter": true, "stats": [0, 2, 1, 1, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "235817", "player_id": null, "name": "Diego Rossi", "pos": "CF-L", "starter": true, "stats": [1, 0, 5, 2, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "257844", "player_id": "257844", "name": "Dániel Gazdag", "pos": "CF-R", "starter": true, "stats": [0, 0, 1, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "231052", "player_id": "231052", "name": "Amar Sejdic", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "270189", "player_id": "270189", "name": "Dylan Chambost", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "351379", "player_id": "351379", "name": "Hugo Picard", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "286389", "player_id": "286389", "name": "Andrés Herrera", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "264469", "player_id": "264469", "name": "Yevhen Cheberko", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "109193", "player_id": "109193", "name": "Lucas Hoyos", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 2]},
+     {"id": "262061", "player_id": "262061", "name": "Juan Berrocal", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "243195", "player_id": "243195", "name": "Enea Mihaj", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "255802", "player_id": "255802", "name": "Tristan Muyumba", "pos": "DM", "starter": true, "stats": [0, 0, 1, 0, 3, 1, 0, 1, 0, 0, null]},
+     {"id": "361498", "player_id": "361498", "name": "Elías Baez", "pos": "LB", "starter": true, "stats": [0, 0, 3, 0, 3, 0, 0, 1, 0, 0, null]},
+     {"id": "330082", "player_id": "330082", "name": "Tomás Jacob", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 2, 2, 1, 0, 0, 0, null]},
+     {"id": "304153", "player_id": "304153", "name": "Jay Fortune", "pos": "CM-L", "starter": true, "stats": [0, 0, 3, 1, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "402315", "player_id": "402315", "name": "Cooper Sanchez", "pos": "CM-R", "starter": true, "stats": [0, 0, 2, 0, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "308892", "player_id": "308892", "name": "Luke Brennan", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "221128", "player_id": "221128", "name": "Saba Lobjanidze", "pos": "RM", "starter": true, "stats": [0, 0, 2, 0, 1, 0, 1, 0, 0, 0, null]},
+     {"id": "185897", "player_id": "185897", "name": "Alexey Miranchuk", "pos": "F", "starter": true, "stats": [0, 0, 2, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "48128", "player_id": "48128", "name": "Miguel Almirón", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "214446", "player_id": "214446", "name": "Sergio Santos", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 1, 0, 1, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [],
+   "stage": "regular",
+   "conf": null,
+   "note": null,
+   "decided": "reg"
+  },
+  {
+   "id": "761657",
+   "kickoff": "2026-05-24T23:00Z",
+   "status": "FT",
+   "venue": "Nu Stadium",
+   "home": {"team": "MIA", "name": "Inter Miami CF", "score": 6, "winner": true, "record": "9-4-2"},
+   "away": {"team": "PHI", "name": "Philadelphia Union", "score": 4, "winner": false, "record": "1-4-10"},
+   "team_stats": {
+    "home": {"possessionPct": 63.7, "totalShots": 17, "shotsOnTarget": 10, "blockedShots": 2, "wonCorners": 4, "foulsCommitted": 18, "offsides": 2, "yellowCards": 6, "redCards": 0, "saves": 6, "totalPasses": 531, "accuratePasses": 450},
+    "away": {"possessionPct": 36.3, "totalShots": 21, "shotsOnTarget": 10, "blockedShots": 4, "wonCorners": 2, "foulsCommitted": 16, "offsides": 3, "yellowCards": 3, "redCards": 0, "saves": 4, "totalPasses": 295, "accuratePasses": 215}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-3-3",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "231059", "player_id": "231059", "name": "Dayne St. Clair", "jersey": 97, "off": null},
+      {"place": 2, "pos": "RB", "id": "316269", "player_id": "316269", "name": "Ian Fray", "jersey": 17, "off": "88"},
+      {"place": 3, "pos": "LB", "id": "231241", "player_id": "231241", "name": "Sergio Reguilón", "jersey": 3, "off": "68"},
+      {"place": 4, "pos": "CM", "id": "329025", "player_id": "329025", "name": "Yannick Bright", "jersey": 42, "off": "88"},
+      {"place": 5, "pos": "CD-R", "id": "315617", "player_id": "315617", "name": "Gonzalo Luján", "jersey": 2, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "314952", "player_id": "314952", "name": "Micael", "jersey": 16, "off": null},
+      {"place": 7, "pos": "RM", "id": "174466", "player_id": "174466", "name": "Rodrigo De Paul", "jersey": 7, "off": null},
+      {"place": 8, "pos": "LM", "id": "315594", "player_id": "315594", "name": "Telasco Segovia", "jersey": 8, "off": "67"},
+      {"place": 9, "pos": "F", "id": "228394", "player_id": "228394", "name": "Germán Berterame", "jersey": 19, "off": null},
+      {"place": 10, "pos": "RF", "id": "45843", "player_id": "45843", "name": "Lionel Messi", "jersey": 10, "off": "73"},
+      {"place": 11, "pos": "LF", "id": "125088", "player_id": "125088", "name": "Luis Suárez", "jersey": 9, "off": null}
+     ],
+     "subs": [
+      {"id": "290715", "player_id": "290715", "name": "David Ayala", "jersey": 22, "on": "67", "for": "Telasco Segovia", "off": null},
+      {"id": "229289", "player_id": "229289", "name": "David Ruiz", "jersey": 41, "on": "88", "for": "Yannick Bright", "off": null},
+      {"id": "285473", "player_id": "285473", "name": "Facundo Mura", "jersey": 4, "on": "68", "for": "Sergio Reguilón", "off": null},
+      {"id": "387661", "player_id": "387661", "name": "Mateo Silvetti", "jersey": 24, "on": "73", "for": "Lionel Messi", "off": null},
+      {"id": "316344", "player_id": "316344", "name": "Noah Allen", "jersey": 32, "on": "88", "for": "Ian Fray", "off": null},
+      {"id": "399970", "player_id": "399970", "name": "Dániel Pintér", "jersey": 56, "on": null, "for": null, "off": null},
+      {"id": "310279", "player_id": "310279", "name": "Maximiliano Falcón", "jersey": 37, "on": null, "for": null, "off": null},
+      {"id": "401414", "player_id": "401414", "name": "Preston Plambeck", "jersey": 59, "on": null, "for": null, "off": null},
+      {"id": "297047", "player_id": "297047", "name": "Rocco Ríos Novo", "jersey": 34, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "186943", "player_id": "186943", "name": "Andre Blake", "jersey": 18, "off": null},
+      {"place": 2, "pos": "RB", "id": "366034", "player_id": "366034", "name": "Frankie Westfield", "jersey": 39, "off": "83"},
+      {"place": 3, "pos": "LB", "id": "288060", "player_id": "288060", "name": "Ben Bender", "jersey": 16, "off": null},
+      {"place": 4, "pos": "CM-R", "id": "322063", "player_id": "322063", "name": "Jovan Lukic", "jersey": 4, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "418595", "player_id": "418595", "name": "Geiner Martínez", "jersey": 2, "off": "67"},
+      {"place": 6, "pos": "CD-L", "id": "286778", "player_id": "286778", "name": "Nathan Harriel", "jersey": 26, "off": null},
+      {"place": 7, "pos": "RM", "id": "384397", "player_id": "384397", "name": "Cavan Sullivan", "jersey": 6, "off": "66"},
+      {"place": 8, "pos": "CM-L", "id": "333939", "player_id": "333939", "name": "Danley Jean Jacques", "jersey": 21, "off": null},
+      {"place": 9, "pos": "CF-L", "id": "322680", "player_id": "322680", "name": "Bruno Damiani", "jersey": 9, "off": "83"},
+      {"place": 10, "pos": "CF-R", "id": "263585", "player_id": "263585", "name": "Milan Iloski", "jersey": 10, "off": null},
+      {"place": 11, "pos": "LM", "id": "364774", "player_id": "364774", "name": "Augustin Anello", "jersey": 28, "off": "57"}
+     ],
+     "subs": [
+      {"id": "134066", "player_id": "134066", "name": "Alejandro Bedoya", "jersey": 11, "on": "66", "for": "Cavan Sullivan", "off": null},
+      {"id": "399426", "player_id": "399426", "name": "Ezekiel Alladoh", "jersey": 23, "on": "57", "for": "Augustin Anello", "off": null},
+      {"id": "384323", "player_id": "384323", "name": "Finn Sundstrom", "jersey": 66, "on": "83", "for": "Frankie Westfield", "off": null},
+      {"id": "274002", "player_id": "274002", "name": "Jeremy Rafanello", "jersey": 14, "on": "67", "for": "Geiner Martínez", "off": null},
+      {"id": "378634", "player_id": "378634", "name": "Philippe Ndinga Ossibadjouo", "jersey": 20, "on": "83", "for": "Bruno Damiani", "off": null},
+      {"id": "365853", "player_id": "365853", "name": "Andrew Rick", "jersey": 76, "on": null, "for": null, "off": null},
+      {"id": "271536", "player_id": "271536", "name": "Jesús Bueno", "jersey": 8, "on": null, "for": null, "off": null},
+      {"id": "403750", "player_id": "403750", "name": "Kellan Leblanc", "jersey": 47, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "3",
+     "type": "goal",
+     "team": "PHI",
+     "player": {"id": "263585", "player_id": "263585", "name": "Milan Iloski"},
+     "assist": {"id": "366034", "player_id": "366034", "name": "Frankie Westfield"},
+     "text": "Goal! Inter Miami CF 0, Philadelphia Union 1. Milan Iloski (Philadelphia Union) right footed shot from the centre of the box to the bottom left corner. Assisted by Frankie Westfield with a headed pass."
+    },
+    {
+     "minute": "10",
+     "type": "yellow",
+     "team": "MIA",
+     "player": {"id": "231059", "player_id": "231059", "name": "Dayne St. Clair"},
+     "assist": null,
+     "text": "Dayne St. Clair (Inter Miami CF) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "10",
+     "type": "penalty_goal",
+     "team": "PHI",
+     "player": {"id": "263585", "player_id": "263585", "name": "Milan Iloski"},
+     "assist": null,
+     "text": "Goal! Inter Miami CF 0, Philadelphia Union 2. Milan Iloski (Philadelphia Union) converts the penalty with a right footed shot to the centre of the goal."
+    },
+    {
+     "minute": "13",
+     "type": "goal",
+     "team": "MIA",
+     "player": {"id": "228394", "player_id": "228394", "name": "Germán Berterame"},
+     "assist": {"id": "45843", "player_id": "45843", "name": "Lionel Messi"},
+     "text": "Goal! Inter Miami CF 1, Philadelphia Union 2. Germán Berterame (Inter Miami CF) right footed shot from very close range to the centre of the goal. Assisted by Lionel Messi."
+    },
+    {
+     "minute": "16",
+     "type": "yellow",
+     "team": "PHI",
+     "player": {"id": "418595", "player_id": "418595", "name": "Geiner Martínez"},
+     "assist": null,
+     "text": "Geiner Martínez (Philadelphia Union) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "20",
+     "type": "goal",
+     "team": "PHI",
+     "player": {"id": "322680", "player_id": "322680", "name": "Bruno Damiani"},
+     "assist": null,
+     "text": "Goal! Inter Miami CF 1, Philadelphia Union 3. Bruno Damiani (Philadelphia Union) left footed shot from very close range to the centre of the goal."
+    },
+    {
+     "minute": "24",
+     "type": "yellow",
+     "team": "PHI",
+     "player": {"id": "322063", "player_id": "322063", "name": "Jovan Lukic"},
+     "assist": null,
+     "text": "Jovan Lukic (Philadelphia Union) is shown the yellow card."
+    },
+    {
+     "minute": "29",
+     "type": "goal",
+     "team": "MIA",
+     "player": {"id": "125088", "player_id": "125088", "name": "Luis Suárez"},
+     "assist": {"id": "316269", "player_id": "316269", "name": "Ian Fray"},
+     "text": "Goal! Inter Miami CF 2, Philadelphia Union 3. Luis Suárez (Inter Miami CF) right footed shot from the centre of the box to the bottom left corner. Assisted by Ian Fray."
+    },
+    {
+     "minute": "38",
+     "type": "yellow",
+     "team": "MIA",
+     "player": {"id": "316269", "player_id": "316269", "name": "Ian Fray"},
+     "assist": null,
+     "text": "Ian Fray (Inter Miami CF) is shown the yellow card."
+    },
+    {
+     "minute": "41",
+     "type": "goal",
+     "team": "MIA",
+     "player": {"id": "228394", "player_id": "228394", "name": "Germán Berterame"},
+     "assist": {"id": "45843", "player_id": "45843", "name": "Lionel Messi"},
+     "text": "Goal! Inter Miami CF 3, Philadelphia Union 3. Germán Berterame (Inter Miami CF) right footed shot from the centre of the box to the bottom left corner. Assisted by Lionel Messi with a through ball."
+    },
+    {
+     "minute": "44",
+     "type": "goal",
+     "team": "MIA",
+     "player": {"id": "125088", "player_id": "125088", "name": "Luis Suárez"},
+     "assist": null,
+     "text": "Goal! Inter Miami CF 4, Philadelphia Union 3. Luis Suárez (Inter Miami CF) right footed shot from very close range to the centre of the goal."
+    },
+    {
+     "minute": "45+8",
+     "type": "penalty_goal",
+     "team": "PHI",
+     "player": {"id": "263585", "player_id": "263585", "name": "Milan Iloski"},
+     "assist": null,
+     "text": "Goal! Inter Miami CF 4, Philadelphia Union 4. Milan Iloski (Philadelphia Union) converts the penalty with a right footed shot to the top right corner."
+    },
+    {
+     "minute": "45+11",
+     "type": "yellow",
+     "team": "MIA",
+     "player": {"id": "315594", "player_id": "315594", "name": "Telasco Segovia"},
+     "assist": null,
+     "text": "Telasco Segovia (Inter Miami CF) is shown the yellow card."
+    },
+    {
+     "minute": "49",
+     "type": "yellow",
+     "team": "MIA",
+     "player": {"id": "231241", "player_id": "231241", "name": "Sergio Reguilón"},
+     "assist": null,
+     "text": "Sergio Reguilón (Inter Miami CF) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "57",
+     "type": "sub",
+     "team": "PHI",
+     "player": {"id": "399426", "player_id": "399426", "name": "Ezekiel Alladoh"},
+     "for": {"id": "364774", "player_id": "364774", "name": "Augustin Anello"},
+     "assist": null,
+     "text": "Substitution, Philadelphia Union. Ezekiel Alladoh replaces Augustín Anello."
+    },
+    {
+     "minute": "66",
+     "type": "sub",
+     "team": "PHI",
+     "player": {"id": "134066", "player_id": "134066", "name": "Alejandro Bedoya"},
+     "for": {"id": "384397", "player_id": "384397", "name": "Cavan Sullivan"},
+     "assist": null,
+     "text": "Substitution, Philadelphia Union. Alejandro Bedoya replaces Cavan Sullivan."
+    },
+    {
+     "minute": "67",
+     "type": "sub",
+     "team": "PHI",
+     "player": {"id": "274002", "player_id": "274002", "name": "Jeremy Rafanello"},
+     "for": {"id": "418595", "player_id": "418595", "name": "Geiner Martínez"},
+     "assist": null,
+     "text": "Substitution, Philadelphia Union. Jeremy Rafanello replaces Geiner Martínez."
+    },
+    {
+     "minute": "67",
+     "type": "sub",
+     "team": "MIA",
+     "player": {"id": "290715", "player_id": "290715", "name": "David Ayala"},
+     "for": {"id": "315594", "player_id": "315594", "name": "Telasco Segovia"},
+     "assist": null,
+     "text": "Substitution, Inter Miami CF. David Ayala replaces Telasco Segovia."
+    },
+    {
+     "minute": "68",
+     "type": "sub",
+     "team": "MIA",
+     "player": {"id": "285473", "player_id": "285473", "name": "Facundo Mura"},
+     "for": {"id": "231241", "player_id": "231241", "name": "Sergio Reguilón"},
+     "assist": null,
+     "text": "Substitution, Inter Miami CF. Facundo Mura replaces Sergio Reguilón."
+    },
+    {
+     "minute": "73",
+     "type": "sub",
+     "team": "MIA",
+     "player": {"id": "387661", "player_id": "387661", "name": "Mateo Silvetti"},
+     "for": {"id": "45843", "player_id": "45843", "name": "Lionel Messi"},
+     "assist": null,
+     "text": "Substitution, Inter Miami CF. Mateo Silvetti replaces Lionel Messi because of an injury."
+    },
+    {
+     "minute": "75",
+     "type": "yellow",
+     "team": "PHI",
+     "player": {"id": "333939", "player_id": "333939", "name": "Danley Jean Jacques"},
+     "assist": null,
+     "text": "Danley Jean Jacques (Philadelphia Union) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "81",
+     "type": "goal",
+     "team": "MIA",
+     "player": {"id": "125088", "player_id": "125088", "name": "Luis Suárez"},
+     "assist": {"id": "228394", "player_id": "228394", "name": "Germán Berterame"},
+     "text": "Goal! Inter Miami CF 5, Philadelphia Union 4. Luis Suárez (Inter Miami CF) left footed shot from very close range to the bottom left corner. Assisted by Germán Berterame following a fast break."
+    },
+    {
+     "minute": "83",
+     "type": "sub",
+     "team": "PHI",
+     "player": {"id": "384323", "player_id": "384323", "name": "Finn Sundstrom"},
+     "for": {"id": "366034", "player_id": "366034", "name": "Frankie Westfield"},
+     "assist": null,
+     "text": "Substitution, Philadelphia Union. Finn Sundstrom replaces Frankie Westfield."
+    },
+    {
+     "minute": "83",
+     "type": "sub",
+     "team": "PHI",
+     "player": {"id": "378634", "player_id": "378634", "name": "Philippe Ndinga Ossibadjouo"},
+     "for": {"id": "322680", "player_id": "322680", "name": "Bruno Damiani"},
+     "assist": null,
+     "text": "Substitution, Philadelphia Union. Philippe Ndinga replaces Bruno Damiani."
+    },
+    {
+     "minute": "88",
+     "type": "sub",
+     "team": "MIA",
+     "player": {"id": "229289", "player_id": "229289", "name": "David Ruiz"},
+     "for": {"id": "329025", "player_id": "329025", "name": "Yannick Bright"},
+     "assist": null,
+     "text": "Substitution, Inter Miami CF. David Ruíz replaces Yannick Bright."
+    },
+    {
+     "minute": "88",
+     "type": "sub",
+     "team": "MIA",
+     "player": {"id": "316344", "player_id": "316344", "name": "Noah Allen"},
+     "for": {"id": "316269", "player_id": "316269", "name": "Ian Fray"},
+     "assist": null,
+     "text": "Substitution, Inter Miami CF. Noah Allen replaces Ian Fray."
+    },
+    {
+     "minute": "90+2",
+     "type": "yellow",
+     "team": "MIA",
+     "player": {"id": "315617", "player_id": "315617", "name": "Gonzalo Luján"},
+     "assist": null,
+     "text": "Gonzalo Luján (Inter Miami CF) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "90+3",
+     "type": "goal",
+     "team": "MIA",
+     "player": {"id": "174466", "player_id": "174466", "name": "Rodrigo De Paul"},
+     "assist": {"id": "387661", "player_id": "387661", "name": "Mateo Silvetti"},
+     "text": "Goal! Inter Miami CF 6, Philadelphia Union 4. Rodrigo De Paul (Inter Miami CF) right footed shot from the centre of the box to the bottom left corner. Assisted by Mateo Silvetti following a fast break."
+    },
+    {
+     "minute": "90+7",
+     "type": "yellow",
+     "team": "MIA",
+     "player": {"id": "316344", "player_id": "316344", "name": "Noah Allen"},
+     "assist": null,
+     "text": "Noah Allen (Inter Miami CF) is shown the yellow card for a bad foul."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "231059", "player_id": "231059", "name": "Dayne St. Clair", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 1, 0, null, 1, 0, 0, 6]},
+     {"id": "314952", "player_id": "314952", "name": "Micael", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "315617", "player_id": "315617", "name": "Gonzalo Luján", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 3, 1, 0, 1, 0, 0, null]},
+     {"id": "231241", "player_id": "231241", "name": "Sergio Reguilón", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 4, 2, 0, 1, 0, 0, null]},
+     {"id": "316269", "player_id": "316269", "name": "Ian Fray", "pos": "RB", "starter": true, "stats": [0, 1, 1, 0, 2, 2, 1, 1, 0, 0, null]},
+     {"id": "329025", "player_id": "329025", "name": "Yannick Bright", "pos": "CM", "starter": true, "stats": [0, 0, 1, 1, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "315594", "player_id": "315594", "name": "Telasco Segovia", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 0, 1, 0, 0, null]},
+     {"id": "174466", "player_id": "174466", "name": "Rodrigo De Paul", "pos": "RM", "starter": true, "stats": [1, 0, 3, 2, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "228394", "player_id": "228394", "name": "Germán Berterame", "pos": "F", "starter": true, "stats": [2, 1, 4, 4, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "125088", "player_id": "125088", "name": "Luis Suárez", "pos": "LF", "starter": true, "stats": [3, 0, 4, 3, 1, 1, 1, 0, 0, 0, null]},
+     {"id": "45843", "player_id": "45843", "name": "Lionel Messi", "pos": "RF", "starter": true, "stats": [0, 2, 3, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "229289", "player_id": "229289", "name": "David Ruiz", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "387661", "player_id": "387661", "name": "Mateo Silvetti", "pos": "SUB", "starter": false, "stats": [0, 1, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "290715", "player_id": "290715", "name": "David Ayala", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "285473", "player_id": "285473", "name": "Facundo Mura", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "316344", "player_id": "316344", "name": "Noah Allen", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 1, 0, 1, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "186943", "player_id": "186943", "name": "Andre Blake", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 4]},
+     {"id": "286778", "player_id": "286778", "name": "Nathan Harriel", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "418595", "player_id": "418595", "name": "Geiner Martínez", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 0, 3, 1, 0, 1, 0, 0, null]},
+     {"id": "288060", "player_id": "288060", "name": "Ben Bender", "pos": "LB", "starter": true, "stats": [0, 0, 1, 0, 1, 4, 0, 0, 0, 0, null]},
+     {"id": "366034", "player_id": "366034", "name": "Frankie Westfield", "pos": "RB", "starter": true, "stats": [0, 1, 2, 1, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "333939", "player_id": "333939", "name": "Danley Jean Jacques", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 3, 1, 0, 1, 0, 0, null]},
+     {"id": "322063", "player_id": "322063", "name": "Jovan Lukic", "pos": "CM-R", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "364774", "player_id": "364774", "name": "Augustin Anello", "pos": "LM", "starter": true, "stats": [0, 0, 3, 2, 0, 1, 2, 0, 0, 0, null]},
+     {"id": "384397", "player_id": "384397", "name": "Cavan Sullivan", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 2, 2, 0, 0, 0, 0, null]},
+     {"id": "322680", "player_id": "322680", "name": "Bruno Damiani", "pos": "CF-L", "starter": true, "stats": [1, 0, 3, 1, 2, 2, 1, 0, 0, 0, null]},
+     {"id": "263585", "player_id": "263585", "name": "Milan Iloski", "pos": "CF-R", "starter": true, "stats": [3, 0, 7, 5, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "399426", "player_id": "399426", "name": "Ezekiel Alladoh", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "274002", "player_id": "274002", "name": "Jeremy Rafanello", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "134066", "player_id": "134066", "name": "Alejandro Bedoya", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "384323", "player_id": "384323", "name": "Finn Sundstrom", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "378634", "player_id": "378634", "name": "Philippe Ndinga Ossibadjouo", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Inter Miami CF vs. Philadelphia Union - Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0525/fd8a54cd-c263-49da-abb5-372dce544bfd/fd8a54cd-c263-49da-abb5-372dce544bfd.jpg", "url": "https://www.espn.com/video/clip/_/id/48867380/inter-miami-cf-vs-philadelphia-union-game-highlights", "duration": 72},
+    {"title": "Luis Suarez leads Inter Miami with hat trick in win", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/0524/ss_20260524_213709582_35409331315/ss_20260524_213709582_35409331315.jpg", "url": "https://www.espn.com/video/clip/_/id/48867436/luis-suarez-leads-inter-miami-hat-trick-win", "duration": 110}
+   ],
+   "stage": "regular",
+   "conf": null,
+   "note": null,
+   "decided": "reg"
+  },
+  {
+   "id": "761658",
+   "kickoff": "2026-05-25T01:15Z",
+   "status": "FT",
+   "venue": "BMO Stadium",
+   "home": {"team": "LAFC", "name": "LAFC", "score": 1, "winner": true, "record": "7-3-5"},
+   "away": {"team": "SEA", "name": "Seattle Sounders FC", "score": 0, "winner": false, "record": "7-3-3"},
+   "team_stats": {
+    "home": {"possessionPct": 48.5, "totalShots": 17, "shotsOnTarget": 3, "blockedShots": 5, "wonCorners": 7, "foulsCommitted": 11, "offsides": 0, "yellowCards": 0, "redCards": 0, "saves": 4, "totalPasses": 516, "accuratePasses": 458},
+    "away": {"possessionPct": 51.5, "totalShots": 10, "shotsOnTarget": 4, "blockedShots": 3, "wonCorners": 5, "foulsCommitted": 10, "offsides": 3, "yellowCards": 0, "redCards": 0, "saves": 2, "totalPasses": 551, "accuratePasses": 481}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-3-3",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "262728", "player_id": "262728", "name": "Thomas Hasal", "jersey": 12, "off": null},
+      {"place": 2, "pos": "RB", "id": "183758", "player_id": "183758", "name": "Ryan Hollingshead", "jersey": 24, "off": null},
+      {"place": 3, "pos": "LB", "id": "199904", "player_id": "199904", "name": "Eddie Segura", "jersey": 4, "off": null},
+      {"place": 4, "pos": "CM", "id": "274296", "player_id": "274296", "name": "Mathieu Choinière", "jersey": 66, "off": "79"},
+      {"place": 5, "pos": "CD-R", "id": "239175", "player_id": "239175", "name": "Ryan Porteous", "jersey": 5, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "201103", "player_id": "201103", "name": "Aaron Long", "jersey": 33, "off": "83"},
+      {"place": 7, "pos": "RM", "id": "193171", "player_id": "193171", "name": "Mark Delgado", "jersey": 8, "off": null},
+      {"place": 8, "pos": "LM", "id": "231192", "player_id": "231192", "name": "Timothy Tillman", "jersey": 11, "off": null},
+      {"place": 9, "pos": "F", "id": "149945", "player_id": "149945", "name": "Son Heung-Min", "jersey": 7, "off": null},
+      {"place": 10, "pos": "RF", "id": "115713", "player_id": "115713", "name": "David Martínez", "jersey": 30, "off": "79"},
+      {"place": 11, "pos": "LF", "id": "213304", "player_id": "213304", "name": "Denis Bouanga", "jersey": 99, "off": "90+2"}
+     ],
+     "subs": [
+      {"id": "370116", "player_id": "370116", "name": "Artem Smolyakov", "jersey": 29, "on": "90+2", "for": "Denis Bouanga", "off": null},
+      {"id": "283453", "player_id": "283453", "name": "Nkosi Tafari", "jersey": 91, "on": "83", "for": "Aaron Long", "off": null},
+      {"id": "270505", "player_id": "270505", "name": "Stephen Eustáquio", "jersey": 46, "on": "79", "for": "Mathieu Choinière", "off": null},
+      {"id": "179237", "player_id": "179237", "name": "Tyler Boyd", "jersey": 19, "on": "79", "for": "David Martínez", "off": null},
+      {"id": "347031", "player_id": "347031", "name": "Amin Boudri", "jersey": 65, "on": null, "for": null, "off": null},
+      {"id": "337443", "player_id": "337443", "name": "Cabral Carter", "jersey": 31, "on": null, "for": null, "off": null},
+      {"id": "251805", "player_id": "251805", "name": "Jeremy Ebobisse", "jersey": 17, "on": null, "for": null, "off": null},
+      {"id": "340613", "player_id": "340613", "name": "Nathan Ordaz", "jersey": 27, "on": null, "for": null, "off": null},
+      {"id": "295727", "player_id": "295727", "name": "Ryan Raposo", "jersey": 21, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "268173", "player_id": "268173", "name": "Andy Thomas", "jersey": 26, "off": null},
+      {"place": 2, "pos": "RB", "id": "319045", "player_id": "319045", "name": "Kalani Kossa-Rienzi", "jersey": 85, "off": "90"},
+      {"place": 3, "pos": "LB", "id": "252474", "player_id": "252474", "name": "Nouhou Tolo", "jersey": 5, "off": null},
+      {"place": 4, "pos": "CM-R", "id": "245570", "player_id": "245570", "name": "Hassani Dotson", "jersey": 31, "off": "63"},
+      {"place": 5, "pos": "CD-R", "id": "175922", "player_id": "175922", "name": "Kim Kee-Hee", "jersey": 20, "off": "63"},
+      {"place": 6, "pos": "CD-L", "id": "254383", "player_id": "254383", "name": "Jackson Ragen", "jersey": 25, "off": null},
+      {"place": 7, "pos": "RM", "id": "251571", "player_id": "251571", "name": "Jesús Ferreira", "jersey": 9, "off": "90"},
+      {"place": 8, "pos": "CM-L", "id": "216617", "player_id": "216617", "name": "Cristian Roldan", "jersey": 7, "off": null},
+      {"place": 9, "pos": "CF-L", "id": "171573", "player_id": "171573", "name": "Albert Rusnák", "jersey": 11, "off": null},
+      {"place": 10, "pos": "CF-R", "id": "210252", "player_id": "210252", "name": "Jordan Morris", "jersey": 13, "off": null},
+      {"place": 11, "pos": "LM", "id": "254382", "player_id": "254382", "name": "Paul Rothrock", "jersey": 14, "off": "69"}
+     ],
+     "subs": [
+      {"id": "299188", "player_id": "299188", "name": "Antino Lopez", "jersey": 35, "on": "63", "for": "Kim Kee-Hee", "off": null},
+      {"id": "256450", "player_id": "256450", "name": "Daniel Musovski", "jersey": 19, "on": "69", "for": "Paul Rothrock", "off": null},
+      {"id": "301856", "player_id": "301856", "name": "Osaze De Rosario", "jersey": 95, "on": "90", "for": "Jesús Ferreira", "off": null},
+      {"id": "272039", "player_id": "272039", "name": "Peter Kingston", "jersey": 45, "on": "90", "for": "Kalani Kossa-Rienzi", "off": null},
+      {"id": "384356", "player_id": "384356", "name": "Snyder Brunell", "jersey": 37, "on": "63", "for": "Hassani Dotson", "off": null},
+      {"id": "256514", "player_id": "256514", "name": "Alex Roldan", "jersey": 16, "on": null, "for": null, "off": null},
+      {"id": "318520", "player_id": "318520", "name": "Cody Baker", "jersey": 33, "on": null, "for": null, "off": null},
+      {"id": "399948", "player_id": "399948", "name": "Sebastian Gomez", "jersey": 90, "on": null, "for": null, "off": null},
+      {"id": "131979", "player_id": "131979", "name": "Stefan Frei", "jersey": 24, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "SEA",
+     "player": {"id": "384356", "player_id": "384356", "name": "Snyder Brunell"},
+     "for": {"id": "245570", "player_id": "245570", "name": "Hassani Dotson"},
+     "assist": null,
+     "text": "Substitution, Seattle Sounders FC. Snyder Brunell replaces Hassani Dotson."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "SEA",
+     "player": {"id": "299188", "player_id": "299188", "name": "Antino Lopez"},
+     "for": {"id": "175922", "player_id": "175922", "name": "Kim Kee-Hee"},
+     "assist": null,
+     "text": "Substitution, Seattle Sounders FC. Antino Lopez replaces Kim Kee-Hee."
+    },
+    {
+     "minute": "69",
+     "type": "sub",
+     "team": "SEA",
+     "player": {"id": "256450", "player_id": "256450", "name": "Daniel Musovski"},
+     "for": {"id": "254382", "player_id": "254382", "name": "Paul Rothrock"},
+     "assist": null,
+     "text": "Substitution, Seattle Sounders FC. Danny Musovski replaces Paul Rothrock."
+    },
+    {
+     "minute": "79",
+     "type": "sub",
+     "team": "LAFC",
+     "player": {"id": "179237", "player_id": "179237", "name": "Tyler Boyd"},
+     "for": {"id": "115713", "player_id": "115713", "name": "David Martínez"},
+     "assist": null,
+     "text": "Substitution, Los Angeles Football Club. Tyler Boyd replaces David Martínez."
+    },
+    {
+     "minute": "79",
+     "type": "sub",
+     "team": "LAFC",
+     "player": {"id": "270505", "player_id": "270505", "name": "Stephen Eustáquio"},
+     "for": {"id": "274296", "player_id": "274296", "name": "Mathieu Choinière"},
+     "assist": null,
+     "text": "Substitution, Los Angeles Football Club. Stephen Eustaquio replaces Mathieu Choinière."
+    },
+    {
+     "minute": "83",
+     "type": "sub",
+     "team": "LAFC",
+     "player": {"id": "283453", "player_id": "283453", "name": "Nkosi Tafari"},
+     "for": {"id": "201103", "player_id": "201103", "name": "Aaron Long"},
+     "assist": null,
+     "text": "Substitution, Los Angeles Football Club. Nkosi Tafari replaces Aaron Long."
+    },
+    {
+     "minute": "86",
+     "type": "goal",
+     "team": "LAFC",
+     "player": {"id": "231192", "player_id": "231192", "name": "Timothy Tillman"},
+     "assist": {"id": "179237", "player_id": "179237", "name": "Tyler Boyd"},
+     "text": "Goal! Los Angeles Football Club 1, Seattle Sounders FC 0. Timothy Tillman (Los Angeles Football Club) left footed shot from the centre of the box to the bottom left corner. Assisted by Tyler Boyd with a cross."
+    },
+    {
+     "minute": "90",
+     "type": "sub",
+     "team": "SEA",
+     "player": {"id": "301856", "player_id": "301856", "name": "Osaze De Rosario"},
+     "for": {"id": "251571", "player_id": "251571", "name": "Jesús Ferreira"},
+     "assist": null,
+     "text": "Substitution, Seattle Sounders FC. Osaze De Rosario replaces Jesús Ferreira."
+    },
+    {
+     "minute": "90",
+     "type": "sub",
+     "team": "SEA",
+     "player": {"id": "272039", "player_id": "272039", "name": "Peter Kingston"},
+     "for": {"id": "319045", "player_id": "319045", "name": "Kalani Kossa-Rienzi"},
+     "assist": null,
+     "text": "Substitution, Seattle Sounders FC. Peter Kingston replaces Kalani Kossa-Rienzi."
+    },
+    {
+     "minute": "90+2",
+     "type": "sub",
+     "team": "LAFC",
+     "player": {"id": "370116", "player_id": "370116", "name": "Artem Smolyakov"},
+     "for": {"id": "213304", "player_id": "213304", "name": "Denis Bouanga"},
+     "assist": null,
+     "text": "Substitution, Los Angeles Football Club. Artem Smoliakov replaces Denis Bouanga."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "262728", "player_id": "262728", "name": "Thomas Hasal", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 4]},
+     {"id": "201103", "player_id": "201103", "name": "Aaron Long", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "239175", "player_id": "239175", "name": "Ryan Porteous", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "199904", "player_id": "199904", "name": "Eddie Segura", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "183758", "player_id": "183758", "name": "Ryan Hollingshead", "pos": "RB", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "274296", "player_id": "274296", "name": "Mathieu Choinière", "pos": "CM", "starter": true, "stats": [0, 0, 2, 0, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "231192", "player_id": "231192", "name": "Timothy Tillman", "pos": "LM", "starter": true, "stats": [1, 0, 1, 1, 1, 3, 0, 0, 0, 0, null]},
+     {"id": "193171", "player_id": "193171", "name": "Mark Delgado", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "149945", "player_id": "149945", "name": "Son Heung-Min", "pos": "F", "starter": true, "stats": [0, 0, 7, 2, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "213304", "player_id": "213304", "name": "Denis Bouanga", "pos": "LF", "starter": true, "stats": [0, 0, 3, 0, 3, 2, 0, 0, 0, 0, null]},
+     {"id": "115713", "player_id": "115713", "name": "David Martínez", "pos": "RF", "starter": true, "stats": [0, 0, 2, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "270505", "player_id": "270505", "name": "Stephen Eustáquio", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "179237", "player_id": "179237", "name": "Tyler Boyd", "pos": "SUB", "starter": false, "stats": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "283453", "player_id": "283453", "name": "Nkosi Tafari", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "370116", "player_id": "370116", "name": "Artem Smolyakov", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "268173", "player_id": "268173", "name": "Andy Thomas", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 2]},
+     {"id": "254383", "player_id": "254383", "name": "Jackson Ragen", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "175922", "player_id": "175922", "name": "Kim Kee-Hee", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "252474", "player_id": "252474", "name": "Nouhou Tolo", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "319045", "player_id": "319045", "name": "Kalani Kossa-Rienzi", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 3, 1, 0, 0, 0, 0, null]},
+     {"id": "216617", "player_id": "216617", "name": "Cristian Roldan", "pos": "CM-L", "starter": true, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "245570", "player_id": "245570", "name": "Hassani Dotson", "pos": "CM-R", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "254382", "player_id": "254382", "name": "Paul Rothrock", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 1, 2, 3, 0, 0, 0, null]},
+     {"id": "251571", "player_id": "251571", "name": "Jesús Ferreira", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 1, 2, 0, 0, 0, 0, null]},
+     {"id": "171573", "player_id": "171573", "name": "Albert Rusnák", "pos": "CF-L", "starter": true, "stats": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "210252", "player_id": "210252", "name": "Jordan Morris", "pos": "CF-R", "starter": true, "stats": [0, 0, 2, 2, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "384356", "player_id": "384356", "name": "Snyder Brunell", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 1, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "256450", "player_id": "256450", "name": "Daniel Musovski", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "301856", "player_id": "301856", "name": "Osaze De Rosario", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "272039", "player_id": "272039", "name": "Peter Kingston", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "299188", "player_id": "299188", "name": "Antino Lopez", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 2, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "LAFC vs. Seattle Sounders FC - Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0525/d79a4582-b546-4f85-8cd7-f773a05da73e/d79a4582-b546-4f85-8cd7-f773a05da73e.jpg", "url": "https://www.espn.com/video/clip/_/id/48868335/lafc-vs-seattle-sounders-fc-game-highlights", "duration": 73},
+    {"title": "Timothy Tillman slots in the goal for LAFC", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0525/455777ba-65a0-44f0-a848-261709ceabd9/455777ba-65a0-44f0-a848-261709ceabd9.jpg", "url": "https://www.espn.com/video/clip/_/id/48868254/timothy-tillman-slots-goal-lafc", "duration": 56}
+   ],
+   "stage": "regular",
+   "conf": null,
+   "note": null,
+   "decided": "reg"
+  }
+ ],
+ "fetched_at": "2026-12-12T00:29:31Z"
+}

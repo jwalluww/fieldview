@@ -1,0 +1,837 @@
+{
+ "season": 2026,
+ "date": "2026-05-10",
+ "box_labels": ["G", "A", "SH", "SOT", "FC", "FA", "OFF", "YC", "RC", "OG", "SV"],
+ "games": [
+  {
+   "id": "761612",
+   "kickoff": "2026-05-10T20:30Z",
+   "status": "FT",
+   "venue": "Yankee Stadium",
+   "home": {"team": "NYC", "name": "New York City FC", "score": 3, "winner": true, "record": "4-3-5"},
+   "away": {"team": "CLB", "name": "Columbus Crew", "score": 0, "winner": false, "record": "3-3-6"},
+   "team_stats": {
+    "home": {"possessionPct": 41.6, "totalShots": 9, "shotsOnTarget": 6, "blockedShots": 1, "wonCorners": 3, "foulsCommitted": 7, "offsides": 6, "yellowCards": 0, "redCards": 0, "saves": 2, "totalPasses": 437, "accuratePasses": 368},
+    "away": {"possessionPct": 58.4, "totalShots": 11, "shotsOnTarget": 2, "blockedShots": 5, "wonCorners": 8, "foulsCommitted": 8, "offsides": 5, "yellowCards": 1, "redCards": 0, "saves": 3, "totalPasses": 609, "accuratePasses": 545}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "252974", "player_id": "252974", "name": "Matt Freese", "jersey": 49, "off": null},
+      {"place": 2, "pos": "RB", "id": "297380", "player_id": "297380", "name": "Tayvon Gray", "jersey": 24, "off": null},
+      {"place": 3, "pos": "LB", "id": "400718", "player_id": "400718", "name": "Nico Cavallo", "jersey": 2, "off": null},
+      {"place": 4, "pos": "LM", "id": "291697", "player_id": "291697", "name": "Kai Trewin", "jersey": 5, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "185792", "player_id": "185792", "name": "Thiago Martins", "jersey": 13, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "276051", "player_id": "276051", "name": "Raul Gustavo", "jersey": 34, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "337149", "player_id": "337149", "name": "Agustin Ojeda", "jersey": 26, "off": "88"},
+      {"place": 8, "pos": "RM", "id": "268192", "player_id": "268192", "name": "Keaton Parks", "jersey": 55, "off": "85"},
+      {"place": 9, "pos": "F", "id": "108107", "player_id": "108107", "name": "Nicolás Fernández", "jersey": 7, "off": "90+2"},
+      {"place": 10, "pos": "AM", "id": "70624", "player_id": "70624", "name": "Maxi Morález", "jersey": 10, "off": "90+1"},
+      {"place": 11, "pos": "AM-L", "id": "250852", "player_id": "250852", "name": "Hannes Wolf", "jersey": 17, "off": "85"}
+     ],
+     "subs": [
+      {"id": "421313", "player_id": "421313", "name": "Arnau Farnós", "jersey": 87, "on": "88", "for": "Agustin Ojeda", "off": null},
+      {"id": "358680", "player_id": "358680", "name": "Jonathan Shore", "jersey": 32, "on": "85", "for": "Keaton Parks", "off": null},
+      {"id": "379908", "player_id": "379908", "name": "Malachi Jones", "jersey": 88, "on": "85", "for": "Hannes Wolf", "off": null},
+      {"id": "358681", "player_id": "358681", "name": "Maxi Carrizo", "jersey": 29, "on": "90+1", "for": "Maxi Morález", "off": null},
+      {"id": "402322", "player_id": "402322", "name": "Seymour Reid", "jersey": 99, "on": "90+2", "for": "Nicolás Fernández", "off": null},
+      {"id": "220434", "player_id": "220434", "name": "Greg Ranjitsingh", "jersey": 18, "on": null, "for": null, "off": null},
+      {"id": "419228", "player_id": "419228", "name": "Kevin Pierre", "jersey": 15, "on": null, "for": null, "off": null},
+      {"id": "270669", "player_id": "270669", "name": "Strahinja Tanasijevic", "jersey": 19, "on": null, "for": null, "off": null},
+      {"id": "184786", "player_id": "184786", "name": "Tomas Romero", "jersey": 30, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "275080", "player_id": "275080", "name": "Patrick Schulte", "jersey": 28, "off": null},
+      {"place": 2, "pos": "RB", "id": "180113", "player_id": "180113", "name": "Steven Moreira", "jersey": 31, "off": "68"},
+      {"place": 3, "pos": "LB", "id": "286389", "player_id": "286389", "name": "Andrés Herrera", "jersey": 2, "off": null},
+      {"place": 4, "pos": "CM-R", "id": "175108", "player_id": "175108", "name": "André Gomes", "jersey": 20, "off": "68"},
+      {"place": 5, "pos": "CD-R", "id": "152660", "player_id": "152660", "name": "Rudy Camacho", "jersey": 4, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "296221", "player_id": "296221", "name": "Sean Zawadzki", "jersey": 25, "off": null},
+      {"place": 7, "pos": "RM", "id": "359542", "player_id": null, "name": "Max Arfsten", "jersey": 27, "off": null},
+      {"place": 8, "pos": "CM-L", "id": "270189", "player_id": "270189", "name": "Dylan Chambost", "jersey": 7, "off": "79"},
+      {"place": 9, "pos": "CF-L", "id": "362812", "player_id": "362812", "name": "Taha Habroune", "jersey": 16, "off": "68"},
+      {"place": 10, "pos": "CF-R", "id": "235817", "player_id": null, "name": "Diego Rossi", "jersey": 10, "off": null},
+      {"place": 11, "pos": "LM", "id": "351379", "player_id": "351379", "name": "Hugo Picard", "jersey": 30, "off": "79"}
+     ],
+     "subs": [
+      {"id": "231052", "player_id": "231052", "name": "Amar Sejdic", "jersey": 14, "on": "79", "for": "Dylan Chambost", "off": null},
+      {"id": "257844", "player_id": "257844", "name": "Dániel Gazdag", "jersey": 8, "on": "68", "for": "Taha Habroune", "off": null},
+      {"id": "317021", "player_id": "317021", "name": "Mohamed Farsi", "jersey": 23, "on": "68", "for": "Steven Moreira", "off": null},
+      {"id": "346634", "player_id": "346634", "name": "Nariman Akhundzade", "jersey": 90, "on": "79", "for": "Hugo Picard", "off": null},
+      {"id": "346869", "player_id": "346869", "name": "Sékou Tidiany Bangoura", "jersey": 17, "on": "68", "for": "André Gomes", "off": null},
+      {"id": "392011", "player_id": "392011", "name": "Cesar Ruvalcaba", "jersey": 12, "on": null, "for": null, "off": null},
+      {"id": "399994", "player_id": "399994", "name": "Chase Adams", "jersey": 46, "on": null, "for": null, "off": null},
+      {"id": "224640", "player_id": "224640", "name": "Nicholas Hagen", "jersey": 1, "on": null, "for": null, "off": null},
+      {"id": "264469", "player_id": "264469", "name": "Yevhen Cheberko", "jersey": 21, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "12",
+     "type": "goal",
+     "team": "NYC",
+     "player": {"id": "250852", "player_id": "250852", "name": "Hannes Wolf"},
+     "assist": {"id": "337149", "player_id": "337149", "name": "Agustin Ojeda"},
+     "text": "Goal! New York City FC 1, Columbus Crew 0. Hannes Wolf (New York City FC) right footed shot from the centre of the box to the bottom left corner. Assisted by Agustín Ojeda."
+    },
+    {
+     "minute": "16",
+     "type": "goal",
+     "team": "NYC",
+     "player": {"id": "250852", "player_id": "250852", "name": "Hannes Wolf"},
+     "assist": {"id": "108107", "player_id": "108107", "name": "Nicolás Fernández"},
+     "text": "Goal! New York City FC 2, Columbus Crew 0. Hannes Wolf (New York City FC) left footed shot from the left side of the six yard box to the centre of the goal. Assisted by Nicolás Fernández."
+    },
+    {
+     "minute": "63",
+     "type": "yellow",
+     "team": "CLB",
+     "player": {"id": "362812", "player_id": "362812", "name": "Taha Habroune"},
+     "assist": null,
+     "text": "Taha Habroune (Columbus Crew) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "66",
+     "type": "goal",
+     "team": "NYC",
+     "player": {"id": "250852", "player_id": "250852", "name": "Hannes Wolf"},
+     "assist": {"id": "108107", "player_id": "108107", "name": "Nicolás Fernández"},
+     "text": "Goal! New York City FC 3, Columbus Crew 0. Hannes Wolf (New York City FC) right footed shot from the centre of the box to the bottom right corner. Assisted by Nicolás Fernández."
+    },
+    {
+     "minute": "68",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "346869", "player_id": "346869", "name": "Sékou Tidiany Bangoura"},
+     "for": {"id": "175108", "player_id": "175108", "name": "André Gomes"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Sékou Bangoura replaces André Gomes."
+    },
+    {
+     "minute": "68",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "257844", "player_id": "257844", "name": "Dániel Gazdag"},
+     "for": {"id": "362812", "player_id": "362812", "name": "Taha Habroune"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Dániel Gazdag replaces Taha Habroune."
+    },
+    {
+     "minute": "68",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "317021", "player_id": "317021", "name": "Mohamed Farsi"},
+     "for": {"id": "180113", "player_id": "180113", "name": "Steven Moreira"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Mohamed Farsi replaces Steven Moreira."
+    },
+    {
+     "minute": "79",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "231052", "player_id": "231052", "name": "Amar Sejdic"},
+     "for": {"id": "270189", "player_id": "270189", "name": "Dylan Chambost"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Amar Sejdic replaces Dylan Chambost."
+    },
+    {
+     "minute": "79",
+     "type": "sub",
+     "team": "CLB",
+     "player": {"id": "346634", "player_id": "346634", "name": "Nariman Akhundzade"},
+     "for": {"id": "351379", "player_id": "351379", "name": "Hugo Picard"},
+     "assist": null,
+     "text": "Substitution, Columbus Crew. Nariman Akhundzada replaces Hugo Picard."
+    },
+    {
+     "minute": "85",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "379908", "player_id": "379908", "name": "Malachi Jones"},
+     "for": {"id": "250852", "player_id": "250852", "name": "Hannes Wolf"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Malachi Jones replaces Hannes Wolf."
+    },
+    {
+     "minute": "85",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "358680", "player_id": "358680", "name": "Jonathan Shore"},
+     "for": {"id": "268192", "player_id": "268192", "name": "Keaton Parks"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Jonathan Shore replaces Keaton Parks."
+    },
+    {
+     "minute": "88",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "421313", "player_id": "421313", "name": "Arnau Farnós"},
+     "for": {"id": "337149", "player_id": "337149", "name": "Agustin Ojeda"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Arnau Farnós replaces Agustín Ojeda."
+    },
+    {
+     "minute": "90+1",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "358681", "player_id": "358681", "name": "Maxi Carrizo"},
+     "for": {"id": "70624", "player_id": "70624", "name": "Maxi Morález"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Máximo Carrizo replaces Maxi Moralez."
+    },
+    {
+     "minute": "90+2",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "402322", "player_id": "402322", "name": "Seymour Reid"},
+     "for": {"id": "108107", "player_id": "108107", "name": "Nicolás Fernández"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Seymour Reid replaces Nicolás Fernández."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "252974", "player_id": "252974", "name": "Matt Freese", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 2]},
+     {"id": "276051", "player_id": "276051", "name": "Raul Gustavo", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "185792", "player_id": "185792", "name": "Thiago Martins", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "400718", "player_id": "400718", "name": "Nico Cavallo", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "297380", "player_id": "297380", "name": "Tayvon Gray", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "70624", "player_id": "70624", "name": "Maxi Morález", "pos": "AM", "starter": true, "stats": [0, 0, 2, 1, 1, 2, 1, 0, 0, 0, null]},
+     {"id": "291697", "player_id": "291697", "name": "Kai Trewin", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "268192", "player_id": "268192", "name": "Keaton Parks", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "108107", "player_id": "108107", "name": "Nicolás Fernández", "pos": "F", "starter": true, "stats": [0, 2, 1, 0, 0, 3, 1, 0, 0, 0, null]},
+     {"id": "250852", "player_id": "250852", "name": "Hannes Wolf", "pos": "AM-L", "starter": true, "stats": [3, 0, 3, 3, 2, 0, 1, 0, 0, 0, null]},
+     {"id": "337149", "player_id": "337149", "name": "Agustin Ojeda", "pos": "AM-R", "starter": true, "stats": [0, 1, 1, 0, 0, 1, 3, 0, 0, 0, null]},
+     {"id": "379908", "player_id": "379908", "name": "Malachi Jones", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "358680", "player_id": "358680", "name": "Jonathan Shore", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "358681", "player_id": "358681", "name": "Maxi Carrizo", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "421313", "player_id": "421313", "name": "Arnau Farnós", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "402322", "player_id": "402322", "name": "Seymour Reid", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "275080", "player_id": "275080", "name": "Patrick Schulte", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 3]},
+     {"id": "296221", "player_id": "296221", "name": "Sean Zawadzki", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "152660", "player_id": "152660", "name": "Rudy Camacho", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 1, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "286389", "player_id": "286389", "name": "Andrés Herrera", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 1, 0, 0, 0, null]},
+     {"id": "180113", "player_id": "180113", "name": "Steven Moreira", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "270189", "player_id": "270189", "name": "Dylan Chambost", "pos": "CM-L", "starter": true, "stats": [0, 0, 2, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "175108", "player_id": "175108", "name": "André Gomes", "pos": "CM-R", "starter": true, "stats": [0, 0, 2, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "351379", "player_id": "351379", "name": "Hugo Picard", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "359542", "player_id": null, "name": "Max Arfsten", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "362812", "player_id": "362812", "name": "Taha Habroune", "pos": "CF-L", "starter": true, "stats": [0, 0, 1, 0, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "235817", "player_id": null, "name": "Diego Rossi", "pos": "CF-R", "starter": true, "stats": [0, 0, 3, 1, 0, 1, 1, 0, 0, 0, null]},
+     {"id": "346869", "player_id": "346869", "name": "Sékou Tidiany Bangoura", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "346634", "player_id": "346634", "name": "Nariman Akhundzade", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "231052", "player_id": "231052", "name": "Amar Sejdic", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "317021", "player_id": "317021", "name": "Mohamed Farsi", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "257844", "player_id": "257844", "name": "Dániel Gazdag", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Hannes Wolf nets a hat trick for New York City FC", "thumbnail": "https://a.espncdn.com/media/motion/wsc/2026/0510/cda96005-cc1a-433d-8fa5-cd9f792347d2/cda96005-cc1a-433d-8fa5-cd9f792347d2.jpg", "url": "https://www.espn.com/video/clip/_/id/48735807/hannes-wolf-nets-hat-trick-new-york-city-fc", "duration": 96}
+   ],
+   "stage": "regular",
+   "conf": null,
+   "note": null,
+   "decided": "reg"
+  },
+  {
+   "id": "761613",
+   "kickoff": "2026-05-10T23:00Z",
+   "status": "FT",
+   "venue": "Allianz Field",
+   "home": {"team": "MIN", "name": "Minnesota United FC", "score": 2, "winner": false, "record": "6-3-3"},
+   "away": {"team": "ATX", "name": "Austin FC", "score": 2, "winner": false, "record": "3-5-4"},
+   "team_stats": {
+    "home": {"possessionPct": 54.7, "totalShots": 18, "shotsOnTarget": 5, "blockedShots": 2, "wonCorners": 3, "foulsCommitted": 15, "offsides": 1, "yellowCards": 5, "redCards": 0, "saves": 3, "totalPasses": 508, "accuratePasses": 431},
+    "away": {"possessionPct": 45.3, "totalShots": 12, "shotsOnTarget": 5, "blockedShots": 5, "wonCorners": 4, "foulsCommitted": 11, "offsides": 0, "yellowCards": 2, "redCards": 0, "saves": 3, "totalPasses": 428, "accuratePasses": 348}
+   },
+   "lineups": {
+    "home": {
+     "formation": "3-4-2-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "245083", "player_id": "245083", "name": "Drake Callender", "jersey": 12, "off": null},
+      {"place": 2, "pos": "RM", "id": "281323", "player_id": "281323", "name": "Anthony Markanich", "jersey": 13, "off": null},
+      {"place": 3, "pos": "LM", "id": "337030", "player_id": "337030", "name": "Devin Padelford", "jersey": 2, "off": "82"},
+      {"place": 4, "pos": "CD-L", "id": "313955", "player_id": "313955", "name": "Nicolás Romero", "jersey": 5, "off": null},
+      {"place": 5, "pos": "CD", "id": "337922", "player_id": "337922", "name": "Morris Duggan", "jersey": 23, "off": null},
+      {"place": 6, "pos": "CD-R", "id": "358517", "player_id": "358517", "name": "Jefferson Díaz", "jersey": 28, "off": null},
+      {"place": 7, "pos": "CM-R", "id": "328543", "player_id": "328543", "name": "Nectarios Triantis", "jersey": 25, "off": "63"},
+      {"place": 8, "pos": "CM-L", "id": "327355", "player_id": "327355", "name": "Owen Gene", "jersey": 30, "off": "88"},
+      {"place": 9, "pos": "F", "id": "289941", "player_id": "289941", "name": "Kelvin Yeboah", "jersey": 9, "off": null},
+      {"place": 10, "pos": "CF-R", "id": "233943", "player_id": "233943", "name": "Joaquín Pereyra", "jersey": 26, "off": null},
+      {"place": 11, "pos": "CF-L", "id": "261168", "player_id": "261168", "name": "Tomás Chancalay", "jersey": 8, "off": "63"}
+     ],
+     "subs": [
+      {"id": "82816", "player_id": null, "name": "James Rodríguez", "jersey": 10, "on": "63", "for": "Tomás Chancalay", "off": null},
+      {"id": "353246", "player_id": "353246", "name": "Mauricio Gonzalez", "jersey": 18, "on": "88", "for": "Owen Gene", "off": null},
+      {"id": "101934", "player_id": "101934", "name": "Michael Boxall", "jersey": 15, "on": "82", "for": "Devin Padelford", "off": null},
+      {"id": "183726", "player_id": "183726", "name": "Wil Trapp", "jersey": 20, "on": "63", "for": "Nectarios Triantis", "off": null},
+      {"id": "256253", "player_id": "256253", "name": "Alec Smir", "jersey": 1, "on": null, "for": null, "off": null},
+      {"id": "260213", "player_id": "260213", "name": "D.J. Taylor", "jersey": 27, "on": null, "for": null, "off": null},
+      {"id": "270543", "player_id": "270543", "name": "Dominik Fitz", "jersey": 7, "on": null, "for": null, "off": null},
+      {"id": "403365", "player_id": "403365", "name": "Kieran Chandler", "jersey": 33, "on": null, "for": null, "off": null},
+      {"id": "381418", "player_id": "381418", "name": "Mamadou Dieng", "jersey": 29, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "183780", "player_id": "183780", "name": "Brad Stuver", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "213250", "player_id": "213250", "name": "Mikkel Desler", "jersey": 3, "off": null},
+      {"place": 3, "pos": "LB", "id": "304696", "player_id": "304696", "name": "Guilherme Biro", "jersey": 29, "off": null},
+      {"place": 4, "pos": "LM", "id": "150185", "player_id": "150185", "name": "Ilie Sánchez", "jersey": 6, "off": "70"},
+      {"place": 5, "pos": "CD-R", "id": "196666", "player_id": "196666", "name": "Oleksandr Svatok", "jersey": 5, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "238438", "player_id": "238438", "name": "Brendan Hines-Ike", "jersey": 4, "off": "44"},
+      {"place": 7, "pos": "AM-R", "id": "67518", "player_id": "67518", "name": "Facundo Torres", "jersey": 11, "off": null},
+      {"place": 8, "pos": "RM", "id": "286669", "player_id": "286669", "name": "Joseph Rosales", "jersey": 30, "off": null},
+      {"place": 9, "pos": "F", "id": "235061", "player_id": "235061", "name": "Christian Ramírez", "jersey": 21, "off": "84"},
+      {"place": 10, "pos": "AM", "id": "275500", "player_id": "275500", "name": "Myrto Uzuni", "jersey": 10, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "231047", "player_id": "231047", "name": "Jon Gallagher", "jersey": 17, "off": "70"}
+     ],
+     "subs": [
+      {"id": "228620", "player_id": "228620", "name": "Brandon Vázquez", "jersey": 9, "on": "84", "for": "Christian Ramírez", "off": null},
+      {"id": "316077", "player_id": "316077", "name": "Dani Pereira", "jersey": 8, "on": "70", "for": "Ilie Sánchez", "off": null},
+      {"id": "257193", "player_id": "257193", "name": "Jon Bell", "jersey": 15, "on": "44", "for": "Brendan Hines-Ike", "off": "90+3"},
+      {"id": "304535", "player_id": "304535", "name": "Owen Wolff", "jersey": 33, "on": "70", "for": "Jon Gallagher", "off": null},
+      {"id": "259805", "player_id": "259805", "name": "Zan Kolmanic", "jersey": 23, "on": "90+3", "for": "Jon Bell", "off": null},
+      {"id": "225834", "player_id": "225834", "name": "Besard Sabovic", "jersey": 14, "on": null, "for": null, "off": null},
+      {"id": "318486", "player_id": null, "name": "CJ Fodrey", "jersey": 19, "on": null, "for": null, "off": null},
+      {"id": "297379", "player_id": "297379", "name": "Damian Las", "jersey": 12, "on": null, "for": null, "off": null},
+      {"id": "377602", "player_id": "377602", "name": "Nicolás Dubersarsky", "jersey": 20, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "14",
+     "type": "penalty_goal",
+     "team": "ATX",
+     "player": {"id": "275500", "player_id": "275500", "name": "Myrto Uzuni"},
+     "assist": null,
+     "text": "Goal! Minnesota United FC 0, Austin FC 1. Myrto Uzuni (Austin FC) converts the penalty with a right footed shot to the bottom left corner."
+    },
+    {
+     "minute": "27",
+     "type": "penalty_miss",
+     "team": "MIN",
+     "player": {"id": "289941", "player_id": "289941", "name": "Kelvin Yeboah"},
+     "assist": null,
+     "text": "Penalty missed! Still Minnesota United FC 0, Austin FC 1. Kelvin Yeboah (Minnesota United FC) hits the bar with a right footed shot."
+    },
+    {
+     "minute": "29",
+     "type": "yellow",
+     "team": "MIN",
+     "player": {"id": "358517", "player_id": "358517", "name": "Jefferson Díaz"},
+     "assist": null,
+     "text": "Jefferson Díaz (Minnesota United FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "40",
+     "type": "yellow",
+     "team": "MIN",
+     "player": {"id": "328543", "player_id": "328543", "name": "Nectarios Triantis"},
+     "assist": null,
+     "text": "Nectarios Triantis (Minnesota United FC) is shown the yellow card."
+    },
+    {
+     "minute": "42",
+     "type": "yellow",
+     "team": "MIN",
+     "player": {"id": "261168", "player_id": "261168", "name": "Tomás Chancalay"},
+     "assist": null,
+     "text": "Tomás Chancalay (Minnesota United FC) is shown the yellow card."
+    },
+    {
+     "minute": "44",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "257193", "player_id": "257193", "name": "Jon Bell"},
+     "for": {"id": "238438", "player_id": "238438", "name": "Brendan Hines-Ike"},
+     "assist": null,
+     "text": "Substitution, Austin FC. Jon Bell replaces Brendan Hines-Ike because of an injury."
+    },
+    {
+     "minute": "45+2",
+     "type": "yellow",
+     "team": "ATX",
+     "player": {"id": "67518", "player_id": "67518", "name": "Facundo Torres"},
+     "assist": null,
+     "text": "Facundo Torres (Austin FC) is shown the yellow card."
+    },
+    {
+     "minute": "45+11",
+     "type": "yellow",
+     "team": "MIN",
+     "player": {"id": "233943", "player_id": "233943", "name": "Joaquín Pereyra"},
+     "assist": null,
+     "text": "Joaquín Pereyra (Minnesota United FC) is shown the yellow card."
+    },
+    {
+     "minute": "45+12",
+     "type": "yellow",
+     "team": "ATX",
+     "player": {"id": "304696", "player_id": "304696", "name": "Guilherme Biro"},
+     "assist": null,
+     "text": "Guilherme Biro (Austin FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "47",
+     "type": "yellow",
+     "team": "MIN",
+     "player": {"id": "327355", "player_id": "327355", "name": "Owen Gene"},
+     "assist": null,
+     "text": "Owen Gene (Minnesota United FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "MIN",
+     "player": {"id": "183726", "player_id": "183726", "name": "Wil Trapp"},
+     "for": {"id": "328543", "player_id": "328543", "name": "Nectarios Triantis"},
+     "assist": null,
+     "text": "Substitution, Minnesota United FC. Wil Trapp replaces Nectarios Triantis."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "MIN",
+     "player": {"id": "82816", "player_id": null, "name": "James Rodríguez"},
+     "for": {"id": "261168", "player_id": "261168", "name": "Tomás Chancalay"},
+     "assist": null,
+     "text": "Substitution, Minnesota United FC. James Rodríguez replaces Tomás Chancalay."
+    },
+    {
+     "minute": "69",
+     "type": "goal",
+     "team": "MIN",
+     "player": {"id": "281323", "player_id": "281323", "name": "Anthony Markanich"},
+     "assist": {"id": "82816", "player_id": null, "name": "James Rodríguez"},
+     "text": "Goal! Minnesota United FC 1, Austin FC 1. Anthony Markanich (Minnesota United FC) header from the right side of the six yard box to the top right corner. Assisted by James Rodríguez with a cross."
+    },
+    {
+     "minute": "70",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "316077", "player_id": "316077", "name": "Dani Pereira"},
+     "for": {"id": "150185", "player_id": "150185", "name": "Ilie Sánchez"},
+     "assist": null,
+     "text": "Substitution, Austin FC. Dani Pereira replaces Ilie Sánchez."
+    },
+    {
+     "minute": "70",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "304535", "player_id": "304535", "name": "Owen Wolff"},
+     "for": {"id": "231047", "player_id": "231047", "name": "Jon Gallagher"},
+     "assist": null,
+     "text": "Substitution, Austin FC. Owen Wolff replaces Jon Gallagher."
+    },
+    {
+     "minute": "77",
+     "type": "goal",
+     "team": "MIN",
+     "player": {"id": "233943", "player_id": "233943", "name": "Joaquín Pereyra"},
+     "assist": {"id": "82816", "player_id": null, "name": "James Rodríguez"},
+     "text": "Goal! Minnesota United FC 2, Austin FC 1. Joaquín Pereyra (Minnesota United FC) left footed shot from a difficult angle on the right to the bottom left corner. Assisted by James Rodríguez with a through ball."
+    },
+    {
+     "minute": "79",
+     "type": "goal",
+     "team": "ATX",
+     "player": {"id": "235061", "player_id": "235061", "name": "Christian Ramírez"},
+     "assist": {"id": "67518", "player_id": "67518", "name": "Facundo Torres"},
+     "text": "Goal! Minnesota United FC 2, Austin FC 2. Christian Ramirez (Austin FC) right footed shot from the centre of the box to the top left corner. Assisted by Facundo Torres."
+    },
+    {
+     "minute": "82",
+     "type": "sub",
+     "team": "MIN",
+     "player": {"id": "101934", "player_id": "101934", "name": "Michael Boxall"},
+     "for": {"id": "337030", "player_id": "337030", "name": "Devin Padelford"},
+     "assist": null,
+     "text": "Substitution, Minnesota United FC. Michael Boxall replaces Devin Padelford."
+    },
+    {
+     "minute": "84",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "228620", "player_id": "228620", "name": "Brandon Vázquez"},
+     "for": {"id": "235061", "player_id": "235061", "name": "Christian Ramírez"},
+     "assist": null,
+     "text": "Substitution, Austin FC. Brandon Vázquez replaces Christian Ramirez."
+    },
+    {
+     "minute": "88",
+     "type": "sub",
+     "team": "MIN",
+     "player": {"id": "353246", "player_id": "353246", "name": "Mauricio Gonzalez"},
+     "for": {"id": "327355", "player_id": "327355", "name": "Owen Gene"},
+     "assist": null,
+     "text": "Substitution, Minnesota United FC. Mauricio González replaces Owen Gene."
+    },
+    {
+     "minute": "90+3",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "259805", "player_id": "259805", "name": "Zan Kolmanic"},
+     "for": {"id": "257193", "player_id": "257193", "name": "Jon Bell"},
+     "assist": null,
+     "text": "Substitution, Austin FC. Zan Kolmanic replaces Jon Bell because of an injury."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "245083", "player_id": "245083", "name": "Drake Callender", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 3]},
+     {"id": "337922", "player_id": "337922", "name": "Morris Duggan", "pos": "CD", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "313955", "player_id": "313955", "name": "Nicolás Romero", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "358517", "player_id": "358517", "name": "Jefferson Díaz", "pos": "CD-R", "starter": true, "stats": [0, 0, 1, 0, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "327355", "player_id": "327355", "name": "Owen Gene", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "328543", "player_id": "328543", "name": "Nectarios Triantis", "pos": "CM-R", "starter": true, "stats": [0, 0, 1, 0, 3, 1, 0, 1, 0, 0, null]},
+     {"id": "337030", "player_id": "337030", "name": "Devin Padelford", "pos": "LM", "starter": true, "stats": [0, 0, 1, 1, 0, 1, 1, 0, 0, 0, null]},
+     {"id": "281323", "player_id": "281323", "name": "Anthony Markanich", "pos": "RM", "starter": true, "stats": [1, 0, 2, 1, 1, 3, 0, 0, 0, 0, null]},
+     {"id": "289941", "player_id": "289941", "name": "Kelvin Yeboah", "pos": "F", "starter": true, "stats": [0, 0, 5, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "261168", "player_id": "261168", "name": "Tomás Chancalay", "pos": "CF-L", "starter": true, "stats": [0, 0, 2, 0, 3, 0, 0, 1, 0, 0, null]},
+     {"id": "233943", "player_id": "233943", "name": "Joaquín Pereyra", "pos": "CF-R", "starter": true, "stats": [1, 0, 2, 1, 3, 5, 0, 1, 0, 0, null]},
+     {"id": "101934", "player_id": "101934", "name": "Michael Boxall", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "82816", "player_id": null, "name": "James Rodríguez", "pos": "SUB", "starter": false, "stats": [0, 2, 2, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "183726", "player_id": "183726", "name": "Wil Trapp", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "353246", "player_id": "353246", "name": "Mauricio Gonzalez", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "183780", "player_id": "183780", "name": "Brad Stuver", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 3]},
+     {"id": "238438", "player_id": "238438", "name": "Brendan Hines-Ike", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "196666", "player_id": "196666", "name": "Oleksandr Svatok", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "304696", "player_id": "304696", "name": "Guilherme Biro", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 2, 2, 0, 1, 0, 0, null]},
+     {"id": "213250", "player_id": "213250", "name": "Mikkel Desler", "pos": "RB", "starter": true, "stats": [0, 0, 1, 0, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "275500", "player_id": "275500", "name": "Myrto Uzuni", "pos": "AM", "starter": true, "stats": [1, 0, 7, 4, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "150185", "player_id": "150185", "name": "Ilie Sánchez", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "286669", "player_id": "286669", "name": "Joseph Rosales", "pos": "RM", "starter": true, "stats": [0, 0, 2, 0, 3, 3, 0, 0, 0, 0, null]},
+     {"id": "235061", "player_id": "235061", "name": "Christian Ramírez", "pos": "F", "starter": true, "stats": [1, 0, 1, 1, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "231047", "player_id": "231047", "name": "Jon Gallagher", "pos": "AM-L", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "67518", "player_id": "67518", "name": "Facundo Torres", "pos": "AM-R", "starter": true, "stats": [0, 1, 1, 0, 0, 2, 0, 1, 0, 0, null]},
+     {"id": "304535", "player_id": "304535", "name": "Owen Wolff", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "316077", "player_id": "316077", "name": "Dani Pereira", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "228620", "player_id": "228620", "name": "Brandon Vázquez", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "259805", "player_id": "259805", "name": "Zan Kolmanic", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "257193", "player_id": "257193", "name": "Jon Bell", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Minnesota United FC and Austin FC play to a 2-2 draw", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0511/7378bc67-7363-4494-8de6-df97ac9a0927/7378bc67-7363-4494-8de6-df97ac9a0927.jpg", "url": "https://www.espn.com/video/clip/_/id/48737281/minnesota-united-fc-austin-fc-play-2-2-draw", "duration": 93}
+   ],
+   "stage": "regular",
+   "conf": null,
+   "note": null,
+   "decided": "reg"
+  },
+  {
+   "id": "761614",
+   "kickoff": "2026-05-11T01:00Z",
+   "status": "FT",
+   "venue": "BMO Stadium",
+   "home": {"team": "LAFC", "name": "LAFC", "score": 1, "winner": false, "record": "6-3-3"},
+   "away": {"team": "HOU", "name": "Houston Dynamo FC", "score": 4, "winner": true, "record": "6-0-5"},
+   "team_stats": {
+    "home": {"possessionPct": 66.5, "totalShots": 19, "shotsOnTarget": 5, "blockedShots": 10, "wonCorners": 10, "foulsCommitted": 12, "offsides": 0, "yellowCards": 4, "redCards": 0, "saves": 2, "totalPasses": 696, "accuratePasses": 628},
+    "away": {"possessionPct": 33.5, "totalShots": 12, "shotsOnTarget": 6, "blockedShots": 3, "wonCorners": 3, "foulsCommitted": 12, "offsides": 1, "yellowCards": 3, "redCards": 0, "saves": 4, "totalPasses": 355, "accuratePasses": 300}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "43372", "player_id": "43372", "name": "Hugo Lloris", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "218252", "player_id": "218252", "name": "Sergi Palencia", "jersey": 14, "off": "42"},
+      {"place": 3, "pos": "LB", "id": "199904", "player_id": "199904", "name": "Eddie Segura", "jersey": 4, "off": null},
+      {"place": 4, "pos": "LM", "id": "193171", "player_id": "193171", "name": "Mark Delgado", "jersey": 8, "off": "59"},
+      {"place": 5, "pos": "CD-R", "id": "239175", "player_id": "239175", "name": "Ryan Porteous", "jersey": 5, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "283453", "player_id": "283453", "name": "Nkosi Tafari", "jersey": 91, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "115713", "player_id": "115713", "name": "David Martínez", "jersey": 30, "off": null},
+      {"place": 8, "pos": "RM", "id": "270505", "player_id": "270505", "name": "Stephen Eustáquio", "jersey": 46, "off": "59"},
+      {"place": 9, "pos": "F", "id": "340613", "player_id": "340613", "name": "Nathan Ordaz", "jersey": 27, "off": "78"},
+      {"place": 10, "pos": "AM", "id": "149945", "player_id": "149945", "name": "Son Heung-Min", "jersey": 7, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "286214", "player_id": "286214", "name": "Jacob Shaffelburg", "jersey": 18, "off": "59"}
+     ],
+     "subs": [
+      {"id": "251805", "player_id": "251805", "name": "Jeremy Ebobisse", "jersey": 17, "on": "78", "for": "Nathan Ordaz", "off": null},
+      {"id": "274296", "player_id": "274296", "name": "Mathieu Choinière", "jersey": 66, "on": "59", "for": "Mark Delgado", "off": null},
+      {"id": "295727", "player_id": "295727", "name": "Ryan Raposo", "jersey": 21, "on": "42", "for": "Sergi Palencia", "off": null},
+      {"id": "231192", "player_id": "231192", "name": "Timothy Tillman", "jersey": 11, "on": "59", "for": "Stephen Eustáquio", "off": null},
+      {"id": "179237", "player_id": "179237", "name": "Tyler Boyd", "jersey": 19, "on": "59", "for": "Jacob Shaffelburg", "off": null},
+      {"id": "201103", "player_id": "201103", "name": "Aaron Long", "jersey": 33, "on": null, "for": null, "off": null},
+      {"id": "370116", "player_id": "370116", "name": "Artem Smolyakov", "jersey": 29, "on": null, "for": null, "off": null},
+      {"id": "183758", "player_id": "183758", "name": "Ryan Hollingshead", "jersey": 24, "on": null, "for": null, "off": null},
+      {"id": "262728", "player_id": "262728", "name": "Thomas Hasal", "jersey": 12, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-5-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "65434", "player_id": "65434", "name": "Jonathan Bond", "jersey": 31, "off": null},
+      {"place": 2, "pos": "RB", "id": "315455", "player_id": "315455", "name": "Felipe Andrade", "jersey": 36, "off": null},
+      {"place": 3, "pos": "LB", "id": "323199", "player_id": "323199", "name": "Lawrence Ennali", "jersey": 11, "off": null},
+      {"place": 4, "pos": "CM-R", "id": "303512", "player_id": null, "name": "Jack McGlynn", "jersey": 8, "off": "76"},
+      {"place": 5, "pos": "CD-R", "id": "196842", "player_id": "196842", "name": "Antônio Carlos", "jersey": 3, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "419253", "player_id": "419253", "name": "Agustín Resch", "jersey": 34, "off": null},
+      {"place": 7, "pos": "RM", "id": "287841", "player_id": "287841", "name": "Mateusz Bogusz", "jersey": 19, "off": "87"},
+      {"place": 8, "pos": "CM-L", "id": "219466", "player_id": "219466", "name": "Diadie Samassekou", "jersey": 18, "off": "82"},
+      {"place": 9, "pos": "F", "id": "194553", "player_id": "194553", "name": "Ezequiel Ponce", "jersey": 10, "off": "87"},
+      {"place": 10, "pos": "AM", "id": "236342", "player_id": "236342", "name": "Artur", "jersey": 6, "off": null},
+      {"place": 11, "pos": "LM", "id": "233578", "player_id": "233578", "name": "Guilherme Augusto", "jersey": 20, "off": "87"}
+     ],
+     "subs": [
+      {"id": "233725", "player_id": "233725", "name": "Agustín Bouzat", "jersey": 30, "on": "76", "for": "Jack McGlynn", "off": null},
+      {"id": "182070", "player_id": "182070", "name": "Duane Holmes", "jersey": 14, "on": "87", "for": "Mateusz Bogusz", "off": null},
+      {"id": "146866", "player_id": "146866", "name": "Héctor Herrera", "jersey": 16, "on": "82", "for": "Diadie Samassekou", "off": null},
+      {"id": "287444", "player_id": "287444", "name": "Ibrahim Aliyu", "jersey": 24, "on": "87", "for": "Guilherme Augusto", "off": null},
+      {"id": "257090", "player_id": "257090", "name": "Ondrej Lingr", "jersey": 9, "on": "87", "for": "Ezequiel Ponce", "off": null},
+      {"id": "331136", "player_id": "331136", "name": "Blake Gillingham", "jersey": 26, "on": null, "for": null, "off": null},
+      {"id": "242613", "player_id": "242613", "name": "Franco Negri", "jersey": 21, "on": null, "for": null, "off": null},
+      {"id": "333738", "player_id": "333738", "name": "Nicholas Markanich", "jersey": 17, "on": null, "for": null, "off": null},
+      {"id": "260912", "player_id": "260912", "name": "Sam Vines", "jersey": 13, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "25",
+     "type": "goal",
+     "team": "HOU",
+     "player": {"id": "303512", "player_id": null, "name": "Jack McGlynn"},
+     "assist": {"id": "323199", "player_id": "323199", "name": "Lawrence Ennali"},
+     "text": "Goal! Los Angeles Football Club 0, Houston Dynamo FC 1. Jack McGlynn (Houston Dynamo FC) left footed shot from outside the box to the top right corner. Assisted by Lawrence Ennali."
+    },
+    {
+     "minute": "27",
+     "type": "yellow",
+     "team": "HOU",
+     "player": {"id": "233578", "player_id": "233578", "name": "Guilherme Augusto"},
+     "assist": null,
+     "text": "Guilherme (Houston Dynamo FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "34",
+     "type": "goal",
+     "team": "HOU",
+     "player": {"id": "233578", "player_id": "233578", "name": "Guilherme Augusto"},
+     "assist": null,
+     "text": "Goal! Los Angeles Football Club 0, Houston Dynamo FC 2. Guilherme (Houston Dynamo FC) from a free kick with a right footed shot to the top right corner."
+    },
+    {
+     "minute": "42",
+     "type": "sub",
+     "team": "LAFC",
+     "player": {"id": "295727", "player_id": "295727", "name": "Ryan Raposo"},
+     "for": {"id": "218252", "player_id": "218252", "name": "Sergi Palencia"},
+     "assist": null,
+     "text": "Substitution, Los Angeles Football Club. Ryan Raposo replaces Sergi Palencia because of an injury."
+    },
+    {
+     "minute": "45",
+     "type": "goal",
+     "team": "LAFC",
+     "player": {"id": "340613", "player_id": "340613", "name": "Nathan Ordaz"},
+     "assist": {"id": "286214", "player_id": "286214", "name": "Jacob Shaffelburg"},
+     "text": "Goal! Los Angeles Football Club 1, Houston Dynamo FC 2. Nathan Ordaz (Los Angeles Football Club) left footed shot from the centre of the box to the bottom left corner. Assisted by Jacob Shaffelburg."
+    },
+    {
+     "minute": "45+4",
+     "type": "yellow",
+     "team": "HOU",
+     "player": {"id": "303512", "player_id": null, "name": "Jack McGlynn"},
+     "assist": null,
+     "text": "Jack McGlynn (Houston Dynamo FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "51",
+     "type": "goal",
+     "team": "HOU",
+     "player": {"id": "287841", "player_id": "287841", "name": "Mateusz Bogusz"},
+     "assist": null,
+     "text": "Goal! Los Angeles Football Club 1, Houston Dynamo FC 3. Mateusz Bogusz (Houston Dynamo FC) left footed shot from the centre of the box to the centre of the goal following a fast break."
+    },
+    {
+     "minute": "55",
+     "type": "goal",
+     "team": "HOU",
+     "player": {"id": "303512", "player_id": null, "name": "Jack McGlynn"},
+     "assist": {"id": "323199", "player_id": "323199", "name": "Lawrence Ennali"},
+     "text": "Goal! Los Angeles Football Club 1, Houston Dynamo FC 4. Jack McGlynn (Houston Dynamo FC) left footed shot from the centre of the box to the bottom left corner. Assisted by Lawrence Ennali."
+    },
+    {
+     "minute": "59",
+     "type": "sub",
+     "team": "LAFC",
+     "player": {"id": "231192", "player_id": "231192", "name": "Timothy Tillman"},
+     "for": {"id": "270505", "player_id": "270505", "name": "Stephen Eustáquio"},
+     "assist": null,
+     "text": "Substitution, Los Angeles Football Club. Timothy Tillman replaces Stephen Eustaquio."
+    },
+    {
+     "minute": "59",
+     "type": "sub",
+     "team": "LAFC",
+     "player": {"id": "274296", "player_id": "274296", "name": "Mathieu Choinière"},
+     "for": {"id": "193171", "player_id": "193171", "name": "Mark Delgado"},
+     "assist": null,
+     "text": "Substitution, Los Angeles Football Club. Mathieu Choinière replaces Mark Delgado."
+    },
+    {
+     "minute": "59",
+     "type": "sub",
+     "team": "LAFC",
+     "player": {"id": "179237", "player_id": "179237", "name": "Tyler Boyd"},
+     "for": {"id": "286214", "player_id": "286214", "name": "Jacob Shaffelburg"},
+     "assist": null,
+     "text": "Substitution, Los Angeles Football Club. Tyler Boyd replaces Jacob Shaffelburg."
+    },
+    {
+     "minute": "76",
+     "type": "sub",
+     "team": "HOU",
+     "player": {"id": "233725", "player_id": "233725", "name": "Agustín Bouzat"},
+     "for": {"id": "303512", "player_id": null, "name": "Jack McGlynn"},
+     "assist": null,
+     "text": "Substitution, Houston Dynamo FC. Agustín Bouzat replaces Jack McGlynn."
+    },
+    {
+     "minute": "78",
+     "type": "sub",
+     "team": "LAFC",
+     "player": {"id": "251805", "player_id": "251805", "name": "Jeremy Ebobisse"},
+     "for": {"id": "340613", "player_id": "340613", "name": "Nathan Ordaz"},
+     "assist": null,
+     "text": "Substitution, Los Angeles Football Club. Jeremy Ebobisse replaces Nathan Ordaz."
+    },
+    {
+     "minute": "79",
+     "type": "yellow",
+     "team": "LAFC",
+     "player": {"id": "115713", "player_id": "115713", "name": "David Martínez"},
+     "assist": null,
+     "text": "David Martínez (Los Angeles Football Club) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "82",
+     "type": "sub",
+     "team": "HOU",
+     "player": {"id": "146866", "player_id": "146866", "name": "Héctor Herrera"},
+     "for": {"id": "219466", "player_id": "219466", "name": "Diadie Samassekou"},
+     "assist": null,
+     "text": "Substitution, Houston Dynamo FC. Héctor Herrera replaces Diadié Samassékou."
+    },
+    {
+     "minute": "86",
+     "type": "yellow",
+     "team": "LAFC",
+     "player": {"id": "179237", "player_id": "179237", "name": "Tyler Boyd"},
+     "assist": null,
+     "text": "Tyler Boyd (Los Angeles Football Club) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "87",
+     "type": "sub",
+     "team": "HOU",
+     "player": {"id": "287444", "player_id": "287444", "name": "Ibrahim Aliyu"},
+     "for": {"id": "233578", "player_id": "233578", "name": "Guilherme Augusto"},
+     "assist": null,
+     "text": "Substitution, Houston Dynamo FC. Ibrahim Aliyu replaces Guilherme."
+    },
+    {
+     "minute": "87",
+     "type": "sub",
+     "team": "HOU",
+     "player": {"id": "257090", "player_id": "257090", "name": "Ondrej Lingr"},
+     "for": {"id": "194553", "player_id": "194553", "name": "Ezequiel Ponce"},
+     "assist": null,
+     "text": "Substitution, Houston Dynamo FC. Ondrej Lingr replaces Ezequiel Ponce."
+    },
+    {
+     "minute": "87",
+     "type": "sub",
+     "team": "HOU",
+     "player": {"id": "182070", "player_id": "182070", "name": "Duane Holmes"},
+     "for": {"id": "287841", "player_id": "287841", "name": "Mateusz Bogusz"},
+     "assist": null,
+     "text": "Substitution, Houston Dynamo FC. Duane Holmes replaces Mateusz Bogusz."
+    },
+    {
+     "minute": "88",
+     "type": "yellow",
+     "team": "HOU",
+     "player": {"id": "315455", "player_id": "315455", "name": "Felipe Andrade"},
+     "assist": null,
+     "text": "Felipe Andrade (Houston Dynamo FC) is shown the yellow card."
+    },
+    {
+     "minute": "90+3",
+     "type": "yellow",
+     "team": "LAFC",
+     "player": {"id": "295727", "player_id": "295727", "name": "Ryan Raposo"},
+     "assist": null,
+     "text": "Ryan Raposo (Los Angeles Football Club) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "90+4",
+     "type": "yellow",
+     "team": "LAFC",
+     "player": {"id": "283453", "player_id": "283453", "name": "Nkosi Tafari"},
+     "assist": null,
+     "text": "Nkosi Tafari (Los Angeles Football Club) is shown the yellow card for a bad foul."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "43372", "player_id": "43372", "name": "Hugo Lloris", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 2]},
+     {"id": "283453", "player_id": "283453", "name": "Nkosi Tafari", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, null]},
+     {"id": "239175", "player_id": "239175", "name": "Ryan Porteous", "pos": "CD-R", "starter": true, "stats": [0, 0, 3, 1, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "199904", "player_id": "199904", "name": "Eddie Segura", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "218252", "player_id": "218252", "name": "Sergi Palencia", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, null]},
+     {"id": "149945", "player_id": "149945", "name": "Son Heung-Min", "pos": "AM", "starter": true, "stats": [0, 0, 2, 0, 1, 3, 0, 0, 0, 0, null]},
+     {"id": "193171", "player_id": "193171", "name": "Mark Delgado", "pos": "LM", "starter": true, "stats": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "270505", "player_id": "270505", "name": "Stephen Eustáquio", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "340613", "player_id": "340613", "name": "Nathan Ordaz", "pos": "F", "starter": true, "stats": [1, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "286214", "player_id": "286214", "name": "Jacob Shaffelburg", "pos": "AM-L", "starter": true, "stats": [0, 1, 0, 0, 0, 2, 0, 0, 0, 0, null]},
+     {"id": "115713", "player_id": "115713", "name": "David Martínez", "pos": "AM-R", "starter": true, "stats": [0, 0, 6, 1, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "274296", "player_id": "274296", "name": "Mathieu Choinière", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "179237", "player_id": "179237", "name": "Tyler Boyd", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 1, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "251805", "player_id": "251805", "name": "Jeremy Ebobisse", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "231192", "player_id": "231192", "name": "Timothy Tillman", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "295727", "player_id": "295727", "name": "Ryan Raposo", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 2, 0, 0, 1, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "65434", "player_id": "65434", "name": "Jonathan Bond", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 4]},
+     {"id": "419253", "player_id": "419253", "name": "Agustín Resch", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "196842", "player_id": "196842", "name": "Antônio Carlos", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "323199", "player_id": "323199", "name": "Lawrence Ennali", "pos": "LB", "starter": true, "stats": [0, 2, 0, 0, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "315455", "player_id": "315455", "name": "Felipe Andrade", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 2, 0, 0, 1, 0, 0, null]},
+     {"id": "219466", "player_id": "219466", "name": "Diadie Samassekou", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "303512", "player_id": null, "name": "Jack McGlynn", "pos": "CM-R", "starter": true, "stats": [2, 0, 3, 2, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "236342", "player_id": "236342", "name": "Artur", "pos": "AM", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "233578", "player_id": "233578", "name": "Guilherme Augusto", "pos": "LM", "starter": true, "stats": [1, 0, 2, 1, 2, 5, 0, 1, 0, 0, null]},
+     {"id": "287841", "player_id": "287841", "name": "Mateusz Bogusz", "pos": "RM", "starter": true, "stats": [1, 0, 5, 3, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "194553", "player_id": "194553", "name": "Ezequiel Ponce", "pos": "F", "starter": true, "stats": [0, 0, 1, 0, 2, 0, 1, 0, 0, 0, null]},
+     {"id": "287444", "player_id": "287444", "name": "Ibrahim Aliyu", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "146866", "player_id": "146866", "name": "Héctor Herrera", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "257090", "player_id": "257090", "name": "Ondrej Lingr", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "182070", "player_id": "182070", "name": "Duane Holmes", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "233725", "player_id": "233725", "name": "Agustín Bouzat", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "LAFC vs. Houston Dynamo - Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0511/ae8134c3-8961-4ce5-a972-71870f14b16a/ae8134c3-8961-4ce5-a972-71870f14b16a.jpg", "url": "https://www.espn.com/video/clip/_/id/48738140/lafc-vs-houston-dynamo-game-highlights", "duration": 69}
+   ],
+   "stage": "regular",
+   "conf": null,
+   "note": null,
+   "decided": "reg"
+  }
+ ],
+ "fetched_at": "2026-12-12T00:28:33Z"
+}

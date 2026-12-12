@@ -1,0 +1,523 @@
+{
+ "season": 2026,
+ "date": "2026-05-03",
+ "box_labels": ["G", "A", "SH", "SOT", "FC", "FA", "OFF", "YC", "RC", "OG", "SV"],
+ "games": [
+  {
+   "id": "761598",
+   "kickoff": "2026-05-03T19:00Z",
+   "status": "FT",
+   "venue": "Citi Field",
+   "home": {"team": "NYC", "name": "New York City FC", "score": 0, "winner": false, "record": "3-3-5"},
+   "away": {"team": "DC", "name": "D.C. United", "score": 2, "winner": true, "record": "4-3-4"},
+   "team_stats": {
+    "home": {"possessionPct": 72.6, "totalShots": 9, "shotsOnTarget": 4, "blockedShots": 0, "wonCorners": 6, "foulsCommitted": 10, "offsides": 4, "yellowCards": 1, "redCards": 0, "saves": 5, "totalPasses": 625, "accuratePasses": 533},
+    "away": {"possessionPct": 27.4, "totalShots": 19, "shotsOnTarget": 7, "blockedShots": 6, "wonCorners": 4, "foulsCommitted": 17, "offsides": 0, "yellowCards": 4, "redCards": 0, "saves": 4, "totalPasses": 232, "accuratePasses": 142}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "252974", "player_id": "252974", "name": "Matt Freese", "jersey": 49, "off": null},
+      {"place": 2, "pos": "RB", "id": "270669", "player_id": "270669", "name": "Strahinja Tanasijevic", "jersey": 19, "off": "63"},
+      {"place": 3, "pos": "LB", "id": "400718", "player_id": "400718", "name": "Nico Cavallo", "jersey": 2, "off": null},
+      {"place": 4, "pos": "LM", "id": "241031", "player_id": "241031", "name": "Aiden O'Neill", "jersey": 21, "off": "36"},
+      {"place": 5, "pos": "CD-R", "id": "185792", "player_id": "185792", "name": "Thiago Martins", "jersey": 13, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "276051", "player_id": "276051", "name": "Raul Gustavo", "jersey": 34, "off": "81"},
+      {"place": 7, "pos": "AM-R", "id": "337149", "player_id": "337149", "name": "Agustin Ojeda", "jersey": 26, "off": "81"},
+      {"place": 8, "pos": "RM", "id": "291697", "player_id": "291697", "name": "Kai Trewin", "jersey": 5, "off": null},
+      {"place": 9, "pos": "F", "id": "108107", "player_id": "108107", "name": "Nicolás Fernández", "jersey": 7, "off": null},
+      {"place": 10, "pos": "AM", "id": "70624", "player_id": "70624", "name": "Maxi Morález", "jersey": 10, "off": null},
+      {"place": 11, "pos": "AM-L", "id": "379908", "player_id": "379908", "name": "Malachi Jones", "jersey": 88, "off": "63"}
+     ],
+     "subs": [
+      {"id": "259199", "player_id": "259199", "name": "Andrés Perea", "jersey": 8, "on": "36", "for": "Aiden O'Neill", "off": null},
+      {"id": "250852", "player_id": "250852", "name": "Hannes Wolf", "jersey": 17, "on": "63", "for": "Malachi Jones", "off": null},
+      {"id": "358680", "player_id": "358680", "name": "Jonathan Shore", "jersey": 32, "on": "81", "for": "Raul Gustavo", "off": null},
+      {"id": "268192", "player_id": "268192", "name": "Keaton Parks", "jersey": 55, "on": "63", "for": "Strahinja Tanasijevic", "off": null},
+      {"id": "402322", "player_id": "402322", "name": "Seymour Reid", "jersey": 99, "on": "81", "for": "Agustin Ojeda", "off": null},
+      {"id": "421313", "player_id": "421313", "name": "Arnau Farnós", "jersey": 87, "on": null, "for": null, "off": null},
+      {"id": "358681", "player_id": "358681", "name": "Maxi Carrizo", "jersey": 29, "on": null, "for": null, "off": null},
+      {"id": "184786", "player_id": "184786", "name": "Tomas Romero", "jersey": 30, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "4-3-1-2",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "141316", "player_id": "141316", "name": "Sean Johnson", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "227891", "player_id": "227891", "name": "Silvan Hefti", "jersey": 5, "off": null},
+      {"place": 3, "pos": "LB", "id": "288348", "player_id": "288348", "name": "Keisuke Kurokawa", "jersey": 6, "off": null},
+      {"place": 4, "pos": "CM", "id": "320300", "player_id": "320300", "name": "Matti Peltola", "jersey": 4, "off": null},
+      {"place": 5, "pos": "CD-R", "id": "333699", "player_id": "333699", "name": "Lucas Bartlett", "jersey": 3, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "228416", "player_id": "228416", "name": "Kye Rowles", "jersey": 15, "off": null},
+      {"place": 7, "pos": "RM", "id": "271884", "player_id": "271884", "name": "Jared Stroud", "jersey": 8, "off": "60"},
+      {"place": 8, "pos": "AM", "id": "269158", "player_id": "269158", "name": "Brandon Servania", "jersey": 23, "off": null},
+      {"place": 9, "pos": "CF-R", "id": "286999", "player_id": "286999", "name": "Louis Munteanu", "jersey": 11, "off": "78"},
+      {"place": 10, "pos": "M", "id": "324048", "player_id": "324048", "name": "Jackson Hopkins", "jersey": 25, "off": "60"},
+      {"place": 11, "pos": "LM", "id": "297079", "player_id": "297079", "name": "João Peglow", "jersey": 7, "off": "89"}
+     ],
+     "subs": [
+      {"id": "256210", "player_id": "256210", "name": "Aaron Herrera", "jersey": 22, "on": "60", "for": "Jared Stroud", "off": null},
+      {"id": "273974", "player_id": "273974", "name": "Conner Antley", "jersey": 12, "on": "89", "for": "João Peglow", "off": null},
+      {"id": "380712", "player_id": "380712", "name": "Jacob Murrell", "jersey": 17, "on": "78", "for": "Louis Munteanu", "off": null},
+      {"id": "418069", "player_id": "418069", "name": "Nikola Markovic", "jersey": 27, "on": "60", "for": "Jackson Hopkins", "off": null},
+      {"id": "217514", "player_id": "217514", "name": "Alex Bono", "jersey": 26, "on": null, "for": null, "off": null},
+      {"id": "302991", "player_id": "302991", "name": "Caden Clark", "jersey": 30, "on": null, "for": null, "off": null},
+      {"id": "336970", "player_id": "336970", "name": "Gavin Turner", "jersey": 48, "on": null, "for": null, "off": null},
+      {"id": "308772", "player_id": "308772", "name": "Hosei Kijima", "jersey": 77, "on": null, "for": null, "off": null},
+      {"id": "271514", "player_id": "271514", "name": "Jordan Farr", "jersey": 24, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "26",
+     "type": "yellow",
+     "team": "DC",
+     "player": {"id": "288348", "player_id": "288348", "name": "Keisuke Kurokawa"},
+     "assist": null,
+     "text": "Keisuke Kurokawa (D.C. United) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "29",
+     "type": "goal",
+     "team": "DC",
+     "player": {"id": "286999", "player_id": "286999", "name": "Louis Munteanu"},
+     "assist": null,
+     "text": "Goal! New York City FC 0, D.C. United 1. Louis Munteanu (D.C. United) right footed shot from very close range to the bottom right corner."
+    },
+    {
+     "minute": "36",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "259199", "player_id": "259199", "name": "Andrés Perea"},
+     "for": {"id": "241031", "player_id": "241031", "name": "Aiden O'Neill"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Andrés Perea replaces Aiden O'Neill because of an injury."
+    },
+    {
+     "minute": "45+3",
+     "type": "yellow",
+     "team": "DC",
+     "player": {"id": "227891", "player_id": "227891", "name": "Silvan Hefti"},
+     "assist": null,
+     "text": "Silvan Hefti (D.C. United) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "60",
+     "type": "sub",
+     "team": "DC",
+     "player": {"id": "418069", "player_id": "418069", "name": "Nikola Markovic"},
+     "for": {"id": "324048", "player_id": "324048", "name": "Jackson Hopkins"},
+     "assist": null,
+     "text": "Substitution, D.C. United. Nikola Markovic replaces Jackson Hopkins."
+    },
+    {
+     "minute": "60",
+     "type": "sub",
+     "team": "DC",
+     "player": {"id": "256210", "player_id": "256210", "name": "Aaron Herrera"},
+     "for": {"id": "271884", "player_id": "271884", "name": "Jared Stroud"},
+     "assist": null,
+     "text": "Substitution, D.C. United. Aarón Herrera replaces Jared Stroud."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "250852", "player_id": "250852", "name": "Hannes Wolf"},
+     "for": {"id": "379908", "player_id": "379908", "name": "Malachi Jones"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Hannes Wolf replaces Malachi Jones."
+    },
+    {
+     "minute": "63",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "268192", "player_id": "268192", "name": "Keaton Parks"},
+     "for": {"id": "270669", "player_id": "270669", "name": "Strahinja Tanasijevic"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Keaton Parks replaces Strahinja Tanasijevic."
+    },
+    {
+     "minute": "70",
+     "type": "yellow",
+     "team": "DC",
+     "player": {"id": "297079", "player_id": "297079", "name": "João Peglow"},
+     "assist": null,
+     "text": "Peglow (D.C. United) is shown the yellow card."
+    },
+    {
+     "minute": "75",
+     "type": "penalty_goal",
+     "team": "DC",
+     "player": {"id": "286999", "player_id": "286999", "name": "Louis Munteanu"},
+     "assist": null,
+     "text": "Goal! New York City FC 0, D.C. United 2. Louis Munteanu (D.C. United) converts the penalty with a right footed shot to the bottom right corner."
+    },
+    {
+     "minute": "78",
+     "type": "sub",
+     "team": "DC",
+     "player": {"id": "380712", "player_id": "380712", "name": "Jacob Murrell"},
+     "for": {"id": "286999", "player_id": "286999", "name": "Louis Munteanu"},
+     "assist": null,
+     "text": "Substitution, D.C. United. Jacob Murrell replaces Louis Munteanu."
+    },
+    {
+     "minute": "80",
+     "type": "yellow",
+     "team": "NYC",
+     "player": {"id": "108107", "player_id": "108107", "name": "Nicolás Fernández"},
+     "assist": null,
+     "text": "Nicolás Fernández (New York City FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "81",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "358680", "player_id": "358680", "name": "Jonathan Shore"},
+     "for": {"id": "276051", "player_id": "276051", "name": "Raul Gustavo"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Jonathan Shore replaces Raul Gustavo."
+    },
+    {
+     "minute": "81",
+     "type": "sub",
+     "team": "NYC",
+     "player": {"id": "402322", "player_id": "402322", "name": "Seymour Reid"},
+     "for": {"id": "337149", "player_id": "337149", "name": "Agustin Ojeda"},
+     "assist": null,
+     "text": "Substitution, New York City FC. Seymour Reid replaces Agustín Ojeda."
+    },
+    {
+     "minute": "89",
+     "type": "sub",
+     "team": "DC",
+     "player": {"id": "273974", "player_id": "273974", "name": "Conner Antley"},
+     "for": {"id": "297079", "player_id": "297079", "name": "João Peglow"},
+     "assist": null,
+     "text": "Substitution, D.C. United. Conner Antley replaces Peglow."
+    },
+    {
+     "minute": "90+3",
+     "type": "yellow",
+     "team": "DC",
+     "player": {"id": "380712", "player_id": "380712", "name": "Jacob Murrell"},
+     "assist": null,
+     "text": "Jacob Murrell (D.C. United) is shown the yellow card."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "252974", "player_id": "252974", "name": "Matt Freese", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 5]},
+     {"id": "276051", "player_id": "276051", "name": "Raul Gustavo", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "185792", "player_id": "185792", "name": "Thiago Martins", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "400718", "player_id": "400718", "name": "Nico Cavallo", "pos": "LB", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "270669", "player_id": "270669", "name": "Strahinja Tanasijevic", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "70624", "player_id": "70624", "name": "Maxi Morález", "pos": "AM", "starter": true, "stats": [0, 0, 0, 0, 1, 3, 0, 0, 0, 0, null]},
+     {"id": "241031", "player_id": "241031", "name": "Aiden O'Neill", "pos": "LM", "starter": true, "stats": [0, 0, 0, 0, 3, 0, 0, 0, 0, 0, null]},
+     {"id": "291697", "player_id": "291697", "name": "Kai Trewin", "pos": "RM", "starter": true, "stats": [0, 0, 2, 2, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "108107", "player_id": "108107", "name": "Nicolás Fernández", "pos": "F", "starter": true, "stats": [0, 0, 2, 2, 1, 5, 1, 1, 0, 0, null]},
+     {"id": "379908", "player_id": "379908", "name": "Malachi Jones", "pos": "AM-L", "starter": true, "stats": [0, 0, 0, 0, 1, 1, 2, 0, 0, 0, null]},
+     {"id": "337149", "player_id": "337149", "name": "Agustin Ojeda", "pos": "AM-R", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, null]},
+     {"id": "268192", "player_id": "268192", "name": "Keaton Parks", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 3, 0, 0, 0, 0, 0, null]},
+     {"id": "250852", "player_id": "250852", "name": "Hannes Wolf", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "259199", "player_id": "259199", "name": "Andrés Perea", "pos": "SUB", "starter": false, "stats": [0, 0, 2, 0, 0, 4, 0, 0, 0, 0, null]},
+     {"id": "402322", "player_id": "402322", "name": "Seymour Reid", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "358680", "player_id": "358680", "name": "Jonathan Shore", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "418069", "player_id": "418069", "name": "Nikola Markovic", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "256210", "player_id": "256210", "name": "Aaron Herrera", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "273974", "player_id": "273974", "name": "Conner Antley", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "380712", "player_id": "380712", "name": "Jacob Murrell", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "141316", "player_id": "141316", "name": "Sean Johnson", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 4]},
+     {"id": "228416", "player_id": "228416", "name": "Kye Rowles", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "333699", "player_id": "333699", "name": "Lucas Bartlett", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "288348", "player_id": "288348", "name": "Keisuke Kurokawa", "pos": "LB", "starter": true, "stats": [0, 0, 1, 0, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "227891", "player_id": "227891", "name": "Silvan Hefti", "pos": "RB", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "324048", "player_id": "324048", "name": "Jackson Hopkins", "pos": "M", "starter": true, "stats": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "320300", "player_id": "320300", "name": "Matti Peltola", "pos": "CM", "starter": true, "stats": [0, 0, 1, 0, 2, 4, 0, 0, 0, 0, null]},
+     {"id": "269158", "player_id": "269158", "name": "Brandon Servania", "pos": "AM", "starter": true, "stats": [0, 0, 4, 2, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "297079", "player_id": "297079", "name": "João Peglow", "pos": "LM", "starter": true, "stats": [0, 0, 4, 0, 2, 1, 0, 1, 0, 0, null]},
+     {"id": "271884", "player_id": "271884", "name": "Jared Stroud", "pos": "RM", "starter": true, "stats": [0, 0, 0, 0, 4, 1, 0, 0, 0, 0, null]},
+     {"id": "286999", "player_id": "286999", "name": "Louis Munteanu", "pos": "CF-R", "starter": true, "stats": [2, 0, 6, 3, 0, 0, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "New York City FC vs. DC United - Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0503/6bcc18bf-600d-4427-a280-b3fad541e763/6bcc18bf-600d-4427-a280-b3fad541e763.jpg", "url": "https://www.espn.com/video/clip?id=48669275", "duration": 73},
+    {"title": "Louis Munteanu slots in the goal for DC United", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0503/d5ba62c0-f12c-403b-87a3-6cf08c29e419/d5ba62c0-f12c-403b-87a3-6cf08c29e419.jpg", "url": "https://www.espn.com/video/clip?id=48668355", "duration": 45},
+    {"title": "Louis Munteanu scores penalty kick for DC United", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0503/452ddf90-bdad-443b-ab18-fcd5144fde76/452ddf90-bdad-443b-ab18-fcd5144fde76.jpg", "url": "https://www.espn.com/video/clip?id=48669047", "duration": 45},
+    {"title": "Matthew Freese makes a great save", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0503/8439e8c6-4446-4bd4-9037-fba38992ebdd/8439e8c6-4446-4bd4-9037-fba38992ebdd.jpg", "url": "https://www.espn.com/video/clip?id=48669081", "duration": 17}
+   ],
+   "stage": "regular",
+   "conf": null,
+   "note": null,
+   "decided": "reg"
+  },
+  {
+   "id": "761599",
+   "kickoff": "2026-05-03T21:30Z",
+   "status": "FT",
+   "venue": "Q2 Stadium",
+   "home": {"team": "ATX", "name": "Austin FC", "score": 2, "winner": true, "record": "3-4-4"},
+   "away": {"team": "STL", "name": "St. Louis CITY SC", "score": 0, "winner": false, "record": "1-3-6"},
+   "team_stats": {
+    "home": {"possessionPct": 55.5, "totalShots": 16, "shotsOnTarget": 6, "blockedShots": 3, "wonCorners": 4, "foulsCommitted": 14, "offsides": 2, "yellowCards": 2, "redCards": 0, "saves": 5, "totalPasses": 472, "accuratePasses": 409},
+    "away": {"possessionPct": 44.5, "totalShots": 15, "shotsOnTarget": 5, "blockedShots": 3, "wonCorners": 6, "foulsCommitted": 20, "offsides": 1, "yellowCards": 3, "redCards": 0, "saves": 4, "totalPasses": 374, "accuratePasses": 322}
+   },
+   "lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "183780", "player_id": "183780", "name": "Brad Stuver", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RB", "id": "213250", "player_id": "213250", "name": "Mikkel Desler", "jersey": 3, "off": null},
+      {"place": 3, "pos": "LB", "id": "304696", "player_id": "304696", "name": "Guilherme Biro", "jersey": 29, "off": "82"},
+      {"place": 4, "pos": "LM", "id": "150185", "player_id": "150185", "name": "Ilie Sánchez", "jersey": 6, "off": "66"},
+      {"place": 5, "pos": "CD-R", "id": "196666", "player_id": "196666", "name": "Oleksandr Svatok", "jersey": 5, "off": null},
+      {"place": 6, "pos": "CD-L", "id": "238438", "player_id": "238438", "name": "Brendan Hines-Ike", "jersey": 4, "off": null},
+      {"place": 7, "pos": "AM-R", "id": "67518", "player_id": "67518", "name": "Facundo Torres", "jersey": 11, "off": "89"},
+      {"place": 8, "pos": "RM", "id": "286669", "player_id": "286669", "name": "Joseph Rosales", "jersey": 30, "off": null},
+      {"place": 9, "pos": "F", "id": "275500", "player_id": "275500", "name": "Myrto Uzuni", "jersey": 10, "off": "89"},
+      {"place": 10, "pos": "AM", "id": "235061", "player_id": "235061", "name": "Christian Ramírez", "jersey": 21, "off": "82"},
+      {"place": 11, "pos": "AM-L", "id": "231047", "player_id": "231047", "name": "Jon Gallagher", "jersey": 17, "off": null}
+     ],
+     "subs": [
+      {"id": "228620", "player_id": "228620", "name": "Brandon Vázquez", "jersey": 9, "on": "89", "for": "Myrto Uzuni", "off": null},
+      {"id": "318486", "player_id": null, "name": "CJ Fodrey", "jersey": 19, "on": "89", "for": "Facundo Torres", "off": null},
+      {"id": "316077", "player_id": "316077", "name": "Dani Pereira", "jersey": 8, "on": "66", "for": "Ilie Sánchez", "off": null},
+      {"id": "257193", "player_id": "257193", "name": "Jon Bell", "jersey": 15, "on": "82", "for": "Guilherme Biro", "off": null},
+      {"id": "304535", "player_id": "304535", "name": "Owen Wolff", "jersey": 33, "on": "82", "for": "Christian Ramírez", "off": null},
+      {"id": "225834", "player_id": "225834", "name": "Besard Sabovic", "jersey": 14, "on": null, "for": null, "off": null},
+      {"id": "297379", "player_id": "297379", "name": "Damian Las", "jersey": 12, "on": null, "for": null, "off": null},
+      {"id": "377602", "player_id": "377602", "name": "Nicolás Dubersarsky", "jersey": 20, "on": null, "for": null, "off": null}
+     ]
+    },
+    "away": {
+     "formation": "3-4-2-1",
+     "starters": [
+      {"place": 1, "pos": "G", "id": "175906", "player_id": "175906", "name": "Roman Bürki", "jersey": 1, "off": null},
+      {"place": 2, "pos": "RM", "id": "312934", "player_id": "312934", "name": "Conrad Wallem", "jersey": 6, "off": null},
+      {"place": 3, "pos": "LM", "id": "252749", "player_id": "252749", "name": "Tomas Totland", "jersey": 14, "off": null},
+      {"place": 4, "pos": "CD-L", "id": "296222", "player_id": "296222", "name": "Dante Polvara", "jersey": 21, "off": null},
+      {"place": 5, "pos": "CD", "id": "198189", "player_id": "198189", "name": "Timo Baumgartl", "jersey": 32, "off": null},
+      {"place": 6, "pos": "CD-R", "id": "334716", "player_id": "334716", "name": "Lukas MacNaughton", "jersey": 5, "off": "58"},
+      {"place": 7, "pos": "CM-R", "id": "338133", "player_id": "338133", "name": "Miguel Perez", "jersey": 28, "off": "73"},
+      {"place": 8, "pos": "CM-L", "id": "220478", "player_id": "220478", "name": "Christopher Durkin", "jersey": 8, "off": "87"},
+      {"place": 9, "pos": "F", "id": "208341", "player_id": "208341", "name": "Simon Becher", "jersey": 11, "off": "73"},
+      {"place": 10, "pos": "CF-R", "id": "189505", "player_id": "189505", "name": "Eduard Löwen", "jersey": 10, "off": "58"},
+      {"place": 11, "pos": "CF-L", "id": "234125", "player_id": "234125", "name": "Marcel Hartel", "jersey": 17, "off": null}
+     ],
+     "subs": [
+      {"id": "385759", "player_id": "385759", "name": "Brendan McSorley", "jersey": 80, "on": "87", "for": "Christopher Durkin", "off": null},
+      {"id": "355253", "player_id": "355253", "name": "Fallou Fall", "jersey": 27, "on": "73", "for": "Simon Becher", "off": null},
+      {"id": "387925", "player_id": "387925", "name": "Mamadou Fall", "jersey": 4, "on": "58", "for": "Lukas MacNaughton", "off": null},
+      {"id": "346651", "player_id": "346651", "name": "Mykhi Joyner", "jersey": 59, "on": "73", "for": "Miguel Perez", "off": null},
+      {"id": "202714", "player_id": "202714", "name": "Sergio Córdova", "jersey": 16, "on": "58", "for": "Eduard Löwen", "off": null},
+      {"id": "178054", "player_id": "178054", "name": "Benjamin Lundt", "jersey": 39, "on": null, "for": null, "off": null},
+      {"id": "213499", "player_id": null, "name": "Cedric Teuchert", "jersey": 36, "on": null, "for": null, "off": null},
+      {"id": "308481", "player_id": "308481", "name": "Jaziel Orozco", "jersey": 99, "on": null, "for": null, "off": null},
+      {"id": "203974", "player_id": "203974", "name": "Rafael Santos", "jersey": 20, "on": null, "for": null, "off": null}
+     ]
+    }
+   },
+   "events": [
+    {
+     "minute": "36",
+     "type": "yellow",
+     "team": "ATX",
+     "player": {"id": "304696", "player_id": "304696", "name": "Guilherme Biro"},
+     "assist": null,
+     "text": "Guilherme Biro (Austin FC) is shown the yellow card for handball."
+    },
+    {
+     "minute": "51",
+     "type": "yellow",
+     "team": "STL",
+     "player": {"id": "198189", "player_id": "198189", "name": "Timo Baumgartl"},
+     "assist": null,
+     "text": "Timo Baumgartl (St. Louis City SC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "58",
+     "type": "sub",
+     "team": "STL",
+     "player": {"id": "387925", "player_id": "387925", "name": "Mamadou Fall"},
+     "for": {"id": "334716", "player_id": "334716", "name": "Lukas MacNaughton"},
+     "assist": null,
+     "text": "Substitution, St. Louis City SC. Mamadou Fall replaces Lukas MacNaughton."
+    },
+    {
+     "minute": "58",
+     "type": "sub",
+     "team": "STL",
+     "player": {"id": "202714", "player_id": "202714", "name": "Sergio Córdova"},
+     "for": {"id": "189505", "player_id": "189505", "name": "Eduard Löwen"},
+     "assist": null,
+     "text": "Substitution, St. Louis City SC. Sergio Córdova replaces Eduard Löwen."
+    },
+    {
+     "minute": "66",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "316077", "player_id": "316077", "name": "Dani Pereira"},
+     "for": {"id": "150185", "player_id": "150185", "name": "Ilie Sánchez"},
+     "assist": null,
+     "text": "Substitution, Austin FC. Dani Pereira replaces Ilie Sánchez."
+    },
+    {
+     "minute": "68",
+     "type": "yellow",
+     "team": "STL",
+     "player": {"id": "220478", "player_id": "220478", "name": "Christopher Durkin"},
+     "assist": null,
+     "text": "Chris Durkin (St. Louis City SC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "69",
+     "type": "goal",
+     "team": "ATX",
+     "player": {"id": "235061", "player_id": "235061", "name": "Christian Ramírez"},
+     "assist": {"id": "316077", "player_id": "316077", "name": "Dani Pereira"},
+     "text": "Goal! Austin FC 1, St. Louis City SC 0. Christian Ramirez (Austin FC) header from very close range to the top left corner. Assisted by Dani Pereira following a corner."
+    },
+    {
+     "minute": "73",
+     "type": "sub",
+     "team": "STL",
+     "player": {"id": "346651", "player_id": "346651", "name": "Mykhi Joyner"},
+     "for": {"id": "338133", "player_id": "338133", "name": "Miguel Perez"},
+     "assist": null,
+     "text": "Substitution, St. Louis City SC. Mykhi Joyner replaces Miguel Perez."
+    },
+    {
+     "minute": "73",
+     "type": "sub",
+     "team": "STL",
+     "player": {"id": "355253", "player_id": "355253", "name": "Fallou Fall"},
+     "for": {"id": "208341", "player_id": "208341", "name": "Simon Becher"},
+     "assist": null,
+     "text": "Substitution, St. Louis City SC. Fallou Fall replaces Simon Becher."
+    },
+    {
+     "minute": "81",
+     "type": "goal",
+     "team": "ATX",
+     "player": {"id": "275500", "player_id": "275500", "name": "Myrto Uzuni"},
+     "assist": {"id": "235061", "player_id": "235061", "name": "Christian Ramírez"},
+     "text": "Goal! Austin FC 2, St. Louis City SC 0. Myrto Uzuni (Austin FC) left footed shot from the centre of the box to the bottom left corner. Assisted by Christian Ramirez."
+    },
+    {
+     "minute": "82",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "304535", "player_id": "304535", "name": "Owen Wolff"},
+     "for": {"id": "235061", "player_id": "235061", "name": "Christian Ramírez"},
+     "assist": null,
+     "text": "Substitution, Austin FC. Owen Wolff replaces Christian Ramirez."
+    },
+    {
+     "minute": "82",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "257193", "player_id": "257193", "name": "Jon Bell"},
+     "for": {"id": "304696", "player_id": "304696", "name": "Guilherme Biro"},
+     "assist": null,
+     "text": "Substitution, Austin FC. Jon Bell replaces Guilherme Biro."
+    },
+    {
+     "minute": "87",
+     "type": "yellow",
+     "team": "ATX",
+     "player": {"id": "238438", "player_id": "238438", "name": "Brendan Hines-Ike"},
+     "assist": null,
+     "text": "Brendan Hines-Ike (Austin FC) is shown the yellow card for a bad foul."
+    },
+    {
+     "minute": "87",
+     "type": "sub",
+     "team": "STL",
+     "player": {"id": "385759", "player_id": "385759", "name": "Brendan McSorley"},
+     "for": {"id": "220478", "player_id": "220478", "name": "Christopher Durkin"},
+     "assist": null,
+     "text": "Substitution, St. Louis City SC. Brendan McSorley replaces Chris Durkin."
+    },
+    {
+     "minute": "89",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "318486", "player_id": null, "name": "CJ Fodrey"},
+     "for": {"id": "67518", "player_id": "67518", "name": "Facundo Torres"},
+     "assist": null,
+     "text": "Substitution, Austin FC. CJ Fodrey replaces Facundo Torres."
+    },
+    {
+     "minute": "89",
+     "type": "sub",
+     "team": "ATX",
+     "player": {"id": "228620", "player_id": "228620", "name": "Brandon Vázquez"},
+     "for": {"id": "275500", "player_id": "275500", "name": "Myrto Uzuni"},
+     "assist": null,
+     "text": "Substitution, Austin FC. Brandon Vázquez replaces Myrto Uzuni."
+    },
+    {
+     "minute": "90+5",
+     "type": "yellow",
+     "team": "STL",
+     "player": {"id": "385759", "player_id": "385759", "name": "Brendan McSorley"},
+     "assist": null,
+     "text": "Brendan McSorley (St. Louis City SC) is shown the yellow card for a bad foul."
+    }
+   ],
+   "box": {
+    "home": [
+     {"id": "183780", "player_id": "183780", "name": "Brad Stuver", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 0, null, 0, 0, 0, 5]},
+     {"id": "238438", "player_id": "238438", "name": "Brendan Hines-Ike", "pos": "CD-L", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "196666", "player_id": "196666", "name": "Oleksandr Svatok", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "304696", "player_id": "304696", "name": "Guilherme Biro", "pos": "LB", "starter": true, "stats": [0, 0, 1, 0, 1, 2, 1, 1, 0, 0, null]},
+     {"id": "213250", "player_id": "213250", "name": "Mikkel Desler", "pos": "RB", "starter": true, "stats": [0, 0, 1, 0, 0, 3, 0, 0, 0, 0, null]},
+     {"id": "235061", "player_id": "235061", "name": "Christian Ramírez", "pos": "AM", "starter": true, "stats": [1, 1, 3, 1, 1, 1, 0, 0, 0, 0, null]},
+     {"id": "150185", "player_id": "150185", "name": "Ilie Sánchez", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "286669", "player_id": "286669", "name": "Joseph Rosales", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 4, 3, 0, 0, 0, 0, null]},
+     {"id": "275500", "player_id": "275500", "name": "Myrto Uzuni", "pos": "F", "starter": true, "stats": [1, 0, 4, 3, 2, 1, 0, 0, 0, 0, null]},
+     {"id": "231047", "player_id": "231047", "name": "Jon Gallagher", "pos": "AM-L", "starter": true, "stats": [0, 0, 3, 1, 1, 2, 1, 0, 0, 0, null]},
+     {"id": "67518", "player_id": "67518", "name": "Facundo Torres", "pos": "AM-R", "starter": true, "stats": [0, 0, 1, 1, 1, 5, 0, 0, 0, 0, null]},
+     {"id": "228620", "player_id": "228620", "name": "Brandon Vázquez", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "316077", "player_id": "316077", "name": "Dani Pereira", "pos": "SUB", "starter": false, "stats": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "257193", "player_id": "257193", "name": "Jon Bell", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "318486", "player_id": null, "name": "CJ Fodrey", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "304535", "player_id": "304535", "name": "Owen Wolff", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, null]}
+    ],
+    "away": [
+     {"id": "175906", "player_id": "175906", "name": "Roman Bürki", "pos": "G", "starter": true, "stats": [0, 0, 0, 0, 0, 1, null, 0, 0, 0, 4]},
+     {"id": "198189", "player_id": "198189", "name": "Timo Baumgartl", "pos": "CD", "starter": true, "stats": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "296222", "player_id": "296222", "name": "Dante Polvara", "pos": "CD-L", "starter": true, "stats": [0, 0, 0, 0, 2, 2, 0, 0, 0, 0, null]},
+     {"id": "334716", "player_id": "334716", "name": "Lukas MacNaughton", "pos": "CD-R", "starter": true, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "220478", "player_id": "220478", "name": "Christopher Durkin", "pos": "CM-L", "starter": true, "stats": [0, 0, 0, 0, 4, 1, 0, 1, 0, 0, null]},
+     {"id": "338133", "player_id": "338133", "name": "Miguel Perez", "pos": "CM-R", "starter": true, "stats": [0, 0, 3, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "252749", "player_id": "252749", "name": "Tomas Totland", "pos": "LM", "starter": true, "stats": [0, 0, 1, 0, 5, 1, 0, 0, 0, 0, null]},
+     {"id": "312934", "player_id": "312934", "name": "Conrad Wallem", "pos": "RM", "starter": true, "stats": [0, 0, 1, 0, 4, 1, 0, 0, 0, 0, null]},
+     {"id": "208341", "player_id": "208341", "name": "Simon Becher", "pos": "F", "starter": true, "stats": [0, 0, 3, 2, 1, 0, 1, 0, 0, 0, null]},
+     {"id": "234125", "player_id": "234125", "name": "Marcel Hartel", "pos": "CF-L", "starter": true, "stats": [0, 0, 4, 1, 0, 1, 0, 0, 0, 0, null]},
+     {"id": "189505", "player_id": "189505", "name": "Eduard Löwen", "pos": "CF-R", "starter": true, "stats": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, null]},
+     {"id": "385759", "player_id": "385759", "name": "Brendan McSorley", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, null]},
+     {"id": "387925", "player_id": "387925", "name": "Mamadou Fall", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "202714", "player_id": "202714", "name": "Sergio Córdova", "pos": "SUB", "starter": false, "stats": [0, 0, 1, 1, 1, 4, 0, 0, 0, 0, null]},
+     {"id": "346651", "player_id": "346651", "name": "Mykhi Joyner", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null]},
+     {"id": "355253", "player_id": "355253", "name": "Fallou Fall", "pos": "SUB", "starter": false, "stats": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, null]}
+    ]
+   },
+   "highlights": [
+    {"title": "Austin FC vs. St. Louis CITY SC - Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0503/0646d855-ba2d-4199-b807-7d3a84a1f3c5/0646d855-ba2d-4199-b807-7d3a84a1f3c5.jpg", "url": "https://www.espn.com/video/clip?id=48670639", "duration": 74},
+    {"title": "Christian Ramírez gets on the scoresheet for Austin FC", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0503/c53ef470-e59a-4497-a797-91c9bbc072fb/c53ef470-e59a-4497-a797-91c9bbc072fb.jpg", "url": "https://www.espn.com/video/clip?id=48670408", "duration": 51},
+    {"title": "Myrto Uzuni scores in the 81'", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/0503/211d9d2c-8aa3-4954-96db-5ef27c709b80/211d9d2c-8aa3-4954-96db-5ef27c709b80.jpg", "url": "https://www.espn.com/video/clip?id=48670539", "duration": 66}
+   ],
+   "stage": "regular",
+   "conf": null,
+   "note": null,
+   "decided": "reg"
+  }
+ ],
+ "fetched_at": "2026-12-12T00:28:13Z"
+}
