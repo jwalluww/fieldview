@@ -1,0 +1,45 @@
+name: ReView (MLB) daily refresh
+
+# Picks up the previous evening's games: 08:47 UTC is 2:47am Central standard time (3:47am daylight), after the
+# last West Coast game, and off the NBA, NHL, EPL and MLS jobs' slots. GitHub can start scheduled runs hours late.
+# Off-season and spring training: the script exits 0 and nothing is committed.
+on:
+  schedule:
+    - cron: '47 8 * * *'  # Every day at 08:47 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      # Writes only mlb/data/review/; any failed fetch keeps the old files (exit 0).
+      - name: Refresh ReView day and season data
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python mlb/scripts/scrape_review.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add mlb/data/review/
+          git diff --staged --quiet || git commit -m "auto-scrape mlb review"
+          git pull --rebase && git push

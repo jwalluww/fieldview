@@ -427,7 +427,7 @@ with sync_playwright() as pw:
         check(page.get_attribute('#tableCard', 'href') == 'nba/review.html' and page.get_attribute('#tableCard', 'aria-disabled') is None
               and 'Box Scores' in page.text_content('#reviewFeatures'), f'{w}: home page NBA ReView card')
         page.click('#sportBtnMlb')
-        check(page.get_attribute('#tableCard', 'href') is None, f'{w}: MLB card still "coming soon"')
+        check(page.get_attribute('#tableCard', 'href') == 'mlb/review.html', f'{w}: switching sport moves the ReView link to MLB')
 
         # ------------------------------------------------ CourtView bench card
         state = """() => ({ open: document.body.classList.contains('sb-open'), url: location.search,

@@ -149,8 +149,6 @@ body {
   display: flex; align-items: center; gap: 6px;
 }
 .view-btn:hover { color: var(--text); }
-.view-btn.soon { color: var(--text-muted); opacity: .6; cursor: default; font-style: italic; }
-.view-btn.soon:hover { color: var(--text-muted); }
 .view-btn.active { background: var(--border2); color: var(--text); }
 
 /* ── LAYOUT ── */
@@ -449,6 +447,7 @@ body.sb-open .right-col { display: none; }
 .sb-sub-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; color: var(--text); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb-sub-pos { font-size: 11px; color: var(--text-muted); }
 .sb-empty { font-size: 12px; color: var(--text-dim); }
+.sb-bench-note { font-size: 12px; font-style: italic; color: var(--text-muted); }
 .sb-cmp-actions { display: flex; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
 .sb-btn { flex: 1; padding: 8px 0; border-radius: 6px; border: 1px solid var(--border2); background: transparent; color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
 .sb-btn:hover { background: var(--border); }
@@ -517,7 +516,7 @@ body.sb-open .right-col { display: none; }
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="4" y="0" width="4" height="4" fill="currentColor" transform="rotate(45 6 2)"/><rect x="4" y="4" width="4" height="4" fill="currentColor" transform="rotate(45 6 6)" opacity=".6"/><rect x="0" y="4" width="4" height="4" fill="currentColor" transform="rotate(45 2 6)" opacity=".6"/><rect x="8" y="4" width="4" height="4" fill="currentColor" transform="rotate(45 10 6)" opacity=".6"/></svg>
       DiamondView
     </button>
-    <span class="view-btn soon" title="Replays, box scores and highlights">ReView: coming soon</span>
+    <a class="view-btn" href="review.html" title="Replays, box scores and highlights" style="text-decoration:none">ReView</a>
   </div>
 </header>
 
@@ -755,7 +754,7 @@ async function loadTeam(abbr) {
   if (!allPlayers.length) await loadAllPlayers();
   hidePopup();
   manualStarters = {};
-  sidebarZone = null; compareId = null;
+  sidebarZone = null; compareId = null; benchId = null;
   document.body.classList.remove('sb-open');
   teamPlayers = allPlayers.filter(p => p.team === abbr);
   updateHeader();
@@ -868,6 +867,7 @@ function renderField() {
 
   // Keep the sidebar in step with the field: refresh it (or close it if its zone has no player now).
   if (sidebarZone) renderSidebar();
+  else if (benchId) renderBenchSidebar();
   setSelectedHighlight();
   updateResetBtn();
 }
@@ -1224,6 +1224,7 @@ let sidebarOn = true; // default ON
 try { sidebarOn = localStorage.getItem(SB_KEY) !== 'off'; } catch (e) {}
 let sidebarZone = null; // field zone of the player shown in the sidebar
 let compareId = null;   // candidate substitute being previewed against the starter, if any
+let benchId = null;     // player shown "not in the lineup" (reached by ?player=); never set together with sidebarZone
 const STATS_SEASON = 2026; // matches SEASON in scripts/scrape_stats.py
 
 function updateSbToggle() {
@@ -1249,7 +1250,9 @@ function syncURL() {
   const params = new URLSearchParams(window.location.search);
   params.set('team', currentTeam);
   const sp = sidebarZone ? getStarter(sidebarZone) : null;
-  if (sp) params.set('player', sp.id); else params.delete('player');
+  if (sp) params.set('player', sp.id);
+  else if (benchId) params.set('player', benchId);
+  else params.delete('player');
   history.replaceState(null, '', '?' + params.toString());
 }
 
@@ -1263,6 +1266,7 @@ function setSelectedHighlight() {
 function openSidebar(zone) {
   const swapped = sidebarZone !== zone;
   sidebarZone = zone;
+  benchId = null;
   if (swapped) compareId = null;
   renderSidebar(swapped);
 }
@@ -1270,6 +1274,7 @@ function openSidebar(zone) {
 function closeSidebar() {
   sidebarZone = null;
   compareId = null;
+  benchId = null;
   document.getElementById('playerSidebar').innerHTML = '';
   document.body.classList.remove('sb-open');
   setSelectedHighlight();
@@ -1483,21 +1488,61 @@ function displayKinds(p, zone) {
 
 const lastName = pl => { const w = pl.name.split(' '); return w.length > 1 ? w.slice(1).join(' ') : w[0]; };
 
-function renderSidebar(resetScroll) {
-  const el = document.getElementById('playerSidebar');
-  const p = sidebarZone ? getStarter(sidebarZone) : null;
-  if (!p) { closeSidebar(); return; }
-  if (compareId) { renderCompare(el, p); return; }
-
-  const kinds = displayKinds(p, sidebarZone);
+// Close button, header, advanced stats and season stats of a player. zone = where he stands (null = not on the field);
+// note = optional muted line under the header.
+function playerCardHtml(p, zone, note) {
+  const kinds = displayKinds(p, zone);
   const multi = kinds.length > 1;
-  const meta1 = [p.position + (sidebarZone !== p.position ? ' · ' + sidebarZone : ''), p.teamName].filter(Boolean).join(' · ');
+  const meta1 = [p.position + (zone && zone !== p.position ? ' · ' + zone : ''), p.teamName].filter(Boolean).join(' · ');
   const meta2 = [p.age ? 'Age ' + p.age : null, p.bats ? 'Bats ' + p.bats : null, p.throws ? 'Throws ' + p.throws : null, p.height || null, p.weight ? p.weight + ' lbs' : null].filter(Boolean).join(' · ');
 
   const advHtml = kinds.map(kind => `<div class="sb-section"><div class="sb-section-title">Advanced Stats${multi ? ' · ' + KIND_TITLE[kind] : ''} · ${STATS_SEASON}</div>
       ${ADV_LIST[kind].map(k => advStatHtml(p, kind, k)).join('')}
       <div class="sb-caption">${kind === 'pit' ? 'Ranked among ' + (p.adv.pit.role === 'SP' ? 'starting' : 'relief') + ' pitchers' : 'Ranked among all qualified batters'}</div></div>`).join('');
   const gridHtml = kinds.map(kind => gridSectionHtml(p, kind, multi)).join('');
+
+  return `
+    <button class="sb-close" onclick="closeSidebar()" aria-label="Close">&times;</button>
+    <div class="sb-head">
+      <div style="flex:1;min-width:0">
+        <div class="sb-name"><span>${p.jersey ? '#' + escapeHtml(p.jersey) + ' ' : ''}${escapeHtml(p.name)}</span>${p.injured ? '<span class="sb-pill inj">INJ</span>' : ''}</div>
+        <div class="sb-meta">${escapeHtml(meta1)}</div>
+        ${meta2 ? `<div class="sb-meta">${escapeHtml(meta2)}</div>` : ''}
+        ${zone && isFillIn(zone) ? `<div class="sb-meta" style="color:var(--gold)">Playing out of position (natural: ${escapeHtml(p.position)})</div>` : ''}
+      </div>
+      <div class="sb-rating"><div class="sb-rating-val" style="color:${ratingColor(p.rating)}">${p.rating != null ? p.rating : '—'}</div><div class="sb-rating-label">Overall</div></div>
+    </div>
+    ${note ? `<div class="sb-section sb-bench-note">${escapeHtml(note)}</div>` : ''}
+    ${advHtml}
+    ${gridHtml}`;
+}
+
+// A player of this team who is not on the field: his card without substitutes.
+function openBenchSidebar(id) {
+  closeSidebar();
+  benchId = id;
+  renderBenchSidebar(true);
+}
+
+function renderBenchSidebar(resetScroll) {
+  const p = teamPlayers.find(x => String(x.id) === String(benchId));
+  if (!p) { closeSidebar(); return; }
+  // If he is on the field after all (a lineup change), show the normal sidebar for that zone.
+  const zone = ZONE_ORDER.find(z => { const st = getStarter(z); return st && st.id === p.id; });
+  if (zone) { openSidebar(zone); return; }
+  const el = document.getElementById('playerSidebar');
+  el.innerHTML = playerCardHtml(p, null, 'Not in the current lineup');
+  document.body.classList.add('sb-open');
+  if (resetScroll) el.scrollTop = 0;
+  setSelectedHighlight();
+  syncURL();
+}
+
+function renderSidebar(resetScroll) {
+  const el = document.getElementById('playerSidebar');
+  const p = sidebarZone ? getStarter(sidebarZone) : null;
+  if (!p) { closeSidebar(); return; }
+  if (compareId) { renderCompare(el, p); return; }
 
   const subs = subEligiblePlayers(sidebarZone);
   const isP = sidebarZone === 'P';
@@ -1509,18 +1554,7 @@ function renderSidebar(resetScroll) {
       </div>`).join('') : '<div class="sb-empty">No other players available at this position.</div>';
 
   el.innerHTML = `
-    <button class="sb-close" onclick="closeSidebar()" aria-label="Close">&times;</button>
-    <div class="sb-head">
-      <div style="flex:1;min-width:0">
-        <div class="sb-name"><span>${p.jersey ? '#' + escapeHtml(p.jersey) + ' ' : ''}${escapeHtml(p.name)}</span>${p.injured ? '<span class="sb-pill inj">INJ</span>' : ''}</div>
-        <div class="sb-meta">${escapeHtml(meta1)}</div>
-        ${meta2 ? `<div class="sb-meta">${escapeHtml(meta2)}</div>` : ''}
-        ${isFillIn(sidebarZone) ? `<div class="sb-meta" style="color:var(--gold)">Playing out of position (natural: ${escapeHtml(p.position)})</div>` : ''}
-      </div>
-      <div class="sb-rating"><div class="sb-rating-val" style="color:${ratingColor(p.rating)}">${p.rating != null ? p.rating : '—'}</div><div class="sb-rating-label">Overall</div></div>
-    </div>
-    ${advHtml}
-    ${gridHtml}
+    ${playerCardHtml(p, sidebarZone)}
     <div class="sb-section" style="border-bottom:none">
       <div class="sb-section-title sb-sort"><span>Substitutes</span><span class="sort-toggle" data-sort-toggle style="margin-left:0"></span></div>
       ${subsHtml}
@@ -1649,11 +1683,11 @@ document.addEventListener('click', (e) => {
     openPopoverPos = null;
   }
   // Click on empty field closes the sidebar.
-  if (sidebarZone && e.target.closest('.court-canvas') && !e.target.closest('.player-card')) closeSidebar();
+  if ((sidebarZone || benchId) && e.target.closest('.court-canvas') && !e.target.closest('.player-card')) closeSidebar();
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && sidebarZone) closeSidebar();
+  if (e.key === 'Escape' && (sidebarZone || benchId)) closeSidebar();
 });
 
 // ══════════════════════════════════════════
@@ -1667,10 +1701,12 @@ updateSbToggle();
 loadRatingsMeta();
 buildTeamsDropdown();
 loadTeam(currentTeam).then(() => {
-  // Reopen the sidebar if ?player= is someone currently on the field for this team; otherwise ignore it.
+  // Reopen the sidebar for ?player=: on the field -> the normal sidebar; otherwise on this team -> the
+  // "not in the lineup" card. Another team's player or an unknown id is ignored.
   if (sidebarOn && urlPlayer) {
     const zone = ZONE_ORDER.find(z => { const st = getStarter(z); return st && String(st.id) === urlPlayer; });
     if (zone) openSidebar(zone);
+    else if (teamPlayers.some(p => String(p.id) === urlPlayer)) openBenchSidebar(urlPlayer);
   }
 });
 </script>

@@ -147,11 +147,7 @@ body {
   color: var(--accent);
   background: rgba(0,212,255,0.06);
 }
-.sport-btn.soon {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-.sport-btn:hover:not(.soon):not(.active) {
+.sport-btn:hover:not(.active) {
   border-color: var(--border);
   color: var(--text-muted);
 }
@@ -261,7 +257,6 @@ body {
 
 .view-card.formation .card-label { color: var(--green); }
 .view-card.table .card-label { color: var(--accent); }
-.view-card.soon { opacity: .5; cursor: default; pointer-events: none; }
 
 .card-desc {
   font-size: 13px;
@@ -420,14 +415,14 @@ body {
       </div>
     </a>
 
-    <a class="view-card table soon" id="tableCard" aria-disabled="true">
+    <a class="view-card table" id="tableCard">
       <div class="card-accent"></div>
       <div class="card-icon">
         <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9" stroke="#00d4ff" stroke-width="1.6"/><path d="M11 9.5l6 3.5-6 3.5z" fill="#00d4ff"/></svg>
       </div>
       <div class="card-body">
         <div class="card-label">ReView</div>
-        <div class="card-desc" id="reviewDesc">Replays, box scores and highlights. Coming soon.</div>
+        <div class="card-desc" id="reviewDesc">Replays, box scores and highlights.</div>
         <div class="card-features" id="reviewFeatures"></div>
       </div>
       <div class="card-arrow">
@@ -508,8 +503,11 @@ const SPORTS = {
     tableDesc: 'Roster data across MLB teams. Filter, sort, and search by team, position, and role.',
     tableFeatures: ['Sortable', 'Filterable', 'Batting Stats', 'Pitching Stats'],
     teamCount: 30,
-    // Outside sources used by the live pipeline (2026-12-07): MLB Stats API, MLB The Show API.
-    sourceCount: 2,
+    reviewHref: 'mlb/review.html',
+    reviewDesc: 'Every game day: scores, top performers, line scores, full box scores, the postseason and highlights.',
+    reviewFeatures: ['Daily Recap', 'Box Scores', 'Postseason', 'Standings'],
+    // Outside sources used by the live pipeline (2026-12-12): MLB Stats API, MLB The Show API, ESPN (ReView).
+    sourceCount: 3,
     updateCadence: 'Weekly',
   },
   nhl: {
@@ -657,11 +655,8 @@ function selectSport(sport) {
   const formationCard = document.getElementById('formationCard');
   formationCard.href = cfg.formationHref;
 
-  const reviewCard = document.getElementById('tableCard');
-  if (cfg.reviewHref) { reviewCard.href = cfg.reviewHref; reviewCard.removeAttribute('aria-disabled'); }
-  else { reviewCard.removeAttribute('href'); reviewCard.setAttribute('aria-disabled', 'true'); }
-  reviewCard.classList.toggle('soon', !cfg.reviewHref);
-  document.getElementById('reviewDesc').textContent = cfg.reviewDesc || 'Replays, box scores and highlights. Coming soon.';
+  document.getElementById('tableCard').href = cfg.reviewHref;
+  document.getElementById('reviewDesc').textContent = cfg.reviewDesc;
   document.getElementById('reviewFeatures').innerHTML = (cfg.reviewFeatures || []).map(f => `<span class="card-feature">${f}</span>`).join('');
 
   document.getElementById('formationLabel').textContent = cfg.formationLabel;
@@ -744,7 +739,7 @@ function updatePlayerCount(sport) {
 }
 
 // Every visit runs selectSport(), so card text, links and counts all come
-// from SPORTS (the static markup renders the ReView card disabled). ?sport=
+// from SPORTS. ?sport=
 // picks the sport (e.g. a page's back link). SPORTS[x].tagline is checked,
 // not just key presence, so a missing or unknown value falls back to NFL.
 const requestedSport = new URLSearchParams(window.location.search).get('sport');

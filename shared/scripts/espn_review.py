@@ -1,7 +1,7 @@
 """
-Shared by the ReView scrapers (nfl/, nba/ and nhl/scripts/scrape_review.py):
+Shared by the ReView scrapers (nfl/, nba/, nhl/, mls/ and mlb/scripts/scrape_review.py; EPL uses the helpers):
 ESPN fetching (full browser header set, ~1 s between requests), JSON read / write-if-changed
-helpers, highlight extraction and the stored-clips merge rule, and (NBA, NHL) the day-based
+helpers, highlight extraction and the stored-clips merge rule, and (NBA, NHL, MLS, MLB) the day-based
 pipeline: month discovery, partial / postponed days, the keep-old guards and index.json.
 
 Highlights are ESPN links + thumbnail URLs only (never downloaded/rehosted).
@@ -168,6 +168,13 @@ class DaySport:
     def box_rows(self, game):
         return sum(len(game['box'][s]) for s in ('home', 'away'))
 
+    def state_of(self, ev):
+        return state_of(ev)
+
+    def keep_going(self):
+        """False stops update_days before its next day (a time-boxed backfill)."""
+        return True
+
     def season_label(self, season):
         return f'{season - 1}-{season % 100:02d}'
 
@@ -251,7 +258,7 @@ def fetch_month(sp, month, season, events):
 
 def build_day(sp, season, date, events, old):
     """The day file's content, or None when there is nothing to store yet. Raises on a failed summary or parse."""
-    by_state = {s: sorted((e for e in events if state_of(e) == s), key=lambda e: (e['date'], e['id']))
+    by_state = {s: sorted((e for e in events if sp.state_of(e) == s), key=lambda e: (e['date'], e['id']))
                 for s in ('final', 'postponed', 'pending')}
     finals, postponed, pending = by_state['final'], by_state['postponed'], by_state['pending']
     if not finals and not (postponed and not pending and date < today_us().isoformat()):
@@ -281,14 +288,15 @@ def build_day(sp, season, date, events, old):
     return day
 
 
-def update_days(sp, season, refetch_all=False):
+def update_days(sp, season, refetch_all=False, all_months=False):
+    """all_months looks at the whole season but still skips days already stored (a resumable backfill)."""
     days = stored_days(sp, season)
     complete = sorted(d for d, v in days.items() if not v.get('partial'))
     today = today_us()
     latest = [d for d in complete[-REFETCH_LATEST:]
               if sp.max_age_days is None or (today - datetime.fromisoformat(d).date()).days <= sp.max_age_days]
     redo = set(latest) | {d for d, v in days.items() if v.get('partial')}
-    everything = refetch_all or not days
+    everything = refetch_all or all_months or not days
     start = sp.first_date(season) if everything else (today.replace(day=1) - timedelta(days=1))
     months = set(months_between(start, today)) | {d[:4] + d[5:7] for d in redo}
     events = {}
@@ -302,8 +310,10 @@ def update_days(sp, season, refetch_all=False):
         old = days.get(date)
         if old and date not in redo and not refetch_all:
             continue
+        if not sp.keep_going():
+            break
         todays = by_day.get(date, [])
-        finals = sum(1 for e in todays if state_of(e) == 'final')
+        finals = sum(1 for e in todays if sp.state_of(e) == 'final')
         if old and finals < len(old['games']):
             print(f'day {date}: GUARD: {finals} final games but {len(old["games"])} stored; keeping the old file')
             continue
@@ -344,7 +354,7 @@ def write_index(sp, season, days, events, fetched, changed):
     current = with_final[-1] if with_final else None
 
     def upcoming():
-        return min((d for d in (us_day(e['date']) for e in events.values() if state_of(e) == 'pending')
+        return min((d for d in (us_day(e['date']) for e in events.values() if sp.state_of(e) == 'pending')
                     if current is None or d > current), default=None)
 
     following = upcoming()

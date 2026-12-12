@@ -1,0 +1,834 @@
+{
+ "season": 2026,
+ "date": "2026-06-01",
+ "box_labels": {"batting": ["H-AB", "AB", "R", "H", "RBI", "HR", "BB", "K", "#P", "AVG", "OBP", "SLG", "2B", "3B"], "pitching": ["IP", "H", "R", "ER", "BB", "K", "HR", "PC-ST", "ERA", "PC"]},
+ "games": [
+  {
+   "id": "401815580",
+   "start": "2026-06-01T22:40Z",
+   "status": "Final",
+   "innings": 9,
+   "stage": "regular",
+   "league": null,
+   "note": null,
+   "neutral": false,
+   "venue": "Tropicana Field",
+   "home": {"team": "TB", "name": "Tampa Bay Rays", "score": 9, "winner": false, "record": "36-21"},
+   "away": {"team": "DET", "name": "Detroit Tigers", "score": 10, "winner": true, "record": "23-38"},
+   "linescore": {
+    "away": {"innings": [2, 0, 4, 0, 1, 1, 0, 2, 0], "R": 10, "H": 14, "E": 1},
+    "home": {"innings": [0, 0, 0, 2, 0, 3, 0, 4, 0], "R": 9, "H": 8, "E": 0}
+   },
+   "team_stats": {
+    "home": {
+     "batting": {"atBats": "34", "runs": "9", "hits": "8", "doubles": "2", "triples": "0", "homeRuns": "2", "RBIs": "9", "walks": "8", "strikeouts": "8", "stolenBases": "0", "runnersLeftOnBase": "18", "totalBases": "16"},
+     "pitching": {"strikeouts": "8", "walks": "3", "hits": "14", "earnedRuns": "10", "homeRuns": "5", "pitches": "156", "strikes": "101"},
+     "fielding": {"errors": "0", "doublePlays": "0"}
+    },
+    "away": {
+     "batting": {"atBats": "39", "runs": "10", "hits": "14", "doubles": "3", "triples": "0", "homeRuns": "5", "RBIs": "10", "walks": "3", "strikeouts": "8", "stolenBases": "1", "runnersLeftOnBase": "18", "totalBases": "32"},
+     "pitching": {"strikeouts": "8", "walks": "8", "hits": "8", "earnedRuns": "9", "homeRuns": "2", "pitches": "186", "strikes": "101"},
+     "fielding": {"errors": "1", "doublePlays": "6"}
+    }
+   },
+   "box": {
+    "home": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "DH", "id": "33481", "player_id": 650490, "name": "Yandy Diaz", "stats": ["3-5", "5", "0", "3", "0", "0", "0", "0", "12", ".317", ".397", ".534", "1", "0"]},
+      {"order": 2, "sub": false, "pos": "1B", "id": "40810", "player_id": 666018, "name": "Jonathan Aranda", "stats": ["0-5", "5", "0", "0", "0", "0", "0", "3", "26", ".283", ".386", ".488", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "2B", "id": "41359", "player_id": 680700, "name": "Richie Palacios", "stats": ["0-3", "3", "2", "0", "0", "0", "2", "0", "23", ".248", ".371", ".321", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "3B", "id": "4905921", "player_id": 691406, "name": "Junior Caminero", "stats": ["1-3", "3", "3", "1", "2", "1", "2", "0", "18", ".279", ".381", ".512", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "LF", "id": "4679983", "player_id": 802415, "name": "Chandler Simpson", "stats": ["1-2", "2", "0", "1", "0", "0", "0", "0", "4", ".288", ".322", ".342", "0", "0"]},
+      {"order": 5, "sub": true, "pos": "LF", "id": "40960", "player_id": 668723, "name": "Ryan Vilade", "stats": ["1-3", "3", "1", "1", "3", "1", "0", "1", "17", ".278", ".352", ".456", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "RF", "id": "4917849", "player_id": 683748, "name": "Victor Mesa Jr.", "stats": ["0-3", "3", "1", "0", "0", "0", "2", "1", "20", ".211", ".318", ".368", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "CF", "id": "35578", "player_id": 656775, "name": "Cedric Mullins", "stats": ["0-2", "2", "1", "0", "0", "0", "2", "2", "26", ".184", ".267", ".270", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "C", "id": "41801", "player_id": 676439, "name": "Hunter Feduccia", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "1", "5", ".269", ".351", ".343", "0", "0"]},
+      {"order": 8, "sub": true, "pos": "C", "id": "41674", "player_id": 663743, "name": "Nick Fortes", "stats": ["1-3", "3", "1", "1", "2", "0", "0", "0", "15", ".250", ".285", ".324", "1", "0"]},
+      {"order": 9, "sub": false, "pos": "SS", "id": "40576", "player_id": 670764, "name": "Taylor Walls", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".208", ".313", ".285", "0", "0"]},
+      {"order": 9, "sub": true, "pos": "SS", "id": "5001160", "player_id": null, "name": "Oliver Dunn", "stats": ["0-2", "2", "0", "0", "0", "0", "0", "0", "7", ".100", ".182", ".100", "0", "0"]},
+      {"order": 9, "sub": true, "pos": "SS", "id": "4626239", "player_id": 810938, "name": "Ben Williamson", "stats": ["1-2", "2", "0", "1", "2", "0", "0", "0", "13", ".273", ".353", ".339", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "42604", "player_id": 643377, "name": "Griffin Jax", "stats": ["4.0", "7", "6", "6", "1", "5", "3", "72-50", "4.76", "72"], "decision": "L, 1-4"},
+      {"id": "5201553", "player_id": 694680, "name": "Trevor Martin", "stats": ["3.0", "4", "2", "2", "1", "1", "2", "43-27", "4.35", "43"], "decision": null},
+      {"id": "37825", "player_id": 642121, "name": "Cole Sulser", "stats": ["1.0", "3", "2", "2", "0", "1", "0", "20-13", "5.01", "20"], "decision": null},
+      {"id": "36429", "player_id": 664076, "name": "Garrett Cleavinger", "stats": ["1.0", "0", "0", "0", "1", "1", "0", "21-11", "3.65", "21"], "decision": null}
+     ]
+    },
+    "away": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "3B", "id": "5149072", "player_id": 805808, "name": "Kevin McGonigle", "stats": ["1-4", "4", "2", "1", "0", "0", "1", "0", "25", ".285", ".390", ".407", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "C", "id": "4345620", "player_id": 693307, "name": "Dillon Dingler", "stats": ["4-5", "5", "4", "4", "4", "2", "0", "0", "17", ".241", ".324", ".503", "1", "0"]},
+      {"order": 3, "sub": false, "pos": "LF", "id": "42714", "player_id": 681481, "name": "Kerry Carpenter", "stats": ["3-5", "5", "1", "3", "2", "1", "0", "1", "17", ".239", ".315", ".495", "1", "0"]},
+      {"order": 3, "sub": true, "pos": "LF", "id": "41636", "player_id": null, "name": "Matt Vierling", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".211", ".281", ".349", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "DH", "id": "42179", "player_id": 682985, "name": "Riley Greene", "stats": ["3-4", "4", "1", "3", "3", "1", "1", "1", "18", ".309", ".399", ".450", "1", "0"]},
+      {"order": 5, "sub": false, "pos": "1B", "id": "4424286", "player_id": 679529, "name": "Spencer Torkelson", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "2", "17", ".210", ".315", ".395", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "3B", "id": "4683384", "player_id": 690993, "name": "Colt Keith", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "14", ".273", ".316", ".333", "0", "0"]},
+      {"order": 6, "sub": true, "pos": "PH", "id": "34958", "player_id": 663330, "name": "Jahmai Jones", "stats": ["0-0", "0", "0", "0", "0", "0", "1", "0", "6", ".155", ".241", ".268", "0", "0"]},
+      {"order": 6, "sub": true, "pos": "SS", "id": "36953", "player_id": null, "name": "Zack Short", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".120", ".324", ".160", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "CF", "id": "41586", "player_id": 672761, "name": "Wenceel Perez", "stats": ["0-5", "5", "0", "0", "0", "0", "0", "3", "15", ".161", ".221", ".294", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "2B", "id": "5124113", "player_id": 701678, "name": "Hao-Yu Lee", "stats": ["2-5", "5", "2", "2", "1", "1", "0", "0", "20", ".205", ".241", ".337", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "RF", "id": "38420", "player_id": 656716, "name": "Zach McKinstry", "stats": ["1-3", "3", "0", "1", "0", "0", "0", "0", "7", ".162", ".246", ".216", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "4414347", "player_id": 680744, "name": "Ty Madden", "stats": ["3.1", "3", "2", "2", "2", "4", "1", "48-28", "3.07", "48"], "decision": null},
+      {"id": "3983833", "player_id": 663947, "name": "Tyler Holton", "stats": ["1.2", "1", "0", "0", "0", "1", "0", "23-12", "4.23", "23"], "decision": "W, 1-4"},
+      {"id": "40485", "player_id": null, "name": "Brenan Hanifee", "stats": ["0.0", "1", "3", "3", "2", "0", "1", "13-4", "3.65", "13"], "decision": null},
+      {"id": "5272008", "player_id": 805427, "name": "Drew Sommers", "stats": ["0.2", "0", "0", "0", "1", "0", "0", "18-10", "0.00", "18"], "decision": "H, 1"},
+      {"id": "36543", "player_id": 640448, "name": "Kyle Finnegan", "stats": ["1.1", "1", "0", "0", "0", "1", "0", "19-10", "1.93", "19"], "decision": "H, 7"},
+      {"id": "4917779", "player_id": null, "name": "Beau Brieske", "stats": ["0.1", "0", "3", "3", "3", "0", "0", "25-10", "32.40", "25"], "decision": null},
+      {"id": "41606", "player_id": 676684, "name": "Will Vest", "stats": ["1.2", "2", "1", "1", "0", "2", "0", "40-27", "7.23", "40"], "decision": "S, 1"}
+     ]
+    }
+   },
+   "decisions": {
+    "W": {"id": "3983833", "player_id": 663947, "name": "Tyler Holton", "record": "1-4"},
+    "H": [
+     {"id": "5272008", "player_id": 805427, "name": "Drew Sommers", "record": "1"},
+     {"id": "36543", "player_id": 640448, "name": "Kyle Finnegan", "record": "7"}
+    ],
+    "S": {"id": "41606", "player_id": 676684, "name": "Will Vest", "record": "1"},
+    "L": {"id": "42604", "player_id": 643377, "name": "Griffin Jax", "record": "1-4"}
+   },
+   "scoring": [
+    {"inning": 1, "half": "top", "team": "DET", "text": "Greene doubled to right, Dingler scored and McGonigle scored.", "away": 2, "home": 0},
+    {"inning": 3, "half": "top", "team": "DET", "text": "Dingler homered to center (428 feet), McGonigle scored.", "away": 4, "home": 0},
+    {"inning": 3, "half": "top", "team": "DET", "text": "Carpenter homered to right center (391 feet).", "away": 5, "home": 0},
+    {"inning": 3, "half": "top", "team": "DET", "text": "Greene homered to center (428 feet).", "away": 6, "home": 0},
+    {"inning": 4, "half": "bottom", "team": "TB", "text": "Caminero homered to center (422 feet), Palacios scored.", "away": 6, "home": 2},
+    {"inning": 5, "half": "top", "team": "DET", "text": "Dingler homered to center (415 feet).", "away": 7, "home": 2},
+    {"inning": 6, "half": "top", "team": "DET", "text": "Lee homered to right (361 feet).", "away": 8, "home": 2},
+    {"inning": 6, "half": "bottom", "team": "TB", "text": "Vilade homered to left center (438 feet), Palacios scored and Caminero scored.", "away": 8, "home": 5},
+    {"inning": 8, "half": "top", "team": "DET", "text": "Dingler doubled to center, Lee scored.", "away": 9, "home": 5},
+    {"inning": 8, "half": "top", "team": "DET", "text": "Carpenter doubled to left, Dingler scored.", "away": 10, "home": 5},
+    {"inning": 8, "half": "bottom", "team": "TB", "text": "Fortes doubled to third, Caminero scored and Mesa Jr. scored, Mullins to third.", "away": 10, "home": 7},
+    {"inning": 8, "half": "bottom", "team": "TB", "text": "Williamson singled to right, Mullins scored and Fortes scored.", "away": 10, "home": 9}
+   ],
+   "highlights": []
+  },
+  {
+   "id": "401815582",
+   "start": "2026-06-01T22:45Z",
+   "status": "Final",
+   "innings": 9,
+   "stage": "regular",
+   "league": null,
+   "note": null,
+   "neutral": false,
+   "venue": "Nationals Park",
+   "home": {"team": "WSH", "name": "Washington Nationals", "score": 3, "winner": false, "record": "31-30"},
+   "away": {"team": "MIA", "name": "Miami Marlins", "score": 7, "winner": true, "record": "27-34"},
+   "linescore": {
+    "away": {"innings": [1, 0, 0, 0, 0, 3, 0, 0, 3], "R": 7, "H": 10, "E": 1},
+    "home": {"innings": [0, 2, 1, 0, 0, 0, 0, 0, 0], "R": 3, "H": 7, "E": 0}
+   },
+   "team_stats": {
+    "home": {
+     "batting": {"atBats": "32", "runs": "3", "hits": "7", "doubles": "0", "triples": "0", "homeRuns": "1", "RBIs": "3", "walks": "1", "strikeouts": "7", "stolenBases": "0", "runnersLeftOnBase": "7", "totalBases": "10"},
+     "pitching": {"strikeouts": "10", "walks": "4", "hits": "10", "earnedRuns": "7", "homeRuns": "3", "pitches": "165", "strikes": "108"},
+     "fielding": {"errors": "0", "doublePlays": "0"}
+    },
+    "away": {
+     "batting": {"atBats": "35", "runs": "7", "hits": "10", "doubles": "2", "triples": "0", "homeRuns": "3", "RBIs": "7", "walks": "4", "strikeouts": "10", "stolenBases": "1", "runnersLeftOnBase": "16", "totalBases": "21"},
+     "pitching": {"strikeouts": "7", "walks": "1", "hits": "7", "earnedRuns": "3", "homeRuns": "1", "pitches": "124", "strikes": "87"},
+     "fielding": {"errors": "1", "doublePlays": "0"}
+    }
+   },
+   "box": {
+    "home": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "RF", "id": "4918256", "player_id": 695578, "name": "James Wood", "stats": ["1-4", "4", "1", "1", "0", "0", "0", "2", "13", ".272", ".409", ".543", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "1B", "id": "40459", "player_id": 671277, "name": "Luis Garcia Jr.", "stats": ["0-3", "3", "0", "0", "0", "0", "1", "0", "19", ".264", ".289", ".423", "0", "0"]},
+      {"order": 2, "sub": true, "pos": "PR", "id": "4719511", "player_id": 686611, "name": "Dylan Crews", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".220", ".256", ".317", "0", "0"]},
+      {"order": 2, "sub": true, "pos": "1B", "id": "42949", "player_id": 665953, "name": "Andres Chaparro", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".190", ".370", ".286", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "3B", "id": "42360", "player_id": 678554, "name": "Curtis Mead", "stats": ["2-4", "4", "0", "2", "1", "0", "0", "1", "20", ".250", ".363", ".493", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "SS", "id": "42402", "player_id": 682928, "name": "CJ Abrams", "stats": ["1-4", "4", "1", "1", "0", "0", "0", "0", "11", ".294", ".389", ".537", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "LF", "id": "4917889", "player_id": 695734, "name": "Daylen Lile", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "0", "12", ".249", ".302", ".407", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "CF", "id": "4414210", "player_id": 696285, "name": "Jacob Young", "stats": ["1-4", "4", "1", "1", "2", "1", "0", "2", "21", ".233", ".289", ".392", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "DH", "id": "42105", "player_id": 677588, "name": "Jose Tena", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "1", "12", ".219", ".276", ".377", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "C", "id": "38827", "player_id": 660688, "name": "Keibert Ruiz", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "0", "8", ".274", ".287", ".504", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "2B", "id": "4728688", "player_id": 683083, "name": "Nasim Nunez", "stats": ["1-2", "2", "0", "1", "0", "0", "0", "1", "7", ".193", ".287", ".216", "0", "0"]},
+      {"order": 9, "sub": true, "pos": "2B", "id": "4722676", "player_id": 678391, "name": "Jorbit Vivas", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "0", "1", ".241", ".328", ".324", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "4308037", "player_id": 676917, "name": "Cade Cavalli", "stats": ["5.0", "5", "2", "2", "3", "6", "0", "89-58", "3.62", "89"], "decision": null},
+      {"id": "39856", "player_id": null, "name": "Richard Lovelady", "stats": ["0.2", "2", "2", "2", "0", "0", "1", "14-8", "3.38", "14"], "decision": "L, 2-3, B, 1"},
+      {"id": "4313208", "player_id": null, "name": "Paxton Schultz", "stats": ["2.1", "0", "0", "0", "0", "2", "0", "30-21", "4.91", "30"], "decision": null},
+      {"id": "4414361", "player_id": null, "name": "Cole Henry", "stats": ["1.0", "3", "3", "3", "1", "2", "2", "32-21", "7.20", "32"], "decision": null}
+     ]
+    },
+    "away": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "DH", "id": "4725251", "player_id": 689414, "name": "Liam Hicks", "stats": ["1-4", "4", "2", "1", "1", "1", "1", "1", "15", ".268", ".345", ".479", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "SS", "id": "41917", "player_id": 672640, "name": "Otto Lopez", "stats": ["3-4", "4", "1", "3", "0", "0", "1", "0", "23", ".338", ".369", ".470", "1", "0"]},
+      {"order": 3, "sub": false, "pos": "LF", "id": "42796", "player_id": 669065, "name": "Kyle Stowers", "stats": ["1-4", "4", "1", "1", "2", "1", "0", "2", "15", ".221", ".301", ".379", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "2B", "id": "41326", "player_id": 669364, "name": "Xavier Edwards", "stats": ["1-4", "4", "0", "1", "0", "0", "1", "1", "25", ".313", ".398", ".476", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "3B", "id": "41397", "player_id": null, "name": "Leo Jimenez", "stats": ["1-5", "5", "1", "1", "0", "0", "0", "2", "22", ".231", ".328", ".250", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "RF", "id": "4917685", "player_id": 683357, "name": "Owen Caissie", "stats": ["0-1", "1", "0", "0", "1", "0", "1", "1", "9", ".234", ".290", ".400", "0", "0"]},
+      {"order": 6, "sub": true, "pos": "LF", "id": "42455", "player_id": 681715, "name": "Heriberto Hernandez", "stats": ["1-2", "2", "1", "1", "2", "1", "0", "0", "9", ".206", ".291", ".320", "0", "0"]},
+      {"order": 6, "sub": true, "pos": "RF", "id": "39680", "player_id": 665923, "name": "Esteury Ruiz", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "1", "8", ".178", ".224", ".422", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "CF", "id": "4866735", "player_id": 805300, "name": "Jakob Marsee", "stats": ["0-3", "3", "1", "0", "0", "0", "0", "1", "10", ".194", ".319", ".299", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "C", "id": "4872695", "player_id": 691788, "name": "Joe Mack", "stats": ["1-3", "3", "0", "1", "0", "0", "0", "0", "19", ".209", ".254", ".254", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "1B", "id": "4417606", "player_id": 681393, "name": "Connor Norby", "stats": ["1-4", "4", "0", "1", "1", "0", "0", "1", "10", ".208", ".313", ".335", "1", "0"]}
+     ],
+     "pitching": [
+      {"id": "35241", "player_id": 645261, "name": "Sandy Alcantara", "stats": ["7.0", "7", "3", "3", "0", "5", "1", "95-68", "4.59", "95"], "decision": "W, 4-4"},
+      {"id": "41824", "player_id": 656848, "name": "Michael Petersen", "stats": ["1.0", "0", "0", "0", "1", "1", "0", "16-9", "3.63", "16"], "decision": "H, 6"},
+      {"id": "42180", "player_id": 664126, "name": "Pete Fairbanks", "stats": ["1.0", "0", "0", "0", "0", "1", "0", "13-10", "7.04", "13"], "decision": null}
+     ]
+    }
+   },
+   "decisions": {
+    "W": {"id": "35241", "player_id": 645261, "name": "Sandy Alcantara", "record": "4-4"},
+    "H": [
+     {"id": "41824", "player_id": 656848, "name": "Michael Petersen", "record": "6"}
+    ],
+    "L": {"id": "39856", "player_id": null, "name": "Richard Lovelady", "record": "2-3, B, 1"}
+   },
+   "scoring": [
+    {"inning": 1, "half": "top", "team": "MIA", "text": "Owen Caissie challenged (pitch result), call on the field was overturned: Owen Caissie walks. Liam Hicks scores. Otto Lopez to 3rd. Xavier Edwards to 2nd.", "away": 1, "home": 0},
+    {"inning": 2, "half": "bottom", "team": "WSH", "text": "Young homered to left (393 feet), Abrams scored.", "away": 1, "home": 2},
+    {"inning": 3, "half": "bottom", "team": "WSH", "text": "Mead singled to left, Wood scored, Mead out stretching at second.", "away": 1, "home": 3},
+    {"inning": 6, "half": "top", "team": "MIA", "text": "Hernández homered to left (406 feet), Jiménez scored.", "away": 3, "home": 3},
+    {"inning": 6, "half": "top", "team": "MIA", "text": "Norby doubled to right, Marsee scored.", "away": 4, "home": 3},
+    {"inning": 9, "half": "top", "team": "MIA", "text": "Hicks homered to right (379 feet).", "away": 5, "home": 3},
+    {"inning": 9, "half": "top", "team": "MIA", "text": "Stowers homered to right center (391 feet), Lopez scored.", "away": 7, "home": 3}
+   ],
+   "highlights": []
+  },
+  {
+   "id": "401815581",
+   "start": "2026-06-01T23:10Z",
+   "status": "Final",
+   "innings": 9,
+   "stage": "regular",
+   "league": null,
+   "note": null,
+   "neutral": false,
+   "venue": "Great American Ball Park",
+   "home": {"team": "CIN", "name": "Cincinnati Reds", "score": 2, "winner": false, "record": "30-29"},
+   "away": {"team": "KC", "name": "Kansas City Royals", "score": 9, "winner": true, "record": "23-37"},
+   "linescore": {
+    "away": {"innings": [4, 0, 0, 0, 2, 1, 1, 0, 1], "R": 9, "H": 13, "E": 0},
+    "home": {"innings": [1, 0, 0, 0, 0, 0, 0, 0, 1], "R": 2, "H": 6, "E": 1}
+   },
+   "team_stats": {
+    "home": {
+     "batting": {"atBats": "32", "runs": "2", "hits": "6", "doubles": "1", "triples": "0", "homeRuns": "1", "RBIs": "2", "walks": "6", "strikeouts": "12", "stolenBases": "0", "runnersLeftOnBase": "16", "totalBases": "10"},
+     "pitching": {"strikeouts": "7", "walks": "5", "hits": "13", "earnedRuns": "9", "homeRuns": "3", "pitches": "163", "strikes": "96"},
+     "fielding": {"errors": "1", "doublePlays": "3"}
+    },
+    "away": {
+     "batting": {"atBats": "38", "runs": "9", "hits": "13", "doubles": "2", "triples": "0", "homeRuns": "3", "RBIs": "9", "walks": "5", "strikeouts": "7", "stolenBases": "0", "runnersLeftOnBase": "21", "totalBases": "24"},
+     "pitching": {"strikeouts": "12", "walks": "6", "hits": "6", "earnedRuns": "2", "homeRuns": "1", "pitches": "146", "strikes": "84"},
+     "fielding": {"errors": "0", "doublePlays": "3"}
+    }
+   },
+   "box": {
+    "home": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "CF", "id": "4650237", "player_id": 694362, "name": "Blake Dunn", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "1", "11", ".269", ".329", ".388", "0", "0"]},
+      {"order": 1, "sub": true, "pos": "CF", "id": "39216", "player_id": null, "name": "Will Benson", "stats": ["0-1", "1", "0", "0", "0", "0", "1", "0", "7", ".179", ".317", ".310", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "LF", "id": "42410", "player_id": 668709, "name": "JJ Bleday", "stats": ["1-4", "4", "1", "1", "1", "1", "1", "3", "24", ".301", ".398", ".655", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "3B", "id": "5080771", "player_id": 701398, "name": "Sal Stewart", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "0", "13", ".261", ".354", ".473", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "DH", "id": "32367", "player_id": null, "name": "Eugenio Suarez", "stats": ["1-3", "3", "0", "1", "0", "0", "1", "1", "16", ".227", ".306", ".370", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "1B", "id": "40538", "player_id": null, "name": "Nathaniel Lowe", "stats": ["0-3", "3", "0", "0", "0", "0", "1", "0", "17", ".258", ".340", ".539", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "RF", "id": "4722857", "player_id": 668715, "name": "Spencer Steer", "stats": ["1-3", "3", "0", "1", "0", "0", "1", "1", "20", ".272", ".348", ".431", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "C", "id": "34975", "player_id": 663886, "name": "Tyler Stephenson", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "2", "15", ".193", ".292", ".317", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "2B", "id": "4919919", "player_id": 695490, "name": "Edwin Arroyo", "stats": ["1-4", "4", "1", "1", "0", "0", "0", "3", "13", ".250", ".250", ".250", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "SS", "id": "4422899", "player_id": 680574, "name": "Matt McLain", "stats": ["1-3", "3", "0", "1", "1", "0", "1", "1", "10", ".198", ".298", ".325", "1", "0"]}
+     ],
+     "pitching": [
+      {"id": "41333", "player_id": null, "name": "Lyon Richardson", "stats": ["1.0", "1", "4", "4", "2", "2", "1", "30-13", "27.00", "30"], "decision": "L, 0-1"},
+      {"id": "41017", "player_id": null, "name": "Caleb Ferguson", "stats": ["2.0", "2", "0", "0", "0", "2", "0", "34-23", "0.00", "34"], "decision": null},
+      {"id": "39868", "player_id": null, "name": "Brandon Leibrandt", "stats": ["6.0", "10", "5", "5", "3", "3", "2", "99-60", "7.50", "99"], "decision": null}
+     ]
+    },
+    "away": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "C", "id": "4917812", "player_id": 695600, "name": "Carter Jensen", "stats": ["0-4", "4", "1", "0", "0", "0", "1", "1", "20", ".223", ".305", ".389", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "SS", "id": "42403", "player_id": 677951, "name": "Bobby Witt Jr.", "stats": ["1-3", "3", "2", "1", "0", "0", "1", "0", "19", ".287", ".355", ".477", "1", "0"]},
+      {"order": 3, "sub": false, "pos": "1B", "id": "4109109", "player_id": 686469, "name": "Vinnie Pasquantino", "stats": ["2-4", "4", "0", "2", "1", "0", "1", "0", "21", ".213", ".303", ".336", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "DH", "id": "4926296", "player_id": 695506, "name": "Jac Caglianone", "stats": ["2-4", "4", "2", "2", "2", "1", "1", "1", "20", ".242", ".310", ".401", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "LF", "id": "42959", "player_id": 686555, "name": "Isaac Collins", "stats": ["1-5", "5", "0", "1", "0", "0", "0", "3", "15", ".216", ".332", ".315", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "RF", "id": "36409", "player_id": null, "name": "Lane Thomas", "stats": ["3-5", "5", "2", "3", "4", "1", "0", "0", "19", ".226", ".354", ".321", "1", "0"]},
+      {"order": 7, "sub": false, "pos": "2B", "id": "4109223", "player_id": 686681, "name": "Michael Massey", "stats": ["3-5", "5", "1", "3", "1", "1", "0", "1", "17", ".250", ".274", ".457", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "3B", "id": "4314013", "player_id": 679845, "name": "Nick Loftin", "stats": ["1-3", "3", "1", "1", "1", "0", "1", "0", "18", ".214", ".326", ".314", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "CF", "id": "41263", "player_id": null, "name": "Kyle Isbel", "stats": ["0-5", "5", "0", "0", "0", "0", "0", "1", "14", ".243", ".294", ".365", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "5201985", "player_id": 679883, "name": "Luinder Avila", "stats": ["5.0", "2", "1", "1", "4", "5", "1", "86-45", "4.44", "86"], "decision": "W, 1-2"},
+      {"id": "39949", "player_id": null, "name": "John Schreiber", "stats": ["1.0", "0", "0", "0", "1", "1", "0", "11-5", "2.74", "11"], "decision": null},
+      {"id": "40976", "player_id": null, "name": "Alex Lange", "stats": ["1.0", "0", "0", "0", "0", "2", "0", "9-8", "4.50", "9"], "decision": null},
+      {"id": "5099971", "player_id": null, "name": "Mason Black", "stats": ["1.0", "2", "0", "0", "0", "1", "0", "15-10", "2.08", "15"], "decision": null},
+      {"id": "41324", "player_id": null, "name": "Eli Morgan", "stats": ["1.0", "2", "1", "1", "1", "3", "0", "25-16", "5.51", "25"], "decision": null}
+     ]
+    }
+   },
+   "decisions": {
+    "W": {"id": "5201985", "player_id": 679883, "name": "Luinder Avila", "record": "1-2"},
+    "L": {"id": "41333", "player_id": null, "name": "Lyon Richardson", "record": "0-1"}
+   },
+   "scoring": [
+    {"inning": 1, "half": "top", "team": "KC", "text": "Thomas homered to left center (409 feet), Jensen scored, Witt Jr. scored and Caglianone scored.", "away": 4, "home": 0},
+    {"inning": 1, "half": "bottom", "team": "CIN", "text": "Bleday homered to right center (380 feet).", "away": 4, "home": 1},
+    {"inning": 5, "half": "top", "team": "KC", "text": "Caglianone homered to center (419 feet), Witt Jr. scored.", "away": 6, "home": 1},
+    {"inning": 6, "half": "top", "team": "KC", "text": "Pasquantino singled to right, Loftin scored, Witt Jr. to third.", "away": 7, "home": 1},
+    {"inning": 7, "half": "top", "team": "KC", "text": "Massey homered to right center (390 feet).", "away": 8, "home": 1},
+    {"inning": 9, "half": "top", "team": "KC", "text": "Loftin hit sacrifice fly to center, Thomas scored.", "away": 9, "home": 1},
+    {"inning": 9, "half": "bottom", "team": "CIN", "text": "McLain doubled to left, Arroyo scored.", "away": 9, "home": 2}
+   ],
+   "highlights": []
+  },
+  {
+   "id": "401815583",
+   "start": "2026-06-01T23:40Z",
+   "status": "Final",
+   "innings": 9,
+   "stage": "regular",
+   "league": null,
+   "note": null,
+   "neutral": false,
+   "venue": "Target Field",
+   "home": {"team": "MIN", "name": "Minnesota Twins", "score": 9, "winner": true, "record": "28-33"},
+   "away": {"team": "CWS", "name": "Chicago White Sox", "score": 6, "winner": false, "record": "32-28"},
+   "linescore": {
+    "away": {"innings": [0, 0, 1, 0, 3, 0, 0, 0, 2], "R": 6, "H": 11, "E": 0},
+    "home": {"innings": [1, 0, 0, 4, 4, 0, 0, 0, null], "R": 9, "H": 10, "E": 1}
+   },
+   "team_stats": {
+    "home": {
+     "batting": {"atBats": "31", "runs": "9", "hits": "10", "doubles": "1", "triples": "0", "homeRuns": "1", "RBIs": "9", "walks": "4", "strikeouts": "6", "stolenBases": "2", "runnersLeftOnBase": "11", "totalBases": "14"},
+     "pitching": {"strikeouts": "11", "walks": "1", "hits": "11", "earnedRuns": "6", "homeRuns": "3", "pitches": "148", "strikes": "104"},
+     "fielding": {"errors": "1", "doublePlays": "0"}
+    },
+    "away": {
+     "batting": {"atBats": "39", "runs": "6", "hits": "11", "doubles": "4", "triples": "0", "homeRuns": "3", "RBIs": "6", "walks": "1", "strikeouts": "11", "stolenBases": "0", "runnersLeftOnBase": "16", "totalBases": "24"},
+     "pitching": {"strikeouts": "6", "walks": "4", "hits": "10", "earnedRuns": "9", "homeRuns": "1", "pitches": "132", "strikes": "79"},
+     "fielding": {"errors": "0", "doublePlays": "0"}
+    }
+   },
+   "box": {
+    "home": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "DH", "id": "32655", "player_id": 621439, "name": "Byron Buxton", "stats": ["1-5", "5", "0", "1", "0", "0", "0", "2", "19", ".258", ".321", ".554", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "3B", "id": "4629081", "player_id": 686797, "name": "Brooks Lee", "stats": ["1-3", "3", "1", "1", "0", "0", "1", "1", "11", ".256", ".314", ".429", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "1B", "id": "41311", "player_id": 665019, "name": "Kody Clemens", "stats": ["1-3", "3", "1", "1", "0", "0", "1", "0", "16", ".235", ".314", ".434", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "1B", "id": "32517", "player_id": null, "name": "Josh Bell", "stats": ["2-4", "4", "1", "2", "0", "0", "0", "2", "15", ".225", ".283", ".347", "1", "0"]},
+      {"order": 4, "sub": true, "pos": "CF", "id": "42701", "player_id": 668952, "name": "Ryan Kreidler", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".255", ".340", ".489", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "LF", "id": "41205", "player_id": null, "name": "Trevor Larnach", "stats": ["2-3", "3", "1", "2", "1", "0", "1", "0", "12", ".262", ".371", ".389", "0", "0"]},
+      {"order": 5, "sub": true, "pos": "LF", "id": "41802", "player_id": null, "name": "James Outman", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".161", ".235", ".258", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "RF", "id": "4297998", "player_id": 668885, "name": "Austin Martin", "stats": ["1-4", "4", "2", "1", "1", "0", "0", "0", "18", ".262", ".365", ".354", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "C", "id": "33229", "player_id": 605170, "name": "Victor Caratini", "stats": ["1-4", "4", "1", "1", "1", "0", "0", "1", "13", ".190", ".289", ".248", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "2B", "id": "4977664", "player_id": 807712, "name": "Luke Keaschall", "stats": ["0-2", "2", "1", "0", "1", "0", "1", "0", "18", ".244", ".320", ".318", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "SS", "id": "39918", "player_id": null, "name": "Tristan Gray", "stats": ["1-3", "3", "1", "1", "5", "1", "0", "0", "10", ".237", ".290", ".392", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "42450", "player_id": 657746, "name": "Joe Ryan", "stats": ["6.0", "8", "4", "4", "0", "9", "2", "98-70", "3.20", "98"], "decision": "W, 4-3"},
+      {"id": "4348166", "player_id": 681892, "name": "Kody Funderburk", "stats": ["1.0", "0", "0", "0", "1", "0", "0", "16-10", "3.44", "16"], "decision": null},
+      {"id": "42898", "player_id": 672782, "name": "Yoendrys Gomez", "stats": ["1.0", "1", "0", "0", "0", "1", "0", "15-12", "4.08", "15"], "decision": null},
+      {"id": "4424951", "player_id": 701519, "name": "Travis Adams", "stats": ["1.0", "2", "2", "2", "0", "1", "1", "19-12", "8.18", "19"], "decision": null}
+     ]
+    },
+    "away": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "LF", "id": "5207167", "player_id": 803011, "name": "Sam Antonacci", "stats": ["2-5", "5", "2", "2", "0", "0", "0", "0", "17", ".280", ".370", ".371", "1", "0"]},
+      {"order": 2, "sub": false, "pos": "3B", "id": "42453", "player_id": 678246, "name": "Miguel Vargas", "stats": ["3-5", "5", "2", "3", "4", "2", "0", "0", "13", ".241", ".366", ".509", "1", "0"]},
+      {"order": 3, "sub": false, "pos": "DH", "id": "34986", "player_id": 643217, "name": "Andrew Benintendi", "stats": ["2-4", "4", "1", "2", "2", "1", "1", "1", "30", ".238", ".287", ".401", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "SS", "id": "4872685", "player_id": 695657, "name": "Colson Montgomery", "stats": ["0-5", "5", "0", "0", "0", "0", "0", "3", "17", ".229", ".323", ".486", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "2B", "id": "5136929", "player_id": 805367, "name": "Chase Meidroth", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "1", "15", ".269", ".339", ".394", "1", "0"]},
+      {"order": 6, "sub": false, "pos": "1B", "id": "4720990", "player_id": 694378, "name": "Jacob Gonzalez", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "4", "17", ".143", ".143", ".143", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "CF", "id": "5085893", "player_id": 671976, "name": "Tristan Peters", "stats": ["2-4", "4", "0", "2", "0", "0", "0", "0", "16", ".295", ".356", ".418", "1", "0"]},
+      {"order": 8, "sub": false, "pos": "C", "id": "4917824", "player_id": 700337, "name": "Edgar Quero", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "13", ".190", ".272", ".250", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "RF", "id": "5205710", "player_id": 807747, "name": "Rikuu Nishida", "stats": ["1-4", "4", "1", "1", "0", "0", "0", "1", "10", ".238", ".238", ".238", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "4960696", "player_id": 689818, "name": "David Sandlin", "stats": ["4.0", "8", "8", "8", "4", "4", "1", "80-44", "8.10", "80"], "decision": "L, 1-1"},
+      {"id": "5270580", "player_id": 699823, "name": "Tyler Davis", "stats": ["1.0", "2", "1", "1", "0", "1", "0", "21-15", "3.44", "21"], "decision": null},
+      {"id": "4228247", "player_id": 685126, "name": "Brandon Eisert", "stats": ["1.0", "0", "0", "0", "0", "1", "0", "14-9", "3.86", "14"], "decision": null},
+      {"id": "39912", "player_id": null, "name": "Trevor Richards", "stats": ["2.0", "0", "0", "0", "0", "0", "0", "17-11", "5.63", "17"], "decision": null}
+     ]
+    }
+   },
+   "decisions": {
+    "L": {"id": "4960696", "player_id": 689818, "name": "David Sandlin", "record": "1-1"},
+    "W": {"id": "42450", "player_id": 657746, "name": "Joe Ryan", "record": "4-3"}
+   },
+   "scoring": [
+    {"inning": 1, "half": "bottom", "team": "MIN", "text": "Larnach singled to center, Lee scored, Clemens to third.", "away": 0, "home": 1},
+    {"inning": 3, "half": "top", "team": "CWS", "text": "Benintendi singled to right, Antonacci scored.", "away": 1, "home": 1},
+    {"inning": 4, "half": "bottom", "team": "MIN", "text": "Gray homered to right center (384 feet), Martin scored, Caratini scored and Keaschall scored.", "away": 1, "home": 5},
+    {"inning": 5, "half": "top", "team": "CWS", "text": "Vargas homered to left center (409 feet), Nishida scored.", "away": 3, "home": 5},
+    {"inning": 5, "half": "top", "team": "CWS", "text": "Benintendi homered to right (406 feet).", "away": 4, "home": 5},
+    {"inning": 5, "half": "bottom", "team": "MIN", "text": "Martin singled to right, Clemens scored, Larnach to second, Bell to third.", "away": 4, "home": 6},
+    {"inning": 5, "half": "bottom", "team": "MIN", "text": "Caratini singled to left, Bell scored, Martin to second, Larnach to third.", "away": 4, "home": 7},
+    {"inning": 5, "half": "bottom", "team": "MIN", "text": "Keaschall hit sacrifice fly to right, Larnach scored, Martin to third.", "away": 4, "home": 8},
+    {"inning": 5, "half": "bottom", "team": "MIN", "text": "Gray hit sacrifice fly to third, Martin scored, Caratini to second.", "away": 4, "home": 9},
+    {"inning": 9, "half": "top", "team": "CWS", "text": "Vargas homered to left (363 feet), Antonacci scored.", "away": 6, "home": 9}
+   ],
+   "highlights": []
+  },
+  {
+   "id": "401815584",
+   "start": "2026-06-01T23:40Z",
+   "status": "Final",
+   "innings": 9,
+   "stage": "regular",
+   "league": null,
+   "note": null,
+   "neutral": false,
+   "venue": "American Family Field",
+   "home": {"team": "MIL", "name": "Milwaukee Brewers", "score": 16, "winner": true, "record": "36-21"},
+   "away": {"team": "SF", "name": "San Francisco Giants", "score": 2, "winner": false, "record": "23-37"},
+   "linescore": {
+    "away": {"innings": [0, 2, 0, 0, 0, 0, 0, 0, 0], "R": 2, "H": 5, "E": 1},
+    "home": {"innings": [0, 7, 0, 1, 0, 2, 2, 4, null], "R": 16, "H": 18, "E": 0}
+   },
+   "team_stats": {
+    "home": {
+     "batting": {"atBats": "38", "runs": "16", "hits": "18", "doubles": "6", "triples": "1", "homeRuns": "0", "RBIs": "15", "walks": "11", "strikeouts": "6", "stolenBases": "0", "runnersLeftOnBase": "20", "totalBases": "26"},
+     "pitching": {"strikeouts": "10", "walks": "5", "hits": "5", "earnedRuns": "2", "homeRuns": "1", "pitches": "143", "strikes": "92"},
+     "fielding": {"errors": "0", "doublePlays": "3"}
+    },
+    "away": {
+     "batting": {"atBats": "31", "runs": "2", "hits": "5", "doubles": "2", "triples": "0", "homeRuns": "1", "RBIs": "2", "walks": "5", "strikeouts": "10", "stolenBases": "0", "runnersLeftOnBase": "12", "totalBases": "10"},
+     "pitching": {"strikeouts": "6", "walks": "11", "hits": "18", "earnedRuns": "16", "homeRuns": "0", "pitches": "202", "strikes": "109"},
+     "fielding": {"errors": "1", "doublePlays": "5"}
+    }
+   },
+   "box": {
+    "home": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "DH", "id": "31283", "player_id": 592885, "name": "Christian Yelich", "stats": ["3-5", "5", "3", "3", "2", "0", "1", "2", "26", ".275", ".342", ".450", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "LF", "id": "4917869", "player_id": 694192, "name": "Jackson Chourio", "stats": ["2-4", "4", "2", "2", "3", "0", "2", "1", "22", ".276", ".336", ".418", "1", "0"]},
+      {"order": 3, "sub": false, "pos": "2B", "id": "41179", "player_id": 668930, "name": "Brice Turang", "stats": ["2-2", "2", "2", "2", "2", "0", "2", "0", "22", ".270", ".401", ".459", "1", "1"]},
+      {"order": 3, "sub": true, "pos": "SS", "id": "42958", "player_id": 687401, "name": "Joey Ortiz", "stats": ["1-2", "2", "0", "1", "2", "0", "0", "1", "11", ".193", ".290", ".244", "1", "0"]},
+      {"order": 4, "sub": false, "pos": "C", "id": "39895", "player_id": 661388, "name": "William Contreras", "stats": ["1-4", "4", "1", "1", "2", "0", "0", "0", "11", ".294", ".356", ".398", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "1B", "id": "35013", "player_id": 641343, "name": "Jake Bauers", "stats": ["0-2", "2", "1", "0", "0", "0", "4", "2", "35", ".277", ".360", ".486", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "1B", "id": "42394", "player_id": 683734, "name": "Andrew Vaughn", "stats": ["2-4", "4", "0", "2", "2", "0", "0", "0", "13", ".354", ".425", ".508", "0", "0"]},
+      {"order": 6, "sub": true, "pos": "CF", "id": "36974", "player_id": 663368, "name": "Blake Perkins", "stats": ["0-2", "2", "0", "0", "0", "0", "0", "0", "9", ".092", ".181", ".138", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "RF", "id": "4417795", "player_id": 686217, "name": "Sal Frelick", "stats": ["2-5", "5", "1", "2", "1", "0", "0", "0", "16", ".219", ".286", ".309", "2", "0"]},
+      {"order": 8, "sub": false, "pos": "3B", "id": "37237", "player_id": null, "name": "Luis Rengifo", "stats": ["2-3", "3", "3", "2", "1", "0", "2", "0", "24", ".210", ".282", ".261", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "2B", "id": "42987", "player_id": 666152, "name": "David Hamilton", "stats": ["3-5", "5", "3", "3", "0", "0", "0", "0", "13", ".239", ".325", ".299", "1", "0"]}
+     ],
+     "pitching": [
+      {"id": "4315203", "player_id": 675660, "name": "Shane Drohan", "stats": ["4.0", "4", "2", "2", "2", "5", "1", "68-44", "2.87", "68"], "decision": null},
+      {"id": "5131708", "player_id": 694477, "name": "Chad Patrick", "stats": ["1.0", "0", "0", "0", "0", "1", "0", "15-9", "2.54", "15"], "decision": "W, 3-2"},
+      {"id": "41018", "player_id": 669084, "name": "DL Hall", "stats": ["2.0", "1", "0", "0", "3", "2", "0", "40-24", "2.20", "40"], "decision": null},
+      {"id": "42161", "player_id": 681982, "name": "Grant Anderson", "stats": ["1.0", "0", "0", "0", "0", "0", "0", "8-6", "2.59", "8"], "decision": null},
+      {"id": "35284", "player_id": null, "name": "Jake Woodford", "stats": ["1.0", "0", "0", "0", "0", "2", "0", "12-9", "6.20", "12"], "decision": null}
+     ]
+    },
+    "away": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "SS", "id": "4301949", "player_id": 669477, "name": "Casey Schmitt", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "17", ".289", ".326", ".537", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "DH", "id": "33859", "player_id": 646240, "name": "Rafael Devers", "stats": ["0-2", "2", "0", "0", "0", "0", "2", "2", "25", ".251", ".303", ".429", "0", "0"]},
+      {"order": 2, "sub": true, "pos": "3B", "id": "4751554", "player_id": 691740, "name": "Daniel Susac", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".293", ".354", ".397", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "2B", "id": "39572", "player_id": 650333, "name": "Luis Arraez", "stats": ["1-3", "3", "0", "1", "0", "0", "1", "0", "15", ".321", ".365", ".421", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "SS", "id": "33675", "player_id": 642715, "name": "Willy Adames", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "1", "9", ".239", ".278", ".420", "0", "0"]},
+      {"order": 4, "sub": true, "pos": "P", "id": "42985", "player_id": null, "name": "Buddy Kennedy", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "0", "4", ".000", ".000", ".000", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "CF", "id": "5134621", "player_id": 808982, "name": "Jung Hoo Lee", "stats": ["1-4", "4", "1", "1", "0", "0", "0", "0", "15", ".303", ".340", ".429", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "3B", "id": "33857", "player_id": 656305, "name": "Matt Chapman", "stats": ["1-2", "2", "1", "1", "2", "1", "1", "0", "11", ".234", ".315", ".338", "0", "0"]},
+      {"order": 6, "sub": true, "pos": "RF", "id": "42502", "player_id": null, "name": "Victor Bericoto", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "0", "1", ".167", ".167", ".167", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "1B", "id": "5149064", "player_id": 805811, "name": "Bryce Eldridge", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "3", "15", ".242", ".324", ".452", "1", "0"]},
+      {"order": 8, "sub": false, "pos": "C", "id": "33452", "player_id": null, "name": "Eric Haase", "stats": ["1-3", "3", "0", "1", "0", "0", "1", "2", "18", ".286", ".324", ".629", "1", "0"]},
+      {"order": 9, "sub": false, "pos": "CF", "id": "5145886", "player_id": 813841, "name": "Jonah Cox", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "1", "3", ".500", ".500", "1.000", "0", "0"]},
+      {"order": 9, "sub": true, "pos": "LF", "id": "4619467", "player_id": 687551, "name": "Drew Gilbert", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "0", "10", ".231", ".274", ".385", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "4345404", "player_id": 694738, "name": "Landen Roupp", "stats": ["4.0", "8", "8", "8", "5", "4", "0", "96-48", "4.22", "96"], "decision": "L, 5-6"},
+      {"id": "41149", "player_id": null, "name": "Wilkin Ramos", "stats": ["2.0", "3", "2", "2", "2", "1", "0", "40-24", "9.00", "40"], "decision": null},
+      {"id": "40337", "player_id": null, "name": "Matt Gage", "stats": ["1.0", "3", "2", "2", "2", "1", "0", "27-16", "2.63", "27"], "decision": null},
+      {"id": "42985", "player_id": null, "name": "Buddy Kennedy", "stats": ["1.0", "4", "4", "4", "2", "0", "0", "39-21", "36.00", "39"], "decision": null}
+     ]
+    }
+   },
+   "decisions": {
+    "L": {"id": "4345404", "player_id": 694738, "name": "Landen Roupp", "record": "5-6"},
+    "W": {"id": "5131708", "player_id": 694477, "name": "Chad Patrick", "record": "3-2"}
+   },
+   "scoring": [
+    {"inning": 2, "half": "top", "team": "SF", "text": "Chapman homered to center (391 feet), Lee scored.", "away": 2, "home": 0},
+    {"inning": 2, "half": "bottom", "team": "MIL", "text": "Frelick doubled to right, Bauers scored.", "away": 2, "home": 1},
+    {"inning": 2, "half": "bottom", "team": "MIL", "text": "Rengifo singled to center, Frelick scored.", "away": 2, "home": 2},
+    {"inning": 2, "half": "bottom", "team": "MIL", "text": "Chourio doubled to right, Rengifo scored and Hamilton scored, Yelich to third.", "away": 2, "home": 4},
+    {"inning": 2, "half": "bottom", "team": "MIL", "text": "Turang tripled to right, Yelich scored and Chourio scored.", "away": 2, "home": 6},
+    {"inning": 2, "half": "bottom", "team": "MIL", "text": "Contreras hit sacrifice fly to left, Turang scored.", "away": 2, "home": 7},
+    {"inning": 4, "half": "bottom", "team": "MIL", "text": "Contreras grounded into double play, shortstop to second to first, Yelich scored, Turang out at second, Chourio to third.", "away": 2, "home": 8},
+    {"inning": 6, "half": "bottom", "team": "MIL", "text": "Vaughn singled to right, Contreras scored on error and Turang scored, Vaughn safe at second on fielding error by right fielder Lee, Bauers safe at third on error.", "away": 2, "home": 10},
+    {"inning": 7, "half": "bottom", "team": "MIL", "text": "Yelich singled to center, Rengifo scored, Hamilton to third.", "away": 2, "home": 11},
+    {"inning": 7, "half": "bottom", "team": "MIL", "text": "Chourio singled to right, Hamilton scored, Yelich to second.", "away": 2, "home": 12},
+    {"inning": 8, "half": "bottom", "team": "MIL", "text": "Yelich singled to left, Rengifo scored, Hamilton to third.", "away": 2, "home": 13},
+    {"inning": 8, "half": "bottom", "team": "MIL", "text": "Ortiz doubled to right, Hamilton scored and Yelich scored, Chourio to third.", "away": 2, "home": 15},
+    {"inning": 8, "half": "bottom", "team": "MIL", "text": "Contreras hit sacrifice fly to center, Chourio scored, Ortiz to third.", "away": 2, "home": 16}
+   ],
+   "highlights": []
+  },
+  {
+   "id": "401815585",
+   "start": "2026-06-01T23:45Z",
+   "status": "Final",
+   "innings": 9,
+   "stage": "regular",
+   "league": null,
+   "note": null,
+   "neutral": false,
+   "venue": "Busch Stadium",
+   "home": {"team": "STL", "name": "St. Louis Cardinals", "score": 1, "winner": false, "record": "31-27"},
+   "away": {"team": "TEX", "name": "Texas Rangers", "score": 2, "winner": true, "record": "29-31"},
+   "linescore": {
+    "away": {"innings": [0, 0, 0, 1, 1, 0, 0, 0, 0], "R": 2, "H": 8, "E": 1},
+    "home": {"innings": [0, 0, 0, 0, 0, 1, 0, 0, 0], "R": 1, "H": 5, "E": 1}
+   },
+   "team_stats": {
+    "home": {
+     "batting": {"atBats": "33", "runs": "1", "hits": "5", "doubles": "1", "triples": "0", "homeRuns": "1", "RBIs": "1", "walks": "1", "strikeouts": "14", "stolenBases": "0", "runnersLeftOnBase": "11", "totalBases": "9"},
+     "pitching": {"strikeouts": "5", "walks": "2", "hits": "8", "earnedRuns": "2", "homeRuns": "0", "pitches": "135", "strikes": "88"},
+     "fielding": {"errors": "1", "doublePlays": "6"}
+    },
+    "away": {
+     "batting": {"atBats": "33", "runs": "2", "hits": "8", "doubles": "1", "triples": "0", "homeRuns": "0", "RBIs": "2", "walks": "2", "strikeouts": "5", "stolenBases": "3", "runnersLeftOnBase": "18", "totalBases": "9"},
+     "pitching": {"strikeouts": "14", "walks": "1", "hits": "5", "earnedRuns": "1", "homeRuns": "1", "pitches": "144", "strikes": "100"},
+     "fielding": {"errors": "1", "doublePlays": "0"}
+    }
+   },
+   "box": {
+    "home": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "2B", "id": "4941056", "player_id": 802139, "name": "JJ Wetherholt", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "0", "16", ".245", ".356", ".400", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "C", "id": "41889", "player_id": 671056, "name": "Ivan Herrera", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "18", ".260", ".385", ".423", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "1B", "id": "4345070", "player_id": 676475, "name": "Alec Burleson", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "1", "12", ".281", ".348", ".434", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "RF", "id": "4684778", "player_id": 691023, "name": "Jordan Walker", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "4", "21", ".284", ".351", ".541", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "LF", "id": "5125653", "player_id": 663494, "name": "Bryan Torres", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "1", "13", ".269", ".321", ".462", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "SS", "id": "4683365", "player_id": 691026, "name": "Masyn Winn", "stats": ["1-4", "4", "1", "1", "1", "1", "0", "2", "13", ".234", ".311", ".328", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "3B", "id": "41174", "player_id": null, "name": "Nolan Gorman", "stats": ["0-3", "3", "0", "0", "0", "0", "1", "3", "21", ".207", ".290", ".326", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "DH", "id": "4749675", "player_id": 699625, "name": "Jimmy Crooks", "stats": ["1-2", "2", "0", "1", "0", "0", "0", "1", "9", ".200", ".200", ".200", "0", "0"]},
+      {"order": 8, "sub": true, "pos": "DH", "id": "41047", "player_id": null, "name": "Nelson Velazquez", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "1", "5", ".375", ".444", ".750", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "CF", "id": "4807220", "player_id": 687363, "name": "Victor Scott II", "stats": ["1-2", "2", "0", "1", "0", "0", "0", "0", "12", ".190", ".256", ".261", "1", "0"]},
+      {"order": 9, "sub": true, "pos": "CF", "id": "38851", "player_id": 665877, "name": "Jose Fermin", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "0", "4", ".217", ".286", ".362", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "4424141", "player_id": 700241, "name": "Michael McGreevy", "stats": ["6.0", "5", "2", "2", "2", "1", "0", "87-54", "2.98", "87"], "decision": "L, 3-5"},
+      {"id": "42735", "player_id": 677865, "name": "Justin Bruihl", "stats": ["1.1", "1", "0", "0", "0", "1", "0", "19-14", "4.61", "19"], "decision": null},
+      {"id": "33301", "player_id": null, "name": "Ryne Stanek", "stats": ["0.2", "0", "0", "0", "0", "1", "0", "12-7", "5.56", "12"], "decision": null},
+      {"id": "4917836", "player_id": 666277, "name": "George Soriano", "stats": ["1.0", "2", "0", "0", "0", "2", "0", "17-13", "3.04", "17"], "decision": null}
+     ]
+    },
+    "away": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "DH", "id": "31392", "player_id": null, "name": "Joc Pederson", "stats": ["1-3", "3", "0", "1", "1", "0", "1", "0", "23", ".240", ".356", ".438", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "3B", "id": "42437", "player_id": 673962, "name": "Josh Jung", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "16", ".310", ".365", ".486", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "RF", "id": "32159", "player_id": 607043, "name": "Brandon Nimmo", "stats": ["1-3", "3", "1", "1", "0", "0", "0", "0", "10", ".258", ".339", ".413", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "1B", "id": "39882", "player_id": 669394, "name": "Jake Burger", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "15", ".242", ".292", ".429", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "SS", "id": "42457", "player_id": 677649, "name": "Ezequiel Duran", "stats": ["3-4", "4", "0", "3", "1", "0", "0", "0", "12", ".299", ".350", ".473", "1", "0"]},
+      {"order": 6, "sub": false, "pos": "LF", "id": "4916547", "player_id": 696030, "name": "Alejandro Osuna", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "0", "7", ".256", ".379", ".279", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "CF", "id": "4917921", "player_id": 694497, "name": "Evan Carter", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "18", ".171", ".290", ".335", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "C", "id": "35004", "player_id": 643376, "name": "Danny Jansen", "stats": ["0-3", "3", "1", "0", "0", "0", "1", "1", "23", ".171", ".277", ".309", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "2B", "id": "38106", "player_id": null, "name": "Nicky Lopez", "stats": ["2-4", "4", "0", "2", "0", "0", "0", "1", "11", ".269", ".296", ".385", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "32796", "player_id": 594798, "name": "Jacob deGrom", "stats": ["5.0", "4", "0", "0", "1", "8", "0", "91-59", "3.48", "91"], "decision": "W, 4-4"},
+      {"id": "4187628", "player_id": 682608, "name": "Peyton Gray", "stats": ["1.0", "1", "1", "1", "0", "2", "1", "13-10", "3.57", "13"], "decision": "H, 2"},
+      {"id": "40360", "player_id": null, "name": "Tyler Alexander", "stats": ["1.0", "0", "0", "0", "0", "1", "0", "12-9", "3.12", "12"], "decision": "H, 6"},
+      {"id": "36056", "player_id": null, "name": "Jakob Junis", "stats": ["1.0", "0", "0", "0", "0", "1", "0", "12-10", "1.75", "12"], "decision": "H, 6"},
+      {"id": "3210625", "player_id": 656641, "name": "Jacob Latz", "stats": ["1.0", "0", "0", "0", "0", "2", "0", "16-12", "2.00", "16"], "decision": "S, 8"}
+     ]
+    }
+   },
+   "decisions": {
+    "W": {"id": "32796", "player_id": 594798, "name": "Jacob deGrom", "record": "4-4"},
+    "H": [
+     {"id": "4187628", "player_id": 682608, "name": "Peyton Gray", "record": "2"},
+     {"id": "40360", "player_id": null, "name": "Tyler Alexander", "record": "6"},
+     {"id": "36056", "player_id": null, "name": "Jakob Junis", "record": "6"}
+    ],
+    "S": {"id": "3210625", "player_id": 656641, "name": "Jacob Latz", "record": "8"},
+    "L": {"id": "4424141", "player_id": 700241, "name": "Michael McGreevy", "record": "3-5"}
+   },
+   "scoring": [
+    {"inning": 4, "half": "top", "team": "TEX", "text": "Duran doubled to left, Nimmo scored.", "away": 1, "home": 0},
+    {"inning": 5, "half": "top", "team": "TEX", "text": "Pederson singled to center, Jansen scored, Lopez to third.", "away": 2, "home": 0},
+    {"inning": 6, "half": "bottom", "team": "STL", "text": "Winn homered to left (384 feet).", "away": 2, "home": 1}
+   ],
+   "highlights": []
+  },
+  {
+   "id": "401815586",
+   "start": "2026-06-02T01:38Z",
+   "status": "Final",
+   "innings": 9,
+   "stage": "regular",
+   "league": null,
+   "note": null,
+   "neutral": false,
+   "venue": "Angel Stadium",
+   "home": {"team": "LAA", "name": "Los Angeles Angels", "score": 8, "winner": false, "record": "23-38"},
+   "away": {"team": "COL", "name": "Colorado Rockies", "score": 9, "winner": true, "record": "23-38"},
+   "linescore": {
+    "away": {"innings": [1, 0, 1, 0, 1, 0, 0, 5, 1], "R": 9, "H": 10, "E": 4},
+    "home": {"innings": [0, 0, 5, 0, 1, 0, 0, 2, 0], "R": 8, "H": 10, "E": 1}
+   },
+   "team_stats": {
+    "home": {
+     "batting": {"atBats": "38", "runs": "8", "hits": "10", "doubles": "1", "triples": "1", "homeRuns": "1", "RBIs": "7", "walks": "4", "strikeouts": "5", "stolenBases": "1", "runnersLeftOnBase": "24", "totalBases": "16"},
+     "pitching": {"strikeouts": "11", "walks": "10", "hits": "10", "earnedRuns": "8", "homeRuns": "2", "pitches": "196", "strikes": "114"},
+     "fielding": {"errors": "1", "doublePlays": "2"}
+    },
+    "away": {
+     "batting": {"atBats": "35", "runs": "9", "hits": "10", "doubles": "3", "triples": "0", "homeRuns": "2", "RBIs": "9", "walks": "10", "strikeouts": "11", "stolenBases": "0", "runnersLeftOnBase": "22", "totalBases": "19"},
+     "pitching": {"strikeouts": "5", "walks": "4", "hits": "10", "earnedRuns": "7", "homeRuns": "1", "pitches": "139", "strikes": "91"},
+     "fielding": {"errors": "4", "doublePlays": "5"}
+    }
+   },
+   "box": {
+    "home": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "DH", "id": "32558", "player_id": null, "name": "Jorge Soler", "stats": ["3-5", "5", "1", "3", "2", "0", "0", "0", "18", ".221", ".301", ".404", "0", "1"]},
+      {"order": 1, "sub": true, "pos": "DH", "id": "4424090", "player_id": 685133, "name": "Wade Meckler", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".286", ".310", ".500", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "CF", "id": "30836", "player_id": 545361, "name": "Mike Trout", "stats": ["1-4", "4", "0", "1", "0", "0", "1", "2", "21", ".242", ".410", ".488", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "1B", "id": "42503", "player_id": 687093, "name": "Vaughn Grissom", "stats": ["1-4", "4", "1", "1", "0", "0", "1", "0", "14", ".238", ".317", ".381", "1", "0"]},
+      {"order": 4, "sub": false, "pos": "RF", "id": "40854", "player_id": 666176, "name": "Jo Adell", "stats": ["1-5", "5", "1", "1", "1", "0", "0", "1", "10", ".236", ".280", ".384", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "SS", "id": "42479", "player_id": 672724, "name": "Oswald Peraza", "stats": ["2-5", "5", "1", "2", "0", "0", "0", "0", "12", ".280", ".341", ".463", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "LF", "id": "33954", "player_id": 642350, "name": "Jose Siri", "stats": ["1-5", "5", "1", "1", "4", "1", "0", "0", "15", ".304", ".333", ".652", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "2B", "id": "41170", "player_id": null, "name": "Nick Madrigal", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "0", "8", ".222", ".300", ".222", "0", "0"]},
+      {"order": 7, "sub": true, "pos": "2B", "id": "33546", "player_id": null, "name": "Adam Frazier", "stats": ["0-0", "0", "1", "0", "0", "0", "1", "0", "7", ".227", ".310", ".360", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "C", "id": "42047", "player_id": 681351, "name": "Logan O'Hoppe", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "2", "14", ".200", ".292", ".283", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "3B", "id": "37232", "player_id": 622268, "name": "Donovan Walton", "stats": ["1-3", "3", "2", "1", "0", "0", "1", "0", "20", ".310", ".355", ".379", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "40973", "player_id": 667755, "name": "Jose Soriano", "stats": ["4.2", "3", "3", "2", "7", "7", "1", "108-58", "2.72", "108"], "decision": null},
+      {"id": "4413990", "player_id": 681217, "name": "Chase Silseth", "stats": ["1.1", "1", "0", "0", "0", "1", "0", "20-12", "1.74", "20"], "decision": null},
+      {"id": "4722057", "player_id": 666171, "name": "Ryan Zeferjahn", "stats": ["1.0", "0", "0", "0", "1", "1", "0", "16-10", "5.74", "16"], "decision": "H, 5"},
+      {"id": "5265417", "player_id": 820862, "name": "Jose Fermin", "stats": ["0.2", "4", "5", "5", "2", "2", "1", "39-23", "5.40", "39"], "decision": "B, 1"},
+      {"id": "36023", "player_id": 608718, "name": "Brent Suter", "stats": ["0.1", "0", "0", "0", "0", "0", "0", "3-2", "4.64", "3"], "decision": null},
+      {"id": "32623", "player_id": null, "name": "Kirby Yates", "stats": ["1.0", "2", "1", "1", "0", "0", "0", "10-9", "4.32", "10"], "decision": "L, 0-1"}
+     ]
+    },
+    "away": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "CF", "id": "41197", "player_id": 664983, "name": "Jake McCarthy", "stats": ["2-4", "4", "2", "2", "1", "1", "2", "1", "23", ".288", ".335", ".473", "1", "0"]},
+      {"order": 2, "sub": false, "pos": "RF", "id": "40958", "player_id": null, "name": "Tyler Freeman", "stats": ["1-4", "4", "2", "1", "1", "0", "1", "1", "20", ".278", ".356", ".361", "0", "0"]},
+      {"order": 2, "sub": true, "pos": "1B", "id": "5014349", "player_id": 681198, "name": "TJ Rumfield", "stats": ["0-0", "0", "0", "0", "1", "0", "0", "0", "3", ".284", ".360", ".443", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "C", "id": "4416591", "player_id": 696100, "name": "Hunter Goodman", "stats": ["1-5", "5", "1", "1", "3", "1", "1", "1", "17", ".238", ".304", ".481", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "RF", "id": "4346111", "player_id": 687859, "name": "Troy Johnston", "stats": ["2-5", "5", "0", "2", "1", "0", "0", "1", "17", ".312", ".369", ".423", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "LF", "id": "34230", "player_id": 650489, "name": "Willi Castro", "stats": ["0-1", "1", "1", "0", "0", "0", "3", "0", "28", ".262", ".332", ".351", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "SS", "id": "4905919", "player_id": 678662, "name": "Ezequiel Tovar", "stats": ["0-5", "5", "0", "0", "0", "0", "0", "5", "24", ".216", ".267", ".328", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "1B", "id": "3985190", "player_id": null, "name": "Edouard Julien", "stats": ["0-2", "2", "0", "0", "0", "0", "2", "1", "19", ".204", ".311", ".282", "0", "0"]},
+      {"order": 7, "sub": true, "pos": "2B", "id": "4995563", "player_id": null, "name": "Chad Stevens", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "0", "3", ".059", ".227", ".059", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "DH", "id": "4683366", "player_id": 694514, "name": "Sterlin Thompson", "stats": ["2-4", "4", "1", "2", "1", "0", "1", "1", "24", ".194", ".306", ".258", "1", "0"]},
+      {"order": 9, "sub": false, "pos": "3B", "id": "5203102", "player_id": 691720, "name": "Kyle Karros", "stats": ["2-4", "4", "2", "2", "1", "0", "0", "0", "18", ".222", ".323", ".329", "1", "0"]}
+     ],
+     "pitching": [
+      {"id": "33839", "player_id": null, "name": "Kyle Freeland", "stats": ["5.2", "7", "6", "5", "1", "4", "1", "91-62", "8.06", "91"], "decision": null},
+      {"id": "4414483", "player_id": 678020, "name": "Seth Halvorsen", "stats": ["1.1", "1", "0", "0", "0", "1", "0", "15-10", "2.92", "15"], "decision": null},
+      {"id": "4414362", "player_id": 677955, "name": "Jaden Hill", "stats": ["0.1", "0", "2", "2", "2", "0", "0", "16-7", "3.43", "16"], "decision": "H, 10"},
+      {"id": "33750", "player_id": 622608, "name": "Antonio Senzatela", "stats": ["1.2", "2", "0", "0", "1", "0", "0", "17-12", "1.30", "17"], "decision": "W, 5-0, B, 1"}
+     ]
+    }
+   },
+   "decisions": {
+    "H": [
+     {"id": "4414362", "player_id": 677955, "name": "Jaden Hill", "record": "10"},
+     {"id": "4722057", "player_id": 666171, "name": "Ryan Zeferjahn", "record": "5"}
+    ],
+    "W": {"id": "33750", "player_id": 622608, "name": "Antonio Senzatela", "record": "5-0, B, 1"},
+    "BS": [
+     {"id": "5265417", "player_id": 820862, "name": "Jose Fermin", "record": "1"}
+    ],
+    "L": {"id": "32623", "player_id": null, "name": "Kirby Yates", "record": "0-1"}
+   },
+   "scoring": [
+    {"inning": 1, "half": "top", "team": "COL", "text": "Johnston singled to center, Freeman scored.", "away": 1, "home": 0},
+    {"inning": 3, "half": "top", "team": "COL", "text": "McCarthy homered to center (397 feet).", "away": 2, "home": 0},
+    {"inning": 3, "half": "bottom", "team": "LAA", "text": "Adell singled to left, Walton scored, Soler to second.", "away": 2, "home": 1},
+    {"inning": 3, "half": "bottom", "team": "LAA", "text": "Siri homered to left center (390 feet), Soler scored, Adell scored and Peraza scored.", "away": 2, "home": 5},
+    {"inning": 5, "half": "top", "team": "COL", "text": "S. Thompson singled to right, Castro scored, Julien to third.", "away": 3, "home": 5},
+    {"inning": 5, "half": "bottom", "team": "LAA", "text": "Grissom scored on throwing error by catcher Goodman, Peraza to third.", "away": 3, "home": 6},
+    {"inning": 8, "half": "top", "team": "COL", "text": "Karros doubled to left, S. Thompson scored.", "away": 4, "home": 6},
+    {"inning": 8, "half": "top", "team": "COL", "text": "Freeman singled to left, Karros scored, McCarthy to second.", "away": 5, "home": 6},
+    {"inning": 8, "half": "top", "team": "COL", "text": "Goodman homered to left (384 feet), McCarthy scored and Freeman scored.", "away": 8, "home": 6},
+    {"inning": 8, "half": "bottom", "team": "LAA", "text": "Soler tripled to right, Frazier scored and Walton scored.", "away": 8, "home": 8},
+    {"inning": 9, "half": "top", "team": "COL", "text": "Rumfield hit sacrifice fly to right, Karros scored, McCarthy to third.", "away": 9, "home": 8}
+   ],
+   "highlights": []
+  },
+  {
+   "id": "401815587",
+   "start": "2026-06-02T01:40Z",
+   "status": "Final",
+   "innings": 9,
+   "stage": "regular",
+   "league": null,
+   "note": null,
+   "neutral": false,
+   "venue": "Chase Field",
+   "home": {"team": "AZ", "name": "Arizona Diamondbacks", "score": 4, "winner": true, "record": "32-27"},
+   "away": {"team": "LAD", "name": "Los Angeles Dodgers", "score": 1, "winner": false, "record": "38-22"},
+   "linescore": {
+    "away": {"innings": [0, 0, 1, 0, 0, 0, 0, 0, 0], "R": 1, "H": 6, "E": 0},
+    "home": {"innings": [0, 0, 0, 0, 0, 1, 1, 2, null], "R": 4, "H": 5, "E": 0}
+   },
+   "team_stats": {
+    "home": {
+     "batting": {"atBats": "29", "runs": "4", "hits": "5", "doubles": "1", "triples": "0", "homeRuns": "3", "RBIs": "4", "walks": "0", "strikeouts": "4", "stolenBases": "0", "runnersLeftOnBase": "2", "totalBases": "15"},
+     "pitching": {"strikeouts": "5", "walks": "1", "hits": "6", "earnedRuns": "1", "homeRuns": "0", "pitches": "128", "strikes": "85"},
+     "fielding": {"errors": "0", "doublePlays": "2"}
+    },
+    "away": {
+     "batting": {"atBats": "32", "runs": "1", "hits": "6", "doubles": "2", "triples": "0", "homeRuns": "0", "RBIs": "1", "walks": "1", "strikeouts": "5", "stolenBases": "0", "runnersLeftOnBase": "14", "totalBases": "8"},
+     "pitching": {"strikeouts": "4", "walks": "0", "hits": "5", "earnedRuns": "4", "homeRuns": "3", "pitches": "113", "strikes": "76"},
+     "fielding": {"errors": "0", "doublePlays": "0"}
+    }
+   },
+   "box": {
+    "home": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "2B", "id": "32512", "player_id": 606466, "name": "Ketel Marte", "stats": ["1-4", "4", "1", "1", "2", "1", "0", "0", "18", ".262", ".317", ".462", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "RF", "id": "42404", "player_id": 682998, "name": "Corbin Carroll", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "0", "14", ".286", ".379", ".534", "1", "0"]},
+      {"order": 3, "sub": false, "pos": "SS", "id": "41355", "player_id": 672695, "name": "Geraldo Perdomo", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "0", "13", ".221", ".329", ".344", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "3B", "id": "31261", "player_id": 571448, "name": "Nolan Arenado", "stats": ["1-3", "3", "1", "1", "1", "1", "0", "1", "12", ".270", ".350", ".466", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "DH", "id": "40767", "player_id": null, "name": "Pavin Smith", "stats": ["0-2", "2", "0", "0", "0", "0", "0", "1", "8", ".125", ".300", ".125", "0", "0"]},
+      {"order": 5, "sub": true, "pos": "DH", "id": "5010500", "player_id": 699912, "name": "Jose Fernandez", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "1", "4", ".256", ".288", ".359", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "C", "id": "42464", "player_id": 672515, "name": "Gabriel Moreno", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "1", "17", ".258", ".319", ".400", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "1B", "id": "32985", "player_id": 545121, "name": "Ildemaro Vargas", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "0", "13", ".291", ".316", ".458", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "CF", "id": "41259", "player_id": 678489, "name": "Jorge Barrosa", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "0", "7", ".170", ".247", ".330", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "LF", "id": "4837403", "player_id": 694371, "name": "Tommy Troy", "stats": ["2-3", "3", "2", "2", "1", "1", "0", "0", "7", ".318", ".400", ".545", "0", "0"]},
+      {"order": 9, "sub": true, "pos": "LF", "id": "5129344", "player_id": 814439, "name": "Ryan Waldschmidt", "stats": ["0-0", "0", "0", "0", "0", "0", "0", "0", "0", ".284", ".346", ".378", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "32675", "player_id": 593958, "name": "Eduardo Rodriguez", "stats": ["6.0", "5", "1", "1", "1", "3", "0", "96-62", "2.24", "96"], "decision": null},
+      {"id": "35277", "player_id": null, "name": "Taylor Clarke", "stats": ["1.0", "0", "0", "0", "0", "2", "0", "10-8", "1.80", "10"], "decision": "W, 2-1"},
+      {"id": "5202600", "player_id": 805299, "name": "Brandyn Garcia", "stats": ["1.0", "1", "0", "0", "0", "0", "0", "9-6", "0.75", "9"], "decision": "H, 5"},
+      {"id": "35009", "player_id": null, "name": "Paul Sewald", "stats": ["1.0", "0", "0", "0", "0", "0", "0", "13-9", "3.63", "13"], "decision": "S, 15"}
+     ]
+    },
+    "away": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "DH", "id": "39832", "player_id": 660271, "name": "Shohei Ohtani", "stats": ["3-4", "4", "1", "3", "0", "0", "0", "0", "13", ".289", ".407", ".502", "1", "0"]},
+      {"order": 2, "sub": false, "pos": "CF", "id": "42468", "player_id": 681624, "name": "Andy Pages", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "0", "12", ".293", ".341", ".538", "1", "0"]},
+      {"order": 3, "sub": false, "pos": "1B", "id": "30193", "player_id": 518692, "name": "Freddie Freeman", "stats": ["0-4", "4", "0", "0", "1", "0", "0", "0", "12", ".266", ".355", ".458", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "SS", "id": "33039", "player_id": 605141, "name": "Mookie Betts", "stats": ["1-4", "4", "0", "1", "0", "0", "0", "0", "18", ".196", ".259", ".402", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "RF", "id": "34967", "player_id": 663656, "name": "Kyle Tucker", "stats": ["0-3", "3", "0", "0", "0", "0", "1", "0", "16", ".238", ".336", ".386", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "C", "id": "38309", "player_id": 669257, "name": "Will Smith", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "18", ".250", ".333", ".384", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "3B", "id": "33303", "player_id": 571970, "name": "Max Muncy", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "2", "12", ".253", ".351", ".522", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "2B", "id": "30791", "player_id": null, "name": "Miguel Rojas", "stats": ["1-2", "2", "0", "1", "0", "0", "0", "1", "9", ".261", ".316", ".341", "0", "0"]},
+      {"order": 8, "sub": true, "pos": "2B", "id": "4727589", "player_id": 690976, "name": "Alex Freeland", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "1", "4", ".234", ".308", ".364", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "LF", "id": "38994", "player_id": 669743, "name": "Alex Call", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "0", "14", ".290", ".400", ".371", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "4417806", "player_id": 686218, "name": "Emmet Sheehan", "stats": ["6.1", "3", "2", "2", "0", "3", "2", "92-58", "4.50", "92"], "decision": "L, 3-2"},
+      {"id": "42622", "player_id": 681911, "name": "Alex Vesia", "stats": ["0.2", "0", "0", "0", "0", "1", "0", "9-7", "2.21", "9"], "decision": null},
+      {"id": "5136082", "player_id": 676263, "name": "Jack Dreyer", "stats": ["1.0", "2", "2", "2", "0", "0", "1", "12-11", "2.78", "12"], "decision": null}
+     ]
+    }
+   },
+   "decisions": {
+    "L": {"id": "4417806", "player_id": 686218, "name": "Emmet Sheehan", "record": "3-2"},
+    "W": {"id": "35277", "player_id": null, "name": "Taylor Clarke", "record": "2-1"},
+    "H": [
+     {"id": "5202600", "player_id": 805299, "name": "Brandyn Garcia", "record": "5"}
+    ],
+    "S": {"id": "35009", "player_id": null, "name": "Paul Sewald", "record": "15"}
+   },
+   "scoring": [
+    {"inning": 3, "half": "top", "team": "LAD", "text": "Freeman grounded out to third, Ohtani scored.", "away": 1, "home": 0},
+    {"inning": 6, "half": "bottom", "team": "AZ", "text": "Troy homered to left (392 feet).", "away": 1, "home": 1},
+    {"inning": 7, "half": "bottom", "team": "AZ", "text": "Arenado homered to left center (389 feet).", "away": 1, "home": 2},
+    {"inning": 8, "half": "bottom", "team": "AZ", "text": "Marte homered to left (409 feet), Troy scored.", "away": 1, "home": 4}
+   ],
+   "highlights": []
+  },
+  {
+   "id": "401815588",
+   "start": "2026-06-02T01:40Z",
+   "status": "Final/10",
+   "innings": 10,
+   "stage": "regular",
+   "league": null,
+   "note": null,
+   "neutral": false,
+   "venue": "T-Mobile Park",
+   "home": {"team": "SEA", "name": "Seattle Mariners", "score": 3, "winner": true, "record": "32-29"},
+   "away": {"team": "NYM", "name": "New York Mets", "score": 2, "winner": false, "record": "26-34"},
+   "linescore": {
+    "away": {"innings": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0], "R": 2, "H": 2, "E": 0},
+    "home": {"innings": [0, 0, 1, 0, 0, 0, 1, 0, 0, 1], "R": 3, "H": 4, "E": 0}
+   },
+   "team_stats": {
+    "home": {
+     "batting": {"atBats": "31", "runs": "3", "hits": "4", "doubles": "0", "triples": "0", "homeRuns": "2", "RBIs": "3", "walks": "1", "strikeouts": "9", "stolenBases": "2", "runnersLeftOnBase": "5", "totalBases": "10"},
+     "pitching": {"strikeouts": "12", "walks": "0", "hits": "2", "earnedRuns": "2", "homeRuns": "2", "pitches": "149", "strikes": "97"},
+     "fielding": {"errors": "0", "doublePlays": "2"}
+    },
+    "away": {
+     "batting": {"atBats": "31", "runs": "2", "hits": "2", "doubles": "0", "triples": "0", "homeRuns": "2", "RBIs": "2", "walks": "0", "strikeouts": "12", "stolenBases": "0", "runnersLeftOnBase": "4", "totalBases": "8"},
+     "pitching": {"strikeouts": "9", "walks": "1", "hits": "4", "earnedRuns": "2", "homeRuns": "2", "pitches": "143", "strikes": "91"},
+     "fielding": {"errors": "0", "doublePlays": "3"}
+    }
+   },
+   "box": {
+    "home": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "SS", "id": "33210", "player_id": null, "name": "J.P. Crawford", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "2", "19", ".215", ".338", ".382", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "CF", "id": "41044", "player_id": 677594, "name": "Julio Rodriguez", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "19", ".259", ".315", ".457", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "1B", "id": "35066", "player_id": 647304, "name": "Josh Naylor", "stats": ["1-3", "3", "1", "1", "1", "1", "0", "0", "12", ".254", ".317", ".357", "0", "0"]},
+      {"order": 3, "sub": true, "pos": "RF", "id": "35042", "player_id": null, "name": "Victor Robles", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "0", "6", ".308", ".308", ".385", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "LF", "id": "36488", "player_id": null, "name": "Randy Arozarena", "stats": ["0-3", "3", "1", "0", "0", "0", "0", "1", "16", ".286", ".371", ".446", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "RF", "id": "40422", "player_id": 670042, "name": "Luke Raley", "stats": ["0-2", "2", "0", "0", "0", "0", "0", "1", "8", ".276", ".341", ".579", "0", "0"]},
+      {"order": 5, "sub": true, "pos": "1B", "id": "32861", "player_id": null, "name": "Patrick Wisdom", "stats": ["0-2", "2", "0", "0", "0", "0", "0", "2", "12", ".133", ".133", ".200", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "2B", "id": "5080641", "player_id": 702284, "name": "Cole Young", "stats": ["2-3", "3", "0", "2", "1", "0", "1", "0", "16", ".250", ".325", ".363", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "DH", "id": "33411", "player_id": null, "name": "Rob Refsnyder", "stats": ["0-2", "2", "0", "0", "0", "0", "0", "0", "9", ".117", ".193", ".234", "0", "0"]},
+      {"order": 7, "sub": true, "pos": "DH", "id": "4345621", "player_id": 686527, "name": "Dominic Canzone", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "0", "5", ".248", ".324", ".496", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "C", "id": "33667", "player_id": null, "name": "Mitch Garver", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "1", "11", ".187", ".330", ".293", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "3B", "id": "5149068", "player_id": 806068, "name": "Colt Emerson", "stats": ["1-3", "3", "1", "1", "1", "1", "0", "1", "10", ".250", ".340", ".568", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "4297897", "player_id": 676106, "name": "Emerson Hancock", "stats": ["6.0", "2", "2", "2", "0", "7", "2", "91-59", "2.80", "91"], "decision": null},
+      {"id": "5119607", "player_id": 678606, "name": "Jose Ferrer", "stats": ["1.0", "0", "0", "0", "0", "1", "0", "13-10", "1.69", "13"], "decision": null},
+      {"id": "4894467", "player_id": 666374, "name": "Matt Brash", "stats": ["1.0", "0", "0", "0", "0", "1", "0", "12-8", "0.60", "12"], "decision": null},
+      {"id": "40939", "player_id": 662253, "name": "Andres Munoz", "stats": ["1.0", "0", "0", "0", "0", "1", "0", "12-7", "4.76", "12"], "decision": null},
+      {"id": "40327", "player_id": 642100, "name": "Gabe Speier", "stats": ["1.0", "0", "0", "0", "0", "2", "0", "21-13", "2.45", "21"], "decision": "W, 1-2"}
+     ]
+    },
+    "away": {
+     "batting": [
+      {"order": 1, "sub": false, "pos": "RF", "id": "4925604", "player_id": 701807, "name": "Carson Benge", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "21", ".248", ".312", ".351", "0", "0"]},
+      {"order": 2, "sub": false, "pos": "SS", "id": "38904", "player_id": 666182, "name": "Bo Bichette", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "16", ".216", ".271", ".303", "0", "0"]},
+      {"order": 3, "sub": false, "pos": "LF", "id": "36969", "player_id": 665742, "name": "Juan Soto", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "1", "20", ".297", ".388", ".582", "0", "0"]},
+      {"order": 4, "sub": false, "pos": "1B", "id": "41575", "player_id": 676724, "name": "Jared Young", "stats": ["1-3", "3", "1", "1", "1", "1", "0", "1", "10", ".306", ".381", ".528", "0", "0"]},
+      {"order": 4, "sub": true, "pos": "1B", "id": "41034", "player_id": 668901, "name": "Mark Vientos", "stats": ["0-1", "1", "0", "0", "0", "0", "0", "1", "7", ".224", ".259", ".388", "0", "0"]},
+      {"order": 5, "sub": false, "pos": "CF", "id": "5208019", "player_id": 805999, "name": "A.J. Ewing", "stats": ["0-4", "4", "0", "0", "0", "0", "0", "2", "20", ".224", ".316", ".299", "0", "0"]},
+      {"order": 6, "sub": false, "pos": "DH", "id": "40948", "player_id": null, "name": "MJ Melendez", "stats": ["0-2", "2", "0", "0", "0", "0", "0", "2", "13", ".205", ".323", ".385", "0", "0"]},
+      {"order": 7, "sub": false, "pos": "3B", "id": "42414", "player_id": 683146, "name": "Brett Baty", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "1", "12", ".233", ".305", ".341", "0", "0"]},
+      {"order": 8, "sub": false, "pos": "2B", "id": "32146", "player_id": 543760, "name": "Marcus Semien", "stats": ["1-3", "3", "1", "1", "1", "1", "0", "1", "16", ".228", ".281", ".349", "0", "0"]},
+      {"order": 9, "sub": false, "pos": "C", "id": "33805", "player_id": 620443, "name": "Luis Torrens", "stats": ["0-3", "3", "0", "0", "0", "0", "0", "1", "14", ".208", ".269", ".281", "0", "0"]}
+     ],
+     "pitching": [
+      {"id": "4093773", "player_id": null, "name": "Austin Warren", "stats": ["1.0", "0", "0", "0", "0", "0", "0", "19-11", "1.33", "19"], "decision": null},
+      {"id": "33244", "player_id": 640455, "name": "Sean Manaea", "stats": ["5.0", "1", "1", "1", "1", "4", "1", "63-40", "5.08", "63"], "decision": null},
+      {"id": "32005", "player_id": null, "name": "Brooks Raley", "stats": ["0.2", "2", "1", "1", "0", "1", "1", "19-13", "1.61", "19"], "decision": "B, 1"},
+      {"id": "33770", "player_id": 596133, "name": "Luke Weaver", "stats": ["1.1", "0", "0", "0", "0", "1", "0", "15-9", "2.77", "15"], "decision": null},
+      {"id": "33224", "player_id": 642207, "name": "Devin Williams", "stats": ["1.0", "0", "0", "0", "0", "2", "0", "18-13", "5.40", "18"], "decision": null},
+      {"id": "36133", "player_id": null, "name": "A.J. Minter", "stats": ["0.1", "1", "1", "0", "0", "1", "0", "9-5", "0.00", "9"], "decision": "L, 0-1"}
+     ]
+    }
+   },
+   "decisions": {
+    "BS": [
+     {"id": "32005", "player_id": null, "name": "Brooks Raley", "record": "1"}
+    ],
+    "L": {"id": "36133", "player_id": null, "name": "A.J. Minter", "record": "0-1"},
+    "W": {"id": "40327", "player_id": 642100, "name": "Gabe Speier", "record": "1-2"}
+   },
+   "scoring": [
+    {"inning": 3, "half": "bottom", "team": "SEA", "text": "Emerson homered to right (368 feet).", "away": 0, "home": 1},
+    {"inning": 5, "half": "top", "team": "NYM", "text": "Young homered to center (424 feet).", "away": 1, "home": 1},
+    {"inning": 6, "half": "top", "team": "NYM", "text": "Semien homered to left (389 feet).", "away": 2, "home": 1},
+    {"inning": 7, "half": "bottom", "team": "SEA", "text": "Naylor homered to right (373 feet).", "away": 2, "home": 2},
+    {"inning": 10, "half": "bottom", "team": "SEA", "text": "Young singled to left, Arozarena scored.", "away": 2, "home": 3}
+   ],
+   "highlights": []
+  }
+ ],
+ "fetched_at": "2026-12-12T11:41:53Z"
+}
