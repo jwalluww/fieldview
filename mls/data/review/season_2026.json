@@ -135,11 +135,11 @@
       "conf": "East",
       "teams": ["CHI", "CLT"],
       "games": ["401933730", "401933737"],
-      "wins": {"CLT": 2, "CHI": 0},
+      "wins": {"CHI": 0, "CLT": 2},
       "winner": "CLT",
       "after": [
-       {"CLT": 1, "CHI": 0},
-       {"CLT": 2, "CHI": 0}
+       {"CHI": 0, "CLT": 1},
+       {"CHI": 0, "CLT": 2}
       ]
      },
      {
@@ -180,23 +180,23 @@
       "conf": "West",
       "teams": ["DAL", "POR"],
       "games": ["401933732", "401933721"],
-      "wins": {"DAL": 2, "POR": 0},
+      "wins": {"POR": 0, "DAL": 2},
       "winner": "DAL",
       "after": [
-       {"DAL": 1, "POR": 0},
-       {"DAL": 2, "POR": 0}
+       {"POR": 0, "DAL": 1},
+       {"POR": 0, "DAL": 2}
       ]
      },
      {
       "conf": "West",
       "teams": ["HOU", "SJ"],
       "games": ["401933738", "401933724", "401933715"],
-      "wins": {"SJ": 2, "HOU": 1},
+      "wins": {"HOU": 1, "SJ": 2},
       "winner": "SJ",
       "after": [
-       {"SJ": 1, "HOU": 0},
-       {"SJ": 1, "HOU": 1},
-       {"SJ": 2, "HOU": 1}
+       {"HOU": 0, "SJ": 1},
+       {"HOU": 1, "SJ": 1},
+       {"HOU": 1, "SJ": 2}
       ]
      },
      {
@@ -215,11 +215,11 @@
       "conf": "West",
       "teams": ["RSL", "VAN"],
       "games": ["401933729", "401933725"],
-      "wins": {"VAN": 2, "RSL": 0},
+      "wins": {"RSL": 0, "VAN": 2},
       "winner": "VAN",
       "after": [
-       {"VAN": 1, "RSL": 0},
-       {"VAN": 2, "RSL": 0}
+       {"RSL": 0, "VAN": 1},
+       {"RSL": 0, "VAN": 2}
       ]
      }
     ]
@@ -238,11 +238,18 @@
     "stage": "conf_final",
     "label": "Conference Finals",
     "matches": [
-     {"id": "401938766", "date": "2026-12-12", "kickoff": "2026-12-12T23:30Z", "conf": "East", "home": "NE", "away": "CLT", "state": "pending"},
-     {"id": "401938810", "date": "2026-12-12", "kickoff": "2026-12-13T02:00Z", "conf": "West", "home": "VAN", "away": "STL", "state": "pending"}
+     {"id": "401938766", "date": "2026-12-12", "kickoff": "2026-12-12T23:30Z", "conf": "East", "home": "NE", "away": "CLT", "state": "final", "hs": 2, "as": 0, "decided": "reg"},
+     {"id": "401938810", "date": "2026-12-12", "kickoff": "2026-12-13T02:00Z", "conf": "West", "home": "VAN", "away": "STL", "state": "final", "hs": 2, "as": 0, "decided": "reg"}
+    ]
+   },
+   {
+    "stage": "mls_cup",
+    "label": "MLS Cup",
+    "matches": [
+     {"id": "401938809", "date": "2026-12-18", "kickoff": "2026-12-19T02:00Z", "conf": null, "home": "VAN", "away": "NE", "state": "pending"}
     ]
    }
   ]
  },
- "fetched_at": "2026-12-12T00:36:40Z"
+ "fetched_at": "2026-12-14T01:25:51Z"
 }
