@@ -61,74 +61,409 @@
     {"title": "Jerami Grant connects for huge alley-oop slam", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/27c27922-ef07-488c-bcb8-85d3f5c1f582/27c27922-ef07-488c-bcb8-85d3f5c1f582.jpg", "url": "https://www.espn.com/video/clip/_/id/50765053/jerami-grant-connects-huge-alley-oop-slam", "duration": 20},
     {"title": "Milwaukee Bucks vs. Memphis Grizzlies: Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/8bf4a94c-24d6-48d7-8c41-e8c1cd2fdd08/8bf4a94c-24d6-48d7-8c41-e8c1cd2fdd08.jpg", "url": "https://www.espn.com/video/clip/_/id/50765291/game-highlights", "duration": 74}
    ]
-  }
- ],
- "partial": true,
- "games_remaining": 7,
- "pending": [
+  },
   {
    "id": "401910091",
    "tip": "2026-12-13T00:00Z",
-   "state": "in",
+   "status": "Final",
    "stage": "regular",
    "note": null,
-   "home": {"team": "WAS"},
-   "away": {"team": "CHA"}
+   "neutral": false,
+   "venue": "Capital One Arena",
+   "home": {"team": "WAS", "name": "Washington Wizards", "score": 90, "winner": false, "linescore": [33, 25, 17, 15], "record": "9-16"},
+   "away": {"team": "CHA", "name": "Charlotte Hornets", "score": 96, "winner": true, "linescore": [19, 24, 29, 24], "record": "6-17"},
+   "team_stats": {
+    "home": {"fieldGoalsMade-fieldGoalsAttempted": "33-81", "fieldGoalPct": "41", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "10-28", "threePointFieldGoalPct": "36", "freeThrowsMade-freeThrowsAttempted": "14-16", "freeThrowPct": "88", "totalRebounds": "43", "offensiveRebounds": "12", "assists": "20", "totalTurnovers": "16", "pointsInPaint": "34", "fastBreakPoints": "6", "largestLead": "23"},
+    "away": {"fieldGoalsMade-fieldGoalsAttempted": "34-89", "fieldGoalPct": "38", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "14-42", "threePointFieldGoalPct": "33", "freeThrowsMade-freeThrowsAttempted": "14-16", "freeThrowPct": "88", "totalRebounds": "52", "offensiveRebounds": "18", "assists": "20", "totalTurnovers": "18", "pointsInPaint": "30", "fastBreakPoints": "11", "largestLead": "6"}
+   },
+   "box": {
+    "home": [
+     {"id": "6583", "name": "Anthony Davis", "pos": "F", "starter": true, "stats": ["32", "12", "5-12", "0-0", "2-3", "11", "2", "1", "3", "3", "6", "5", "1", "-21"]},
+     {"id": "5142718", "name": "AJ Dybantsa", "pos": "F", "starter": true, "stats": ["35", "12", "4-13", "0-3", "4-4", "10", "1", "4", "0", "1", "1", "9", "2", "-20"]},
+     {"id": "5174563", "name": "Kyshawn George", "pos": "F", "starter": true, "stats": ["33", "12", "3-11", "2-6", "4-4", "7", "5", "4", "3", "2", "0", "7", "6", "0"]},
+     {"id": "5160992", "name": "Alex Sarr", "pos": "C", "starter": true, "stats": ["27", "13", "6-10", "1-3", "0-1", "4", "4", "1", "0", "3", "3", "1", "0", "+9"]},
+     {"id": "4277905", "name": "Trae Young", "pos": "G", "starter": true, "stats": ["34", "16", "6-16", "2-6", "2-2", "1", "4", "2", "0", "1", "1", "0", "1", "+2"]},
+     {"id": "6609", "name": "Khris Middleton", "pos": "F", "starter": false, "stats": ["21", "2", "1-3", "0-0", "0-0", "6", "3", "2", "3", "0", "0", "6", "3", "+7"]},
+     {"id": "5104155", "name": "Bilal Coulibaly", "pos": "G", "starter": false, "stats": ["22", "7", "2-7", "1-3", "2-2", "2", "0", "1", "0", "0", "0", "2", "1", "-16"]},
+     {"id": "5144126", "name": "Will Riley", "pos": "G", "starter": false, "stats": ["20", "6", "2-3", "2-3", "0-0", "1", "0", "0", "0", "1", "1", "0", "0", "+3"]},
+     {"id": "5238230", "name": "Tre Johnson", "pos": "G", "starter": false, "stats": ["15", "10", "4-6", "2-4", "0-0", "1", "1", "1", "0", "0", "0", "1", "2", "+6"]},
+     {"id": "2581184", "name": "Anthony Gill", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "5105841", "name": "Felix Okpara", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "5106708", "name": "John Ukomadu", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "4278129", "name": "Deandre Ayton", "pos": "C", "dnp": "COACH'S DECISION"},
+     {"id": "4432819", "name": "Tre Mann", "pos": "G", "dnp": "COACH'S DECISION"},
+     {"id": "4845374", "name": "Bub Carrington", "pos": "G", "dnp": "COACH'S DECISION"}
+    ],
+    "away": [
+     {"id": "4433249", "name": "Moussa Diabate", "pos": "F", "starter": true, "stats": ["30", "11", "5-8", "0-0", "1-2", "10", "1", "1", "2", "1", "6", "4", "0", "+6"]},
+     {"id": "4433287", "name": "Brandon Miller", "pos": "F", "starter": true, "stats": ["36", "25", "9-17", "4-10", "3-3", "9", "1", "1", "1", "2", "3", "6", "3", "+23"]},
+     {"id": "4396971", "name": "Naz Reid", "pos": "C", "starter": true, "stats": ["32", "8", "2-10", "2-7", "2-2", "14", "1", "5", "2", "0", "2", "12", "3", "+13"]},
+     {"id": "3135045", "name": "Grayson Allen", "pos": "G", "starter": true, "stats": ["27", "10", "3-10", "2-6", "2-3", "5", "1", "1", "0", "1", "0", "5", "0", "+1"]},
+     {"id": "4395651", "name": "Coby White", "pos": "G", "starter": true, "stats": ["33", "16", "6-20", "2-9", "2-2", "2", "8", "3", "2", "1", "0", "2", "2", "+16"]},
+     {"id": "4066218", "name": "Grant Williams", "pos": "F", "starter": false, "stats": ["19", "2", "1-4", "0-2", "0-0", "4", "4", "4", "0", "1", "2", "2", "2", "-8"]},
+     {"id": "4576060", "name": "Ryan Kalkbrenner", "pos": "C", "starter": false, "stats": ["13", "2", "1-3", "0-0", "0-0", "2", "0", "0", "0", "1", "2", "0", "1", "-8"]},
+     {"id": "3032979", "name": "Dennis Schroder", "pos": "G", "starter": false, "stats": ["21", "12", "3-6", "2-3", "4-4", "1", "2", "1", "0", "0", "1", "0", "1", "+11"]},
+     {"id": "4602025", "name": "Sion James", "pos": "G", "starter": false, "stats": ["8", "0", "0-3", "0-2", "0-0", "1", "1", "0", "0", "0", "1", "0", "1", "-16"]},
+     {"id": "5060701", "name": "Christian Anderson", "pos": "G", "starter": false, "stats": ["21", "10", "4-8", "2-3", "0-0", "4", "1", "0", "0", "0", "1", "3", "1", "-8"]},
+     {"id": "2583632", "name": "Royce O'Neale", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "5211176", "name": "Tidjane Salaun", "pos": "F", "dnp": "COACH'S DECISION"}
+    ]
+   },
+   "highlights": [
+    {"title": "AJ Dybantsa throws down big dunk vs. Charlotte Hornets", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/07608634-4f84-4dee-868d-410933e8861f/07608634-4f84-4dee-868d-410933e8861f.jpg", "url": "https://www.espn.com/video/clip/_/id/50765226/aj-dybantsa-throws-big-dunk-vs-charlotte-hornets", "duration": 19},
+    {"title": "Anthony Davis connects on alley-oop", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/50fae01f-01d9-4b55-b1ec-b8356edc6154/50fae01f-01d9-4b55-b1ec-b8356edc6154.jpg", "url": "https://www.espn.com/video/clip/_/id/50765299/anthony-davis-connects-alley-oop", "duration": 27},
+    {"title": "Alex Sarr elevates for flush", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/f8a23c9a-ffb0-4f60-ae69-972739e349b9/f8a23c9a-ffb0-4f60-ae69-972739e349b9.jpg", "url": "https://www.espn.com/video/clip/_/id/50765302/alex-sarr-elevates-flush", "duration": 19},
+    {"title": "AJ Dybantsa rocks the rim with dunk", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/fe620af1-134e-451e-975e-f3a119b24521/fe620af1-134e-451e-975e-f3a119b24521.jpg", "url": "https://www.espn.com/video/clip/_/id/50765367/aj-dybantsa-rocks-rim-dunk", "duration": 24},
+    {"title": "Trae Young drills triple vs. Charlotte Hornets", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/5c2a3af8-5e06-4746-88be-9cdb3f354ea1/5c2a3af8-5e06-4746-88be-9cdb3f354ea1.jpg", "url": "https://www.espn.com/video/clip/_/id/50765431/trae-young-drills-triple-vs-charlotte-hornets", "duration": 18},
+    {"title": "Tre Johnson is automatic from 3-point land", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/b1ca0e53-61ed-4c21-8757-145777c09270/b1ca0e53-61ed-4c21-8757-145777c09270.jpg", "url": "https://www.espn.com/video/clip/_/id/50765454/tre-johnson-automatic-3-point-land", "duration": 22},
+    {"title": "Tre Johnson shows off the range on triple", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/388e67d3-95ca-4c47-be89-14ba2474e472/388e67d3-95ca-4c47-be89-14ba2474e472.jpg", "url": "https://www.espn.com/video/clip/_/id/50765978/tre-johnson-shows-range-triple", "duration": 15},
+    {"title": "Kyshawn George buries 3-point shot against Charlotte Hornets", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/9b023cb5-edc2-45d9-a193-207984541d9f/9b023cb5-edc2-45d9-a193-207984541d9f.jpg", "url": "https://www.espn.com/video/clip/_/id/50766093/kyshawn-george-buries-3-point-shot-charlotte-hornets", "duration": 22},
+    {"title": "Brandon Miller drains 3 vs. Washington Wizards", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/e3180a73-94dd-4a2b-b512-5fe98a7a93c5/e3180a73-94dd-4a2b-b512-5fe98a7a93c5.jpg", "url": "https://www.espn.com/video/clip/_/id/50766135/brandon-miller-drains-3-vs-washington-wizards", "duration": 28},
+    {"title": "Charlotte Hornets vs. Washington Wizards: Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/0de9da32-5179-40ed-844a-f8ad677569e8/0de9da32-5179-40ed-844a-f8ad677569e8.jpg", "url": "https://www.espn.com/video/clip/_/id/50766257/game-highlights", "duration": 74}
+   ]
   },
   {
    "id": "401910092",
    "tip": "2026-12-13T00:30Z",
-   "state": "in",
+   "status": "Final",
    "stage": "regular",
    "note": null,
-   "home": {"team": "PHI"},
-   "away": {"team": "ORL"}
+   "neutral": false,
+   "venue": "Xfinity Mobile Arena",
+   "home": {"team": "PHI", "name": "Philadelphia 76ers", "score": 100, "winner": false, "linescore": [25, 27, 30, 18], "record": "18-8"},
+   "away": {"team": "ORL", "name": "Orlando Magic", "score": 118, "winner": true, "linescore": [37, 31, 30, 20], "record": "12-11"},
+   "team_stats": {
+    "home": {"fieldGoalsMade-fieldGoalsAttempted": "33-80", "fieldGoalPct": "41", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "9-29", "threePointFieldGoalPct": "31", "freeThrowsMade-freeThrowsAttempted": "25-34", "freeThrowPct": "74", "totalRebounds": "38", "offensiveRebounds": "10", "assists": "23", "totalTurnovers": "14", "pointsInPaint": "44", "fastBreakPoints": "14", "largestLead": "0"},
+    "away": {"fieldGoalsMade-fieldGoalsAttempted": "39-82", "fieldGoalPct": "48", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "16-39", "threePointFieldGoalPct": "41", "freeThrowsMade-freeThrowsAttempted": "24-28", "freeThrowPct": "86", "totalRebounds": "49", "offensiveRebounds": "12", "assists": "29", "totalTurnovers": "18", "pointsInPaint": "42", "fastBreakPoints": "14", "largestLead": "20"}
+   },
+   "box": {
+    "home": [
+     {"id": "1966", "name": "LeBron James", "pos": "F", "starter": true, "stats": ["33", "16", "6-12", "3-6", "1-3", "4", "5", "2", "0", "1", "0", "4", "1", "-10"]},
+     {"id": "4870562", "name": "Dominick Barlow", "pos": "F", "starter": true, "stats": ["14", "6", "3-6", "0-1", "0-2", "2", "1", "0", "0", "1", "2", "0", "3", "-13"]},
+     {"id": "3059318", "name": "Joel Embiid", "pos": "C", "starter": true, "stats": ["35", "14", "4-13", "0-0", "6-7", "11", "5", "3", "1", "1", "3", "8", "1", "-21"]},
+     {"id": "4431678", "name": "Tyrese Maxey", "pos": "G", "starter": true, "stats": ["34", "29", "7-15", "0-5", "15-18", "1", "2", "1", "3", "1", "0", "1", "1", "-26"]},
+     {"id": "5124612", "name": "VJ Edgecombe", "pos": "G", "starter": true, "stats": ["38", "9", "4-12", "0-3", "1-2", "5", "6", "2", "3", "1", "2", "3", "1", "-7"]},
+     {"id": "4432446", "name": "Jabari Walker", "pos": "F", "starter": false, "stats": ["7", "0", "0-1", "0-0", "0-0", "3", "1", "0", "0", "0", "1", "2", "1", "-7"]},
+     {"id": "4711297", "name": "Justin Edwards", "pos": "F", "starter": false, "stats": ["9", "0", "0-0", "0-0", "0-0", "0", "1", "1", "0", "0", "0", "0", "3", "-2"]},
+     {"id": "3904625", "name": "Tacko Fall", "pos": "C", "starter": false, "stats": ["5", "2", "1-1", "0-0", "0-0", "2", "0", "2", "0", "1", "0", "2", "2", "-1"]},
+     {"id": "5105637", "name": "Adem Bona", "pos": "C", "starter": false, "stats": ["8", "2", "0-1", "0-0", "2-2", "6", "0", "0", "0", "0", "1", "5", "0", "+4"]},
+     {"id": "2581018", "name": "Kentavious Caldwell-Pope", "pos": "G", "starter": false, "stats": ["30", "11", "4-8", "3-6", "0-0", "2", "2", "0", "2", "1", "0", "2", "4", "-2"]},
+     {"id": "4351851", "name": "Anfernee Simons", "pos": "G", "starter": false, "stats": ["24", "9", "3-10", "3-8", "0-0", "2", "0", "1", "0", "0", "1", "1", "3", "-6"]},
+     {"id": "4873090", "name": "Labaron Philon Jr.", "pos": "G", "starter": false, "stats": ["3", "2", "1-1", "0-0", "0-0", "0", "0", "0", "0", "0", "0", "0", "0", "+1"]}
+    ],
+    "away": [
+     {"id": "4566434", "name": "Franz Wagner", "pos": "F", "starter": true, "stats": ["18", "18", "7-11", "0-0", "4-4", "2", "6", "2", "1", "0", "1", "1", "2", "+15"]},
+     {"id": "4277847", "name": "Wendell Carter Jr.", "pos": "C", "starter": true, "stats": ["31", "6", "2-4", "0-1", "2-3", "10", "1", "1", "0", "1", "2", "8", "4", "+15"]},
+     {"id": "4348700", "name": "Goga Bitadze", "pos": "C", "starter": true, "stats": ["28", "6", "3-6", "0-1", "0-0", "11", "2", "2", "1", "2", "2", "9", "4", "+7"]},
+     {"id": "4066320", "name": "Desmond Bane", "pos": "G", "starter": true, "stats": ["36", "20", "5-9", "4-6", "6-7", "4", "4", "3", "1", "1", "3", "1", "2", "+14"]},
+     {"id": "4432165", "name": "Jalen Suggs", "pos": "G", "starter": true, "stats": ["27", "22", "8-19", "5-12", "1-2", "5", "4", "4", "1", "1", "1", "4", "3", "+20"]},
+     {"id": "4278572", "name": "Jamal Cain", "pos": "F", "starter": false, "stats": ["2", "0", "0-0", "0-0", "0-0", "0", "0", "0", "0", "0", "0", "0", "0", "+2"]},
+     {"id": "4702382", "name": "Tristan da Silva", "pos": "F", "starter": false, "stats": ["32", "15", "5-12", "5-10", "0-0", "3", "2", "1", "1", "0", "0", "3", "0", "+7"]},
+     {"id": "6478", "name": "Nikola Vucevic", "pos": "C", "starter": false, "stats": ["11", "0", "0-3", "0-3", "0-0", "5", "1", "0", "0", "0", "3", "2", "1", "0"]},
+     {"id": "3133635", "name": "Jevon Carter", "pos": "G", "starter": false, "stats": ["6", "3", "0-1", "0-1", "3-3", "0", "1", "0", "1", "0", "0", "0", "0", "+3"]},
+     {"id": "4397140", "name": "Kevin Porter Jr.", "pos": "G", "starter": false, "stats": ["17", "14", "3-5", "0-0", "8-9", "1", "2", "4", "1", "0", "0", "1", "5", "0"]},
+     {"id": "4712849", "name": "Anthony Black", "pos": "G", "starter": false, "stats": ["30", "10", "4-10", "2-5", "0-0", "8", "6", "0", "1", "0", "0", "8", "0", "+5"]},
+     {"id": "5239561", "name": "Jase Richardson", "pos": "G", "starter": false, "stats": ["2", "4", "2-2", "0-0", "0-0", "0", "0", "0", "0", "0", "0", "0", "0", "+2"]}
+    ]
+   },
+   "highlights": [
+    {"title": "Orlando Magic vs. Philadelphia 76ers: Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/72318626-fcb2-4bb6-bdc0-ce33dd5844d6/72318626-fcb2-4bb6-bdc0-ce33dd5844d6.jpg", "url": "https://www.espn.com/video/clip/_/id/50766522/game-highlights", "duration": 72},
+    {"title": "Franz Wagner gets the hoop and the harm", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/e70b2d68-c35e-4bf8-8f7d-afdcca4af05c/e70b2d68-c35e-4bf8-8f7d-afdcca4af05c.jpg", "url": "https://www.espn.com/video/clip/_/id/50765443/franz-wagner-gets-hoop-harm", "duration": 22},
+    {"title": "Desmond Bane is automatic from 3-point land", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/e269606e-d707-4c0b-acd3-80e5d4126720/e269606e-d707-4c0b-acd3-80e5d4126720.jpg", "url": "https://www.espn.com/video/clip/_/id/50765463/desmond-bane-automatic-3-point-land", "duration": 18},
+    {"title": "Dominick Barlow skies for big flush", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/25de2dd1-b51c-4f66-9ffc-9fb799ad79b6/25de2dd1-b51c-4f66-9ffc-9fb799ad79b6.jpg", "url": "https://www.espn.com/video/clip/_/id/50765634/dominick-barlow-skies-big-flush", "duration": 23},
+    {"title": "Dominick Barlow rocks the rim with powerful dunk", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/71b55373-0b6d-4529-8747-a3e68157301a/71b55373-0b6d-4529-8747-a3e68157301a.jpg", "url": "https://www.espn.com/video/clip/_/id/50765750/dominick-barlow-rocks-rim-powerful-dunk", "duration": 23},
+    {"title": "LeBron James with the and-1 bucket", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/324acc6c-88d4-4482-949b-f2a2a3408931/324acc6c-88d4-4482-949b-f2a2a3408931.jpg", "url": "https://www.espn.com/video/clip/_/id/50765831/lebron-james-1-bucket", "duration": 26},
+    {"title": "VJ Edgecombe skies for big slam", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/d05e30e1-95af-4438-a317-f8bfb13680d5/d05e30e1-95af-4438-a317-f8bfb13680d5.jpg", "url": "https://www.espn.com/video/clip/_/id/50766049/vj-edgecombe-skies-big-slam", "duration": 28}
+   ]
   },
   {
    "id": "401910093",
    "tip": "2026-12-13T01:00Z",
-   "state": "pre",
+   "status": "Final",
    "stage": "regular",
    "note": null,
-   "home": {"team": "CLE"},
-   "away": {"team": "GSW"}
+   "neutral": false,
+   "venue": "Rocket Arena",
+   "home": {"team": "CLE", "name": "Cleveland Cavaliers", "score": 106, "winner": false, "linescore": [31, 26, 24, 25], "record": "10-15"},
+   "away": {"team": "GSW", "name": "Golden State Warriors", "score": 116, "winner": true, "linescore": [23, 28, 32, 33], "record": "14-10"},
+   "team_stats": {
+    "home": {"fieldGoalsMade-fieldGoalsAttempted": "41-86", "fieldGoalPct": "48", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "10-41", "threePointFieldGoalPct": "24", "freeThrowsMade-freeThrowsAttempted": "14-22", "freeThrowPct": "64", "totalRebounds": "36", "offensiveRebounds": "10", "assists": "27", "totalTurnovers": "15", "pointsInPaint": "60", "fastBreakPoints": "15", "largestLead": "13"},
+    "away": {"fieldGoalsMade-fieldGoalsAttempted": "41-76", "fieldGoalPct": "54", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "15-36", "threePointFieldGoalPct": "42", "freeThrowsMade-freeThrowsAttempted": "19-26", "freeThrowPct": "73", "totalRebounds": "38", "offensiveRebounds": "6", "assists": "31", "totalTurnovers": "22", "pointsInPaint": "44", "fastBreakPoints": "14", "largestLead": "17"}
+   },
+   "box": {
+    "home": [
+     {"id": "4066328", "name": "Jarrett Allen", "pos": "C", "starter": true, "stats": ["24", "4", "2-3", "0-0", "0-0", "3", "0", "1", "0", "0", "1", "2", "1", "-6"]},
+     {"id": "4432158", "name": "Evan Mobley", "pos": "C", "starter": true, "stats": ["36", "25", "11-16", "1-4", "2-8", "10", "4", "2", "2", "0", "3", "7", "2", "-6"]},
+     {"id": "3992", "name": "James Harden", "pos": "G", "starter": true, "stats": ["37", "16", "4-10", "3-8", "5-5", "3", "9", "2", "2", "0", "1", "2", "1", "-11"]},
+     {"id": "3908809", "name": "Donovan Mitchell", "pos": "G", "starter": true, "stats": ["37", "38", "15-25", "6-10", "2-3", "4", "4", "4", "1", "0", "1", "3", "0", "-4"]},
+     {"id": "5041951", "name": "Meleek Thomas", "pos": "G", "starter": true, "stats": ["21", "6", "3-8", "0-3", "0-0", "3", "2", "0", "1", "0", "1", "2", "4", "-15"]},
+     {"id": "4702134", "name": "Norchad Omier", "pos": "C", "starter": false, "stats": ["15", "2", "1-4", "0-2", "0-0", "5", "2", "1", "1", "0", "1", "4", "5", "+5"]},
+     {"id": "4066757", "name": "Sam Merrill", "pos": "G", "starter": false, "stats": ["28", "6", "2-7", "0-4", "2-2", "4", "2", "2", "4", "2", "2", "2", "4", "-1"]},
+     {"id": "4576087", "name": "Peyton Watson", "pos": "G", "starter": false, "stats": ["31", "7", "3-8", "0-5", "1-2", "4", "4", "2", "1", "0", "0", "4", "1", "-1"]},
+     {"id": "4702099", "name": "Zack Austin", "pos": "G", "starter": false, "stats": ["5", "2", "0-3", "0-3", "2-2", "0", "0", "0", "1", "1", "0", "0", "0", "-7"]},
+     {"id": "5023693", "name": "Tyrese Proctor", "pos": "G", "starter": false, "stats": ["6", "0", "0-2", "0-2", "0-0", "0", "0", "0", "0", "0", "0", "0", "2", "-4"]},
+     {"id": "2995706", "name": "Mario Hezonja", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "3934723", "name": "Thomas Bryant", "pos": "C", "dnp": "COACH'S DECISION"},
+     {"id": "4683747", "name": "Jaylon Tyson", "pos": "G", "dnp": "COACH'S DECISION"},
+     {"id": "4701233", "name": "Craig Porter Jr.", "pos": "G", "dnp": "COACH'S DECISION"}
+    ],
+    "away": [
+     {"id": "4997536", "name": "Gui Santos", "pos": "F", "starter": true, "stats": ["25", "6", "1-6", "0-4", "4-6", "1", "4", "2", "0", "0", "0", "1", "0", "+14"]},
+     {"id": "5175737", "name": "Yaxel Lendeborg", "pos": "F", "starter": true, "stats": ["36", "27", "12-20", "3-7", "0-0", "7", "9", "3", "2", "2", "1", "6", "0", "-7"]},
+     {"id": "4397886", "name": "Charles Bassey", "pos": "C", "starter": true, "stats": ["24", "12", "4-5", "0-0", "4-6", "7", "3", "2", "1", "1", "1", "6", "3", "+12"]},
+     {"id": "3975", "name": "Stephen Curry", "pos": "G", "starter": true, "stats": ["30", "24", "9-16", "3-9", "3-3", "4", "2", "2", "0", "0", "1", "3", "1", "+15"]},
+     {"id": "4709138", "name": "Brandin Podziemski", "pos": "G", "starter": true, "stats": ["37", "24", "8-10", "4-5", "4-4", "6", "6", "1", "1", "0", "1", "5", "2", "+11"]},
+     {"id": "2990969", "name": "Georges Niang", "pos": "F", "starter": false, "stats": ["18", "6", "2-5", "2-3", "0-0", "2", "0", "2", "0", "0", "1", "1", "1", "+15"]},
+     {"id": "4703396", "name": "Graham Ike", "pos": "F", "starter": false, "stats": ["2", "0", "0-0", "0-0", "0-0", "0", "0", "0", "0", "0", "0", "0", "1", "+4"]},
+     {"id": "3213", "name": "Al Horford", "pos": "C", "starter": false, "stats": ["21", "5", "2-5", "1-3", "0-0", "4", "2", "2", "0", "1", "0", "4", "1", "-9"]},
+     {"id": "3134903", "name": "Gary Payton II", "pos": "G", "starter": false, "stats": ["10", "0", "0-1", "0-1", "0-0", "4", "2", "2", "2", "0", "1", "3", "1", "+6"]},
+     {"id": "4066436", "name": "De'Anthony Melton", "pos": "G", "starter": false, "stats": ["24", "10", "3-7", "2-4", "2-3", "3", "3", "3", "2", "1", "0", "3", "2", "0"]},
+     {"id": "4397040", "name": "Brandon Williams", "pos": "G", "starter": false, "stats": ["13", "2", "0-1", "0-0", "2-4", "0", "0", "1", "0", "0", "0", "0", "2", "-11"]},
+     {"id": "6589", "name": "Draymond Green", "pos": "F", "dnp": "RIGHT SHOULDER"},
+     {"id": "4897449", "name": "Malevy Leons", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "4433149", "name": "LJ Cryer", "pos": "G", "dnp": "COACH'S DECISION"},
+     {"id": "4897262", "name": "Will Richard", "pos": "G", "dnp": "COACH'S DECISION"}
+    ]
+   },
+   "highlights": [
+    {"title": "Brandin Podziemski knocks down the triple", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/4aff4e27-6182-4067-bb57-53b67385a042/4aff4e27-6182-4067-bb57-53b67385a042.jpg", "url": "https://www.espn.com/video/clip/_/id/50765827/brandin-podziemski-knocks-triple", "duration": 16},
+    {"title": "Stephen Curry gets the and-1 to fall", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/f1b45317-105d-4c27-bf05-fcd53386dd14/f1b45317-105d-4c27-bf05-fcd53386dd14.jpg", "url": "https://www.espn.com/video/clip/_/id/50766227/stephen-curry-gets-1-fall", "duration": 28},
+    {"title": "Brandin Podziemski shows off the range on triple", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/4510416a-838d-4f32-be25-199967d5fdc5/4510416a-838d-4f32-be25-199967d5fdc5.jpg", "url": "https://www.espn.com/video/clip/_/id/50766371/brandin-podziemski-shows-range-triple", "duration": 20},
+    {"title": "Golden State Warriors vs. Cleveland Cavaliers: Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/733f1ca6-d053-4618-9c60-1fc35b4e8887/733f1ca6-d053-4618-9c60-1fc35b4e8887.jpg", "url": "https://www.espn.com/video/clip/_/id/50766651/game-highlights", "duration": 74}
+   ]
   },
   {
    "id": "401910094",
    "tip": "2026-12-13T01:30Z",
-   "state": "pre",
+   "status": "Final",
    "stage": "regular",
    "note": null,
-   "home": {"team": "MIA"},
-   "away": {"team": "NYK"}
+   "neutral": false,
+   "venue": "Kaseya Center",
+   "home": {"team": "MIA", "name": "Miami Heat", "score": 104, "winner": true, "linescore": [27, 27, 29, 21], "record": "16-8"},
+   "away": {"team": "NYK", "name": "New York Knicks", "score": 98, "winner": false, "linescore": [17, 27, 24, 30], "record": "13-12"},
+   "team_stats": {
+    "home": {"fieldGoalsMade-fieldGoalsAttempted": "36-84", "fieldGoalPct": "43", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "16-47", "threePointFieldGoalPct": "34", "freeThrowsMade-freeThrowsAttempted": "16-27", "freeThrowPct": "59", "totalRebounds": "56", "offensiveRebounds": "16", "assists": "20", "totalTurnovers": "17", "pointsInPaint": "36", "fastBreakPoints": "18", "largestLead": "17"},
+    "away": {"fieldGoalsMade-fieldGoalsAttempted": "35-97", "fieldGoalPct": "36", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "16-48", "threePointFieldGoalPct": "33", "freeThrowsMade-freeThrowsAttempted": "12-18", "freeThrowPct": "67", "totalRebounds": "49", "offensiveRebounds": "17", "assists": "20", "totalTurnovers": "12", "pointsInPaint": "34", "fastBreakPoints": "9", "largestLead": "2"}
+   },
+   "box": {
+    "home": [
+     {"id": "3032977", "name": "Giannis Antetokounmpo", "pos": "F", "starter": true, "stats": ["33", "23", "10-19", "1-2", "2-7", "17", "7", "6", "1", "1", "9", "8", "4", "+9"]},
+     {"id": "4431772", "name": "Myron Gardner", "pos": "F", "starter": true, "stats": ["27", "0", "0-2", "0-2", "0-0", "7", "3", "0", "0", "1", "3", "4", "2", "-3"]},
+     {"id": "4066261", "name": "Bam Adebayo", "pos": "C", "starter": true, "stats": ["31", "11", "3-9", "0-3", "5-6", "14", "2", "2", "0", "0", "1", "13", "1", "+5"]},
+     {"id": "6475", "name": "Klay Thompson", "pos": "G", "starter": true, "stats": ["22", "15", "4-11", "3-10", "4-6", "1", "0", "2", "1", "2", "0", "1", "1", "+15"]},
+     {"id": "4278053", "name": "Davion Mitchell", "pos": "G", "starter": true, "stats": ["38", "15", "6-14", "1-6", "2-2", "1", "7", "2", "2", "1", "0", "1", "3", "+12"]},
+     {"id": "3059319", "name": "Andrew Wiggins", "pos": "F", "starter": false, "stats": ["19", "5", "2-5", "1-3", "0-0", "0", "0", "1", "3", "0", "0", "0", "0", "+5"]},
+     {"id": "3064482", "name": "Bobby Portis", "pos": "F", "starter": false, "stats": ["15", "12", "4-8", "4-6", "0-0", "7", "0", "1", "0", "0", "2", "5", "0", "-7"]},
+     {"id": "4997528", "name": "Nikola Jovic", "pos": "F", "starter": false, "stats": ["17", "6", "2-4", "2-4", "0-0", "4", "1", "1", "0", "1", "1", "3", "1", "+5"]},
+     {"id": "4066993", "name": "Dru Smith", "pos": "G", "starter": false, "stats": ["10", "0", "0-3", "0-3", "0-0", "1", "0", "0", "0", "0", "0", "1", "3", "-6"]},
+     {"id": "5107157", "name": "Ryan Conwell", "pos": "G", "starter": false, "stats": ["28", "17", "5-9", "4-8", "3-6", "4", "0", "2", "1", "0", "0", "4", "2", "-5"]},
+     {"id": "3899664", "name": "Simone Fontecchio", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "4431786", "name": "Keshad Johnson", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "4278076", "name": "Nick Richards", "pos": "C", "dnp": "COACH'S DECISION"},
+     {"id": "2528210", "name": "Tim Hardaway Jr.", "pos": "G", "dnp": "COACH'S DECISION"},
+     {"id": "4837356", "name": "Tre Donaldson", "pos": "G", "dnp": "COACH'S DECISION"}
+    ],
+    "away": [
+     {"id": "3934719", "name": "OG Anunoby", "pos": "F", "starter": true, "stats": ["26", "21", "7-17", "7-13", "0-0", "8", "1", "1", "1", "1", "4", "4", "2", "+5"]},
+     {"id": "3136195", "name": "Karl-Anthony Towns", "pos": "C", "starter": true, "stats": ["31", "15", "6-11", "0-2", "3-3", "15", "1", "2", "0", "1", "7", "8", "4", "+11"]},
+     {"id": "3062679", "name": "Josh Hart", "pos": "G", "starter": true, "stats": ["32", "2", "1-5", "0-2", "0-0", "5", "1", "0", "1", "0", "0", "5", "3", "-3"]},
+     {"id": "3147657", "name": "Mikal Bridges", "pos": "G", "starter": true, "stats": ["38", "16", "4-11", "4-9", "4-6", "7", "4", "1", "1", "3", "2", "5", "0", "-1"]},
+     {"id": "3934672", "name": "Jalen Brunson", "pos": "G", "starter": true, "stats": ["37", "24", "9-26", "2-9", "4-7", "3", "6", "3", "2", "0", "0", "3", "2", "-10"]},
+     {"id": "5289900", "name": "Mohamed Diawara", "pos": "F", "starter": false, "stats": ["11", "3", "1-2", "1-2", "0-0", "0", "2", "0", "0", "0", "0", "0", "2", "+4"]},
+     {"id": "6585", "name": "Andre Drummond", "pos": "C", "starter": false, "stats": ["12", "2", "1-4", "0-0", "0-0", "5", "0", "1", "0", "2", "3", "2", "1", "-21"]},
+     {"id": "4432808", "name": "James Wiseman", "pos": "C", "starter": false, "stats": ["6", "1", "0-1", "0-0", "1-2", "3", "0", "1", "0", "0", "0", "3", "2", "+4"]},
+     {"id": "3914044", "name": "Landry Shamet", "pos": "G", "starter": false, "stats": ["26", "3", "1-9", "1-7", "0-0", "2", "1", "1", "1", "0", "1", "1", "3", "-16"]},
+     {"id": "4277869", "name": "Jose Alvarado", "pos": "G", "starter": false, "stats": ["6", "0", "0-3", "0-2", "0-0", "0", "0", "0", "0", "0", "0", "0", "1", "-9"]},
+     {"id": "4433225", "name": "Tyler Kolek", "pos": "G", "starter": false, "stats": ["17", "11", "5-8", "1-2", "0-0", "1", "4", "0", "1", "0", "0", "1", "1", "+6"]},
+     {"id": "4897943", "name": "Dalton Knecht", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "5211983", "name": "Pacome Dadiet", "pos": "F", "dnp": "COACH'S DECISION"}
+    ]
+   },
+   "highlights": [
+    {"title": "Heat down Knicks for 10th straight home win", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/c64245f8-2e4c-4ca7-8fe2-6f558b39f474/c64245f8-2e4c-4ca7-8fe2-6f558b39f474.jpg", "url": "https://www.espn.com/video/clip/_/id/50766907/heat-knicks-10th-straight-home-win", "duration": 72},
+    {"title": "Giannis powers in for a Heat and-1 bucket", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/2604d2f6-a22f-4c2c-8eec-9074a2a50ed3/2604d2f6-a22f-4c2c-8eec-9074a2a50ed3.jpg", "url": "https://www.espn.com/video/clip/_/id/50765847/giannis-powers-heat-1-bucket", "duration": 32},
+    {"title": "Giannis gets up for Heat putback jam", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/1cc7f836-b1cd-4ff7-9419-3ea98e7c4e26/1cc7f836-b1cd-4ff7-9419-3ea98e7c4e26.jpg", "url": "https://www.espn.com/video/clip/_/id/50765873/giannis-gets-heat-putback-jam", "duration": 14},
+    {"title": "Jalen Brunson gets the and-1 bucket to fall for the Knicks", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/31c46b40-e021-459d-8176-0a85a5de50ad/31c46b40-e021-459d-8176-0a85a5de50ad.jpg", "url": "https://www.espn.com/video/clip/_/id/50765987/jalen-brunson-gets-1-bucket-fall-knicks", "duration": 23},
+    {"title": "KAT lays in the and-1 bucket for the Knicks", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/7c287576-889e-4c30-ab76-446ace817e07/7c287576-889e-4c30-ab76-446ace817e07.jpg", "url": "https://www.espn.com/video/clip/_/id/50766194/kat-lays-1-bucket-knicks", "duration": 27},
+    {"title": "Bobby Portis Jr. drains back-to-back-to-back 3s for the Heat", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/3233ad35-7373-4bb7-922a-849c7cb48620/3233ad35-7373-4bb7-922a-849c7cb48620.jpg", "url": "https://www.espn.com/video/clip/_/id/50766579/bobby-portis-jr-drains-back-back-back-3s-heat", "duration": 29},
+    {"title": "Tyler Kolek drains a 3 to force a timeout from the Heat", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/2c589295-ba59-4cbc-9ea1-e293a334adfc/2c589295-ba59-4cbc-9ea1-e293a334adfc.jpg", "url": "https://www.espn.com/video/clip/_/id/50766822/tyler-kolek-drains-3-force-the-heat", "duration": 20},
+    {"title": "Jalen Brunson somehow gets the and-1 to fall", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/c127efdc-beaf-4abf-bac9-4097a8842152/c127efdc-beaf-4abf-bac9-4097a8842152.jpg", "url": "https://www.espn.com/video/clip/_/id/50766892/jalen-brunson-somehow-gets-1-fall", "duration": 23},
+    {"title": "Giannis drains a 3 to keep the Heat in control", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/95a82f04-9ffb-426d-b081-81198eece538/95a82f04-9ffb-426d-b081-81198eece538.jpg", "url": "https://www.espn.com/video/clip/_/id/50766911/giannis-drains-3-keep-heat-control", "duration": 17}
+   ]
   },
   {
    "id": "401910095",
    "tip": "2026-12-13T02:00Z",
-   "state": "pre",
+   "status": "Final",
    "stage": "regular",
    "note": null,
-   "home": {"team": "PHX"},
-   "away": {"team": "MIN"}
+   "neutral": false,
+   "venue": "Mortgage Matchup Center",
+   "home": {"team": "PHX", "name": "Phoenix Suns", "score": 119, "winner": false, "linescore": [20, 28, 37, 34], "record": "10-14"},
+   "away": {"team": "MIN", "name": "Minnesota Timberwolves", "score": 131, "winner": true, "linescore": [43, 28, 32, 28], "record": "19-7"},
+   "team_stats": {
+    "home": {"fieldGoalsMade-fieldGoalsAttempted": "44-83", "fieldGoalPct": "53", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "10-24", "threePointFieldGoalPct": "42", "freeThrowsMade-freeThrowsAttempted": "21-25", "freeThrowPct": "84", "totalRebounds": "32", "offensiveRebounds": "8", "assists": "26", "totalTurnovers": "12", "pointsInPaint": "54", "fastBreakPoints": "17", "largestLead": "0"},
+    "away": {"fieldGoalsMade-fieldGoalsAttempted": "47-84", "fieldGoalPct": "56", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "18-34", "threePointFieldGoalPct": "53", "freeThrowsMade-freeThrowsAttempted": "19-28", "freeThrowPct": "68", "totalRebounds": "36", "offensiveRebounds": "12", "assists": "30", "totalTurnovers": "13", "pointsInPaint": "44", "fastBreakPoints": "12", "largestLead": "25"}
+   },
+   "box": {
+    "home": [
+     {"id": "3155526", "name": "Dillon Brooks", "pos": "F", "starter": true, "stats": ["31", "28", "11-19", "3-6", "3-3", "4", "1", "3", "1", "0", "2", "2", "3", "-9"]},
+     {"id": "4066383", "name": "Miles Bridges", "pos": "F", "starter": true, "stats": ["29", "26", "10-11", "2-3", "4-4", "6", "2", "1", "1", "1", "1", "5", "3", "-8"]},
+     {"id": "5203685", "name": "Khaman Maluach", "pos": "C", "starter": true, "stats": ["19", "0", "0-2", "0-1", "0-0", "5", "0", "0", "0", "2", "1", "4", "2", "-8"]},
+     {"id": "3136193", "name": "Devin Booker", "pos": "G", "starter": true, "stats": ["36", "22", "7-17", "1-5", "7-10", "0", "3", "4", "1", "0", "0", "0", "3", "-23"]},
+     {"id": "4278585", "name": "Collin Gillespie", "pos": "G", "starter": true, "stats": ["27", "6", "2-7", "2-5", "0-0", "3", "8", "2", "1", "0", "1", "2", "2", "+2"]},
+     {"id": "4601023", "name": "Oso Ighodaro", "pos": "F", "starter": false, "stats": ["14", "2", "1-2", "0-0", "0-0", "2", "1", "0", "0", "0", "1", "1", "2", "-15"]},
+     {"id": "4888725", "name": "Ryan Dunn", "pos": "F", "starter": false, "stats": ["19", "0", "0-1", "0-1", "0-0", "2", "2", "1", "1", "1", "0", "2", "0", "-5"]},
+     {"id": "5041953", "name": "Koa Peat", "pos": "F", "starter": false, "stats": ["14", "8", "3-5", "0-0", "2-2", "2", "1", "0", "0", "0", "0", "2", "3", "+7"]},
+     {"id": "5105977", "name": "Rasheer Fleming", "pos": "F", "starter": false, "stats": ["3", "2", "1-2", "0-0", "0-0", "0", "0", "0", "0", "0", "0", "0", "0", "+11"]},
+     {"id": "3907497", "name": "Dejounte Murray", "pos": "G", "starter": false, "stats": ["20", "8", "2-8", "0-0", "4-5", "6", "4", "1", "0", "0", "2", "4", "4", "-16"]},
+     {"id": "4278402", "name": "Jordan Goodwin", "pos": "G", "starter": false, "stats": ["22", "10", "4-6", "2-3", "0-0", "2", "2", "0", "0", "1", "0", "2", "3", "-18"]},
+     {"id": "4280245", "name": "Jamaree Bouyea", "pos": "G", "starter": false, "stats": ["3", "7", "3-3", "0-0", "1-1", "0", "1", "0", "0", "0", "0", "0", "0", "+11"]},
+     {"id": "4592714", "name": "Pat Spencer", "pos": "G", "starter": false, "stats": ["3", "0", "0-0", "0-0", "0-0", "0", "1", "0", "2", "0", "0", "0", "0", "+11"]}
+    ],
+    "away": [
+     {"id": "4431671", "name": "Jaden McDaniels", "pos": "F", "starter": true, "stats": ["30", "11", "5-9", "1-3", "0-0", "4", "4", "2", "0", "0", "1", "3", "5", "+10"]},
+     {"id": "4433247", "name": "Jonathan Kuminga", "pos": "F", "starter": true, "stats": ["35", "25", "9-14", "5-7", "2-2", "6", "2", "1", "0", "0", "3", "3", "3", "+7"]},
+     {"id": "3032976", "name": "Rudy Gobert", "pos": "C", "starter": true, "stats": ["35", "12", "5-10", "0-0", "2-5", "9", "6", "0", "1", "3", "4", "5", "3", "+8"]},
+     {"id": "4397002", "name": "Ayo Dosunmu", "pos": "G", "starter": true, "stats": ["36", "23", "7-13", "4-5", "5-6", "2", "8", "1", "0", "0", "1", "1", "2", "+12"]},
+     {"id": "4592492", "name": "Bones Hyland", "pos": "G", "starter": true, "stats": ["34", "28", "10-18", "7-14", "1-1", "5", "6", "4", "1", "0", "1", "4", "0", "+11"]},
+     {"id": "3136196", "name": "Trey Lyles", "pos": "F", "starter": false, "stats": ["29", "2", "1-7", "0-3", "0-0", "6", "0", "0", "2", "0", "2", "4", "3", "+9"]},
+     {"id": "4433569", "name": "Johni Broome", "pos": "F", "starter": false, "stats": ["13", "5", "2-3", "0-0", "1-1", "3", "0", "2", "1", "0", "0", "3", "1", "+4"]},
+     {"id": "4895758", "name": "Cody Williams", "pos": "F", "starter": false, "stats": ["2", "0", "0-0", "0-0", "0-0", "0", "0", "0", "0", "0", "0", "0", "1", "-7"]},
+     {"id": "5061585", "name": "Isaiah Evans", "pos": "F", "starter": false, "stats": ["2", "0", "0-1", "0-0", "0-0", "0", "0", "0", "0", "0", "0", "0", "0", "-7"]},
+     {"id": "4592979", "name": "Zyon Pullin", "pos": "G", "starter": false, "stats": ["25", "25", "8-9", "1-2", "8-13", "1", "4", "0", "2", "0", "0", "1", "3", "+13"]},
+     {"id": "5279133", "name": "Joan Beringer", "pos": "F", "dnp": "LEFT KNEE SORENESS"},
+     {"id": "4432247", "name": "Jaylen Clark", "pos": "G", "dnp": "RIGHT HAMSTRING STRAIN"}
+    ]
+   },
+   "highlights": [
+    {"title": "Bones Hyland nails the 3-pointer vs. Phoenix Suns", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/dbb7dc19-d2b6-4845-998d-e58cb45f22d9/dbb7dc19-d2b6-4845-998d-e58cb45f22d9.jpg", "url": "https://www.espn.com/video/clip/_/id/50766042/bones-hyland-nails-3-pointer-vs-phoenix-suns", "duration": 15},
+    {"title": "Bones Hyland with the and-1 bucket", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/8f8578fd-a451-4666-86ae-692cc3325924/8f8578fd-a451-4666-86ae-692cc3325924.jpg", "url": "https://www.espn.com/video/clip/_/id/50766168/bones-hyland-1-bucket", "duration": 20},
+    {"title": "Johni Broome gets the and-1 to fall", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/007ecdfc-8ed0-4923-85a8-9b5df2c8d167/007ecdfc-8ed0-4923-85a8-9b5df2c8d167.jpg", "url": "https://www.espn.com/video/clip/_/id/50766236/johni-broome-gets-1-fall", "duration": 21},
+    {"title": "Rudy Gobert with the and-1 bucket", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/071c98a1-5c55-4771-ab26-71ed98c7ae02/071c98a1-5c55-4771-ab26-71ed98c7ae02.jpg", "url": "https://www.espn.com/video/clip/_/id/50766281/rudy-gobert-1-bucket", "duration": 15},
+    {"title": "Rudy Gobert throws down big dunk vs. Phoenix Suns", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/a2bda297-da2f-4328-81bd-f67ee2725d39/a2bda297-da2f-4328-81bd-f67ee2725d39.jpg", "url": "https://www.espn.com/video/clip/_/id/50766318/rudy-gobert-throws-big-dunk-vs-phoenix-suns", "duration": 28},
+    {"title": "Jonathan Kuminga skies for big slam dunk", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/a0816903-c37c-4713-9449-342ed309b365/a0816903-c37c-4713-9449-342ed309b365.jpg", "url": "https://www.espn.com/video/clip/_/id/50766345/jonathan-kuminga-skies-big-slam-dunk", "duration": 21},
+    {"title": "Bones Hyland drills triple vs. Phoenix Suns", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/e83eb67d-6d00-4046-b6f3-1c3a6eacf2f2/e83eb67d-6d00-4046-b6f3-1c3a6eacf2f2.jpg", "url": "https://www.espn.com/video/clip/_/id/50766620/bones-hyland-drills-triple-vs-phoenix-suns", "duration": 13},
+    {"title": "Dillon Brooks somehow gets the and-1 to fall", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/c6581d9d-a0db-4f06-af0c-71c0853d8147/c6581d9d-a0db-4f06-af0c-71c0853d8147.jpg", "url": "https://www.espn.com/video/clip/_/id/50766711/dillon-brooks-somehow-gets-1-fall", "duration": 19},
+    {"title": "Minnesota Timberwolves vs. Phoenix Suns: Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1213/62d7b52f8b894e188e3a920cb89be4a41/62d7b52f8b894e188e3a920cb89be4a41.jpg", "url": "https://www.espn.com/video/clip/_/id/50767172/game-highlights", "duration": 71}
+   ]
   },
   {
    "id": "401910096",
    "tip": "2026-12-13T02:30Z",
-   "state": "pre",
+   "status": "Final",
    "stage": "regular",
    "note": null,
-   "home": {"team": "UTA"},
-   "away": {"team": "DEN"}
+   "neutral": false,
+   "venue": "Delta Center",
+   "home": {"team": "UTA", "name": "Utah Jazz", "score": 123, "winner": false, "linescore": [33, 32, 26, 32], "record": "7-19"},
+   "away": {"team": "DEN", "name": "Denver Nuggets", "score": 137, "winner": true, "linescore": [38, 32, 36, 31], "record": "13-10"},
+   "team_stats": {
+    "home": {"fieldGoalsMade-fieldGoalsAttempted": "45-93", "fieldGoalPct": "48", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "14-42", "threePointFieldGoalPct": "33", "freeThrowsMade-freeThrowsAttempted": "19-24", "freeThrowPct": "79", "totalRebounds": "45", "offensiveRebounds": "12", "assists": "33", "totalTurnovers": "20", "pointsInPaint": "48", "fastBreakPoints": "17", "largestLead": "0"},
+    "away": {"fieldGoalsMade-fieldGoalsAttempted": "49-89", "fieldGoalPct": "55", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "16-37", "threePointFieldGoalPct": "43", "freeThrowsMade-freeThrowsAttempted": "23-29", "freeThrowPct": "79", "totalRebounds": "34", "offensiveRebounds": "6", "assists": "37", "totalTurnovers": "10", "pointsInPaint": "58", "fastBreakPoints": "28", "largestLead": "26"}
+   },
+   "box": {
+    "home": [
+     {"id": "4066336", "name": "Lauri Markkanen", "pos": "F", "starter": true, "stats": ["23", "9", "3-11", "0-6", "3-3", "4", "2", "3", "1", "0", "1", "3", "0", "-15"]},
+     {"id": "3102530", "name": "Jusuf Nurkic", "pos": "C", "starter": true, "stats": ["25", "15", "6-6", "1-1", "2-4", "11", "6", "4", "2", "0", "3", "8", "2", "-16"]},
+     {"id": "4433627", "name": "Keyonte George", "pos": "G", "starter": true, "stats": ["32", "12", "5-12", "0-4", "2-2", "2", "8", "3", "1", "0", "1", "1", "5", "-18"]},
+     {"id": "4873138", "name": "Ace Bailey", "pos": "G", "starter": true, "stats": ["18", "8", "4-11", "0-4", "0-0", "3", "0", "2", "1", "0", "2", "1", "4", "-23"]},
+     {"id": "5041955", "name": "Darryn Peterson", "pos": "G", "starter": true, "stats": ["34", "11", "4-14", "1-7", "2-2", "1", "4", "2", "1", "0", "0", "1", "4", "-19"]},
+     {"id": "4684793", "name": "Kyle Filipowski", "pos": "F", "starter": false, "stats": ["5", "7", "3-5", "1-1", "0-0", "1", "1", "1", "0", "0", "0", "1", "0", "+10"]},
+     {"id": "5105839", "name": "Brice Sensabaugh", "pos": "F", "starter": false, "stats": ["30", "35", "12-17", "6-10", "5-7", "9", "0", "2", "0", "0", "1", "8", "3", "-10"]},
+     {"id": "4277919", "name": "Mo Bamba", "pos": "C", "starter": false, "stats": ["5", "2", "1-1", "0-0", "0-0", "1", "1", "0", "0", "0", "0", "1", "0", "+10"]},
+     {"id": "4397077", "name": "Jaxson Hayes", "pos": "C", "starter": false, "stats": ["19", "5", "1-2", "0-0", "3-4", "9", "1", "1", "0", "0", "4", "5", "0", "-8"]},
+     {"id": "3133602", "name": "Svi Mykhailiuk", "pos": "G", "starter": false, "stats": ["18", "9", "3-6", "3-5", "0-0", "0", "1", "0", "0", "0", "0", "0", "2", "+2"]},
+     {"id": "4065663", "name": "Josh Okogie", "pos": "G", "starter": false, "stats": ["14", "0", "0-2", "0-2", "0-0", "2", "3", "2", "0", "0", "0", "2", "0", "-8"]},
+     {"id": "4432174", "name": "Cam Thomas", "pos": "G", "starter": false, "stats": ["9", "7", "2-4", "1-1", "2-2", "1", "1", "0", "0", "0", "0", "1", "2", "+9"]},
+     {"id": "4683766", "name": "Isaiah Collier", "pos": "G", "starter": false, "stats": ["10", "3", "1-2", "1-1", "0-0", "1", "5", "0", "0", "0", "0", "1", "1", "+16"]}
+    ],
+    "away": [
+     {"id": "3064290", "name": "Aaron Gordon", "pos": "F", "starter": true, "stats": ["26", "5", "2-3", "1-2", "0-0", "4", "3", "0", "1", "1", "0", "4", "3", "+20"]},
+     {"id": "3138196", "name": "Cameron Johnson", "pos": "F", "starter": true, "stats": ["23", "13", "3-8", "2-6", "5-6", "5", "8", "1", "2", "2", "1", "4", "0", "+18"]},
+     {"id": "3112335", "name": "Nikola Jokic", "pos": "C", "starter": true, "stats": ["30", "19", "9-14", "0-1", "1-1", "5", "10", "4", "3", "0", "1", "4", "4", "+34"]},
+     {"id": "3936299", "name": "Jamal Murray", "pos": "G", "starter": true, "stats": ["32", "31", "11-18", "5-8", "4-5", "5", "4", "0", "2", "1", "0", "5", "2", "+22"]},
+     {"id": "4431767", "name": "Christian Braun", "pos": "G", "starter": true, "stats": ["29", "19", "6-10", "3-5", "4-4", "2", "2", "1", "0", "0", "0", "2", "2", "+13"]},
+     {"id": "4065813", "name": "Alpha Diallo", "pos": "F", "starter": false, "stats": ["3", "0", "0-1", "0-1", "0-0", "1", "0", "0", "0", "0", "0", "1", "0", "-12"]},
+     {"id": "4277848", "name": "Marvin Bagley III", "pos": "F", "starter": false, "stats": ["15", "8", "4-8", "0-2", "0-0", "2", "0", "0", "2", "0", "2", "0", "1", "-8"]},
+     {"id": "4431690", "name": "Zeke Nnaji", "pos": "F", "starter": false, "stats": ["3", "2", "1-2", "0-0", "0-0", "0", "0", "0", "0", "1", "0", "0", "0", "-12"]},
+     {"id": "4698719", "name": "Trevon Brazile", "pos": "F", "starter": false, "stats": ["22", "9", "3-5", "2-4", "1-4", "4", "2", "0", "1", "2", "0", "4", "4", "-6"]},
+     {"id": "3978", "name": "DeMar DeRozan", "pos": "G", "starter": false, "stats": ["21", "9", "3-7", "0-0", "3-4", "1", "4", "1", "0", "0", "0", "1", "2", "+6"]},
+     {"id": "3135046", "name": "Tyus Jones", "pos": "G", "starter": false, "stats": ["3", "0", "0-1", "0-1", "0-0", "0", "0", "0", "0", "0", "0", "0", "0", "-12"]},
+     {"id": "4432181", "name": "Julian Strawther", "pos": "G", "starter": false, "stats": ["16", "17", "6-10", "2-5", "3-3", "5", "1", "2", "0", "0", "2", "3", "3", "+15"]},
+     {"id": "4433629", "name": "Ryan Nembhard", "pos": "G", "starter": false, "stats": ["16", "5", "1-2", "1-2", "2-2", "0", "3", "1", "3", "0", "0", "0", "1", "-8"]}
+    ]
+   },
+   "highlights": [
+    {"title": "DeMar DeRozan with the and-1 bucket", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/76763f62-8911-467c-9de8-a80fd4374735/76763f62-8911-467c-9de8-a80fd4374735.jpg", "url": "https://www.espn.com/video/clip/_/id/50766539/demar-derozan-1-bucket", "duration": 19},
+    {"title": "Nikola Jokic gets the hoop and the harm", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/6fe1708a-6292-461b-aa7a-cf7eb648692d/6fe1708a-6292-461b-aa7a-cf7eb648692d.jpg", "url": "https://www.espn.com/video/clip/_/id/50766673/nikola-jokic-gets-hoop-harm", "duration": 23},
+    {"title": "Christian Braun throws down powerful slam vs. Utah Jazz", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/4e284f7d-21ca-41fe-ba95-4c08d2cf49db/4e284f7d-21ca-41fe-ba95-4c08d2cf49db.jpg", "url": "https://www.espn.com/video/clip/_/id/50766696/christian-braun-throws-powerful-slam-vs-utah-jazz", "duration": 24},
+    {"title": "Lauri Markkanen gets the hoop and the harm", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/31a30a8e-4853-4635-8657-c672ee720581/31a30a8e-4853-4635-8657-c672ee720581.jpg", "url": "https://www.espn.com/video/clip/_/id/50767109/lauri-markkanen-gets-hoop-harm", "duration": 17},
+    {"title": "Julian Strawther fights off defender for and-1", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/11b46abf-5b4b-47bf-877c-566d036a7780/11b46abf-5b4b-47bf-877c-566d036a7780.jpg", "url": "https://www.espn.com/video/clip/_/id/50767116/julian-strawther-fights-defender-1", "duration": 22},
+    {"title": "DeMar DeRozan fights off defender for and-1", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/d0237ca8-6b6b-45f9-b1bf-ae175cf751f4/d0237ca8-6b6b-45f9-b1bf-ae175cf751f4.jpg", "url": "https://www.espn.com/video/clip/_/id/50767187/demar-derozan-fights-defender-1", "duration": 15},
+    {"title": "Denver Nuggets vs. Utah Jazz: Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/02f37c80-cf05-410c-b084-9d3d67d95a5d/02f37c80-cf05-410c-b084-9d3d67d95a5d.jpg", "url": "https://www.espn.com/video/clip/_/id/50767350/game-highlights", "duration": 72}
+   ]
   },
   {
    "id": "401910097",
    "tip": "2026-12-13T03:00Z",
-   "state": "pre",
+   "status": "Final",
    "stage": "regular",
    "note": null,
-   "home": {"team": "POR"},
-   "away": {"team": "ATL"}
+   "neutral": false,
+   "venue": "Moda Center",
+   "home": {"team": "POR", "name": "Portland Trail Blazers", "score": 114, "winner": false, "linescore": [39, 22, 23, 30], "record": "15-10"},
+   "away": {"team": "ATL", "name": "Atlanta Hawks", "score": 121, "winner": true, "linescore": [24, 38, 38, 21], "record": "15-9"},
+   "team_stats": {
+    "home": {"fieldGoalsMade-fieldGoalsAttempted": "43-90", "fieldGoalPct": "48", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "19-46", "threePointFieldGoalPct": "41", "freeThrowsMade-freeThrowsAttempted": "9-13", "freeThrowPct": "69", "totalRebounds": "42", "offensiveRebounds": "11", "assists": "31", "totalTurnovers": "18", "pointsInPaint": "42", "fastBreakPoints": "5", "largestLead": "16"},
+    "away": {"fieldGoalsMade-fieldGoalsAttempted": "42-93", "fieldGoalPct": "45", "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "16-40", "threePointFieldGoalPct": "40", "freeThrowsMade-freeThrowsAttempted": "21-26", "freeThrowPct": "81", "totalRebounds": "48", "offensiveRebounds": "13", "assists": "31", "totalTurnovers": "13", "pointsInPaint": "44", "fastBreakPoints": "19", "largestLead": "17"}
+   },
+   "box": {
+    "home": [
+     {"id": "4431736", "name": "Toumani Camara", "pos": "F", "starter": true, "stats": ["37", "20", "8-20", "4-11", "0-0", "4", "2", "1", "2", "1", "1", "3", "0", "-4"]},
+     {"id": "4683021", "name": "Deni Avdija", "pos": "F", "starter": true, "stats": ["35", "25", "10-21", "3-7", "2-5", "8", "11", "2", "3", "1", "3", "5", "2", "-5"]},
+     {"id": "5105565", "name": "Donovan Clingan", "pos": "C", "starter": true, "stats": ["31", "10", "5-9", "0-2", "0-0", "12", "3", "2", "0", "0", "4", "8", "2", "+7"]},
+     {"id": "4279888", "name": "Ja Morant", "pos": "G", "starter": true, "stats": ["39", "20", "7-13", "2-4", "4-4", "1", "7", "6", "1", "0", "0", "1", "1", "+16"]},
+     {"id": "4703889", "name": "Jayson Kent", "pos": "G", "starter": true, "stats": ["26", "14", "4-10", "4-10", "2-2", "4", "0", "1", "0", "0", "1", "3", "2", "-3"]},
+     {"id": "4066211", "name": "Robert Williams III", "pos": "C", "starter": false, "stats": ["13", "0", "0-0", "0-0", "0-0", "2", "1", "1", "0", "1", "0", "2", "3", "-24"]},
+     {"id": "4066399", "name": "Micah Potter", "pos": "C", "starter": false, "stats": ["5", "3", "1-2", "1-2", "0-0", "1", "0", "1", "0", "0", "0", "1", "1", "-5"]},
+     {"id": "4683678", "name": "Scoot Henderson", "pos": "G", "starter": false, "stats": ["25", "19", "7-12", "5-9", "0-0", "3", "2", "2", "1", "0", "1", "2", "6", "-4"]},
+     {"id": "5081727", "name": "Sidy Cissoko", "pos": "G", "starter": false, "stats": ["29", "3", "1-3", "0-1", "1-2", "7", "5", "1", "1", "0", "1", "6", "3", "-13"]},
+     {"id": "4592435", "name": "Branden Carlson", "pos": "C", "dnp": "COACH'S DECISION"},
+     {"id": "5217746", "name": "Yang Hansen", "pos": "C", "dnp": "COACH'S DECISION"},
+     {"id": "3995", "name": "Jrue Holiday", "pos": "G", "dnp": "LEFT SHOULDER"},
+     {"id": "6606", "name": "Damian Lillard", "pos": "G", "dnp": "RIGHT CALF"},
+     {"id": "4706557", "name": "Chris Youngblood", "pos": "G", "dnp": "COACH'S DECISION"}
+    ],
+    "away": [
+     {"id": "4431680", "name": "Onyeka Okongwu", "pos": "F", "starter": true, "stats": ["25", "22", "8-13", "2-6", "4-4", "5", "3", "0", "0", "0", "2", "3", "2", "-7"]},
+     {"id": "4701230", "name": "Jalen Johnson", "pos": "F", "starter": true, "stats": ["9", "3", "1-4", "0-1", "1-2", "1", "2", "1", "0", "0", "0", "1", "1", "-12"]},
+     {"id": "4278039", "name": "Nickeil Alexander-Walker", "pos": "G", "starter": true, "stats": ["34", "24", "7-17", "3-8", "7-7", "3", "2", "1", "2", "1", "1", "2", "3", "+12"]},
+     {"id": "4869342", "name": "Dyson Daniels", "pos": "G", "starter": true, "stats": ["27", "2", "1-7", "0-1", "0-2", "4", "3", "1", "5", "0", "2", "2", "2", "-14"]},
+     {"id": "5149077", "name": "Kingston Flemings", "pos": "G", "starter": true, "stats": ["39", "16", "5-11", "0-1", "6-6", "4", "17", "2", "1", "0", "1", "3", "2", "+10"]},
+     {"id": "4280151", "name": "Corey Kispert", "pos": "F", "starter": false, "stats": ["20", "10", "3-9", "2-6", "2-3", "8", "1", "1", "0", "0", "3", "5", "1", "+4"]},
+     {"id": "5106262", "name": "Zuby Ejiofor", "pos": "F", "starter": false, "stats": ["27", "13", "5-8", "2-5", "1-2", "8", "0", "2", "0", "0", "3", "5", "2", "+14"]},
+     {"id": "3146557", "name": "Jock Landale", "pos": "C", "starter": false, "stats": ["23", "19", "7-8", "5-5", "0-0", "8", "2", "2", "1", "0", "1", "7", "2", "+14"]},
+     {"id": "4397183", "name": "Aaron Wiggins", "pos": "G", "starter": false, "stats": ["35", "12", "5-16", "2-7", "0-0", "7", "1", "2", "2", "1", "0", "7", "3", "+14"]},
+     {"id": "2578185", "name": "Dorian Finney-Smith", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "4431714", "name": "Jalen Wilson", "pos": "F", "dnp": "COACH'S DECISION"},
+     {"id": "4431941", "name": "RayJ Dennis", "pos": "G", "dnp": "COACH'S DECISION"}
+    ]
+   },
+   "highlights": [
+    {"title": "Donovan Clingan elevates for alley-oop", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/b062f003-d013-4958-bbdb-598621811b9d/b062f003-d013-4958-bbdb-598621811b9d.jpg", "url": "https://www.espn.com/video/clip/_/id/50766521/donovan-clingan-elevates-alley-oop", "duration": 16},
+    {"title": "Jayson Kent drains triple vs. Atlanta Hawks", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/aa2bd59f-e1cf-4c20-b5a9-c2eefca4af8a/aa2bd59f-e1cf-4c20-b5a9-c2eefca4af8a.jpg", "url": "https://www.espn.com/video/clip/_/id/50766527/jayson-kent-drains-triple-vs-atlanta-hawks", "duration": 13},
+    {"title": "Deni Avdija nails the triple vs. Atlanta Hawks", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/cc7f75d0-6dc2-4a7f-a4ea-8c690d90ef20/cc7f75d0-6dc2-4a7f-a4ea-8c690d90ef20.jpg", "url": "https://www.espn.com/video/clip/_/id/50766707/deni-avdija-nails-triple-vs-atlanta-hawks", "duration": 21},
+    {"title": "Nickeil Alexander-Walker fights off defender for and-1", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/0a611484-ab40-4d15-8393-7a4dd839e7a3/0a611484-ab40-4d15-8393-7a4dd839e7a3.jpg", "url": "https://www.espn.com/video/clip/_/id/50766830/nickeil-alexander-walker-fights-defender-1", "duration": 21},
+    {"title": "Deni Avdija gets the hoop and the harm", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/ba0571b7-95f3-4924-9284-a072c48e29e9/ba0571b7-95f3-4924-9284-a072c48e29e9.jpg", "url": "https://www.espn.com/video/clip/_/id/50766976/deni-avdija-gets-hoop-harm", "duration": 21},
+    {"title": "Donovan Clingan gets up for the beautiful flush", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/dd54d207-dc18-4df7-a330-626ca6f27a37/dd54d207-dc18-4df7-a330-626ca6f27a37.jpg", "url": "https://www.espn.com/video/clip/_/id/50767163/donovan-clingan-gets-beautiful-flush", "duration": 19},
+    {"title": "Ja Morant knocks down the 3", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/96670570-5c81-4dcd-9a4e-b8b048100d1b/96670570-5c81-4dcd-9a4e-b8b048100d1b.jpg", "url": "https://www.espn.com/video/clip/_/id/50767173/ja-morant-knocks-3", "duration": 15},
+    {"title": "Nickeil Alexander-Walker gets the basket plus the foul", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/6ea5b4fb-918d-4c4a-9af8-9c2497f978a8/6ea5b4fb-918d-4c4a-9af8-9c2497f978a8.jpg", "url": "https://www.espn.com/video/clip/_/id/50767239/nickeil-alexander-walker-gets-basket-plus-foul", "duration": 19},
+    {"title": "Deni Avdija elevates for the big-time block", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/485f4cc3-6594-4a9b-aadf-7eb891ed6019/485f4cc3-6594-4a9b-aadf-7eb891ed6019.jpg", "url": "https://www.espn.com/video/clip/_/id/50767484/deni-avdija-elevates-big-block", "duration": 17},
+    {"title": "Atlanta Hawks vs. Portland Trail Blazers: Game Highlights", "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1213/74629d02-08dd-4161-87ae-98d84d69b644/74629d02-08dd-4161-87ae-98d84d69b644.jpg", "url": "https://www.espn.com/video/clip/_/id/50767541/game-highlights", "duration": 74}
+   ]
   }
  ],
- "fetched_at": "2026-12-13T01:03:22Z"
+ "fetched_at": "2026-12-14T00:43:56Z"
 }
