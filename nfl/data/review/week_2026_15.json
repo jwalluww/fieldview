@@ -2328,8 +2328,8 @@
        "name": "Michael Dansby",
        "espn_id": "2094390",
        "gsis_id": "00-0040910",
-       "player_id": "00-0040910",
-       "pos": "CB",
+       "player_id": "michaeldansby-wr-sea",
+       "pos": "WR",
        "stats": [
         "1",
         "1",
@@ -2588,7 +2588,7 @@
         "0",
         "1",
         "0-0",
-        "86.0",
+        "85.9",
         "3.5"
        ]
       }
@@ -11350,7 +11350,7 @@
         "0",
         "2",
         "3-16",
-        "33.6",
+        "33.5",
         "39.7"
        ]
       }
@@ -13024,7 +13024,7 @@
         "2",
         "2",
         "2-18",
-        "51.9",
+        "51.8",
         "87.7"
        ]
       },
@@ -13041,7 +13041,7 @@
         "0",
         "0",
         "0-0",
-        "93.5",
+        "93.4",
         "91.7"
        ]
       }
@@ -13999,7 +13999,7 @@
         "2",
         "1",
         "1-6",
-        "35.6",
+        "35.5",
         "87.3"
        ]
       },
@@ -15294,7 +15294,7 @@
        "name": "Ja'Markis Weston",
        "espn_id": "4567416",
        "gsis_id": "00-0040408",
-       "player_id": "00-0040408",
+       "player_id": null,
        "pos": "LB",
        "stats": [
         "1",
@@ -17224,7 +17224,7 @@
         "2",
         "1",
         "2-15",
-        "33.1",
+        "33.0",
         "124.8"
        ]
       },
@@ -19630,7 +19630,7 @@
         "2",
         "1",
         "5-20",
-        "78.6",
+        "78.5",
         "110.4"
        ]
       }
@@ -23061,22 +23061,1547 @@
      ]
     }
    ]
-  }
- ],
- "partial": true,
- "games_remaining": 1,
- "pending": [
+  },
   {
    "id": "401873139",
    "date": "2026-12-22T01:15Z",
-   "state": "pre",
+   "status": "Final",
+   "venue": "Arrowhead Stadium",
    "home": {
-    "team": "KC"
+    "team": "KC",
+    "name": "Kansas City Chiefs",
+    "score": 20,
+    "winner": false,
+    "linescore": [
+     7,
+     7,
+     6,
+     0
+    ],
+    "record": "9-5"
    },
    "away": {
-    "team": "NE"
-   }
+    "team": "NE",
+    "name": "New England Patriots",
+    "score": 23,
+    "winner": true,
+    "linescore": [
+     7,
+     6,
+     0,
+     10
+    ],
+    "record": "8-6"
+   },
+   "team_stats": {
+    "away": {
+     "thirdDownEff": "9-17",
+     "totalYards": "336",
+     "netPassingYards": "219",
+     "rushingYards": "117",
+     "turnovers": "1",
+     "possessionTime": "31:15"
+    },
+    "home": {
+     "thirdDownEff": "3-11",
+     "totalYards": "265",
+     "netPassingYards": "104",
+     "rushingYards": "161",
+     "turnovers": "0",
+     "possessionTime": "28:45"
+    }
+   },
+   "leaders": [
+    {
+     "cat": "pass",
+     "team": "KC",
+     "name": "Patrick Mahomes",
+     "espn_id": "3139477",
+     "gsis_id": "00-0033873",
+     "player_id": "00-0033873",
+     "pos": "QB",
+     "line": "13/27, 109 YDS"
+    },
+    {
+     "cat": "rush",
+     "team": "KC",
+     "name": "Kenneth Walker III",
+     "espn_id": "4567048",
+     "gsis_id": "00-0038134",
+     "player_id": "00-0038134",
+     "pos": "RB",
+     "line": "25 CAR, 113 YDS, 2 TD"
+    },
+    {
+     "cat": "rec",
+     "team": "KC",
+     "name": "Travis Kelce",
+     "espn_id": "15847",
+     "gsis_id": "00-0030506",
+     "player_id": "00-0030506",
+     "pos": "TE",
+     "line": "5 REC, 62 YDS"
+    },
+    {
+     "cat": "sacks",
+     "team": "KC",
+     "name": "Chris Jones",
+     "espn_id": "3044859",
+     "gsis_id": "00-0032762",
+     "player_id": "00-0032762",
+     "pos": "DT",
+     "line": "2.5"
+    },
+    {
+     "cat": "tackles",
+     "team": "KC",
+     "name": "Nick Bolton",
+     "espn_id": "4362759",
+     "gsis_id": "00-0036621",
+     "player_id": "00-0036621",
+     "pos": "LB",
+     "line": "11"
+    },
+    {
+     "cat": "pass",
+     "team": "NE",
+     "name": "Tommy DeVito",
+     "espn_id": "4240391",
+     "gsis_id": "00-0038476",
+     "player_id": "00-0038476",
+     "pos": "QB",
+     "line": "23/36, 255 YDS, 2 TD"
+    },
+    {
+     "cat": "rush",
+     "team": "NE",
+     "name": "Rhamondre Stevenson",
+     "espn_id": "4569173",
+     "gsis_id": "00-0036875",
+     "player_id": "00-0036875",
+     "pos": "RB",
+     "line": "23 CAR, 81 YDS"
+    },
+    {
+     "cat": "rec",
+     "team": "NE",
+     "name": "Eli Raridon",
+     "espn_id": "4831959",
+     "gsis_id": "00-0041395",
+     "player_id": "00-0041395",
+     "pos": "TE",
+     "line": "3 REC, 75 YDS, 1 TD"
+    },
+    {
+     "cat": "sacks",
+     "team": "NE",
+     "name": "Elijah Ponder",
+     "espn_id": "4688432",
+     "gsis_id": "00-0040574",
+     "player_id": "elijahponder-edge-ne",
+     "pos": "LB",
+     "line": "1"
+    },
+    {
+     "cat": "tackles",
+     "team": "NE",
+     "name": "Christian Elliss",
+     "espn_id": "4245273",
+     "gsis_id": "00-0036813",
+     "player_id": "00-0036813",
+     "pos": "LB",
+     "line": "9"
+    }
+   ],
+   "scoring_plays": [
+    {
+     "quarter": 1,
+     "clock": "9:49",
+     "team": "NE",
+     "type": "TD",
+     "text": "Eli Raridon 49 Yd pass from Tommy DeVito (Andy Borregales Kick)",
+     "away": 7,
+     "home": 0
+    },
+    {
+     "quarter": 1,
+     "clock": "4:08",
+     "team": "KC",
+     "type": "TD",
+     "text": "Kenneth Walker III 2 Yd Rush (Justin Tucker Kick)",
+     "away": 7,
+     "home": 7
+    },
+    {
+     "quarter": 2,
+     "clock": "13:28",
+     "team": "NE",
+     "type": "FG",
+     "text": "Andy Borregales 45 Yd Field Goal",
+     "away": 10,
+     "home": 7
+    },
+    {
+     "quarter": 2,
+     "clock": "8:51",
+     "team": "KC",
+     "type": "TD",
+     "text": "Kenneth Walker III 10 Yd Rush (Justin Tucker Kick)",
+     "away": 10,
+     "home": 14
+    },
+    {
+     "quarter": 2,
+     "clock": "0:02",
+     "team": "NE",
+     "type": "FG",
+     "text": "Andy Borregales 35 Yd Field Goal ",
+     "away": 13,
+     "home": 14
+    },
+    {
+     "quarter": 3,
+     "clock": "6:09",
+     "team": "KC",
+     "type": "FG",
+     "text": "Justin Tucker 27 Yd Field Goal",
+     "away": 13,
+     "home": 17
+    },
+    {
+     "quarter": 3,
+     "clock": "3:06",
+     "team": "KC",
+     "type": "FG",
+     "text": "Justin Tucker 48 Yd Field Goal",
+     "away": 13,
+     "home": 20
+    },
+    {
+     "quarter": 4,
+     "clock": "2:09",
+     "team": "NE",
+     "type": "FG",
+     "text": "Andy Borregales 56 Yd Field Goal ",
+     "away": 16,
+     "home": 20
+    },
+    {
+     "quarter": 4,
+     "clock": "0:08",
+     "team": "NE",
+     "type": "TD",
+     "text": "Hunter Henry 9 Yd pass from Tommy DeVito (Andy Borregales Kick)",
+     "away": 23,
+     "home": 20
+    }
+   ],
+   "highlights": [
+    {
+     "title": "DeVito, Pats storm back to stun Chiefs and stay in AFC playoff race",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/38a8afa41dba493e91418ba141dc416c1417/38a8afa41dba493e91418ba141dc416c1417.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50854866/devito-pats-storm-back-stun-chiefs-stay-afc-playoff-race",
+     "duration": 75
+    },
+    {
+     "title": "Tommy DeVito finds a wide open Eli Raridon for opening Patriots TD",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/eac9f205b40b41aa8c55663a7a65942a1262/eac9f205b40b41aa8c55663a7a65942a1262.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50853467/tommy-devito-finds-wide-open-eli-raridon-opening-patriots-td",
+     "duration": 22
+    },
+    {
+     "title": "Kenneth Walker III runs it in for a Chiefs touchdown",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/d2ad95678b24429f94b1f1da02ca3b7f1261/d2ad95678b24429f94b1f1da02ca3b7f1261.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50853556/kenneth-walker-iii-runs-a-chiefs-touchdown",
+     "duration": 21
+    },
+    {
+     "title": "Kenneth Walker III runs it again to put Chiefs ahead",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/7e303824eb434334bcdd9801e6ce49c81284/7e303824eb434334bcdd9801e6ce49c81284.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50853739/kenneth-walker-iii-runs-again-put-chiefs-ahead",
+     "duration": 17
+    },
+    {
+     "title": "Pat Mahomes connects with Travis Kelce to move the chains",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/7a1912c46edd40dc978b752459e593b51317/7a1912c46edd40dc978b752459e593b51317.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50853947/pat-mahomes-connects-travis-kelce-move-chains",
+     "duration": 27
+    },
+    {
+     "title": "'Oh, come on': Joe Buck, Mike Vrabel confused over quick whistle by official",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/08aa5fd1d3a3499796e3538b35356d9b1344/08aa5fd1d3a3499796e3538b35356d9b1344.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50854150/joe-buck-mike-vrabel-confused-quick-whistle-official",
+     "duration": 51
+    },
+    {
+     "title": "Patriots' frustration spills over onto sidelines",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/1f4810c7b9824280b1091d272ef1065c1384/1f4810c7b9824280b1091d272ef1065c1384.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50854570/patriots-frustration-spills-sidelines",
+     "duration": 32
+    },
+    {
+     "title": "Tommy DeVito's TD pass to Hunter Henry wins it for Patriots",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/ss_20261221_232135362_38028781414/ss_20261221_232135362_38028781414.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50854725/tommy-devito-td-pass-hunter-henry-wins-patriots",
+     "duration": 21
+    },
+    {
+     "title": "Justin Tucker can't convert game-tying FG as time expires for Chiefs",
+     "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/ss_20261221_233345820_3802897/ss_20261221_233345820_3802897.jpg",
+     "url": "https://www.espn.com/video/clip/_/id/50854867/justin-tucker-convert-game-tying-fg-expires-chiefs",
+     "duration": 18
+    }
+   ],
+   "box": [
+    {
+     "team": "NE",
+     "category": "passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "SACKS",
+      "QBR",
+      "RTG"
+     ],
+     "athletes": [
+      {
+       "name": "Tommy DeVito",
+       "espn_id": "4240391",
+       "gsis_id": "00-0038476",
+       "player_id": "00-0038476",
+       "pos": "QB",
+       "stats": [
+        "23/36",
+        "255",
+        "7.1",
+        "2",
+        "0",
+        "4-36",
+        "82.1",
+        "103.4"
+       ]
+      }
+     ]
+    },
+    {
+     "team": "NE",
+     "category": "rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "athletes": [
+      {
+       "name": "Rhamondre Stevenson",
+       "espn_id": "4569173",
+       "gsis_id": "00-0036875",
+       "player_id": "00-0036875",
+       "pos": "RB",
+       "stats": [
+        "23",
+        "81",
+        "3.5",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "name": "Corey Kiner",
+       "espn_id": "4431431",
+       "gsis_id": "00-0040556",
+       "player_id": "00-0040556",
+       "pos": "RB",
+       "stats": [
+        "5",
+        "22",
+        "4.4",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "name": "Kyle Williams",
+       "espn_id": "4613202",
+       "gsis_id": "00-0040131",
+       "player_id": "00-0040131",
+       "pos": "WR",
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "name": "Lan Larison",
+       "espn_id": "4698253",
+       "gsis_id": "00-0040568",
+       "player_id": "00-0040568",
+       "pos": "RB",
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "name": "Tommy DeVito",
+       "espn_id": "4240391",
+       "gsis_id": "00-0038476",
+       "player_id": "00-0038476",
+       "pos": "QB",
+       "stats": [
+        "2",
+        "2",
+        "1.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "name": "Mack Hollins",
+       "espn_id": "2991662",
+       "gsis_id": "00-0033555",
+       "player_id": "00-0033555",
+       "pos": "WR",
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "-1"
+       ]
+      }
+     ]
+    },
+    {
+     "team": "NE",
+     "category": "receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG",
+      "TGTS"
+     ],
+     "athletes": [
+      {
+       "name": "Eli Raridon",
+       "espn_id": "4831959",
+       "gsis_id": "00-0041395",
+       "player_id": "00-0041395",
+       "pos": "TE",
+       "stats": [
+        "3",
+        "75",
+        "25.0",
+        "1",
+        "49",
+        "7"
+       ]
+      },
+      {
+       "name": "Rhamondre Stevenson",
+       "espn_id": "4569173",
+       "gsis_id": "00-0036875",
+       "player_id": "00-0036875",
+       "pos": "RB",
+       "stats": [
+        "4",
+        "43",
+        "10.8",
+        "0",
+        "17",
+        "7"
+       ]
+      },
+      {
+       "name": "Hunter Henry",
+       "espn_id": "3046439",
+       "gsis_id": "00-0033090",
+       "player_id": "00-0033090",
+       "pos": "TE",
+       "stats": [
+        "5",
+        "40",
+        "8.0",
+        "1",
+        "10",
+        "6"
+       ]
+      },
+      {
+       "name": "Mack Hollins",
+       "espn_id": "2991662",
+       "gsis_id": "00-0033555",
+       "player_id": "00-0033555",
+       "pos": "WR",
+       "stats": [
+        "5",
+        "33",
+        "6.6",
+        "0",
+        "9",
+        "7"
+       ]
+      },
+      {
+       "name": "Romeo Doubs",
+       "espn_id": "4361432",
+       "gsis_id": "00-0037816",
+       "player_id": "00-0037816",
+       "pos": "WR",
+       "stats": [
+        "3",
+        "27",
+        "9.0",
+        "0",
+        "14",
+        "3"
+       ]
+      },
+      {
+       "name": "DeMario Douglas",
+       "espn_id": "4427095",
+       "gsis_id": "00-0038621",
+       "player_id": "00-0038621",
+       "pos": "WR",
+       "stats": [
+        "2",
+        "25",
+        "12.5",
+        "0",
+        "14",
+        "2"
+       ]
+      },
+      {
+       "name": "Kyle Williams",
+       "espn_id": "4613202",
+       "gsis_id": "00-0040131",
+       "player_id": "00-0040131",
+       "pos": "WR",
+       "stats": [
+        "1",
+        "12",
+        "12.0",
+        "0",
+        "12",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "team": "NE",
+     "category": "defensive",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HTS",
+      "TD"
+     ],
+     "athletes": [
+      {
+       "name": "Christian Elliss",
+       "espn_id": "4245273",
+       "gsis_id": "00-0036813",
+       "player_id": "00-0036813",
+       "pos": "LB",
+       "stats": [
+        "9",
+        "5",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Robert Spillane",
+       "espn_id": "3129446",
+       "gsis_id": "00-0034720",
+       "player_id": "00-0034720",
+       "pos": "LB",
+       "stats": [
+        "7",
+        "2",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "name": "Craig Woodson",
+       "espn_id": "4428930",
+       "gsis_id": "00-0040716",
+       "player_id": "00-0040716",
+       "pos": "S",
+       "stats": [
+        "6",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Elijah Ponder",
+       "espn_id": "4688432",
+       "gsis_id": "00-0040574",
+       "player_id": "elijahponder-edge-ne",
+       "pos": "EDGE",
+       "stats": [
+        "5",
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Milton Williams",
+       "espn_id": "4239699",
+       "gsis_id": "00-0036916",
+       "player_id": "00-0036916",
+       "pos": "DI",
+       "stats": [
+        "5",
+        "3",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Marcus Jones",
+       "espn_id": "4241720",
+       "gsis_id": "00-0037253",
+       "player_id": "00-0037253",
+       "pos": "CB",
+       "stats": [
+        "5",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Kevin Byard",
+       "espn_id": "2574056",
+       "gsis_id": "00-0033132",
+       "player_id": "00-0033132",
+       "pos": "S",
+       "stats": [
+        "4",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Gabe Jacas",
+       "espn_id": "4837244",
+       "gsis_id": "00-0041569",
+       "player_id": "00-0041569",
+       "pos": "EDGE",
+       "stats": [
+        "4",
+        "3",
+        "1",
+        "1",
+        "0",
+        "2",
+        "0"
+       ]
+      },
+      {
+       "name": "Carlton Davis III",
+       "espn_id": "3916923",
+       "gsis_id": "00-0034778",
+       "player_id": "00-0034778",
+       "pos": "CB",
+       "stats": [
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Cory Durden",
+       "espn_id": "4240042",
+       "gsis_id": "00-0038653",
+       "player_id": "00-0038653",
+       "pos": "DI",
+       "stats": [
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Dre'Mont Jones",
+       "espn_id": "3915525",
+       "gsis_id": "00-0035678",
+       "player_id": "00-0035678",
+       "pos": "EDGE",
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Brenden Schooler",
+       "espn_id": "4047941",
+       "gsis_id": "00-0037205",
+       "player_id": "00-0037205",
+       "pos": "S",
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Jaylen Reed",
+       "espn_id": "4432758",
+       "gsis_id": "00-0040204",
+       "player_id": "00-0040204",
+       "pos": "S",
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Christian Gonzalez",
+       "espn_id": "4686772",
+       "gsis_id": "00-0039147",
+       "player_id": "00-0039147",
+       "pos": "CB",
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Leonard Taylor III",
+       "espn_id": "4431598",
+       "gsis_id": "00-0039289",
+       "player_id": "00-0039289",
+       "pos": "DI",
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Darius Muasau",
+       "espn_id": "4428072",
+       "gsis_id": "00-0039829",
+       "player_id": "00-0039829",
+       "pos": "LB",
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Jared Wilson",
+       "espn_id": "4599198",
+       "gsis_id": "00-0040147",
+       "player_id": "jaredwilson-ol-ne",
+       "pos": "OL",
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "DaQuan Jones",
+       "espn_id": "16910",
+       "gsis_id": "00-0031054",
+       "player_id": "00-0031054",
+       "pos": "DI",
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Reggie Gilliam",
+       "espn_id": "4039505",
+       "gsis_id": "00-0036187",
+       "player_id": "00-0036187",
+       "pos": "RB",
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Namdi Obiazor",
+       "espn_id": "5085407",
+       "gsis_id": "00-0041109",
+       "player_id": "00-0041109",
+       "pos": "LB",
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "team": "NE",
+     "category": "fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "athletes": [
+      {
+       "name": "Tommy DeVito",
+       "espn_id": "4240391",
+       "gsis_id": "00-0038476",
+       "player_id": "00-0038476",
+       "pos": "QB",
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "team": "KC",
+     "category": "passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "SACKS",
+      "QBR",
+      "RTG"
+     ],
+     "athletes": [
+      {
+       "name": "Patrick Mahomes",
+       "espn_id": "3139477",
+       "gsis_id": "00-0033873",
+       "player_id": "00-0033873",
+       "pos": "QB",
+       "stats": [
+        "13/27",
+        "109",
+        "4.0",
+        "0",
+        "0",
+        "2-5",
+        "20.0",
+        "59.0"
+       ]
+      }
+     ]
+    },
+    {
+     "team": "KC",
+     "category": "rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "athletes": [
+      {
+       "name": "Kenneth Walker III",
+       "espn_id": "4567048",
+       "gsis_id": "00-0038134",
+       "player_id": "00-0038134",
+       "pos": "RB",
+       "stats": [
+        "25",
+        "113",
+        "4.5",
+        "2",
+        "12"
+       ]
+      },
+      {
+       "name": "Patrick Mahomes",
+       "espn_id": "3139477",
+       "gsis_id": "00-0033873",
+       "player_id": "00-0033873",
+       "pos": "QB",
+       "stats": [
+        "3",
+        "21",
+        "7.0",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "name": "Emmett Johnson",
+       "espn_id": "4832955",
+       "gsis_id": "00-0041013",
+       "player_id": "00-0041013",
+       "pos": "RB",
+       "stats": [
+        "4",
+        "19",
+        "4.8",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "name": "Cyrus Allen",
+       "espn_id": "4912218",
+       "gsis_id": "00-0040890",
+       "player_id": "00-0040890",
+       "pos": "WR",
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "name": "Xavier Worthy",
+       "espn_id": "4683062",
+       "gsis_id": "00-0039894",
+       "player_id": "00-0039894",
+       "pos": "WR",
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "team": "KC",
+     "category": "receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG",
+      "TGTS"
+     ],
+     "athletes": [
+      {
+       "name": "Travis Kelce",
+       "espn_id": "15847",
+       "gsis_id": "00-0030506",
+       "player_id": "00-0030506",
+       "pos": "TE",
+       "stats": [
+        "5",
+        "62",
+        "12.4",
+        "0",
+        "19",
+        "8"
+       ]
+      },
+      {
+       "name": "Xavier Worthy",
+       "espn_id": "4683062",
+       "gsis_id": "00-0039894",
+       "player_id": "00-0039894",
+       "pos": "WR",
+       "stats": [
+        "1",
+        "10",
+        "10.0",
+        "0",
+        "10",
+        "2"
+       ]
+      },
+      {
+       "name": "Noah Gray",
+       "espn_id": "4240472",
+       "gsis_id": "00-0036637",
+       "player_id": "00-0036637",
+       "pos": "TE",
+       "stats": [
+        "2",
+        "10",
+        "5.0",
+        "0",
+        "7",
+        "3"
+       ]
+      },
+      {
+       "name": "Cyrus Allen",
+       "espn_id": "4912218",
+       "gsis_id": "00-0040890",
+       "player_id": "00-0040890",
+       "pos": "WR",
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9",
+        "2"
+       ]
+      },
+      {
+       "name": "Rashee Rice",
+       "espn_id": "4428331",
+       "gsis_id": "00-0039067",
+       "player_id": "00-0039067",
+       "pos": "WR",
+       "stats": [
+        "2",
+        "7",
+        "3.5",
+        "0",
+        "4",
+        "4"
+       ]
+      },
+      {
+       "name": "Josh Downs",
+       "espn_id": "4688813",
+       "gsis_id": "00-0038997",
+       "player_id": "00-0038997",
+       "pos": "WR",
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6",
+        "2"
+       ]
+      },
+      {
+       "name": "Kenneth Walker III",
+       "espn_id": "4567048",
+       "gsis_id": "00-0038134",
+       "player_id": "00-0038134",
+       "pos": "RB",
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5",
+        "3"
+       ]
+      },
+      {
+       "name": "Emmett Johnson",
+       "espn_id": "4832955",
+       "gsis_id": "00-0041013",
+       "player_id": "00-0041013",
+       "pos": "RB",
+       "stats": [
+        "0",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "team": "KC",
+     "category": "defensive",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HTS",
+      "TD"
+     ],
+     "athletes": [
+      {
+       "name": "Nick Bolton",
+       "espn_id": "4362759",
+       "gsis_id": "00-0036621",
+       "player_id": "00-0036621",
+       "pos": "LB",
+       "stats": [
+        "11",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Chamarri Conner",
+       "espn_id": "4361964",
+       "gsis_id": "00-0038982",
+       "player_id": "00-0038982",
+       "pos": "S",
+       "stats": [
+        "9",
+        "4",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Nohl Williams",
+       "espn_id": "4610705",
+       "gsis_id": "00-0040670",
+       "player_id": "00-0040670",
+       "pos": "CB",
+       "stats": [
+        "8",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Drue Tranquill",
+       "espn_id": "3129310",
+       "gsis_id": "00-0035262",
+       "player_id": "00-0035262",
+       "pos": "LB",
+       "stats": [
+        "7",
+        "3",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "name": "Alohi Gilman",
+       "espn_id": "4039413",
+       "gsis_id": "00-0036380",
+       "player_id": "00-0036380",
+       "pos": "S",
+       "stats": [
+        "6",
+        "3",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Mansoor Delane",
+       "espn_id": "4880124",
+       "gsis_id": "00-0041543",
+       "player_id": "00-0041543",
+       "pos": "CB",
+       "stats": [
+        "6",
+        "3",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Chris Jones",
+       "espn_id": "3044859",
+       "gsis_id": "00-0032762",
+       "player_id": "00-0032762",
+       "pos": "DI",
+       "stats": [
+        "5",
+        "4",
+        "2.5",
+        "2",
+        "0",
+        "5",
+        "0"
+       ]
+      },
+      {
+       "name": "Chris Roland-Wallace",
+       "espn_id": "4428383",
+       "gsis_id": "00-0039324",
+       "player_id": "00-0039324",
+       "pos": "S",
+       "stats": [
+        "5",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "George Karlaftis",
+       "espn_id": "4426659",
+       "gsis_id": "00-0037192",
+       "player_id": "00-0037192",
+       "pos": "EDGE",
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "1",
+        "0",
+        "2",
+        "0"
+       ]
+      },
+      {
+       "name": "Ashton Gillotte",
+       "espn_id": "4684432",
+       "gsis_id": "00-0040640",
+       "player_id": "00-0040640",
+       "pos": "EDGE",
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "2",
+        "0"
+       ]
+      },
+      {
+       "name": "Justin Tucker",
+       "espn_id": "15683",
+       "gsis_id": "00-0029597",
+       "player_id": null,
+       "pos": "K",
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "L'Jarius Sneed",
+       "espn_id": "4040432",
+       "gsis_id": "00-0036374",
+       "player_id": "00-0036374",
+       "pos": "CB",
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "name": "Cooper McDonald",
+       "espn_id": "4567826",
+       "gsis_id": "00-0040118",
+       "player_id": "00-0040118",
+       "pos": "LB",
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "R Mason Thomas",
+       "espn_id": "5081927",
+       "gsis_id": "00-0041501",
+       "player_id": "00-0041501",
+       "pos": "EDGE",
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Jack Cochrane",
+       "espn_id": "4249766",
+       "gsis_id": "00-0037208",
+       "player_id": "00-0037208",
+       "pos": "LB",
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Marcus Harris",
+       "espn_id": "4573152",
+       "gsis_id": "00-0039433",
+       "player_id": "00-0039433",
+       "pos": "DI",
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Felix Anudike-Uzomah",
+       "espn_id": "4612387",
+       "gsis_id": "00-0039006",
+       "player_id": "00-0039006",
+       "pos": "EDGE",
+       "stats": [
+        "2",
+        "1",
+        "0.5",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "name": "Khyiris Tonga",
+       "espn_id": "4256074",
+       "gsis_id": "00-0036909",
+       "player_id": "00-0036909",
+       "pos": "DI",
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Jadon Canady",
+       "espn_id": "4710706",
+       "gsis_id": "00-0041497",
+       "player_id": "00-0041497",
+       "pos": "S",
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Andrew Armstrong",
+       "espn_id": "5093923",
+       "gsis_id": "00-0040298",
+       "player_id": "00-0040298",
+       "pos": "WR",
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Matt Araiza",
+       "espn_id": "4361496",
+       "gsis_id": "00-0037284",
+       "player_id": null,
+       "pos": "P",
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "name": "Jaden Hicks",
+       "espn_id": "4685232",
+       "gsis_id": "00-0039825",
+       "player_id": "00-0039825",
+       "pos": "S",
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "team": "KC",
+     "category": "fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "athletes": [
+      {
+       "name": "Drue Tranquill",
+       "espn_id": "3129310",
+       "gsis_id": "00-0035262",
+       "player_id": "00-0035262",
+       "pos": "LB",
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
- "fetched_at": "2026-12-21T21:24:24Z"
+ "fetched_at": "2026-12-22T17:32:37Z"
 }
