@@ -47,16 +47,25 @@ mapping (Lionel Messi, athlete 45843, and Chicago Fire FC, team 182):
 
 Run from the repo root: python mls/scripts/scrape_espn_roster.py
 """
+import argparse
 import json
 import os
 import re
+import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import requests
 
 BASE = "https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1"
 OUT_PATH = os.path.join("mls", "data", "mls_roster.json")
+META_PATH = os.path.join("mls", "data", "season_meta.json")
+SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard"
+
+# Season resolution + keep-old guards (2026-12-24)
+MIN_TEAMS = 30
+MIN_ATHLETES = 700
+MAX_ATHLETE_ERROR_RATE = 0.02
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -97,9 +106,62 @@ def ref_id(ref_url):
     return m.group(1) if m else None
 
 
-def build_team_lookup(session):
+class Guard(Exception):
+    """A failed or implausible pull: keep the previous roster file, exit 0."""
+
+
+def season_counts(session, year):
+    """(teams, athletes, start_date) ESPN lists for a season; (0, 0, None) if the season does not exist."""
+    try:
+        teams = get_json(session, f"{BASE}/seasons/{year}/teams", params={"limit": 1000}).get("count", 0)
+        athletes = get_json(session, f"{BASE}/seasons/{year}/athletes", params={"limit": 1}).get("count", 0)
+        start = (get_json(session, f"{BASE}/seasons/{year}").get("startDate") or "")[:10] or None
+    except requests.RequestException:
+        return 0, 0, None
+    return teams, athletes, start
+
+
+def season_has_remaining_matches(session, year, today):
+    """True if ESPN still lists an unplayed match of season `year` from this month through December.
+    Raises on a fetch failure (the caller treats 'unknown' as 'not finished')."""
+    months = []
+    y, m = today.year, today.month
+    while y < year or (y == year and m <= 12):
+        months.append(f"{y}{m:02d}")
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    for ym in months:
+        data = get_json(session, SCOREBOARD, params={"dates": ym, "limit": 1000})
+        for ev in data.get("events", []):
+            if (ev.get("season") or {}).get("year") == year and ev["status"]["type"]["state"] != "post":
+                return True
+    return False
+
+
+def resolve_roster_season(session, today=None):
+    """Latest ESPN MLS season with >= 30 teams and >= 700 athletes that has started or whose predecessor
+    has no matches left (MLS Cup played). Returns (year, reason)."""
+    today = today or date.today()
+    for year in (today.year + 1, today.year, today.year - 1):
+        teams, athletes, start = season_counts(session, year)
+        print(f"  season {year}: {teams} teams, {athletes} athletes, starts {start}")
+        if teams < MIN_TEAMS or athletes < MIN_ATHLETES:
+            continue
+        if start and start <= today.isoformat():
+            return year, f"{year} has started ({start})"
+        try:
+            if not season_has_remaining_matches(session, year - 1, today):
+                return year, f"{year - 1} has no matches left (MLS Cup played)"
+            print(f"  season {year}: {year - 1} still has matches to play, not yet")
+        except (requests.RequestException, KeyError, ValueError) as e:
+            print(f"  season {year}: could not check {year - 1}'s schedule ({e}), not yet")
+    raise Guard("no ESPN season with >= 30 teams and >= 700 athletes is current")
+
+
+def build_team_lookup(session, year):
     print("Fetching team list...")
-    team_refs = fetch_all_refs(session, f"{BASE}/seasons/2026/teams", params={"limit": 1000})
+    team_refs = fetch_all_refs(session, f"{BASE}/seasons/{year}/teams", params={"limit": 1000})
     print(f"  {len(team_refs)} teams")
 
     lookup = {}
@@ -108,8 +170,7 @@ def build_team_lookup(session):
         try:
             team = get_json(session, ref)
         except Exception as e:
-            print(f"  ERROR fetching team {tid}: {e}")
-            continue
+            raise Guard(f"team {tid} failed: {e}")
         lookup[tid] = {
             "team_id": tid,
             "team_name": team.get("name"),
@@ -117,6 +178,8 @@ def build_team_lookup(session):
             "team_short_name": team.get("shortDisplayName"),
         }
     print(f"  resolved {len(lookup)}/{len(team_refs)} team details")
+    if len(lookup) < MIN_TEAMS:
+        raise Guard(f"only {len(lookup)} teams (< {MIN_TEAMS})")
     return lookup
 
 
@@ -151,14 +214,18 @@ def build_athlete_record(athlete, team_lookup):
     }
 
 
-def main():
-    session = requests.Session()
+def run(session, today=None, out_path=OUT_PATH, meta_path=META_PATH):
+    print("Resolving roster season...")
+    year, reason = resolve_roster_season(session, today)
+    print(f"Roster season: {year} ({reason})")
 
-    team_lookup = build_team_lookup(session)
+    team_lookup = build_team_lookup(session, year)
 
     print("\nFetching bulk athlete id list...")
-    athlete_refs = fetch_all_refs(session, f"{BASE}/seasons/2026/athletes", params={"limit": 1000})
+    athlete_refs = fetch_all_refs(session, f"{BASE}/seasons/{year}/athletes", params={"limit": 1000})
     print(f"  {len(athlete_refs)} athletes")
+    if len(athlete_refs) < MIN_ATHLETES:
+        raise Guard(f"only {len(athlete_refs)} athletes (< {MIN_ATHLETES})")
 
     roster = {}
     errors = []
@@ -172,24 +239,69 @@ def main():
             errors.append((aid, str(e)))
             print(f"  ERROR fetching athlete {aid}: {e}")
         if (i + 1) % 200 == 0:
-            elapsed = time.time() - t0
-            print(f"  {i + 1}/{len(athlete_refs)} done in {elapsed:.1f}s")
+            print(f"  {i + 1}/{len(athlete_refs)} done in {time.time() - t0:.1f}s")
 
-    elapsed = time.time() - t0
-    print(f"\nFetched {len(roster)}/{len(athlete_refs)} athletes in {elapsed:.1f}s "
+    # ESPN points All-Star-game selections (team 9817) at the All-Stars squad, which is not one of the season's
+    # clubs. Keep their club from the previous roster file when it is a club in this season's list.
+    try:
+        with open(out_path, encoding="utf-8") as f:
+            prev = json.load(f).get("players", {})
+    except Exception:
+        prev = {}
+    fixed = 0
+    for aid, rec in roster.items():
+        if rec["team_id"] not in team_lookup and (prev.get(aid) or {}).get("team_id") in team_lookup:
+            old = prev[aid]
+            rec.update(team_id=old["team_id"], team_name=old["team_name"], team_abbreviation=old["team_abbreviation"])
+            fixed += 1
+    if fixed:
+        print(f"  {fixed} athlete(s) listed on a non-club team (All-Stars) keep their club from the previous roster file")
+
+    print(f"\nFetched {len(roster)}/{len(athlete_refs)} athletes in {time.time() - t0:.1f}s "
           f"({len(errors)} error(s))")
+    if len(roster) < MIN_ATHLETES or len(errors) > MAX_ATHLETE_ERROR_RATE * len(athlete_refs):
+        raise Guard(f"{len(roster)} athletes parsed, {len(errors)} errors")
 
     output = {
+        "season": year,
+        "season_reason": reason,
         "loaded_at": datetime.now(timezone.utc).isoformat(),
         "players": roster,
         "errors": errors,
     }
-
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
+    update_meta(meta_path, roster_season=year)
+    print(f"Wrote {out_path}: {len(roster)} players")
 
-    print(f"Wrote {OUT_PATH}: {len(roster)} players")
+
+def update_meta(path, **kw):
+    """Merge keys into mls/data/season_meta.json (roster_season / stats_season; shared with fetch_asa_stats.py)."""
+    meta = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            meta = json.load(f)
+    except Exception:
+        pass
+    meta.update(kw)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2)
+        f.write("\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--today", help="YYYY-MM-DD, simulate the clock (testing)")
+    ap.add_argument("--out", default=OUT_PATH)
+    ap.add_argument("--meta", default=META_PATH)
+    a = ap.parse_args()
+    today = date.fromisoformat(a.today) if a.today else None
+    try:
+        run(requests.Session(), today, a.out, a.meta)
+    except (Guard, requests.RequestException, ValueError, KeyError) as e:
+        print(f"GUARD: roster not updated, previous file kept ({type(e).__name__}: {e})")
+        sys.exit(0)
 
 
 if __name__ == "__main__":

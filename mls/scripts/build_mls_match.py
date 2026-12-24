@@ -109,7 +109,8 @@ def load_roster():
     players = list(data['players'].values())
     filtered = [
         p for p in players
-        if p['team_name'] not in EXHIBITION_TEAMS and p['team_id'] not in STRAY_TEAM_IDS
+        if p['team_name'] and p['team_name'] not in EXHIBITION_TEAMS and p['team_id'] not in STRAY_TEAM_IDS
+        # (no team_name = listed only on the All-Stars squad, whose id is not a season club: no club to show)
     ]
     return filtered, len(players) - len(filtered)
 

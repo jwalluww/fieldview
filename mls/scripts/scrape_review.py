@@ -19,7 +19,7 @@ Any failure keeps the old files (exit 0).
 
 Usage: python mls/scripts/scrape_review.py [--refetch-all]
 """
-import argparse, os, re, sys
+import argparse, glob, os, re, sys
 from collections import Counter
 from datetime import date
 
@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'shared', 'scripts'))
 import espn_review as espn
 import soccer_review as soc
-from espn_review import load_json, sides, utc_now, write_if_changed
+from espn_review import load_json, sides, utc_now, write_if_changed, write_json
 from soccer_name_utils import fold
 
 OUT_DIR = os.path.join(ROOT, 'mls', 'data', 'review')
@@ -493,9 +493,40 @@ def report():
         print(f'dropped ({k[0]}): {k[1]} x{v}')
 
 
+def relink_stored():
+    """Offline: re-point every stored player_id at the CURRENT master (ESPN id when he is in it, else null), in the day
+    and season files. Needed when the master's roster changes (new season: departed players drop out)."""
+    changed = 0
+
+    def walk(o):
+        n = 0
+        if isinstance(o, dict):
+            if 'id' in o and 'player_id' in o:
+                want = str(o['id']) if str(o['id']) in MASTER_IDS else None
+                if o['player_id'] != want:
+                    o['player_id'] = want
+                    n += 1
+            for v in o.values():
+                n += walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                n += walk(v)
+        return n
+
+    for path in sorted(glob.glob(os.path.join(OUT_DIR, 'day_*.json')) + glob.glob(os.path.join(OUT_DIR, 'season_*.json'))):
+        obj = load_json(path)
+        n = walk(obj)
+        if n:
+            write_json(path, obj, one_line_rows=os.path.basename(path).startswith('day_'))
+            changed += n
+            print(f'relinked {n} id(s) in {os.path.basename(path)}')
+    print(f'relink: {changed} player_id value(s) changed')
+
+
 def main():
     ap = argparse.ArgumentParser(description='Refresh MLS ReView data.')
     ap.add_argument('--refetch-all', action='store_true', help='re-fetch every day of the season')
+    ap.add_argument('--relink', action='store_true', help='offline: re-point stored player_ids at the current master, nothing is fetched')
     args = ap.parse_args()
     os.makedirs(OUT_DIR, exist_ok=True)
     master = load_json(MASTER_PATH)
@@ -506,6 +537,9 @@ def main():
     TEAMS.update(p['team_abbreviation'] for p in MASTER_IDS.values() if p.get('team_abbreviation'))
     if len(TEAMS) != 30:
         print(f'GUARD: the master has {len(TEAMS)} clubs, not 30; keeping existing review files')
+        return
+    if args.relink:
+        relink_stored()
         return
     try:
         season = int(get_json('scoreboard')['season']['year'])

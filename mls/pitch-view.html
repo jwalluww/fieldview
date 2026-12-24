@@ -771,6 +771,10 @@ function mapPlayer(p) {
 // "Ratings as of <date>" caption: when EA last changed these ratings (ratings_last_changed in ratings_meta.json); nothing if missing.
 async function loadRatingsMeta() {
   try {
+    const sm = await (await fetch('data/season_meta.json')).json();
+    if (sm && /^\d{4}$/.test(String(sm.stats_season))) STATS_SEASON = String(sm.stats_season);
+  } catch (e) {}
+  try {
     const res = await fetch('data/ratings_meta.json');
     const meta = await res.json();
     if (meta.ratings_last_changed) {
@@ -1105,7 +1109,7 @@ function hidePopup() {
 // PLAYER SIDEBAR (click a starter; toggle in the header)
 // ══════════════════════════════════════════
 const SB_KEY = 'fieldview_mls_sidebar';
-const STATS_SEASON = '2026'; // ASA season_name (fetch_asa_stats.py SEASON)
+let STATS_SEASON = '2026'; // ASA season_name; overwritten from data/season_meta.json (fetch_asa_stats.py resolves it)
 let sidebarOn = true; // default ON
 try { sidebarOn = localStorage.getItem(SB_KEY) !== 'off'; } catch (e) {}
 let sidebarZone = null; // pitch zone of the player shown in the sidebar
