@@ -159,6 +159,27 @@ def resolve_roster_season(session, today=None):
     raise Guard("no ESPN season with >= 30 teams and >= 700 athletes is current")
 
 
+STRAY_TEAM_IDS = {"359"}  # Arsenal's EPL squad leaking into usa.1 (excluded in build_mls_match.py, no fallback)
+
+
+def review_last_teams():
+    """ESPN athlete id -> team code of the latest stored ReView match whose lineup (starters or subs) he appears in."""
+    import glob
+    last = {}
+    for path in sorted(glob.glob(os.path.join("mls", "data", "review", "day_*.json")), reverse=True):
+        try:
+            with open(path, encoding="utf-8") as f:
+                day = json.load(f)
+        except Exception:
+            continue
+        for g in reversed(day.get("games", [])):
+            for side in ("home", "away"):
+                lu = (g.get("lineups") or {}).get(side) or {}
+                for row in (lu.get("starters") or []) + (lu.get("subs") or []):
+                    last.setdefault(str(row.get("id")), g[side]["team"])
+    return last
+
+
 def build_team_lookup(session, year):
     print("Fetching team list...")
     team_refs = fetch_all_refs(session, f"{BASE}/seasons/{year}/teams", params={"limit": 1000})
@@ -241,21 +262,42 @@ def run(session, today=None, out_path=OUT_PATH, meta_path=META_PATH):
         if (i + 1) % 200 == 0:
             print(f"  {i + 1}/{len(athlete_refs)} done in {time.time() - t0:.1f}s")
 
-    # ESPN points All-Star-game selections (team 9817) at the All-Stars squad, which is not one of the season's
-    # clubs. Keep their club from the previous roster file when it is a club in this season's list.
+    # ESPN points All-Star-game selections (an All-Stars / LMX squad, not one of the season's clubs) at that squad.
+    # Club fallback chain: (1) the previous roster file, (2) ESPN's previous-season roster entry, (3) the team he last
+    # played for in a stored ReView lineup. Anyone left with no club is excluded later (build_mls_match.load_roster()).
     try:
         with open(out_path, encoding="utf-8") as f:
             prev = json.load(f).get("players", {})
     except Exception:
         prev = {}
-    fixed = 0
+    by_abbr = {t["team_abbreviation"]: t for t in team_lookup.values()}
+    last_team = None
     for aid, rec in roster.items():
-        if rec["team_id"] not in team_lookup and (prev.get(aid) or {}).get("team_id") in team_lookup:
-            old = prev[aid]
-            rec.update(team_id=old["team_id"], team_name=old["team_name"], team_abbreviation=old["team_abbreviation"])
-            fixed += 1
-    if fixed:
-        print(f"  {fixed} athlete(s) listed on a non-club team (All-Stars) keep their club from the previous roster file")
+        if rec["team_id"] in team_lookup or rec["team_id"] in STRAY_TEAM_IDS:
+            continue
+        club, source = None, None
+        old = prev.get(aid) or {}
+        if old.get("team_id") in team_lookup:
+            club, source = team_lookup[old["team_id"]], "previous roster file"
+        if club is None:
+            try:
+                ath = get_json(session, f"{BASE}/seasons/{year - 1}/athletes/{aid}")
+                tid = ref_id(((ath.get("team") or {}).get("$ref")) or "")
+                if tid in team_lookup:
+                    club, source = team_lookup[tid], f"ESPN {year - 1} roster"
+            except Exception:
+                pass
+        if club is None:
+            if last_team is None:
+                last_team = review_last_teams()
+            code = last_team.get(aid)
+            if code in by_abbr:
+                club, source = by_abbr[code], "last stored ReView lineup"
+        if club is None:
+            print(f"  NO CLUB for {rec['full_name']} ({aid}, team {rec['team_id']}): left without one, excluded downstream")
+            continue
+        rec.update(team_id=club["team_id"], team_name=club["team_name"], team_abbreviation=club["team_abbreviation"])
+        print(f"  club fallback: {rec['full_name']} ({aid}) -> {club['team_name']} via {source}")
 
     print(f"\nFetched {len(roster)}/{len(athlete_refs)} athletes in {time.time() - t0:.1f}s "
           f"({len(errors)} error(s))")
