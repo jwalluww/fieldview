@@ -1,6 +1,6 @@
 # FieldView: history
 
-Dated verification runs, before/after numbers, superseded calibration rounds and old cloud-run lists, moved verbatim out of CLAUDE.md on 2026-12-11. Current rules live in CLAUDE.md; this file is the record.
+Dated verification runs, before/after numbers, superseded calibration rounds and old cloud-run lists, moved verbatim out of CLAUDE.md on 2026-12-11 (and again on 2026-12-24 for the NHL, EPL, MLS and MLB ReView sections). Current rules live in CLAUDE.md; this file is the record.
 
 ## Pattern: player sidebar
 
@@ -134,3 +134,34 @@ Spotrac blocked both sports and is retired (see the contracts section).
 - 11-24 scheduled: all six (532069a, e27e825, 9f0b24e, a31c93f, 79e82e4, e9c2be6).
 - `review.yml`: the first scheduled (Monday) run succeeded; due 2026-11-30 13:00 UTC, it started 2026-12-01 03:23 UTC (commit 08d8aac), before Monday night's game had ended.
 - `review-nba.yml`: no run yet.
+
+
+## NHL (IceView)
+
+Measured on the 2026-12-08 cloud master (810): of the 115 ESPN ids with no `player_id` in the stored box scores, **77 had been in an earlier committed master** (Zibanejad was there through 12-02 and gone on 12-08; the master churned 793-810 from run to run, 907 distinct players ever), **107 were still absent from the live roster endpoint on 12-11 and 8 were back on it**; **104 had games in this season's stats endpoint, 0 were missing from stats**; the DET "no ratings table" warning was unrelated (it did not recur: DET 32 rows, 1,046 rows loaded). Season resolution was not at fault (`resolve_seasons()` returns 20262027 for both, confirmed live; the old "unverified path" worry is closed). The 0-GP exclusion and dedupes are frontend/IceView filters downstream and drop nobody from the master.
+
+- **Result (local run 2026-12-11, committed):** master **810 -> 923** (807 roster + 116 stats-only), rated **712 -> 784** (87.9% -> 84.9%: the 43 unrated stats-only players are mostly sent-down prospects with no nhlratings.net row), skater/goalie stats matched 901/923. Of the 115 ReView ids, 111 are now in; the other 4 are Reimer, Johansson, Lyubushkin (no NHL club) and Zhilkin, which the alias fixed. **ReView re-mapped with `--refetch-all` (11 min): 19,393 of 19,399 box rows mapped (100.0%, was 97.0%), 6 rows unmapped (the 3 released goalies/skaters).** A stats-only player can be an AHL call-up who is back down, so IceView sub lists may now show a few sent-down players with real games; `roster_source` is there if that should be filtered. **Proven in the cloud on 2026-12-16 and 12-22 (see Cloud health).**
+
+## ReView (NHL)
+
+Proof that the NBA is unchanged: the old and new NBA scrapers were run on the same recorded ESPN responses (361 URLs, `utc_now` frozen), `--refetch-all` and a normal run: day, index and season files **and logs byte-identical**. Every diff against the committed files was ESPN's (stat corrections such as Kris Dunn REB 5 -> 4 on 10-23, the 12-10 day completing, fresh standings).
+
+Backfill run locally on 2026-12-11: **509 finals on 71 days (2026-09-29 .. 12-10; 405 regulation, 65 OT, 39 SO), 0 guards, 7.6 MB** (days 17-253 KB, mean 109 KB; index 4.5 KB; season 25 KB).
+
+## ReView (EPL)
+
+- **Backfill (2026-12-11):** 140 matches, 14 gameweeks x 10, 0 unjoined, 0 postponed; 154-173 KB per gameweek file (~16 KB a match, a full season ~6 MB), fixtures 43 KB, index 1.8 KB, season 7.2 KB, 2.3 MB in all. ESPN `records` are W-D-L as of the match (280 of 280 equal our tally). ESPN has no xG in team stats (12 kept: possession, shots, on target, blocked, corners, fouls, offsides, yellows, reds, saves, passes, accurate passes).
+
+## ReView (MLS)
+
+- **Backfill (2026-12-11):** 535 finals on 78 days (2026-02-21 .. 12-06): 510 regular, 2 wild card, 19 round one, 4 conference semis; 0 guards; 177 matches have highlights. 80 files, 8.9 MB (day files 15-258 KB, mean 116 KB; index 5 KB; season 19 KB). Pending at backfill: the two conference finals (12-12 East NE-CLT, 12-13 West VAN-STL); MLS Cup (teams TBD) is dropped until the sides are known.
+
+- **Rollover (simulated on a temp copy, `check` in the 2026-12-11 report):** A off-season (clock 2027-01-15, live ESPN): exit 0, no files changed; B 2027 season listed, no finals: no files changed (`GUARD: no day with a final game`); C first 2027 final: `day_2027-02-21.json`, `season_2027.json` added, `index.json` switches to season 2027, the 2026 files untouched; D rerun: no changes. A new season's empty standings/leaders keep their guards. ESPN's 2027 "sprint season" slug maps to `regular`.
+
+**Simulated on temp copies (2026-12-24):** clock 2027-02-15 with ASA 2027 empty = stats stay 2026; ASA 2027 with 200 rows = stays 2026; with 400 rows = flips to 2027 (meta `stats_season` 2027); no ASA season >= 300 = guard, no file written; ESPN unreachable, athlete list cut to 300, or 10% of athlete calls failing = guard, roster file byte-identical; `main()` against a dead host exits 0. **Rebuilt master (2026-12-24):** 1,075 -> 931 players (the 2027 roster lists 962 athletes, 31 of them excluded as All-Stars / Arsenal stray; departed players drop out), EA-rated 777 -> 724 (77.8%), ASA-linked 823 -> 739 (79.4%), 30 clubs.
+
+(3,473 values changed, only `player_id` lines). Of the 25 ESPN ids ReView could not link, 3 are linked now (Berhalter, Arfsten, Gozo, via the fallback chain); 136 of 1,012 ESPN ids are unlinked in all (departed players).
+
+## ReView (MLB)
+
+- **Backfill (2026-12-12):** 2,469 finals on 208 day files (2026-03-25 .. 10-28): 2,429 regular, 9 wild card, 16 division series, 10 championship series, 5 World Series. 29 postponed (all with a makeup date in ESPN's note) + 1 canceled; 25 doubleheaders; 211 extra-inning games; 1 shortened (2026-08-02 PHI@BAL, F/6). ~22 MB (day files mean 104 KB, max 151 KB; index 13 KB; season 38 KB). About 65 minutes and 2,900 requests, 0 failed.
