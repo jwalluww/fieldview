@@ -27,13 +27,18 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests nflreadpy pandas pyarrow
+        run: pip install requests nflreadpy pandas pyarrow numpy
 
       # Writes only nfl/data/review/; any failed fetch keeps the old files (exit 0).
       - name: Refresh ReView week and season data
         env:
           PYTHONIOENCODING: utf-8
         run: python nfl/scripts/scrape_review.py
+
+      # Playoff / seed / draft-position odds (ReView Season view). Any failed fetch or check keeps the old file.
+      - name: Simulate playoff odds
+        continue-on-error: true
+        run: python nfl/scripts/simulate_season.py
 
       - name: Commit updated data
         run: |

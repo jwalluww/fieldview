@@ -41,6 +41,7 @@ call :run_step "export_master.py" "python nfl\scripts\export_master.py nfl\data\
 REM Draft installer data (independent of the player pipeline; mirrors the cloud job's last step before the commit)
 call :run_step "scrape_draft_prospects.py" "python nfl\scripts\scrape_draft_prospects.py"
 call :run_step "scrape_review.py" "python nfl\scripts\scrape_review.py"
+call :run_step "simulate_season.py" "python nfl\scripts\simulate_season.py"
 
 echo.
 echo ============================================

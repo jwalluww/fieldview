@@ -25,7 +25,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4 nflreadpy pandas pyarrow rapidfuzz duckdb
+        run: pip install requests beautifulsoup4 nflreadpy pandas pyarrow numpy rapidfuzz duckdb
 
       - name: Run depth chart scraper
         run: python nfl/scripts/scrape_depth.py
@@ -74,6 +74,11 @@ jobs:
       - name: Refresh ReView week recaps
         continue-on-error: true
         run: python nfl/scripts/scrape_review.py
+
+      # Playoff / seed / draft-position odds (ReView Season view). Any failed fetch or check keeps the old file.
+      - name: Simulate playoff odds
+        continue-on-error: true
+        run: python nfl/scripts/simulate_season.py
 
       - name: Commit updated data
         run: |

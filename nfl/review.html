@@ -123,6 +123,12 @@ a.pick:hover { border-color: var(--accent); }
 .draft-link { display: inline-block; color: var(--accent); text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
 .draft-link:hover { text-decoration: underline; }
 
+/* playoff odds */
+.odds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 10px; align-items: start; margin-bottom: 10px; }
+.odds-grid .card { overflow-x: auto; }
+.odds th, .odds td { padding-left: 6px; padding-right: 6px; }
+.odds tr .heat { min-width: 52px; }
+
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 8px 2px; font-size: 12px; color: var(--text-muted); }
 .links a { color: var(--text-muted); text-decoration: none; }
 .links a:hover { color: var(--accent); }
@@ -268,7 +274,7 @@ function maddenColor(r) {
 }
 function safeUrl(u) { return typeof u === 'string' && /^https:\/\//i.test(u) ? u : ''; }
 
-let INDEX = null, MASTER = {}, SEASON = null, DRAFT = null, DRAFT_META = null;
+let INDEX = null, MASTER = {}, SEASON = null, ODDS = null, DRAFT = null, DRAFT_META = null;
 let currentWeek = null, openGame = null, seasonTab = 'standings', conf = 'AFC';
 let view = 'week', weekScroll = 0;
 const START = new URLSearchParams(location.search); // read before the page rewrites its URL
@@ -606,7 +612,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
 // ── SEASON ──
-const SEASON_TABS = [['standings', 'Standings'], ['playoffs', 'Playoff picture'], ['leaders', 'Leaders'], ['draft', 'Draft order']];
+const SEASON_TABS = [['standings', 'Standings'], ['playoffs', 'Playoff picture'], ['odds', 'Playoff odds'], ['leaders', 'Leaders'], ['draft', 'Draft order']];
 const SEASON_CATS = [
   ['passingYards', 'Passing yards'], ['passingTouchdowns', 'Passing TD'], ['rushingYards', 'Rushing yards'], ['rushingTouchdowns', 'Rushing TD'],
   ['receivingYards', 'Receiving yards'], ['receptions', 'Receptions'], ['receivingTouchdowns', 'Receiving TD'],
@@ -648,6 +654,51 @@ function playoffsHtml() {
   };
   return `<div class="note">${note}</div><div class="two">${col('AFC')}${col('NFC')}</div>`;
 }
+// Playoff odds (data/review/odds_<season>.json, simulate_season.py). Nothing here is ever "clinched" or "eliminated".
+const AFC_TEAMS = new Set(['BUF', 'MIA', 'NE', 'NYJ', 'BAL', 'CIN', 'CLE', 'PIT', 'HOU', 'IND', 'JAX', 'TEN', 'DEN', 'KC', 'LAC', 'LV']);
+function pct(v) {
+  if (typeof v !== 'number' || !isFinite(v)) return '—';
+  const n = Math.round(v * 100);
+  return n >= 100 ? '&gt;99%' : n <= 0 ? '&lt;1%' : `${n}%`;
+}
+function heatCell(v) {
+  const a = typeof v === 'number' ? Math.min(1, Math.max(0, v)) * 0.32 : 0;
+  return `<td class="heat" style="background:rgba(0,212,255,${a.toFixed(3)})">${pct(v)}</td>`;
+}
+const oddsName = t => has(TEAM_NAMES, t) ? String(TEAM_NAMES[t]).split(' ').pop() : t;
+const oddsRecord = r => Array.isArray(r) ? (r[2] ? r : r.slice(0, 2)).join('-') : '—';
+const oddsTeamCells = t => `<td class="l">${logoImg(t.team, 'logo-sm')} ${esc(oddsName(t.team))}</td><td>${esc(oddsRecord(t.record))}</td>`;
+function oddsConfHtml(c) {
+  const rows = ODDS.teams.filter(t => AFC_TEAMS.has(t.team) === (c === 'AFC'))
+    .sort((a, b) => b.playoffs - a.playoffs || b.sb - a.sb || String(a.team).localeCompare(String(b.team)));
+  return `<div class="card" data-conf="${c}"><h4>${c}</h4><table class="odds">
+    <tr><th class="l">Team</th><th>Record</th><th>Playoffs</th><th>Division</th><th title="No. 1 seed and first-round bye">#1 seed (bye)</th><th>Conference</th><th>Super Bowl</th></tr>
+    ${rows.map(t => `<tr data-team="${esc(t.team)}">${oddsTeamCells(t)}${heatCell(t.playoffs)}${heatCell(t.division)}${heatCell(t.bye)}${heatCell(t.conf)}${heatCell(t.sb)}</tr>`).join('')}
+  </table></div>`;
+}
+// The five next games where a team's own playoff odds swing the most.
+function biggestGamesHtml() {
+  if (!ODDS.games_left) return '';
+  const swing = t => Math.abs(t.next.playoffs_if_win - t.next.playoffs_if_loss);
+  const list = ODDS.teams.filter(t => t.next && typeof t.next.playoffs_if_win === 'number' && typeof t.next.playoffs_if_loss === 'number')
+    .sort((a, b) => swing(b) - swing(a)).slice(0, 5);
+  if (!list.length) return '';
+  return `<div class="card" id="bigGames"><h4>Biggest games</h4>${list.map(t => `<div class="row">${logoImg(t.team, 'logo-sm')}
+    <span class="nm">${esc(t.team)} ${t.next.home ? 'vs' : 'at'} ${esc(t.next.opp)}: ${pct(t.next.playoffs_if_win)} with a win, ${pct(t.next.playoffs_if_loss)} with a loss</span></div>`).join('')}
+    <div class="footnote">Playoff odds of the first team listed, by the result of its next game.</div></div>`;
+}
+function oddsDraftHtml() {
+  const list = ODDS.teams.slice().sort((a, b) => a.pick_mean - b.pick_mean).slice(0, 10);
+  return `<div class="card" id="oddsDraft"><h4>Draft position</h4><table class="odds">
+    <tr><th class="l">Team</th><th>Record</th><th>Average pick</th><th>#1 pick</th><th>Top 5</th></tr>
+    ${list.map(t => `<tr data-team="${esc(t.team)}">${oddsTeamCells(t)}<td>${esc(typeof t.pick_mean === 'number' ? t.pick_mean.toFixed(1) : '—')}</td>${heatCell(t.pick_first)}${heatCell(t.pick_top5)}</tr>`).join('')}
+  </table><div class="footnote">By each team's own record. Traded picks are not applied.</div></div>`;
+}
+function oddsHtml() {
+  return `<div class="note" id="oddsNote">${esc(Number(ODDS.sims).toLocaleString('en-US'))} simulated seasons, as of ${esc(String(ODDS.fetched_at || '').slice(0, 10))}. Our team ratings plus the posted line for the coming week. For fun, not betting advice.</div>
+    <div class="odds-grid">${oddsConfHtml('AFC')}${oddsConfHtml('NFC')}</div>
+    <div class="odds-grid">${biggestGamesHtml()}${oddsDraftHtml()}</div>`;
+}
 function leadersTabHtml() {
   return `<div class="lead-grid">${SEASON_CATS.map(([key, label]) => `<div class="card" data-cat="${key}"><h4>${label}</h4>${
     ((SEASON.leaders || {})[key] || []).map(r => `<div class="row"><span class="rk">${esc(r.rank)}</span>${logoImg(r.team, 'logo-sm')}
@@ -667,16 +718,17 @@ function draftHtml() {
 }
 function renderSeason(keepScroll) {
   const head = document.getElementById('seasonHead'), body = document.getElementById('seasonBody');
-  const updated = !SEASON ? null : seasonTab === 'leaders' ? SEASON.leaders_updated : seasonTab === 'draft' ? null : SEASON.standings_updated;
+  const updated = !SEASON || seasonTab === 'draft' || seasonTab === 'odds' ? null : seasonTab === 'leaders' ? SEASON.leaders_updated : SEASON.standings_updated;
   head.innerHTML = `<h2 class="panel-title">Season</h2>
     <div class="tabs" role="tablist">${SEASON_TABS.map(([k, label]) => `<button type="button" class="tab${k === seasonTab ? ' active' : ''}" role="tab" aria-selected="${k === seasonTab}" data-tab="${k}">${label}</button>`).join('')}</div>
     ${seasonTab === 'standings' ? `<div class="seg">${['AFC', 'NFC'].map(c => `<button type="button" class="tab${c === conf ? ' active' : ''}" aria-pressed="${c === conf}" data-conf-btn="${c}">${c}</button>`).join('')}</div>` : ''}
     ${updated ? `<span class="caption">To date, updated ${esc(updated)}</span>` : ''}`;
   const ready = seasonTab === 'draft' ? Array.isArray(DRAFT)
+    : seasonTab === 'odds' ? !!(ODDS && Array.isArray(ODDS.teams) && ODDS.teams.length)
     : seasonTab === 'leaders' ? !!(SEASON && SEASON.leaders)
     : !!(SEASON && SEASON.standings && SEASON.playoff_picture);
-  const render = { standings: standingsHtml, playoffs: playoffsHtml, leaders: leadersTabHtml, draft: draftHtml }[seasonTab];
-  body.innerHTML = ready ? render() : '<div class="msg">No data for this tab yet.</div>';
+  const render = { standings: standingsHtml, playoffs: playoffsHtml, odds: oddsHtml, leaders: leadersTabHtml, draft: draftHtml }[seasonTab];
+  body.innerHTML = ready ? render() : `<div class="msg">${seasonTab === 'odds' ? 'No odds yet' : 'No data for this tab yet.'}</div>`;
   if (!keepScroll) body.scrollTop = 0;
 }
 document.getElementById('seasonHead').addEventListener('click', e => {
@@ -715,11 +767,12 @@ async function showWeek(w, gameId) {
   applyView(START.get('view'));
   const optional = url => getJson(url).catch(() => null);
   INDEX = await optional('data/review/index.json');
-  const [master, draft, meta, season] = await Promise.all([
+  const [master, draft, meta, season, odds] = await Promise.all([
     optional('data/players_master.json'), optional('data/draft_order.json'), optional('data/draft_meta.json'),
     INDEX ? optional(`data/review/season_${Number(INDEX.season)}.json`) : null,
+    INDEX ? optional(`data/review/odds_${Number(INDEX.season)}.json`) : null,
   ]);
-  MASTER = master || {}; DRAFT = draft; DRAFT_META = meta; SEASON = season;
+  MASTER = master || {}; DRAFT = draft; DRAFT_META = meta; SEASON = season; ODDS = odds;
   Object.values(MASTER).forEach(p => { if (p.team && p.team_name) TEAM_NAMES[p.team] = p.team_name; });
   renderSeason();
   if (!INDEX || !INDEX.weeks || !INDEX.weeks.length) {

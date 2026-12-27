@@ -6,6 +6,8 @@ score tables against the week files, the four Season tabs against the data files
 FormationView, outside links.
 Total TD: every stored week's touchdown plays parse and agree with the TD counts on the rushing / receiving leader lines.
 FormationView ?player= for a leader who is not on the field (the "not in the lineup" sidebar).
+Playoff odds tab: 16 + 16 rows, every percentage against the odds file, biggest games, draft position, missing file,
+poisoned strings, games_left 0, no page scroll.
 Plus: a SIMULATED partial week (route interception), a game with no box score, escapeHtml poisoning, missing season
 file, credits link.
 Screenshots go to nfl/tests/screens/review_* (gitignored).
@@ -53,7 +55,43 @@ BOXES = """() => [...document.querySelectorAll('.box .card')].map(c => [c.datase
 idx = load('nfl/data/review/index.json')
 season = load(f'nfl/data/review/season_{idx["season"]}.json')
 draft = load('nfl/data/draft_order.json')
+odds = load(f'nfl/data/review/odds_{idx["season"]}.json')
 cur = idx['current_week']
+AFC = set('BUF MIA NE NYJ BAL CIN CLE PIT HOU IND JAX TEN DEN KC LAC LV'.split())
+
+
+def pct(v):
+    n = int(v * 100 + 0.5)
+    return '>99%' if n >= 100 else '<1%' if n <= 0 else f'{n}%'
+
+
+def rec(r):
+    return '-'.join(map(str, r if r[2] else r[:2]))
+
+
+ODDS_ROWS = ('sel => [...document.querySelectorAll(sel + " tr[data-team]")].map(r => [r.dataset.team, '
+             '...[...r.querySelectorAll("td")].slice(1).map(d => d.textContent)])')
+
+
+def check_odds(page, o, label):
+    for c in ('AFC', 'NFC'):
+        teams = sorted((t for t in o['teams'] if (t['team'] in AFC) == (c == 'AFC')),
+                       key=lambda t: (-t['playoffs'], -t['sb'], t['team']))
+        want = [[t['team'], rec(t['record']), *(pct(t[k]) for k in ('playoffs', 'division', 'bye', 'conf', 'sb'))] for t in teams]
+        got = page.evaluate(ODDS_ROWS, f'#seasonBody [data-conf="{c}"]')
+        check(len(got) == 16 and got == want, f'{label}: {c} 16 teams, order and percentages match the file')
+    top = sorted(o['teams'], key=lambda t: t['pick_mean'])[:10]
+    want = [[t['team'], rec(t['record']), f'{t["pick_mean"]:.1f}', pct(t['pick_first']), pct(t['pick_top5'])] for t in top]
+    check(page.evaluate(ODDS_ROWS, '#oddsDraft') == want, f'{label}: draft position, 10 rows')
+    swing = [t for t in o['teams'] if t['next'] and None not in (t['next']['playoffs_if_win'], t['next']['playoffs_if_loss'])]
+    swing.sort(key=lambda t: -abs(t['next']['playoffs_if_win'] - t['next']['playoffs_if_loss']))
+    want = [f'{t["team"]} {"vs" if t["next"]["home"] else "at"} {t["next"]["opp"]}: {pct(t["next"]["playoffs_if_win"])} with a win, '
+            f'{pct(t["next"]["playoffs_if_loss"])} with a loss' for t in swing[:5]] if o['games_left'] else []
+    got = page.locator('#bigGames .row .nm').all_inner_texts()
+    check(got == want and page.locator('#bigGames').count() == bool(want), f'{label}: biggest games {got[:1]}')
+    text = page.inner_text('#seasonBody').lower()
+    check('clinched' not in text and 'eliminated' not in text and f'as of {o["fetched_at"][:10]}' in text
+          and 'not betting advice' in text, f'{label}: caption, no clinched / eliminated wording')
 week = load(f'nfl/data/review/week_{idx["season"]}_{cur}.json')
 n_games = len(week['games']) + len(week.get('pending', []))
 
@@ -246,6 +284,16 @@ with sync_playwright() as pw:
         note = page.inner_text('#seasonBody .note')
         check(('ESPN' in note) if all(p['seeded_by'] == 'espn' for p in season['playoff_picture'].values()) else ('Projected' in note), f'{w}: seed label "{note}"')
         shot('playoffs')
+        page.click('[data-tab="odds"]')
+        tabs = page.locator('#seasonHead [data-tab]').evaluate_all('e => e.map(b => b.dataset.tab)')
+        check(tabs == ['standings', 'playoffs', 'odds', 'leaders', 'draft'], f'{w}: tab order {tabs}')
+        check_odds(page, odds, f'{w} odds')
+        check(page.evaluate(NOSCROLL) and page.evaluate(NOHSCROLL)
+              and page.evaluate('[...document.querySelectorAll(".odds-grid .card")].every(e => e.scrollWidth <= e.clientWidth + 1)'),
+              f'{w}: odds tab, no page scroll / sideways overflow')
+        shot('odds')
+        page.evaluate("document.getElementById('seasonBody').scrollTop = 1e6")
+        shot('odds_bottom')
         page.click('[data-tab="leaders"]')
         check(page.locator('#seasonBody .card').count() == 10, f'{w}: 10 leader categories')
         check(page.locator('#seasonBody .row').count() == sum(len(v) for v in season['leaders'].values()), f'{w}: top 10 rows each')
@@ -480,7 +528,7 @@ with sync_playwright() as pw:
         check(bench is not None, f'{w}: found a Week {cur} leader who is not on the field')
         pid, p, name = bench
         query = f'?team={p["team"]}&player={pid}'
-        check(s['open'] and name.split()[-1] in s['name'] and s['note'] == f'Not in the current lineup (depth {p["depth"]})',
+        check(s['open'] and name.split()[-1].lower() in s['name'].lower() and s['note'] == f'Not in the current lineup (depth {p["depth"]})',
               f'{w}: {name} ({p["team"]}): "{s["note"]}"')
         check(s['subs'] == 0 and 'Substitutes' not in s['text'] and 'Swap' not in s['text'], f'{w}: no substitutes or Swap')
         check(s['grid'] > 0 and (s['adv'] > 0) == ('Advanced Stats' in s['text']), f'{w}: season stats {s["grid"]} cells, advanced rows {s["adv"]}')
@@ -660,6 +708,49 @@ with sync_playwright() as pw:
         page.wait_for_timeout(200)
         check(page.evaluate(clean), f'poisoned {tab} tab renders as text')
     page.close()
+
+    # odds: missing file, season over, poisoned strings
+    serve_odds = lambda body: (lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(body)))
+    over = json.loads(json.dumps(odds))
+    over.update(games_left=0, games=[])
+    for t in over['teams']:
+        t['next'] = None
+        for k in ('playoffs', 'division', 'bye', 'conf', 'sb', 'pick_first', 'pick_top5'):
+            t[k] = round(t[k])
+    evil = '<img src=x onerror=window.__pwn=1>'
+    hostile = json.loads(json.dumps(odds))
+    hostile.update(sims=evil, fetched_at=evil)
+    for t in hostile['teams']:
+        t['team'], t['record'] = evil + t['team'], [evil, evil, 0]
+        t['next'] = {'opp': evil, 'home': False, 'playoffs_if_win': 0.9, 'playoffs_if_loss': 0.1}
+        t['division'] = evil
+    edge = json.loads(json.dumps(odds))
+    edge['teams'][0].update(playoffs=0.995, division=0.0049, bye=1, conf=0, sb=0.994)
+    for name, route in (('missing', lambda r: r.fulfill(status=404, body='')), ('over', serve_odds(over)),
+                        ('poisoned', serve_odds(hostile)), ('edge', serve_odds(edge))):
+        page = b.new_page(viewport={'width': 1280, 'height': 900})
+        errs = []
+        page.on('pageerror', lambda e: errs.append(str(e)))
+        page.route('**/data/review/odds_*.json', route)
+        page.goto(BASE + '/nfl/review.html?view=season')
+        page.wait_for_selector('#seasonBody .tables')
+        page.wait_for_load_state('networkidle')
+        page.click('[data-tab="odds"]')
+        if name == 'missing':
+            check(page.inner_text('#seasonBody').strip() == 'No odds yet', 'missing odds file: "No odds yet"')
+            page.click('[data-tab="standings"]')
+            check(page.locator('#seasonBody .tables .card').count() == 4, 'missing odds file: other tabs work')
+        elif name == 'over':
+            check_odds(page, over, 'games_left 0')
+            check(page.locator('#bigGames').count() == 0, 'games_left 0: no Biggest games')
+        elif name == 'edge':
+            check_odds(page, edge, 'rounding edges')
+        else:
+            page.wait_for_timeout(300)
+            check(page.evaluate('window.__pwn === undefined && !document.querySelector("img[src=x]")')
+                  and evil in page.inner_text('#seasonBody'), 'poisoned odds strings render as text')
+        check(not errs and page.evaluate(NOSCROLL), f'odds {name}: no page errors, no scroll {errs}')
+        page.close()
 
     # season file missing: week still works
     page = b.new_page(viewport={'width': 1280, 'height': 900})
