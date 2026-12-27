@@ -1105,7 +1105,7 @@ const TE2_COORD = {x:77, y:63};
 
 let currentTeam = 'BUF';
 let currentOffPersonnel = '11';
-let currentDefPersonnel = 'base43'; // real default computed per-team in loadTeam()
+let currentDefPersonnel = 'nickel'; // Nickel by default; the scheme's key is computed per-team in loadTeam()
 let allPlayers = null; // flat array of every player, mapped from players_master.json — fetched once
 let teamData = null;   // { base_defense, players: [...] } for the currently selected team
 // Track current starters (overrides from depth chart default)
@@ -2239,7 +2239,7 @@ function updateHeader() {
   // "_iteration" (EA's ratings iteration, e.g. "Week 6 Ratings") is not a team key
   const iter = maddenMeta._iteration && maddenMeta._iteration.label
     ? maddenMeta._iteration.label.replace(/\s*Ratings$/i, '') : '';
-  const prefix = iter ? 'Madden ratings: ' + iter + ', as of ' : 'Ratings as of ';
+  const prefix = iter ? iter + ', as of ' : 'Ratings as of '; // the legend beside it already says "Madden Rating"
   document.getElementById('maddenAsOf').textContent = asOf ? prefix + asOf
     : (Object.keys(maddenMeta).some(k => !k.startsWith('_')) ? 'Ratings date unknown' : '');
 }
@@ -2582,7 +2582,7 @@ function setDefPersonnel(pers, btn) {
   btn.classList.add('active');
   const isNickel = pers.startsWith('nickel');
   document.getElementById('defFormationLabel').textContent =
-    isNickel ? 'Nickel Package' : (teamData?.base_defense || 'Base 4-3');
+    isNickel ? 'Nickel' : (teamData?.base_defense || 'Base 4-3');
   renderFormation();
   syncURL();
 }
@@ -2598,11 +2598,11 @@ function updateDefPersonnelButtons() {
   const nickelKey  = isThreeFour ? 'nickel34' : 'nickel';
   const baseLabel  = isThreeFour ? '3-4 Base' : '4-3 Base';
   document.getElementById('defPersonnelGroup').innerHTML = `
-    <button class="ctrl-btn active" onclick="setDefPersonnel('${baseKey}',this)">${baseLabel}</button>
-    <button class="ctrl-btn" onclick="setDefPersonnel('${nickelKey}',this)">Nickel</button>
+    <button class="ctrl-btn" onclick="setDefPersonnel('${baseKey}',this)">${baseLabel}</button>
+    <button class="ctrl-btn active" onclick="setDefPersonnel('${nickelKey}',this)">Nickel</button>
   `;
-  currentDefPersonnel = baseKey;
-  document.getElementById('defFormationLabel').textContent = baseScheme;
+  currentDefPersonnel = nickelKey;
+  document.getElementById('defFormationLabel').textContent = 'Nickel';
 }
 
 function buildTeamDropdown() {
@@ -2628,19 +2628,19 @@ async function selectTeam(abbr) {
   localStorage.setItem('fieldview_team', abbr);
   document.getElementById('teamsDropdown').classList.remove('open');
 
-  // Preserve the *choice* of Nickel on defense across a team switch --
-  // updateDefPersonnelButtons() inside loadTeam() already recomputes the
-  // correct scheme-specific key (base43/base34/nickel/nickel34) for the
-  // new team, so just re-click Nickel by button position if that's what
+  // Preserve the *choice* of Base on defense across a team switch --
+  // updateDefPersonnelButtons() inside loadTeam() defaults the new team to
+  // Nickel with the correct scheme-specific key (base43/base34/nickel/
+  // nickel34), so just re-click Base by button position if that's what
   // was selected. Offense's 11/12 choice is preserved automatically
   // since currentOffPersonnel isn't touched by a team switch.
-  const wasNickel = currentDefPersonnel.startsWith('nickel');
+  const wasBase = currentDefPersonnel.startsWith('base');
 
   await loadTeam(abbr);
 
-  if (wasNickel) {
+  if (wasBase) {
     const persBtns = document.querySelectorAll('#defPersonnelGroup .ctrl-btn');
-    if (persBtns[1]) persBtns[1].click();
+    if (persBtns[0]) persBtns[0].click();
   }
 
   syncURL();

@@ -41,4 +41,11 @@ jobs:
           git config user.email "github-actions@github.com"
           git add epl/data/review/
           git diff --staged --quiet || git commit -m "auto-scrape epl review"
-          git pull --rebase && git push
+          # other jobs push at the same time: retry, and fail the step if every try fails
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed"
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1

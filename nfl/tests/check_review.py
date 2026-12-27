@@ -543,7 +543,7 @@ with sync_playwright() as pw:
         page.locator('.field-canvas').click(position={'x': 8, 'y': 8})
         check(closed(), f'{w}: empty-field click closes and clears ?player=')
         visit(query)
-        page.locator('#defPersonnelGroup .ctrl-btn').nth(1).click()
+        page.locator('#defPersonnelGroup .ctrl-btn').nth(0).click()
         s = page.evaluate(state)
         check(s['note'] != '' and f'player={pid}' in s['url'], f'{w}: personnel change keeps the card')
         page.locator('#playersLayer .player-node[data-pos="QB"] .p-card').click()

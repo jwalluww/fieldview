@@ -254,7 +254,7 @@ const ESPN_TEAM_CODES = {
 };
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 function teamLogoUrl(abbr) {
-  return has(ESPN_TEAM_CODES, abbr) ? `https://a.espncdn.com/i/teamlogos/nfl/500/${ESPN_TEAM_CODES[abbr]}.png` : '';
+  return has(ESPN_TEAM_CODES, abbr) ? `https://a.espncdn.com/i/teamlogos/nfl/500-dark/${ESPN_TEAM_CODES[abbr]}.png` : '';
 }
 function logoImg(abbr, cls) {
   const u = teamLogoUrl(abbr);

@@ -35,7 +35,7 @@ Mapping notes (verified against the 2026-10 EA data):
 Guards (any failure keeps the previous files untouched and exits 0, so
 staleness shows up as an old date): ea_ratings' own checks (truncated pull,
 duplicate ids, retries), total >= 1,800 and >= 0.97x the previous
-madden.json's player count, >= 95% of cards' avatarUrl containing
+madden.json's player count, >= 50% of cards' avatarUrl containing
 EDITION_MARKER (the edition check -- bump it when Madden 28 ships), every
 card on one iteration, and all 32 teams present.
 """
@@ -51,6 +51,12 @@ import ea_ratings
 SLUG = 'madden-nfl'
 EDITION_MARKER = 'madden-nfl-27'
 ABS_MIN_TOTAL = 1800
+# Newer cards carry a generic avatar, so the current edition's share falls all season (96% at Week 15);
+# last season's cards (the dropped-referrer case) carry none of this marker.
+MIN_MARKER_SHARE = 0.5
+# Postseason ids, ranked after week 18. Keywords from last season's ids ("20-wild-card-round",
+# "21-divisional-round", "22-conference-championship-round", "23-super-bowl").
+POSTSEASON = (('wild-card', 101), ('divisional', 102), ('conference', 103), ('championship', 103), ('super-bowl', 104))
 MADDEN_PATH = os.path.join('nfl', 'data', 'madden.json')
 META_PATH = os.path.join('nfl', 'data', 'madden_meta.json')
 
@@ -84,11 +90,14 @@ def previous_total():
 
 
 def week_of(iteration_id):
-    """'madden-ratings-week-15' -> 15, the launch iteration -> 0, anything else -> None."""
+    """Order of an iteration id: launch 0, 'madden-ratings-week-15' (or last season's '16-week-15') 15,
+    postseason rounds 101-104, anything else None."""
     if iteration_id == '1-base':
         return 0
-    m = re.fullmatch(r'madden-ratings-week-(\d+)', iteration_id or '')
-    return int(m.group(1)) if m else None
+    m = re.search(r'(?:^|-)week-(\d+)$', iteration_id or '')
+    if m:
+        return int(m.group(1))
+    return next((rank for word, rank in POSTSEASON if word in (iteration_id or '')), None)
 
 
 def newest_iteration():
@@ -106,7 +115,7 @@ def newest_iteration():
 
 
 def stored_week():
-    """Week number of the stored file, 0 if unknown or from another edition."""
+    """week_of() of the stored file, 0 if unknown or from another edition."""
     try:
         with open(META_PATH, encoding='utf-8') as f:
             it = json.load(f).get('_iteration') or {}
@@ -120,7 +129,7 @@ def stored_week():
 
 def validate(items):
     marked = sum(1 for c in items if EDITION_MARKER in (c.get('avatarUrl') or ''))
-    if marked < 0.95 * len(items):
+    if marked < MIN_MARKER_SHARE * len(items):
         return f'only {marked}/{len(items)} cards carry "{EDITION_MARKER}" in avatarUrl (previous edition?)'
     iterations = {(c.get('iteration') or {}).get('id') for c in items}
     if len(iterations) != 1 or None in iterations:
@@ -146,7 +155,7 @@ def main():
     iteration = items[0]['iteration']
     got, have = week_of(iteration.get('id')), stored_week()
     if got is not None and got < have:
-        print(f'EA served {iteration.get("id")}, older than the stored week {have} -- keeping the previous files')
+        print(f'EA served {iteration.get("id")}, older than the stored iteration (rank {have}) -- keeping the previous files')
         return
     by_team = {name: [] for name, _ in TEAMS}
     skipped, odd_positions = 0, set()

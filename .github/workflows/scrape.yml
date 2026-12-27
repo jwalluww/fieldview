@@ -86,7 +86,14 @@ jobs:
           git config user.email "github-actions@github.com"
           git add nfl/data/
           git diff --staged --quiet || git commit -m "auto-scrape depth charts"
-          git pull --rebase && git push
+          # other jobs push at the same time: retry, and fail the step if every try fails
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed"
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
 
   scrape-nba:
     runs-on: ubuntu-latest
@@ -160,7 +167,14 @@ jobs:
           git config user.email "github-actions@github.com"
           git add nba/data/
           git diff --staged --quiet || git commit -m "auto-scrape nba stats"
-          git pull --rebase && git push
+          # other jobs push at the same time: retry, and fail the step if every try fails
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed"
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
 
   scrape-mlb:
     runs-on: ubuntu-latest
@@ -202,7 +216,14 @@ jobs:
           git config user.email "github-actions@github.com"
           git add mlb/data/
           git diff --staged --quiet || git commit -m "auto-scrape mlb stats"
-          git pull --rebase && git push
+          # other jobs push at the same time: retry, and fail the step if every try fails
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed"
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
 
   scrape-nhl:
     runs-on: ubuntu-latest
@@ -250,7 +271,14 @@ jobs:
           git config user.email "github-actions@github.com"
           git add nhl/data/
           git diff --staged --quiet || git commit -m "auto-scrape nhl stats"
-          git pull --rebase && git push
+          # other jobs push at the same time: retry, and fail the step if every try fails
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed"
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
 
   scrape-epl:
     runs-on: ubuntu-latest
@@ -304,7 +332,14 @@ jobs:
           git config user.email "github-actions@github.com"
           git add epl/data/
           git diff --staged --quiet || git commit -m "auto-scrape epl stats"
-          git pull --rebase && git push
+          # other jobs push at the same time: retry, and fail the step if every try fails
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed"
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
 
   scrape-mls:
     runs-on: ubuntu-latest
@@ -352,10 +387,22 @@ jobs:
         continue-on-error: true
         run: python mls/scripts/export_mls_master.py mls/data/mls_players_master.json
 
+      # ReView links follow roster changes (offline; writes mls/data/review/, committed below)
+      - name: Relink ReView player ids
+        continue-on-error: true
+        run: python mls/scripts/scrape_review.py --relink
+
       - name: Commit updated data
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add mls/data/
           git diff --staged --quiet || git commit -m "auto-scrape mls stats"
-          git pull --rebase && git push
+          # other jobs push at the same time: retry, and fail the step if every try fails
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed"
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
