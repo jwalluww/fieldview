@@ -14,6 +14,11 @@ the shape the rest of the pipeline already reads:
                             iteration, e.g. "Week 6"). Keys starting with
                             "_" are not teams; the frontends skip them.
 
+Which iteration: a request without one is NOT the newest (EA stayed on Week 9
+while Weeks 10-15 were out), so the newest week listed in the cards'
+availableIterations is asked for by id. A pull older than the stored week of
+the same edition is rejected.
+
 Mapping notes (verified against the 2026-10 EA data):
   - position.shortLabel: EA's 22 labels are identical to the ones
     maddenratings.com used (QB HB FB WR TE LT LG C RG RT LEDG REDG DT SAM
@@ -36,6 +41,7 @@ card on one iteration, and all 32 teams present.
 """
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -77,6 +83,41 @@ def previous_total():
         return 0
 
 
+def week_of(iteration_id):
+    """'madden-ratings-week-15' -> 15, the launch iteration -> 0, anything else -> None."""
+    if iteration_id == '1-base':
+        return 0
+    m = re.fullmatch(r'madden-ratings-week-(\d+)', iteration_id or '')
+    return int(m.group(1)) if m else None
+
+
+def newest_iteration():
+    """Id of the newest week EA lists; '' when only the launch ratings (or nothing
+    recognised) are listed, so no iteration is asked for; None when the request fails."""
+    page = ea_ratings._get_page(SLUG, {'locale': 'en', 'limit': 100}, 4)
+    if page is None or not page.get('items'):
+        return None
+    ids = {i.get('id') for c in page['items'] for i in (c.get('availableIterations') or [])}
+    unknown = sorted(str(i) for i in ids if week_of(i) is None)
+    if unknown:
+        print(f'WARNING: iteration ids not recognised (ignored): {unknown}')
+    weeks = [i for i in ids if week_of(i)]
+    return max(weeks, key=week_of) if weeks else ''
+
+
+def stored_week():
+    """Week number of the stored file, 0 if unknown or from another edition."""
+    try:
+        with open(META_PATH, encoding='utf-8') as f:
+            it = json.load(f).get('_iteration') or {}
+    except (OSError, ValueError):
+        return 0
+    # files written before "edition" was recorded are Madden 27
+    if it.get('edition', 'madden-nfl-27') != EDITION_MARKER:
+        return 0
+    return week_of(it.get('id')) or 0
+
+
 def validate(items):
     marked = sum(1 for c in items if EDITION_MARKER in (c.get('avatarUrl') or ''))
     if marked < 0.95 * len(items):
@@ -93,12 +134,20 @@ def validate(items):
 
 def main():
     min_total = max(ABS_MIN_TOTAL, int(previous_total() * 0.97))
-    items = ea_ratings.fetch_all(SLUG, None, min_total=min_total, validate=validate)
+    wanted = newest_iteration()
+    items = None
+    if wanted is not None:
+        items = ea_ratings.fetch_all(SLUG, {'iteration': wanted} if wanted else None,
+                                     min_total=min_total, validate=validate)
     if items is None:
         print(f'EA Madden fetch rejected -- keeping the previous {MADDEN_PATH} / {META_PATH}')
         return
 
     iteration = items[0]['iteration']
+    got, have = week_of(iteration.get('id')), stored_week()
+    if got is not None and got < have:
+        print(f'EA served {iteration.get("id")}, older than the stored week {have} -- keeping the previous files')
+        return
     by_team = {name: [] for name, _ in TEAMS}
     skipped, odd_positions = 0, set()
     for c in items:
@@ -127,7 +176,7 @@ def main():
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     meta = {abbr: today for _, abbr in TEAMS}
     label = iteration.get('label') or iteration.get('id')
-    meta['_iteration'] = {'id': iteration.get('id'), 'label': label}
+    meta['_iteration'] = {'id': iteration.get('id'), 'label': label, 'edition': EDITION_MARKER}
 
     with open(MADDEN_PATH, 'w', encoding='utf-8') as f:
         json.dump(players, f, indent=2, ensure_ascii=False)
