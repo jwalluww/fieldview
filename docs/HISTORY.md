@@ -2,6 +2,16 @@
 
 Dated verification runs, before/after numbers, superseded calibration rounds and old cloud-run lists, moved verbatim out of CLAUDE.md on 2026-12-11 (and again on 2026-12-24 for the NHL, EPL, MLS and MLB ReView sections). Current rules live in CLAUDE.md; this file is the record.
 
+## Current status (cloud health)
+
+Replaced on 2026-12-30 (the 12-24 block, verbatim):
+
+- **Cloud health (2026-12-24, read from Actions and git log):** every scheduled run since 2026-12-12 succeeded.
+  - `scrape.yml` (Tuesdays; GitHub starts it late): 2026-12-16 04:39 UTC and 2026-12-22 17:24 UTC, all six jobs green, both committed; **no `GUARD:` line in either log**. The 12-22 log shows: Madden "Wrote 1955 players across 32 teams (Week 9 Ratings)", QBR 29 QBs (`qbr_last_changed` 2026-12-22), draft prospects refreshed (`board_last_changed` 2026-12-22), **The Show API 403 (3 retries, "Keeping the existing snapshot")** and **nba2kapi HTTP 403 on both the bulk and the public endpoint (previous file kept; it had answered on 12-16)**. `scrape-mlb` committed on 12-16 only (nothing new on 12-22 because the ratings fetch failed).
+  - **NHL stats-only roster fix (first cloud proof done):** the log line `stats-only players: ... added` appeared on 12-16 (908 with games, 123 not on the roster endpoint, 120 added, 3 left out) and 12-22 (916 / 136 / 133 added / 3 left out: Reimer, Johansson, Lyubushkin); the master now has 800 `roster` + 133 `stats` players.
+  - **MLS season resolution + club fallback (991fc3b, f982c46, pushed 2026-12-24): first cloud proof pending.** The 12-22 run used the old code (roster 1,126 players, master 1,075). Expect on the next Tuesday run (2026-12-29): `Roster season: 2027 (2026 has no matches left (MLS Cup played))`, up to 15 `club fallback:` lines, `Stats season: 2026`, no `GUARD:`.
+  - ReView workflows: `review.yml` (NFL, Mondays) 12-15 and 12-21 green, committed both; `review-nba.yml`, `review-nhl.yml`, `review-epl.yml` committed within the last 1-2 days (nba/nhl 12-24, epl 12-23); `review-mls.yml` green daily, last data commit 12-19 (MLS Cup stored); `review-mlb.yml` green daily, last data commit 12-12 (the backfill; off-season, nothing new to commit, as designed). Not-red does not mean committed: an off-season run writes nothing.
+
 ## Pattern: player sidebar
 
  (qualified on 2026-11-27: current PG 53, SG 71, SF 48, PF 42, C 49; prior PG 45, SG 79, SF 55, PF 42, C 54)
@@ -121,6 +131,21 @@ Dated verification runs, before/after numbers, superseded calibration rounds and
  On the 2026-11-27 data all 150 starters are on court: costs 0 x124, 1 x21, 2 x1, unlisted x4 (DAL Caleb Martin SG, NOP Fears SG, POR Morant SG, SAS Fox PF).
 
 ## Known Outstanding Bugs
+
+**Closed on 2026-12-30** (entries verbatim as they stood, then what closed them):
+
+- **nba2kapi 403 (2026-12-22):** both `/api/players/bulk` (with the key) and the keyless public endpoint answered HTTP 403 in the Tuesday run; the previous `nba_ratings_2k.json` was kept (it last changed 2026-12-16, when the key worked). One run so far; watch 12-29.
+  - Closed: the 12-29 run fetched 659 cards via the bulk endpoint.
+- **NHL ratings:** the 2026-12-08 run logged "WARNING: no ratings table found for DET" yet loaded 32 fresh teams (1,046 rows); it did not recur on 2026-12-11, 12-16 or 12-22 (a transient page, unrelated to the missing master players).
+  - Closed: no recurrence on 12-11, 12-16, 12-22 or 12-29 (32 fresh teams, no warning).
+- **Madden stuck on Week 9: fixed 2026-12-27, first cloud proof pending (2026-12-29).** A request with no `iteration` kept returning Week 9 while EA had Weeks 10-15 (see "Which iteration" under Madden source). The `madden-nfl-27` avatar share falls through the season (96.4% at Week 15), so the guard is 50% (last season's cards carry 0%; a referrer-less pull was still rejected on 2026-12-27). Postseason ids rank after week 18 by keyword (wild-card, divisional, conference/championship, super-bowl; last season's ids were `20-wild-card-round` ... `23-super-bowl`); offline test `nfl/tests/check_madden_iterations.py`.
+  - Closed: the 12-29 run wrote Week 15 Ratings.
+- **NHL `season_utils`:** confirmed live on 2026-12-11 (`resolve_seasons()` = 20262027 / 20262027 in season). NHL has no "ratings as of" caption and no raw ratings snapshot.
+  - Closed: a verification note, not a bug (the caption / snapshot half stays open).
+- **MLS ReView (2026-12-24):** MLS Cup 2026 (VAN 1-0 NE, 2026-12-18) is stored with stage `mls_cup` (`day_2026-12-18.json`). MLB ReView's unmatched names are real free agents (spot-checked 2026-12-24), not a master hole.
+  - Closed: verification notes, not bugs.
+- **NHL master missing regulars: fixed 2026-12-11, proven in the cloud 2026-12-16 (120 added) and 2026-12-22 (133 added)** (see the NHL section). Still open on purpose: 3 released players with no NHL club (Reimer, Johansson, Lyubushkin) stay out.
+  - Closed: proven in the cloud; the released-player exclusion is now a recorded decision.
 
 **Run 44517008627 (2026-11-19):** the NBA (Spotrac 403) and MLS (ASA returned polars frames) failures are fixed; both committed on the 2026-11-21 run.
 
