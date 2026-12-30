@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TP0M77Z31N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TP0M77Z31N');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FieldView — NFL Front Office</title>
+<meta name="description" content="NFL Front Office: pick the remaining games, see playoff seeds, the bracket and the draft order, then mock-draft with that order.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FieldView">
+<meta property="og:title" content="FieldView — NFL Front Office">
+<meta property="og:description" content="NFL Front Office: pick the remaining games, see playoff seeds, the bracket and the draft order, then mock-draft with that order.">
+<meta property="og:url" content="https://fieldviewsports.com/nfl/front-office.html">
+<meta property="og:image" content="https://fieldviewsports.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #13141a; --surface: #111318; --surface2: #181c24; --border: #1e2330; --border2: #262d3d;
+  --text: #e8eaf0; --text-muted: #6b7494; --text-dim: #404660;
+  --accent: #00d4ff; --gold: #f5a623; --green: #22c55e; --red: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: 'Barlow', sans-serif; font-size: 14px; overflow: hidden; }
+
+.header { background: #0d1118; border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; align-items: center; gap: 20px; height: 52px; }
+.logo { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 20px; letter-spacing: 2px; color: var(--accent); cursor: pointer; }
+.logo span { color: var(--text-muted); font-weight: 400; }
+.header-divider { width: 1px; height: 24px; background: var(--border2); }
+.tool-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+.caption { color: var(--text-muted); font-size: 13px; }
+.view-toggle { margin-left: auto; display: flex; gap: 2px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 3px; }
+.view-btn { background: none; border: none; border-radius: 6px; padding: 5px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 12px; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; text-decoration: none; display: flex; align-items: center; white-space: nowrap; }
+a.view-btn:hover { color: var(--text); }
+.view-btn.active { background: var(--border2); color: var(--text); }
+
+/* The page never scrolls; the game list and the tab body scroll inside. */
+.page { height: calc(100vh - 52px); display: flex; gap: 12px; padding: 12px 16px; }
+.panel { min-height: 0; display: flex; flex-direction: column; background: #0f1218; border: 1px solid var(--border); border-radius: 12px; }
+.picks { width: 360px; flex-shrink: 0; }
+.main { flex: 1; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 9px 14px; border-bottom: 1px solid var(--border); }
+.panel-body { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 14px 14px; }
+.main .panel-body { container: main / inline-size; }
+.msg { color: var(--text-muted); text-align: center; padding: 36px 16px; }
+.note { color: var(--text-muted); font-size: 12px; margin-bottom: 10px; }
+.coin { color: var(--gold); font-size: 12px; margin-bottom: 10px; }
+.footnote { color: var(--text-muted); font-size: 11px; margin-top: 9px; }
+h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.logo-sm { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; vertical-align: -5px; }
+
+select { background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; color: var(--text); padding: 5px 10px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; cursor: pointer; }
+.btn { background: var(--surface2); border: 1px solid var(--border2); border-radius: 7px; color: var(--text); padding: 5px 10px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.btn:hover:not([disabled]) { border-color: var(--accent); }
+.btn[disabled] { opacity: .4; cursor: default; }
+.btn.confirm { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #000; }
+.actions { display: flex; gap: 6px; width: 100%; }
+.actions .btn { flex: 1 1 auto; padding-left: 4px; padding-right: 4px; }
+.count { color: var(--text-muted); font-size: 12px; margin-left: auto; }
+
+/* games */
+.game { margin-bottom: 10px; }
+.g-when { color: var(--text-muted); font-size: 11px; letter-spacing: .5px; margin-bottom: 3px; }
+.g-row { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 5px; }
+.g-team, .g-tie { background: var(--surface2); border: 1px solid var(--border2); border-radius: 7px; color: var(--text); cursor: pointer; font: inherit; }
+.g-team { display: flex; align-items: center; gap: 7px; padding: 4px 8px; min-width: 0; text-align: left; }
+.g-team .id { flex: 1; min-width: 0; line-height: 1.15; }
+.g-team .code { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; }
+.g-team .rec { display: block; font-size: 11px; color: var(--text-muted); }
+.g-team .val { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; color: var(--text-muted); }
+.g-tie { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; color: var(--text-muted); text-transform: uppercase; }
+button.g-team:hover, .g-tie:hover { border-color: var(--text-muted); }
+button.g-team.sel, .g-tie.sel { border-color: var(--accent); background: rgba(0,212,255,.14); }
+.g-team.sel .val, .g-tie.sel { color: var(--accent); }
+div.g-team { cursor: default; background: none; }
+div.g-team.win .code, div.g-team.win .val { font-weight: 800; color: var(--text); }
+
+/* tabs */
+.tabs { display: flex; gap: 2px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 3px; }
+.tab { background: none; border: none; border-radius: 6px; padding: 4px 12px; cursor: pointer; color: var(--text-muted); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.tab:hover { color: var(--text); }
+.tab.active { background: var(--border2); color: var(--text); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; align-items: start; }
+.card { background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 7px 10px 6px; min-width: 0; }
+.seed-row { display: flex; align-items: center; gap: 9px; padding: 5px 0; border-top: 1px solid var(--border); font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 600; }
+.seed-row .rk { width: 18px; color: var(--text-muted); text-align: right; }
+.seed-row .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seed-row .tag { font-family: 'Barlow', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+.seed-row .rec { min-width: 52px; text-align: right; }
+.hunt-head { margin-top: 8px; padding-bottom: 3px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+/* bracket: one column per round, AFC above NFC */
+.champion { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; padding: 8px; border: 1px solid var(--gold); border-radius: 8px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 1px; text-transform: uppercase; }
+.champion img { width: 34px; height: 34px; }
+.rounds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.round h4 { margin-bottom: 5px; }
+.conf-head { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); margin: 6px 0 3px; }
+.match { border: 1px solid var(--border2); border-radius: 8px; overflow: hidden; margin-bottom: 7px; background: var(--surface2); }
+.side { display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 8px; background: none; border: 0; color: var(--text); font: inherit;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; text-align: left; min-height: 28px; }
+.side + .side { border-top: 1px solid var(--border); }
+button.side { cursor: pointer; }
+button.side:hover { background: var(--border); }
+.side .sd { width: 12px; font-size: 11px; color: var(--text-muted); text-align: right; }
+.side .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side .sc { color: var(--text-muted); }
+.side.sel, button.side.sel:hover { background: rgba(0,212,255,.16); font-weight: 800; }
+.side.sel .sc { color: var(--text); }
+.side.tbd { color: var(--text-muted); font-weight: 400; }
+
+/* draft order */
+.order-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
+.order-head .note { margin: 0; flex: 1; min-width: 220px; }
+.order-msg { color: var(--red); font-size: 12px; }
+.draft { columns: 220px; column-gap: 8px; }
+.pick { display: flex; align-items: center; gap: 9px; break-inside: avoid; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; padding: 4px 10px; margin-bottom: 5px; }
+.pick .num { width: 22px; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 17px; color: var(--accent); }
+.pick img { width: 24px; height: 24px; object-fit: contain; }
+.pick .who { min-width: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; line-height: 1.15; }
+.pick .from { display: block; font-family: 'Barlow', sans-serif; font-size: 11px; font-weight: 400; color: var(--text-muted); }
+
+/* odds */
+.odds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 10px; align-items: start; }
+.odds-grid .card { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 3px; }
+th { color: var(--text-muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; text-align: right; padding: 3px 5px; }
+td { padding: 4px 5px; text-align: right; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.l, td.l { text-align: left; }
+.chg { display: inline-block; min-width: 26px; font-size: 10px; margin-left: 3px; text-align: left; }
+.chg.up { color: var(--green); }
+.chg.down { color: var(--red); }
+
+@media (max-width: 800px) {
+  body { overflow: auto; }
+  .header { padding: 0 10px; gap: 8px; }
+  .header .caption, .header-divider, .logo span, .tool-name { display: none; }
+  .view-btn { padding: 5px 8px; }
+  .page { height: auto; flex-direction: column; padding: 8px; }
+  .picks { width: auto; }
+  .picks .panel-body { max-height: 60vh; }
+  .rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo" onclick="window.location='../index.html'">Field<span>View</span></div>
+  <div class="header-divider"></div>
+  <span class="tool-name">Playoff Picker</span>
+  <span class="caption" id="caption"></span>
+  <div class="view-toggle">
+    <a class="view-btn" href="nfl-formation-view.html">Formation</a>
+    <a class="view-btn" href="review.html">ReView</a>
+    <span class="view-btn active">Front Office</span>
+  </div>
+</header>
+
+<main class="page" id="page">
+  <section class="panel picks" id="picksPanel" aria-label="Remaining games">
+    <div class="panel-head" id="picksHead"></div>
+    <div class="panel-body" id="picksBody"><div class="msg">Loading…</div></div>
+  </section>
+  <section class="panel main" id="mainPanel" aria-label="Results">
+    <div class="panel-head">
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+    <div class="panel-body" id="tabBody"><div class="msg">Loading…</div></div>
+  </section>
+</main>
+
+<script src="season-engine.js"></script>
+<script>
+const escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = escapeHtml;
+const E = SeasonEngine;
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+const TEAM_NAMES = {
+  ARZ: 'Arizona Cardinals', ATL: 'Atlanta Falcons', BAL: 'Baltimore Ravens', BUF: 'Buffalo Bills', CAR: 'Carolina Panthers', CHI: 'Chicago Bears',
+  CIN: 'Cincinnati Bengals', CLE: 'Cleveland Browns', DAL: 'Dallas Cowboys', DEN: 'Denver Broncos', DET: 'Detroit Lions', GB: 'Green Bay Packers',
+  HOU: 'Houston Texans', IND: 'Indianapolis Colts', JAX: 'Jacksonville Jaguars', KC: 'Kansas City Chiefs', LAC: 'Los Angeles Chargers',
+  LAR: 'Los Angeles Rams', LV: 'Las Vegas Raiders', MIA: 'Miami Dolphins', MIN: 'Minnesota Vikings', NE: 'New England Patriots',
+  NO: 'New Orleans Saints', NYG: 'New York Giants', NYJ: 'New York Jets', PHI: 'Philadelphia Eagles', PIT: 'Pittsburgh Steelers',
+  SEA: 'Seattle Seahawks', SF: 'San Francisco 49ers', TB: 'Tampa Bay Buccaneers', TEN: 'Tennessee Titans', WAS: 'Washington Commanders',
+};
+const fullName = t => has(TEAM_NAMES, t) ? TEAM_NAMES[t] : String(t);
+const nickname = t => fullName(t).split(' ').pop();
+function logoImg(t, cls) {
+  if (!has(TEAM_NAMES, t)) return '';
+  const code = t === 'ARZ' ? 'ari' : t === 'WAS' ? 'wsh' : t.toLowerCase();
+  return `<img${cls ? ` class="${cls}"` : ''} src="https://a.espncdn.com/i/teamlogos/nfl/500-dark/${code}.png" alt="${esc(t)}" loading="lazy">`;
+}
+const record = r => r[2] ? r.join('-') : `${r[0]}-${r[1]}`;
+// Same format as ReView: nothing is ever "clinched" or "eliminated".
+function pct(v) {
+  if (typeof v !== 'number' || !isFinite(v)) return '—';
+  const n = Math.round(v * 100);
+  return n >= 100 ? '&gt;99%' : n <= 0 ? '&lt;1%' : `${n}%`;
+}
+
+const PICKS_KEY = 'fieldview_nfl_picker';   // {version, season, picks}
+const ORDER_KEY = 'fieldview_nfl_order';    // read by nfl-formation-view.html
+const MOCK_KEY = 'fieldview_nfl_mock';
+const CONFIRM_MS = 3000;
+const ODDS_SIMS = 2000, ODDS_SEED = 1, ODDS_DELAY_MS = 250;
+const CHANGE_MIN = 2;                       // smaller changes are simulation noise
+const TABS = [['seeds', 'Seeds'], ['bracket', 'Bracket'], ['draft', 'Draft order'], ['odds', 'Odds']];
+const ROUND_NAMES = ['Wild card', 'Divisional', 'Conference', 'Super Bowl'];
+const START = new URLSearchParams(location.search);
+
+let SCHED = null, ORDER = null, BASE_DRAFT = null;
+let picks = { reg: {}, post: {} };
+let proj = null;
+let tab = TABS.some(t => t[0] === START.get('tab')) ? START.get('tab') : 'seeds';
+let week = null;
+let clearTimer = null, orderTimer = null, oddsTimer = null;
+let oddsBase = null, oddsCache = { key: null, value: null };
+
+// ── picks ──
+const emptyPicks = () => ({ reg: {}, post: {} });
+const strings = o => Object.fromEntries(Object.entries(o && typeof o === 'object' && !Array.isArray(o) ? o : {}).filter(([, v]) => typeof v === 'string'));
+function loadPicks() {
+  try {
+    const v = JSON.parse(localStorage.getItem(PICKS_KEY));
+    if (!v || v.version !== 1 || v.season !== SCHED.season || !v.picks) return emptyPicks();
+    return E.prune(SCHED, { reg: strings(v.picks.reg), post: strings(v.picks.post) });
+  } catch (e) { return emptyPicks(); }
+}
+function savePicks() {
+  try { localStorage.setItem(PICKS_KEY, JSON.stringify({ version: 1, season: SCHED.season, picks })); } catch (e) {}
+}
+function setPicks(next) {
+  picks = E.prune(SCHED, next);
+  savePicks();
+  render();
+}
+
+// ── left column ──
+const openGames = () => SCHED.games.filter(g => g.type === 'REG' && !E.played(g));
+const openWeeks = () => [...new Set(openGames().map(g => g.week))].sort((a, b) => a - b);
+const pickedCount = list => list.filter(g => has(picks.reg, E.gameKey(g))).length;
+const seasonOver = () => SCHED.games.some(g => g.type === 'SB' && E.played(g));
+
+function whenLabel(g) {
+  const d = new Date(`${g.date}T12:00:00Z`);
+  const day = isNaN(d) ? '' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const m = /^(\d{1,2}):(\d{2})$/.exec(g.time || '');
+  const time = m ? `${(+m[1] % 12) || 12}:${m[2]} ${+m[1] < 12 ? 'AM' : 'PM'} ET` : '';
+  return [day, time, g.neutral ? 'neutral site' : ''].filter(Boolean).join(' · ');
+}
+function gameHtml(g) {
+  const key = E.gameKey(g), done = E.played(g), p = done ? null : picks.reg[key];
+  const side = (t, score, other, chance) => {
+    const inner = `${logoImg(t, 'logo-sm')}<span class="id"><span class="code">${esc(t)}</span><span class="rec">${esc(record(proj.records[t]))}</span></span>
+      <span class="val">${done ? esc(score) : pct(chance)}</span>`;
+    return done
+      ? `<div class="g-team${score > other ? ' win' : ''}" title="${esc(fullName(t))}">${inner}</div>`
+      : `<button type="button" class="g-team${p === t ? ' sel' : ''}" data-pick="${esc(t)}" aria-pressed="${p === t}" title="${esc(fullName(t))} to win">${inner}</button>`;
+  };
+  const mid = done ? '<span class="g-when" style="align-self:center;text-align:center">Final</span>'
+    : `<button type="button" class="g-tie${p === 'TIE' ? ' sel' : ''}" data-pick="TIE" aria-pressed="${p === 'TIE'}">Tie</button>`;
+  return `<div class="game" data-key="${esc(key)}"><div class="g-when">${esc(whenLabel(g))}</div>
+    <div class="g-row">${side(g.away, g.away_score, g.home_score, 1 - g.home_win)}${mid}${side(g.home, g.home_score, g.away_score, g.home_win)}</div></div>`;
+}
+function renderPicks() {
+  const head = document.getElementById('picksHead'), body = document.getElementById('picksBody');
+  const weeks = openWeeks(), open = openGames();
+  if (!weeks.includes(week)) week = weeks.length ? weeks[0] : null;
+  const over = seasonOver(), any = Object.keys(picks.reg).length + Object.keys(picks.post).length;
+  const weekSel = weeks.length ? `<select id="weekSel" aria-label="Week">${weeks.map(w => {
+    const list = open.filter(g => g.week === w);
+    return `<option value="${esc(w)}"${w === week ? ' selected' : ''}>Week ${esc(w)} (${pickedCount(list)} of ${list.length})</option>`;
+  }).join('')}</select><span class="count">${pickedCount(open)} of ${open.length} picked</span>` : '<h4>Regular season complete</h4>';
+  const scroll = body.scrollTop;
+  head.innerHTML = weekSel + (over ? '' : `<div class="actions">
+    <button type="button" class="btn" id="favBtn" title="Every open game and round goes to the favorite; your picks are kept">Pick favorites</button>
+    <button type="button" class="btn" id="simBtn" title="Every open game and round is decided by chance; your picks are kept">Simulate the rest</button>
+    <button type="button" class="btn" id="clearBtn"${any ? '' : ' disabled'}>Clear picks</button></div>`);
+  if (week == null) {
+    body.innerHTML = `<div class="msg">${over ? 'The season has been played.' : 'Every regular-season game has been played. Pick the playoff games in the Bracket tab.'}</div>`;
+    return;
+  }
+  body.innerHTML = SCHED.games.filter(g => g.type === 'REG' && g.week === week).map(gameHtml).join('')
+    + '<div class="footnote">Away team left, home team right. The percentage is our win chance; the record includes your picks.</div>';
+  body.scrollTop = scroll;
+}
+
+// ── tabs ──
+const coinNote = () => proj.coinUsed ? '<div class="coin" id="coinNote">A tie in these standings came down to a coin flip.</div>' : '';
+const leftText = () => `${proj.left} game${proj.left === 1 ? '' : 's'} left to pick.`;
+
+function seedsHtml() {
+  const col = c => {
+    const s = proj.seeds[c];
+    const row = (t, seed, tag) => `<div class="seed-row" data-team="${esc(t)}"><span class="rk">${seed}</span>${logoImg(t, 'logo-sm')}<span class="nm">${esc(nickname(t))}</span>
+      ${tag ? `<span class="tag">${tag}</span>` : ''}<span class="rec">${esc(record(proj.records[t]))}</span></div>`;
+    return `<div class="card" data-conf="${c}"><h4>${c}</h4>${s.slice(0, 7).map((t, i) => row(t, i + 1, i < 4 ? 'Division' : 'Wild card')).join('')}
+      <div class="hunt-head">Next in line</div>${s.slice(7, 11).map((t, i) => row(t, i + 8, '')).join('')}</div>`;
+  };
+  const note = proj.complete ? '' : `<div class="note" id="seedNote">${leftText()} Seeds if the season ended with your picks so far.</div>`;
+  return `${note}${coinNote()}<div class="two">${col('AFC')}${col('NFC')}</div>`;
+}
+
+// Real playoff results, by the engine's matchup key.
+function realGames() {
+  const m = new Map();
+  SCHED.games.forEach(g => { if (g.type !== 'REG' && E.played(g)) m.set(E.postKey(g.type, g.home, g.away), g); });
+  return m;
+}
+function matchHtml(g, r, real) {
+  const key = g.hi && g.lo ? E.postKey(E.ROUNDS[r], g.hi, g.lo) : null;
+  const res = key && proj.complete ? real.get(key) : null;
+  const open = proj.complete && key && !res;
+  const side = (t, seed) => {
+    if (!t) return '<div class="side tbd"><span class="sd"></span>To be decided</div>';
+    const inner = `<span class="sd">${seed || ''}</span>${logoImg(t, 'logo-sm')}<span class="nm">${esc(nickname(t))}</span>
+      ${res ? `<span class="sc">${esc(res.home === t ? res.home_score : res.away_score)}</span>` : ''}`;
+    const cls = g.winner === t ? ' sel' : '';
+    return open
+      ? `<button type="button" class="side${cls}" data-key="${esc(key)}" data-team="${esc(t)}" aria-pressed="${g.winner === t}" title="${esc(fullName(t))} to win">${inner}</button>`
+      : `<div class="side${cls}" data-team="${esc(t)}" title="${esc(fullName(t))}">${inner}</div>`;
+  };
+  return `<div class="match${res ? ' real' : ''}">${side(g.hi, g.hiSeed)}${side(g.lo, g.loSeed)}</div>`;
+}
+function bracketHtml() {
+  const br = proj.bracket, real = realGames();
+  const champ = br.champion ? `<div class="champion" id="champion">${logoImg(br.champion)}<span>${esc(fullName(br.champion))} win the Super Bowl</span></div>` : '';
+  const note = !proj.complete
+    ? `<div class="note" id="bracketNote">${leftText()} These are the matchups if the season ended now; finish the regular season to pick playoff games.</div>`
+    : seasonOver() ? '<div class="note">Final results.</div>' : '<div class="note">Click a team to send it through. Click it again to clear. Played playoff games are locked.</div>';
+  const rounds = br.rounds.map((games, r) => {
+    const groups = r === 3 ? [[null, games]] : ['AFC', 'NFC'].map(c => [c, games.filter(g => g.conf === c)]);
+    return `<div class="round" data-round="${E.ROUNDS[r]}"><h4>${ROUND_NAMES[r]}</h4>${groups.map(([c, list]) =>
+      `${c ? `<div class="conf-head">${c}</div>` : ''}${list.map(g => matchHtml(g, r, real)).join('')}`).join('')}</div>`;
+  }).join('');
+  return `${champ}${note}${coinNote()}<div class="rounds">${rounds}</div>`;
+}
+
+const pickOrder = () => E.applyDraftOrder(ORDER, BASE_DRAFT, proj.draft);
+function draftHtml() {
+  if (!ORDER) return '<div class="msg">The draft order file is not available right now.</div>';
+  const first = pickOrder().filter(p => p.round === 1);
+  const note = proj.complete ? '' : `${leftText()} `;
+  return `<div class="order-head"><div class="note">${note}Round 1 with your results. Traded picks follow their owners. Later rounds are approximate.</div>
+      <button type="button" class="btn primary" id="useBtn">Use in mock draft</button><span class="order-msg" id="orderMsg" role="status"></span></div>
+    ${coinNote()}<div class="draft">${first.map(p => `<div class="pick" data-team="${esc(p.team)}"><span class="num">${esc(p.pick)}</span>${logoImg(p.team)}<span class="who">${esc(fullName(p.team))}${
+      p.original_team && p.original_team !== p.team ? `<span class="from">from ${esc(fullName(p.original_team))}</span>` : ''}</span></div>`).join('')}</div>`;
+}
+
+function change(now, before) {
+  const d = Math.round(now * 100) - Math.round(before * 100);
+  if (Math.abs(d) < CHANGE_MIN) return '<span class="chg"></span>';
+  return `<span class="chg ${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${Math.abs(d)}</span>`;
+}
+function oddsTable(c, now) {
+  const teams = E.TEAMS.filter(t => Object.entries(E.DIVISIONS).some(([d, list]) => d.startsWith(c) && list.split(' ').includes(t)))
+    .sort((a, b) => now[b].playoffs - now[a].playoffs || now[b].sb - now[a].sb || a.localeCompare(b));
+  const cell = (t, k) => `<td data-k="${k}">${pct(now[t][k])}${change(now[t][k], oddsBase[t][k])}</td>`;
+  return `<div class="card" data-conf="${c}"><h4>${c}</h4><table>
+    <tr><th class="l">Team</th><th>Playoffs</th><th>Division</th><th title="No. 1 seed and first-round bye">#1 seed</th><th>Super Bowl</th><th title="First pick in the draft, by the team's own record">#1 pick</th></tr>
+    ${teams.map(t => `<tr data-team="${t}"><td class="l">${logoImg(t, 'logo-sm')} ${esc(nickname(t))}</td>${['playoffs', 'division', 'bye', 'sb', 'pick1'].map(k => cell(t, k)).join('')}</tr>`).join('')}
+  </table></div>`;
+}
+function oddsHtml(now) {
+  return `<div class="note" id="oddsNote">${ODDS_SIMS.toLocaleString('en-US')} simulated seasons with your picks fixed. The small number is the change from no picks. #1 pick is by each team's own record (traded picks not applied). For fun, not betting advice.</div>
+    ${coinNote()}<div class="odds-grid">${oddsTable('AFC', now)}${oddsTable('NFC', now)}</div>`;
+}
+// Runs only while the Odds tab is open, after a short pause in the clicking.
+function renderOdds() {
+  const body = document.getElementById('tabBody');
+  // playoff picks only count once the regular season is decided (the bracket cannot be picked before)
+  const used = { reg: picks.reg, post: proj.complete ? picks.post : {} };
+  const key = JSON.stringify(used);
+  if (oddsCache.key === key) { body.innerHTML = oddsHtml(oddsCache.value); return; }
+  if (!body.querySelector('.odds-grid')) body.innerHTML = '<div class="msg">Simulating…</div>';
+  oddsTimer = setTimeout(() => {
+    oddsTimer = null;
+    if (!oddsBase) oddsBase = E.odds(SCHED, emptyPicks(), ODDS_SIMS, ODDS_SEED);
+    oddsCache = { key, value: E.odds(SCHED, used, ODDS_SIMS, ODDS_SEED) };
+    const scroll = body.scrollTop;
+    body.innerHTML = oddsHtml(oddsCache.value);
+    body.scrollTop = scroll;
+  }, ODDS_DELAY_MS);
+}
+
+function syncUrl() {
+  try { history.replaceState(null, '', '?' + new URLSearchParams({ tool: 'picker', tab }).toString()); } catch (e) {}
+}
+function renderTab() {
+  if (oddsTimer) { clearTimeout(oddsTimer); oddsTimer = null; }
+  if (orderTimer) { clearTimeout(orderTimer); orderTimer = null; }
+  document.getElementById('tabs').innerHTML = TABS.map(([k, label]) =>
+    `<button type="button" class="tab${k === tab ? ' active' : ''}" role="tab" aria-selected="${k === tab}" data-tab="${k}">${label}</button>`).join('');
+  if (tab === 'odds') { renderOdds(); return; }
+  const body = document.getElementById('tabBody'), scroll = body.scrollTop;
+  body.innerHTML = { seeds: seedsHtml, bracket: bracketHtml, draft: draftHtml }[tab]();
+  body.scrollTop = scroll;
+}
+function render() {
+  if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; }
+  proj = E.project(SCHED, picks);
+  renderPicks();
+  renderTab();
+}
+
+// ── events ──
+document.getElementById('picksHead').addEventListener('change', e => {
+  if (e.target.id !== 'weekSel') return;
+  week = +e.target.value;
+  renderPicks();
+  document.getElementById('picksBody').scrollTop = 0;
+});
+document.getElementById('picksHead').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'favBtn') setPicks(E.fill(SCHED, picks, 'favorites'));
+  else if (b.id === 'simBtn') setPicks(E.fill(SCHED, picks, E.rng(Math.floor(Math.random() * 4294967296))));
+  else if (b.id === 'clearBtn') {
+    if (clearTimer) { setPicks(emptyPicks()); return; }
+    b.textContent = 'Confirm clear?';
+    b.classList.add('confirm');
+    clearTimer = setTimeout(() => { clearTimer = null; renderPicks(); }, CONFIRM_MS);
+  }
+});
+document.getElementById('picksBody').addEventListener('click', e => {
+  const b = e.target.closest('button[data-pick]');
+  if (!b) return;
+  const key = b.closest('.game').dataset.key, reg = Object.assign({}, picks.reg);
+  if (reg[key] === b.dataset.pick) delete reg[key]; else reg[key] = b.dataset.pick;
+  setPicks({ reg, post: picks.post });
+});
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]');
+  if (!b) return;
+  tab = b.dataset.tab;
+  document.getElementById('tabBody').innerHTML = '';
+  renderTab();
+  document.getElementById('tabBody').scrollTop = 0;
+  syncUrl();
+});
+function useInMockDraft(b) {
+  let mock = false;
+  try { mock = localStorage.getItem(MOCK_KEY) != null; } catch (e) {}
+  if (mock && !orderTimer) {
+    b.textContent = 'Replace current mock draft?';
+    b.classList.add('confirm');
+    orderTimer = setTimeout(() => { orderTimer = null; renderTab(); }, CONFIRM_MS);
+    return;
+  }
+  const order = pickOrder().map(p => ({ pick: p.pick, round: p.round, team: p.team, original_team: p.original_team }));
+  try {
+    localStorage.setItem(ORDER_KEY, JSON.stringify({ version: 1, season: SCHED.season, created_at: new Date().toISOString(), order }));
+    localStorage.removeItem(MOCK_KEY);
+  } catch (e) {
+    document.getElementById('orderMsg').textContent = 'This browser would not save the order.';
+    return;
+  }
+  location.href = 'nfl-formation-view.html?panel=draft';
+}
+document.getElementById('tabBody').addEventListener('click', e => {
+  const use = e.target.closest('#useBtn');
+  if (use) { useInMockDraft(use); return; }
+  const b = e.target.closest('button[data-key]');
+  if (!b) return;
+  const post = Object.assign({}, picks.post);
+  if (post[b.dataset.key] === b.dataset.team) delete post[b.dataset.key]; else post[b.dataset.key] = b.dataset.team;
+  setPicks({ reg: picks.reg, post });
+});
+
+// ── load ──
+async function getJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url);
+  return res.json();
+}
+// The engine indexes by team code, so a file with anything else in it is not used.
+function validSchedule(s) {
+  const team = t => E.TEAMS.includes(t);
+  return !!s && Number.isInteger(s.season) && !!s.ratings && E.TEAMS.every(t => typeof s.ratings[t] === 'number')
+    && Array.isArray(s.games) && s.games.length > 0
+    && s.games.every(g => g && team(g.home) && team(g.away) && Number.isInteger(g.week) && (g.type === 'REG' || E.ROUNDS.includes(g.type))
+      && (E.played(g) ? typeof g.away_score === 'number' : typeof g.home_win === 'number'));
+}
+const validOrder = o => Array.isArray(o) && o.length > 0
+  && o.every(p => p && Number.isInteger(p.pick) && Number.isInteger(p.round) && E.TEAMS.includes(p.team) && E.TEAMS.includes(p.original_team));
+
+(async function init() {
+  const optional = url => getJson(url).catch(() => null);
+  const index = await optional('data/review/index.json');
+  const [sched, order] = await Promise.all([
+    index ? optional(`data/review/schedule_${Number(index.season)}.json`) : null,
+    optional('data/draft_order.json'),
+  ]);
+  if (!validSchedule(sched)) {
+    document.getElementById('picksBody').innerHTML = '<div class="msg">No games to show.</div>';
+    document.getElementById('tabBody').innerHTML = '<div class="msg" id="noSchedule">The season schedule is not available right now. It is refreshed every Monday and Tuesday.</div>';
+    return;
+  }
+  SCHED = sched;
+  ORDER = validOrder(order) ? order : null;
+  BASE_DRAFT = E.project(SCHED, emptyPicks()).draft;
+  picks = loadPicks();
+  const results = SCHED.games.filter(g => E.played(g)).map(g => g.date).sort();
+  document.getElementById('caption').textContent = `${SCHED.season} season${results.length ? `, results through ${results[results.length - 1]}` : ''}`;
+  render();
+  syncUrl();
+})();
+</script>
+<script src="../shared/site.js" data-mode="popup" data-credits="nflverse · OverTheCap · ESPN (logos)"></script>
+</body>
+</html>

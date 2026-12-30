@@ -563,6 +563,18 @@ body {
 .sb-toggle:hover { color: var(--text); }
 .sb-toggle.on { color: var(--accent); border-color: rgba(0,212,255,.4); }
 .sb-toggle + .view-toggle { margin-left: 12px; }
+/* the header tightens on narrower desktops (Front Office made it three links); only the team name and the Reset / Clear
+   buttons may take a second line, inside the same 52px */
+.header .view-btn, .header .sb-toggle, .header .draft-btn { white-space: nowrap; }
+.header .reset-btn { white-space: normal; line-height: 1.15; }
+@media (min-width: 601px) and (max-width: 1500px) {
+  .header { gap: 10px; padding: 0 14px; }
+  .header .view-btn { padding: 5px 8px; }
+  .header .ctrl-btn { padding-left: 8px; padding-right: 8px; }
+  .header .sb-toggle { padding: 7px 8px; }
+  .header .sb-toggle + .view-toggle { margin-left: 0; }
+  .header .fv-credits-btn { margin-left: 0; }
+}
 
 /* ── SELECTED CARD (sidebar open for this player) ── */
 .player-node.selected { z-index: 90; }
@@ -700,6 +712,9 @@ body.sb-open .field-outer { padding-right: 384px; }
 .player-node.drop-target { animation: none; }
 .hc-proj { color: #f5c542; font-weight: 800; font-size: 10px; letter-spacing: 1px; }
 .sb-pill.proj { background: rgba(245,197,66,.12); color: #f5c542; border: 1px solid rgba(245,197,66,.4); }
+.dp-picker { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-right: 40px; font-size: 12px; color: var(--gold); }
+.dp-picker a { color: var(--accent); }
+.dp-picker .sb-btn { flex: 0 0 auto; padding: 3px 10px; font-size: 12px; }
 .dp-head { padding: 14px 40px 10px 16px; border-bottom: 1px solid var(--border); }
 .dp-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; color: var(--text); line-height: 1.1; }
 .dp-banner { position: sticky; top: 0; z-index: 3; background: #1b1f2b; border-bottom: 1px solid var(--border2); padding: 8px 16px; font-size: 12px; color: var(--text); display: flex; align-items: center; gap: 8px; }
@@ -907,6 +922,7 @@ body.sb-open .field-outer { padding-right: 384px; }
       Formation
     </button>
     <a class="view-btn" href="review.html" title="Weekly recap: scores, top performers, team stats, highlights">ReView</a>
+    <a class="view-btn" href="front-office.html" title="Playoff Picker: pick the remaining games, see seeds, bracket and draft order">Front Office</a>
   </div>
 </header>
 
@@ -3114,6 +3130,30 @@ let draftDataPromise = null;
 
 const esc = escapeHtml;
 
+// Draft order from the Playoff Picker (front-office.html). It replaces the official order only while it still matches it:
+// same season, same pick numbers and the same set of (round, team, original_team). Anything else means a pick moved
+// (or the entry is damaged), so it is deleted.
+const PICKER_ORDER_KEY = 'fieldview_nfl_order';
+function dropPickerOrder() { try { localStorage.removeItem(PICKER_ORDER_KEY); } catch (e) {} }
+async function loadPickerOrder(official) {
+  let raw = null;
+  try { raw = localStorage.getItem(PICKER_ORDER_KEY); } catch (e) {}
+  if (raw == null) return null;
+  // the season comes from the ReView index; if that cannot be read, keep the saved order and use the official one for now
+  const index = await fetch('data/review/index.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!index) return null;
+  try {
+    const v = JSON.parse(raw);
+    const owners = list => JSON.stringify(list.map(p => [p.round, p.team, p.original_team].join('|')).sort());
+    const numbers = list => JSON.stringify(list.map(p => [p.pick, p.round].join('|')).sort());
+    if (v.version === 1 && v.season === index.season && numbers(v.order) === numbers(official) && owners(v.order) === owners(official)) {
+      return v.order.map(p => ({ pick: p.pick, round: p.round, team: p.team, original_team: p.original_team })).sort((a, b) => a.pick - b.pick);
+    }
+  } catch (e) {}
+  dropPickerOrder();
+  return null;
+}
+
 function loadDraftData() {
   if (!draftDataPromise) {
     draftDataPromise = (async () => {
@@ -3124,7 +3164,8 @@ function loadDraftData() {
         prospects.forEach(p => { byId[p.prospect_id] = p; });
         // rookie_scale.json is optional: without it the contract line is simply omitted
         const scale = await fetch('data/rookie_scale.json').then(r => r.ok ? r.json() : null).catch(() => null);
-        draftData = { curve, prospects, byId, order, meta, scale };
+        const picked = await loadPickerOrder(order);
+        draftData = { curve, prospects, byId, order: picked || order, officialOrder: order, pickerOrder: !!picked, meta, scale };
       } catch (e) { console.error('Draft data unavailable:', e); draftData = null; }
       return draftData;
     })();
@@ -3393,6 +3434,37 @@ function pickPanelHtml() {
       <div class="sb-caption">Ratings are projections from where a player is drafted, not real Madden ratings.</div></div>`;
 }
 
+let projectedConfirmTimer = null;
+function pickerOrderHtml() {
+  if (projectedConfirmTimer) { clearTimeout(projectedConfirmTimer); projectedConfirmTimer = null; }   // the button is redrawn
+  if (!draftData.pickerOrder) return '';
+  return `<div class="sb-section dp-picker" id="pickerOrderBar"><span>Draft order: your <a href="front-office.html?tool=picker&tab=draft">Playoff Picker</a></span>
+    <button class="sb-btn" id="useProjectedBtn" onclick="useProjectedOrder(event)">Use projected order</button></div>`;
+}
+// Back to the official order. A mock (or hand-drafted rookies) was built on the picker's order, so it goes too, after a second click.
+function useProjectedOrder(event) {
+  if (event) event.stopPropagation();
+  if (autoBusy) return;
+  if ((importState || manualRookies.length) && !projectedConfirmTimer) {
+    const b = document.getElementById('useProjectedBtn');
+    b.textContent = 'Replace current mock draft?';
+    b.classList.add('confirm');
+    projectedConfirmTimer = setTimeout(() => { projectedConfirmTimer = null; b.textContent = 'Use projected order'; b.classList.remove('confirm'); }, CLEAR_CONFIRM_MS);
+    return;
+  }
+  dropPickerOrder();
+  draftData.order = draftData.officialOrder;
+  draftData.pickerOrder = false;
+  rookieEntries().forEach(({ slot }) => { if (slot) delete currentStarters[slot]; });
+  manualRookies = [];
+  draftSel = { pick: null, prospect: null };
+  compareId = null;
+  if (importState) { clearImport(); return; }
+  renderFormation();
+  renderDraftPanel();
+  syncURL();
+}
+
 function renderDraftPanel(keepScroll) {
   const el = document.getElementById('playerSidebar');
   const st = keepScroll ? el.scrollTop : 0;
@@ -3400,7 +3472,7 @@ function renderDraftPanel(keepScroll) {
   updateDraftBtn();
   const close = '<button class="sb-close" onclick="closeSidebar()" aria-label="Close">&times;</button>';
   if (!draftData) el.innerHTML = close + '<div class="sb-section sb-empty">Draft data is unavailable right now.</div>';
-  else el.innerHTML = close + (draftMode === 'import' ? importPanelHtml() : draftMode === 'auto' ? autoPanelHtml() : pickPanelHtml());
+  else el.innerHTML = close + pickerOrderHtml() + (draftMode === 'import' ? importPanelHtml() : draftMode === 'auto' ? autoPanelHtml() : pickPanelHtml());
   el.classList.add('open');
   document.body.classList.add('sb-open');
   el.scrollTop = st;

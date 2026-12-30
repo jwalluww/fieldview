@@ -1,7 +1,9 @@
 """NFL season simulator: playoff / seed / Super Bowl odds and projected draft order.
 
 Source: nflverse games.csv (one request: schedule, results, betting lines since 1999).
-Output: nfl/data/review/odds_<season>.json (read by nfl/review.html, Season view).
+Output: nfl/data/review/odds_<season>.json (read by nfl/review.html, Season view) and
+        nfl/data/review/schedule_<season>.json (every game with its score or win chance;
+        read by the Playoff Picker, whose engine is nfl/season-engine.js).
 
 Model
   margin(home - away) = rating[home] - rating[away] + HFA + noise
@@ -58,7 +60,8 @@ def load_games(text):
         num = lambda k: float(r[k]) if r.get(k) not in (None, '', 'NA') else None
         h, a = (CODES.get(r[k], r[k]) for k in ('home_team', 'away_team'))
         games.append(dict(season=int(r['season']), type=r['game_type'], week=int(r['week']),
-                          date=r['gameday'], h=IX[h], a=IX[a], neutral=r['location'] != 'Home',
+                          date=r['gameday'], time=r.get('gametime') or None, h=IX[h], a=IX[a],
+                          neutral=r['location'] != 'Home', hs=num('home_score'), as_=num('away_score'),
                           margin=num('result'), line=num('spread_line')))
     return games
 
@@ -281,7 +284,9 @@ def simulate(all_games, season, week, sims=SIMS, use_line=True, rng_seed=1, spot
         order_d += [t for t in champs if t != w] + [w]
         picks[order_d, np.arange(N)] += 1
 
-    return dict(now=now, mean=mean, todo=todo, margins=margins, made=made, wins=wins,
+    # sd of one game's margin when the ratings themselves are uncertain (average pair of teams)
+    pair_sd = NOISE_SD * float(np.sqrt(1 + 2 * (np.trace(inv) - inv.sum() / N) / (N - 1)))
+    return dict(now=now, mean=mean, sd=pair_sd, todo=todo, margins=margins, made=made, wins=wins,
                 seeds=seeds_ct / sims, playoffs=made.mean(0), division=division / sims,
                 bye=seeds_ct[:, 1:(2 if spots == 7 else 3)].sum(1) / sims,
                 conf=conf_t / sims, sb=sb / sims, picks=picks / sims, win0=win0, done=done, sims=sims)
@@ -289,8 +294,37 @@ def simulate(all_games, season, week, sims=SIMS, use_line=True, rng_seed=1, spot
 
 # ---------- output ----------
 
-def build(all_games, season, sims):
-    r = simulate(all_games, season, None, sims)
+def schedule(all_games, season, r):
+    """Every game of the season: played ones with the score, the rest with the simulated win chance."""
+    left = {id(g): r['margins'][:, k] for k, g in enumerate(r['todo'])}
+    rows = []
+    for g in all_games:
+        if g['season'] != season or (g['type'] != 'REG' and g['margin'] is None):
+            continue                                    # unplayed playoff games come from the bracket
+        row = dict(type=g['type'], week=g['week'], date=g['date'], time=g['time'],
+                   away=TEAMS[g['a']], home=TEAMS[g['h']], neutral=g['neutral'])
+        if g['margin'] is not None:
+            row.update(away_score=int(g['as_']), home_score=int(g['hs']))
+        else:
+            m = left[id(g)]
+            row.update(home_win=round(float((m > 0).sum() / max((m != 0).sum(), 1)), 3), margin=round(float(m.mean()), 1))
+        rows.append(row)
+    return dict(season=season, hfa=HFA, sd=round(r['sd'], 2),
+                ratings={TEAMS[t]: round(float(r['mean'][t]), 1) for t in range(N)}, games=rows)
+
+
+def write_if_changed(path, obj):
+    old = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    if {k: v for k, v in old.items() if k != 'fetched_at'} == obj:
+        return False
+    obj = dict(obj, fetched_at=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    return True
+
+
+def build(all_games, season, sims, r=None):
+    r = r or simulate(all_games, season, None, sims)
     rd = lambda x: round(float(x), 4)
     wl = np.zeros((N, 3), int)
     for g in r['done']:
@@ -353,16 +387,15 @@ def main():
         print(f'GUARD: {len(reg)} regular-season games for {season}, expected 272; keeping the old odds'); return
     path = os.path.join(a.out_dir, f'odds_{season}.json')
     prev = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else None
-    o = build(games, season, a.sims)
+    r = simulate(games, season, None, a.sims)
+    o = build(games, season, a.sims, r)
     bad = check(o, prev)
     if bad:
         print(f'GUARD: {bad}; keeping the old odds'); return
-    o = dict(o, fetched_at=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
-    if prev and {k: v for k, v in prev.items() if k != 'fetched_at'} == {k: v for k, v in o.items() if k != 'fetched_at'}:
-        print('odds unchanged'); return
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(o, f, ensure_ascii=False, indent=1)
-    print(f"wrote {path}: {season} week {o['week']}, {o['games_left']} games left, {a.sims} sims")
+    print(f"{season} week {o['week']}, {o['games_left']} games left, {a.sims} sims")
+    print('odds', 'written' if write_if_changed(path, o) else 'unchanged')
+    sched = os.path.join(a.out_dir, f'schedule_{season}.json')
+    print('schedule', 'written' if write_if_changed(sched, schedule(games, season, r)) else 'unchanged')
 
 
 if __name__ == '__main__':

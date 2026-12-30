@@ -153,6 +153,13 @@ body {
 }
 
 /* ── VIEW CARDS ── */
+.cards.three { grid-template-columns: repeat(3, 1fr); max-width: 1180px; }
+.view-card.office .card-accent { background: var(--gold); }
+.view-card.office .card-icon { background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.2); }
+.view-card.office .card-label { color: var(--gold); }
+.view-card.office::before { background: radial-gradient(ellipse at 50% 50%, rgba(245,166,35,0.08) 0%, transparent 70%); }
+.view-card[hidden] { display: none; }
+
 .cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -354,6 +361,9 @@ body {
 }
 
 /* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .cards.three { grid-template-columns: 1fr; max-width: 860px; }
+}
 @media (max-width: 600px) {
   .cards { grid-template-columns: 1fr; }
   .data-strip { gap: 20px; }
@@ -430,6 +440,21 @@ body {
       </div>
     </a>
 
+    <a href="nfl/front-office.html" class="view-card office" id="officeCard">
+      <div class="card-accent"></div>
+      <div class="card-icon">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M3 5h6v7h6M3 19h6v-7M15 12h8" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-label">Front Office</div>
+        <div class="card-desc">Pick the remaining games, see seeds, bracket and draft order, then mock-draft with that order.</div>
+        <div class="card-features"><span class="card-feature">Playoff Picker</span><span class="card-feature">Bracket</span><span class="card-feature">Draft Order</span><span class="card-feature">Odds</span></div>
+      </div>
+      <div class="card-arrow">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+
   </div>
 
   <!-- Data strip -->
@@ -469,6 +494,7 @@ const SPORTS = {
     tableDesc: 'Full league roster data. Filter, sort, and search across all 32 teams and every position.',
     tableFeatures: ['Sortable', 'Filterable', 'All Positions', 'Contract Data', 'Season Stats'],
     reviewHref: 'nfl/review.html',
+    officeHref: 'nfl/front-office.html',
     reviewDesc: 'Every game of the week: scores, top performers, scoring summary, team stats and highlights.',
     reviewFeatures: ['Weekly Recap', 'Top Performers', 'Team Stats', 'Highlights'],
     teamCount: 32,
@@ -656,6 +682,10 @@ function selectSport(sport) {
   formationCard.href = cfg.formationHref;
 
   document.getElementById('tableCard').href = cfg.reviewHref;
+
+  // Front Office: NFL only so far
+  document.getElementById('officeCard').hidden = !cfg.officeHref;
+  document.querySelector('.cards').classList.toggle('three', !!cfg.officeHref);
   document.getElementById('reviewDesc').textContent = cfg.reviewDesc;
   document.getElementById('reviewFeatures').innerHTML = (cfg.reviewFeatures || []).map(f => `<span class="card-feature">${f}</span>`).join('');
 
