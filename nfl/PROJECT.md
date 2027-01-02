@@ -1,6 +1,6 @@
 # FieldView: NFL
 
-Sport-only notes for NFL. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../CLAUDE.md](../CLAUDE.md).
+Sport-only notes for NFL. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../PROJECT.md](../PROJECT.md).
 
 ---
 
@@ -174,7 +174,7 @@ Spotrac answers HTTP 403 to GitHub runners and to this machine (both sports), so
 
 ---
 
-## Front Office: Playoff Picker (the ordered list is in the root CLAUDE.md)
+## Front Office: Playoff Picker (the ordered list is in the root PROJECT.md)
 
 **Playoff Picker** (`nfl/front-office.html`, `?tool=picker&tab=seeds|bracket|draft|odds`; frontend only):
 - Left column: the weeks with regular-season games left (played games in those weeks show their score, locked), team buttons with record (including your picks) and win chance, a Tie button; "Pick favorites" / "Simulate the rest" (both keep existing picks) and a two-step "Clear picks".
@@ -186,7 +186,7 @@ Spotrac answers HTTP 403 to GitHub runners and to this machine (both sports), so
 
 ---
 
-## Player sidebar: this sport (shared pattern in the root CLAUDE.md)
+## Player sidebar: this sport (shared pattern in the root PROJECT.md)
 
 - **Per-sport differences:**
   - **NFL** — push layout (the field gets right padding; cards slim to 66px under 1500px so ~22 cards never overlap); header Sidebar On/Off toggle. Qualifiers come from `nfl/data/advanced_meta.json` (`league_max_games`, `field_season`) and each player's `adv_volume`: QB `att >= 14×G`, RB `car >= 6.25×G`, WR/TE `tgt >= 1.875×G` (G = the season's max team games; gate inert if the sidecar is empty or `adv_volume` absent). Percentile population = same `standard_pos` across all loaded players. NB-slot comparisons across CB/S compare shared stats only.

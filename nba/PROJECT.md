@@ -1,6 +1,6 @@
 # FieldView: NBA
 
-Sport-only notes for NBA. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../CLAUDE.md](../CLAUDE.md).
+Sport-only notes for NBA. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../PROJECT.md](../PROJECT.md).
 
 ---
 
@@ -58,7 +58,7 @@ Spotrac answers HTTP 403 to GitHub runners and to this machine (both sports), so
 
 ---
 
-## Player sidebar: this sport (shared pattern in the root CLAUDE.md)
+## Player sidebar: this sport (shared pattern in the root PROJECT.md)
 
 - **Per-sport differences:**
   - **NBA** (2026-11-14) — replaces `.right-col` (the bench list) like MLB, same header **Sidebar On/Off toggle**, `localStorage` `fieldview_nba_sidebar` (default ON; OFF = the old full hover popup, click-to-sub popover and bench list, exactly). Sidebar is a flex-filled column (`align-self: stretch`, inner `.sb-scroll` absolutely positioned) so the court never resizes and the page never scrolls. Seven advanced rows from the BBR fields: TS%, USG% (**style stat**, neutral bar, "higher usage than N% of Cs"), AST%, TRB%, TOV% (lower is better), BPM, WS/48 (no VORP). **Qualifier: `adv_mp >= 12 × G`**, G = the season's max `adv_games` across the master (current = 31 on 2026-12-24; prior = 82). **Season fallback per player:** current block if qualified → else `adv_prev` if that qualifies (header shows "2025-26" + muted "this season: low sample") → else current raw values tagged low sample, no bars (prior raw if there are no current values). Population = **master position** (PG/SG/SF/PF/C, the player's real one, not the zone he stands in) × same season × qualified only. Season Stats shows This season / Last season (GP GS MPG PPG RPG APG SPG BPG FG% 3P% FT% TOV); the compare table uses this season, rows where both players have a value; advanced compare rows are labeled with each player's season. Substitutes = every bench player (positionless), sorted by the shared 2K/MPG toggle, which also appears in the section. `?team=` is now written/read (the NBA page had no URL params before) plus `?player=<ESPN player_id>`; Reset to starters sits in the court-label row. Header skips fields the master lacks (contract, injury); `injury_status` shows a red INJ pill (SUS for suspension) with the status text.

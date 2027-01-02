@@ -1,4 +1,4 @@
-# FieldView — Claude Code Context
+# FieldView — Project Context
 
 Multi-sport intelligence platform. Live at `fieldviewsports.com` (GitHub Pages custom domain; the old `jwalluww.github.io/fieldview/` URLs redirect). Repo: https://github.com/jwalluww/fieldview (public).
 
@@ -7,16 +7,16 @@ Purpose: FieldView is the product: each sport gets a FieldView (players on the f
 *Snapshot verified against the live repo and data on 2026-12-30 (after c948b2a). Dated verification runs, old numbers and superseded calibrations live in [docs/HISTORY.md](docs/HISTORY.md).*
 
 
-**Before working on a sport, read <sport>/CLAUDE.md.** Sport-only notes go there, not here.
+**Before working on a sport, read <sport>/PROJECT.md.** Sport-only notes go there, not here.
 
 | File | What is in it |
 |---|---|
-| [nfl/CLAUDE.md](nfl/CLAUDE.md) | FormationView, team needs, draft installer, auto-mock, contracts, ReView (NFL), season simulator, Playoff Picker |
-| [nba/CLAUDE.md](nba/CLAUDE.md) | CourtView, contracts, ReView (NBA; the day-view rules NHL and MLB share) |
-| [mlb/CLAUDE.md](mlb/CLAUDE.md) | DiamondView, ReView (MLB) |
-| [nhl/CLAUDE.md](nhl/CLAUDE.md) | IceView, ReView (NHL) |
-| [epl/CLAUDE.md](epl/CLAUDE.md) | PitchView, ReView (EPL), notes shared with MLS |
-| [mls/CLAUDE.md](mls/CLAUDE.md) | PitchView, ReView (MLS; read epl/ too) |
+| [nfl/PROJECT.md](nfl/PROJECT.md) | FormationView, team needs, draft installer, auto-mock, contracts, ReView (NFL), season simulator, Playoff Picker |
+| [nba/PROJECT.md](nba/PROJECT.md) | CourtView, contracts, ReView (NBA; the day-view rules NHL and MLB share) |
+| [mlb/PROJECT.md](mlb/PROJECT.md) | DiamondView, ReView (MLB) |
+| [nhl/PROJECT.md](nhl/PROJECT.md) | IceView, ReView (NHL) |
+| [epl/PROJECT.md](epl/PROJECT.md) | PitchView, ReView (EPL), notes shared with MLS |
+| [mls/PROJECT.md](mls/PROJECT.md) | PitchView, ReView (MLS; read epl/ too) |
 
 ---
 
@@ -79,14 +79,12 @@ All six sports ship a FieldView (TableView pages are hidden from navigation sinc
 
 ## Workflow notes
 
-- Use chat (claude.ai) for architecture, pushback and diagnosing against the live repo; use Claude Code (VS Code) for implementation, real-data verification and live recon. Give recon against live external systems to Claude Code as one broad task, not probe-per-question.
-- For real scripts, give Claude Code a precise spec with verified facts and named edge cases, not code written blind in chat — bugs are repeatedly caught only because Claude Code tested against real data.
+- Use ChatGPT for strategy, architecture, design review and diagnosis. Give Codex end-to-end implementation, real-data verification, external-system investigation and deployment.
+- Specify verified facts and named edge cases before implementation. Test scripts against real data.
 - Long local verification runs go in the foreground, watched (a host restart killed two background runs). Start a new chat when switching sport or feature area.
-- **Every Claude Code instruction block is one fenced code block** that restates, every time: (1) end with a summary mapped to the request plus a plain-language `TLDR:` (a few sentences, no jargon or file names); (2) commit and push, saying explicitly what is **live immediately** (frontend files, committed data) vs what **needs the next pipeline run** (Python/pipeline changes).
-- **Owner-side steps (secrets, Task Scheduler, manual commits, anything Claude can't or mustn't touch) must be called out explicitly at the end of every report.**
-- Chat verifies every Claude Code diff against the live repo after it's pushed — this has repeatedly caught unpushed commits, scope creep and wrong "already fixed" claims. "Documented as shipped" is not "verified."
+- For approved work, Codex reviews the diff, commits and pushes, then checks the live repository and deployment. Report verified results, what is live, what needs the next pipeline run, and outstanding owner-side steps (for example, secrets, Task Scheduler or manual commits). End with a plain-language TLDR.
 - **Playwright checks** (real data; start `python -m http.server 8765` first; run the ones a change touches): `nfl/tests/` `check_card_overlap.py` (0 card intersections, hard), `check_fill_in.py`, `check_team_needs.py`, `check_draft_bench.py`, `check_draft_reset_grades.py`, `check_auto_mock.py` (200 seeded drafts + the interactive path), `check_season_sim.py` (no server), `check_season_engine.py` (no server), `check_front_office.py`, `check_review.py`, `check_credits_popup.py` (all field views: popup, no scroll), `check_pitch_overlap.py` (EPL/MLS); `nba/tests/check_review_nba.py`; `nhl/tests/check_review_nhl.py`; `epl/tests/check_review_epl.py` (275 checks on 2026-12-11, both viewports); `mls/tests/check_review_mls.py` (437 checks on 2026-12-11, both viewports); `mlb/tests/check_review_mlb.py` (162 checks on 2026-12-12, both viewports). **`check_review_nba.py` used to assume `latest_day` has 6+ games and that the standings include every stored final**: on a snapshot taken mid-evening (2026-12-11 02:29 UTC: 12-10 with 2 of 13 finals, latest_day 12-08 with 2 games) it failed both and crashed. **Fixed 2026-12-11:** the simulated partial day is built from the most recent COMPLETE day with 6+ finals (fails only if the season has none), it goes to the simulated date directly (a real stored partial day can sit before it), and the standings tally accepts, per team, anything between the complete-day tally and the all-finals tally when a partial day exists; it passes 271/271 on the committed mid-evening data (latest_day 12-08 with 2 finals, 12-10 partial).
-- **NFL ReView postseason:** both NFL workflows publish named playoff rounds using the existing ReView files (internal weeks 19-22). The Season view retains regular-season standings and leaders. See [NFL ReView](nfl/CLAUDE.md#review-nfl-v1-2026-11-21-v2-2026-11-25-partial-weeks-season-data-monday-run-v3-2026-11-28-weekseason-toggle-large-game-panel-player-box-scores) for the ESPN mapping and regression checks.
+- **NFL ReView postseason:** both NFL workflows publish named playoff rounds using the existing ReView files (internal weeks 19-22). The Season view retains regular-season standings and leaders. See [NFL ReView](nfl/PROJECT.md#review-nfl-v1-2026-11-21-v2-2026-11-25-partial-weeks-season-data-monday-run-v3-2026-11-28-weekseason-toggle-large-game-panel-player-box-scores) for the ESPN mapping and regression checks.
 - **After every push, confirm GitHub Pages deployed** (the live page shows the change); a failed Pages run needs **Re-run failed jobs** (64b363a sat undeployed after the 2026-11-25 outage).
 
 ---
@@ -132,7 +130,7 @@ Hover is light (name / position / rating / INJ); **click opens a sidebar** (360p
 - **`?player=<player_id>`** is written while the sidebar is open (with the other params) and reopens it on load if that player is currently on the field for the loaded team; ignored otherwise, dropped on team switch. **NFL exception (2026-11-25):** a `?player=` on the loaded team who is not on the field also opens, in a "not in the lineup" state (`benchId`, `playerCardHtml()` shared with the normal sidebar): header, advanced and season stats, a muted "Not in the current lineup (depth N)" note, no substitutes/Swap, no card highlight. `?player=` stays while it is open; x, Esc, empty-field click and team switch close it and clear the param; clicking a card, or a personnel change that puts him on the field, switches to the normal sidebar. Another team's player, an unknown id or the toggle Off: ignored. **NBA does the same (2026-12-01):** `benchId` / `playerCardHtml()` in `court-view.html`, note "Not on the court in the current lineup", closed and cleared by x, Esc, empty-court click and team switch.
 - **Reset to starters** button in the header: clears manual subs, keeps the personnel/formation choice, refreshes or closes the sidebar; hidden when there are no manual subs.
 - **Per-sport differences:**
-  - In the sport files: the NFL, MLB and NBA layout notes, and the NHL, EPL and MLS advanced rows ([nfl](nfl/CLAUDE.md), [mlb](mlb/CLAUDE.md), [nba](nba/CLAUDE.md), [nhl](nhl/CLAUDE.md), [epl](epl/CLAUDE.md), [mls](mls/CLAUDE.md)).
+  - In the sport files: the NFL, MLB and NBA layout notes, and the NHL, EPL and MLS advanced rows ([nfl](nfl/PROJECT.md), [mlb](mlb/PROJECT.md), [nba](nba/PROJECT.md), [nhl](nhl/PROJECT.md), [epl](epl/PROJECT.md), [mls](mls/PROJECT.md)).
 - **Per-sport reference (all six sports ship the full pattern; every page has the header toggle `Sidebar: On/Off` with `localStorage` `fieldview_<sport>_sidebar`, default ON, OFF = that page's non-sidebar behavior, and `?team=` + `?player=` written only while ON):**
 
 | | Layout | Qualifier | Populations | Season fallback | Sub sort (`fieldview_<sport>_subsort`) |
@@ -167,7 +165,7 @@ Hover is light (name / position / rating / INJ); **click opens a sidebar** (360p
 ## TableView hidden (2026-11-20) and landscape soccer pitch
 
 - **TableView is hidden from every nav, not deleted.** Every field view's header slot and the home page's second card are live ReView links since 2026-12-12. The six table pages (`nfl/depth-chart.html`, `nba|mlb|nhl|epl|mls/player-table.html`) still load at their URLs and are listed under **"League tables"** in the shared Credits & disclaimer popup (`shared/site.js` `fillCredits(box, true)`, popup only, not the footer). No page links to a missing page.
-- **EPL/MLS landscape pitch:** [epl/CLAUDE.md](epl/CLAUDE.md).
+- **EPL/MLS landscape pitch:** [epl/PROJECT.md](epl/PROJECT.md).
 
 ---
 
@@ -175,7 +173,7 @@ Hover is light (name / position / rating / INJ); **click opens a sidebar** (360p
 
 A "Front Office" section per league, **NFL first, NBA next** (it already has contracts). Reached from the header of the NFL FormationView and NFL ReView and from a third, NFL-only card on the home page. No links to tools that do not exist yet.
 
-**Playoff Picker** (shipped) details: [nfl/CLAUDE.md](nfl/CLAUDE.md).
+**Playoff Picker** (shipped) details: [nfl/PROJECT.md](nfl/PROJECT.md).
 
 **The list (working names; ideas are ours to change):**
 1. **Playoff Picker:** shipped.
@@ -210,15 +208,15 @@ A "Front Office" section per league, **NFL first, NBA next** (it already has con
 *Dated history for this section (verification runs, old numbers, superseded calibrations): [docs/HISTORY.md](docs/HISTORY.md#known-outstanding-bugs).*
 
 **Open — data**
-- MLB: The Show API blocks the GitHub runner (403); ratings held at 2026-11-06. See [mlb/CLAUDE.md](mlb/CLAUDE.md).
-- NFL: re-running an old `review.yml` run fails by design; dispatch a new one. See [nfl/CLAUDE.md](nfl/CLAUDE.md).
-- NFL: 26 players lost their Madden rating in the switch to EA. See [nfl/CLAUDE.md](nfl/CLAUDE.md).
-- NFL: `CE` rows are not flagged injured. See [nfl/CLAUDE.md](nfl/CLAUDE.md).
-- NFL: `attainment` is missing for some players. See [nfl/CLAUDE.md](nfl/CLAUDE.md).
-- NFL: the first-initial stats fallback drops some nickname matches. See [nfl/CLAUDE.md](nfl/CLAUDE.md).
-- NBA: ESPN and Basketball-Reference caveats (null `injury_detail`, placeholder ESPN rates, noisy early values). See [nba/CLAUDE.md](nba/CLAUDE.md).
-- NBA: Westbrook's unexplained 42 rating. See [nba/CLAUDE.md](nba/CLAUDE.md).
-- NHL: no "ratings as of" caption and no raw ratings snapshot. See [nhl/CLAUDE.md](nhl/CLAUDE.md).
+- MLB: The Show API blocks the GitHub runner (403); ratings held at 2026-11-06. See [mlb/PROJECT.md](mlb/PROJECT.md).
+- NFL: re-running an old `review.yml` run fails by design; dispatch a new one. See [nfl/PROJECT.md](nfl/PROJECT.md).
+- NFL: 26 players lost their Madden rating in the switch to EA. See [nfl/PROJECT.md](nfl/PROJECT.md).
+- NFL: `CE` rows are not flagged injured. See [nfl/PROJECT.md](nfl/PROJECT.md).
+- NFL: `attainment` is missing for some players. See [nfl/PROJECT.md](nfl/PROJECT.md).
+- NFL: the first-initial stats fallback drops some nickname matches. See [nfl/PROJECT.md](nfl/PROJECT.md).
+- NBA: ESPN and Basketball-Reference caveats (null `injury_detail`, placeholder ESPN rates, noisy early values). See [nba/PROJECT.md](nba/PROJECT.md).
+- NBA: Westbrook's unexplained 42 rating. See [nba/PROJECT.md](nba/PROJECT.md).
+- NHL: no "ratings as of" caption and no raw ratings snapshot. See [nhl/PROJECT.md](nhl/PROJECT.md).
 - **Concurrent pushes in `scrape.yml` (retry loop added 2026-12-27):** on 2026-12-02 the NBA job's push was rejected ("cannot lock ref": another job pushed at the same instant), so that week's NBA player data was not committed. Every job since 12-08 committed or had nothing to commit. The retry has not fired yet (no job needed a second try on 12-28 or 12-29), so it is unproven. `git pull --rebase` alone does not cover a same-second race (no stagger, see Stack).
 - **MLB/EPL/MLS unmatched lists (2026-12-30):** MLB 179 (`unmatched_mlb.txt`), EPL 128 (`unmatched_epl.txt`), MLS 207 (`unmatched_ea.txt`) — mostly no EA/Live card.
 - **`run_all.bat`** has never completed in one sitting (low priority).

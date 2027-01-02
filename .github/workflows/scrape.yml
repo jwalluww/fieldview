@@ -298,7 +298,7 @@ jobs:
         run: pip install requests beautifulsoup4 pandas duckdb
 
       # Mirrors run_epl.bat's step order and fail-and-continue behavior
-      # (confirmed clean twice standalone locally, see CLAUDE.md) --
+      # (confirmed clean twice standalone locally, see PROJECT.md) --
       # continue-on-error on each step so one broken scraper doesn't kill
       # the rest of the pipeline, same as the .bat's per-step FAIL_COUNT
       # logging without stopping.
@@ -361,7 +361,7 @@ jobs:
       # Mirrors run_mls.bat's step order and fail-and-continue behavior
       # (confirmed clean twice standalone locally, including a real
       # transient ASA API timeout absorbed via this same fail-and-continue
-      # pattern -- see CLAUDE.md). continue-on-error on each step so that
+      # pattern -- see PROJECT.md). continue-on-error on each step so that
       # kind of failure never kills the rest of the pipeline.
       - name: Run ESPN roster scraper
         continue-on-error: true

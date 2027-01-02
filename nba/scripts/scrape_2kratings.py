@@ -13,7 +13,7 @@
 # IPs -- already confirmed the hard way in this project on
 # nba/scripts/fetch_stats.py (stats.nba.com started failing exclusively
 # on the hosted Actions runner with clean local runs on the same code,
-# same day -- see CLAUDE.md's "NBA Stats Scraper" section). Don't
+# same day -- see PROJECT.md's "NBA Stats Scraper" section). Don't
 # "helpfully" move this into scrape.yml's scrape-nba job; run it locally
 # via schedule_2kratings_scrape.bat (see bottom of this file for the
 # suggested -- not registered -- schtasks command).
@@ -436,7 +436,7 @@ if __name__ == "__main__":
 # ══════════════════════════════════════════════════════════════════════
 # SCHEDULING (local machine only -- see the "RUN LOCALLY ONLY" note at
 # the top of this file). This is a suggested command, NOT registered by
-# this script or by Claude Code -- run it yourself if you want the daily
+# this script. An owner can register it manually for the daily
 # trickle automated:
 #
 #   schtasks /create /tn "FieldView NBA 2K Ratings Scrape" ^

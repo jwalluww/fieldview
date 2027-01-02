@@ -1,6 +1,6 @@
 # FieldView: EPL
 
-Sport-only notes for EPL. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../CLAUDE.md](../CLAUDE.md).
+Sport-only notes for EPL. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../PROJECT.md](../PROJECT.md).
 The notes shared by EPL and MLS live in this file.
 
 ---
@@ -42,7 +42,7 @@ The notes shared by EPL and MLS live in this file.
 
 ---
 
-## Player sidebar: this sport (shared pattern in the root CLAUDE.md)
+## Player sidebar: this sport (shared pattern in the root PROJECT.md)
 
 - **EPL advanced rows** (per 90 from the FPL `stats` block; numeric strings parsed): Goals, xG, xA, xGI, Defensive Contribution, Tackles, ICT Index; keepers Saves, Goals Conceded (lower), xGC (lower), Clean Sheets. Season Stats: Starts, Minutes, Goals, Assists, xG, xA, Clean sheets, Yellow, Red (+ Saves for GK) — FPL has **no appearances field**, so no "Apps". FPL `status`/`news` drive the INJ / DOUBT / SUS pill. Formation change keeps the sidebar open only if the player is still a starter (a manual sub is wiped by `setFormation()`, so he closes it).
 - **Pitch pages (EPL/MLS) fit the viewport:** `.court-canvas` is bounded by `--fh: min(100vh − 150px, 806px)`, so there is no page scroll at 1280×900 (landscape since 2026-11-20, see "TableView hidden").

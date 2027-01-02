@@ -2,7 +2,7 @@
 REM run_mlb.bat -- runs the full MLB data pipeline locally, end to end.
 REM
 REM Real step order confirmed by reading mlb\scripts\ directly (2026-08-23)
-REM -- there is no mlb\PIPELINE.md and no cloud job for MLB (CLAUDE.md:
+REM -- there is no mlb\PIPELINE.md and no cloud job for MLB (PROJECT.md:
 REM manual/local only). scrape_roster.py and scrape_stats.py each load
 REM straight into mlb\data\fieldview.duckdb themselves (no separate
 REM build_db.py step, unlike NFL/NBA) -- confirmed by reading both

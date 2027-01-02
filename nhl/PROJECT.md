@@ -1,7 +1,7 @@
 # FieldView: NHL
 
-Sport-only notes for NHL. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../CLAUDE.md](../CLAUDE.md).
-ReView is built on the NBA page: see [../nba/CLAUDE.md](../nba/CLAUDE.md).
+Sport-only notes for NHL. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../PROJECT.md](../PROJECT.md).
+ReView is built on the NBA page: see [../nba/PROJECT.md](../nba/PROJECT.md).
 
 ---
 
@@ -43,7 +43,7 @@ ReView is built on the NBA page: see [../nba/CLAUDE.md](../nba/CLAUDE.md).
 
 ---
 
-## Player sidebar: this sport (shared pattern in the root CLAUDE.md)
+## Player sidebar: this sport (shared pattern in the root PROJECT.md)
 
 - **NHL advanced rows** (computed from the season block): Points/60, Goals/60, Shots/60, S%, EV Points/60, Faceoff% (centers only), TOI/GP (style stat, grey bar, "more ice time than N% of forwards/D"); goalies SV%, GAA (lower is better) — `goalie_stats` carries no other rate. Season Stats = This season / Last season (skaters GP G A PTS +/- PIM SOG S% TOI/GP FO%; goalies GP W L SV% GAA SO). The 0-GP exclusion and the shared D1/D2 pool still govern subs and swaps. Prior season comes from `scrape_stats.py` (`resolve_prev_season()` = stats season − 10001; tables `nhl_stats_skaters_prev`/`nhl_stats_goalies_prev`; < 500 skaters or < 50 goalies = failed fetch, old tables kept; with no tables, `build_nhl_match.py` carries `prev_season` forward from the committed master); master gains `prev_season`.
 

@@ -5,7 +5,7 @@ REM The older notes in this header about scrape_sofifa.py are historical.
 REM run_epl.bat -- runs the full EPL data pipeline locally, end to end.
 REM
 REM Real step order confirmed by reading epl\scripts\ and shared\scripts\
-REM directly (2026-08-29) -- there is no cloud job for EPL yet (CLAUDE.md:
+REM directly (2026-08-29) -- there is no cloud job for EPL yet (PROJECT.md:
 REM manual/local only, no scrape.yml job, no prior orchestrator). Order:
 REM scrape_fpl.py (writes epl\data\epl_players.json) and
 REM shared\scripts\scrape_sofifa.py (writes epl\data\sofifa_epl.json, the

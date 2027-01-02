@@ -165,7 +165,7 @@ match/fallback path, not a cascade off one shared key.
 | `team` | `resolve_team()` | Falls back to `nba_stats`'s roster-snapshot team; effectively never null |
 | `position` | `resolve_position()` | `null` if neither Spotrac nor `nba_stats` has any position info at all |
 | `jersey_number`, `height`, `weight` | `nba_stats` | `null` — no fallback source for these |
-| `ppg`, `rpg`, `apg`, `mpg`, `games_played`, `games_started` | `nba_stats` | `null`/`0` per nba_api's own gaps (`games_started` in particular has no bulk endpoint, see CLAUDE.md) |
+| `ppg`, `rpg`, `apg`, `mpg`, `games_played`, `games_started` | `nba_stats` | `null`/`0` per nba_api's own gaps (`games_started` in particular has no bulk endpoint, see PROJECT.md) |
 | `rotation_status`, `rotation_source`, `depth_rank` | `resolve_rotation()` | Never null for `rotation_status` (MPG-derived fallback always applies); `depth_rank` is `null` when `rotation_source` is `"mpg_derived"` |
 | `overall_rating` | `nba_ratings`, by `player_id` | `null` if unmatched |
 | `contract_salary`, `contract_years_remaining` | `nba_contracts`, by `player_id`, via `format_salary()` | `null` if unmatched, **or** matched but `cash_total_remaining`/`length_remaining` is `0` (see §5) |
@@ -214,7 +214,7 @@ summary. Re-run it for current figures.
   (a real timing gap between the two sources, not a matching bug), with
   a smaller number of veterans genuinely absent from that snapshot
   entirely (a real data-source ceiling). See `scrape_nbadepthcharts.py`'s
-  own module docs / CLAUDE.md's "NBA Depth Chart Source" section for the
+  own module docs / PROJECT.md's "NBA Depth Chart Source" section for the
   detailed breakdown.
 - **No OL-style "intentionally skipped" position** exists on the NBA
   side — every player in `nba_stats.json`'s universe goes through all

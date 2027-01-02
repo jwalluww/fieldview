@@ -5,7 +5,7 @@ REM The older notes in this header about scrape_sofifa.py are historical.
 REM run_mls.bat -- runs the full MLS data pipeline locally, end to end.
 REM
 REM Real step order confirmed by reading mls\scripts\ and shared\scripts\
-REM directly (2026-08-29) -- there is no cloud job for MLS yet (CLAUDE.md:
+REM directly (2026-08-29) -- there is no cloud job for MLS yet (PROJECT.md:
 REM manual/local only, no scrape.yml job, no prior orchestrator). Order:
 REM scrape_espn_roster.py (Phase 1a, writes mls\data\mls_roster.json),
 REM fetch_asa_stats.py (Phase 1b, writes mls\data\mls_asa_stats.json), and

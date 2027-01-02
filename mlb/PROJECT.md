@@ -1,7 +1,7 @@
 # FieldView: MLB
 
-Sport-only notes for MLB. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../CLAUDE.md](../CLAUDE.md).
-The day-view ReView rules it shares with the NBA are in [../nba/CLAUDE.md](../nba/CLAUDE.md).
+Sport-only notes for MLB. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../PROJECT.md](../PROJECT.md).
+The day-view ReView rules it shares with the NBA are in [../nba/PROJECT.md](../nba/PROJECT.md).
 
 ---
 
@@ -39,7 +39,7 @@ The day-view ReView rules it shares with the NBA are in [../nba/CLAUDE.md](../nb
 
 ---
 
-## Player sidebar: this sport (shared pattern in the root CLAUDE.md)
+## Player sidebar: this sport (shared pattern in the root PROJECT.md)
 
 - **Per-sport differences:**
   - **MLB** — replaces the batting-order/pitching-staff column (`body.sb-open`; the field doesn't resize); header **Sidebar On/Off toggle**, `localStorage` key `fieldview_mlb_sidebar` (default ON; OFF = original popover + full hover card; `?player=` written only when ON). Everything computed client-side from `batting_stats`/`pitching_stats` (statsapi rates are strings — use counts). Qualifiers: batters PA ≥ 3.1×G, SP IP ≥ 1.0×G, RP IP ≥ 0.25×G, G = 162 once the season is complete else the max games played (`leagueG`). **`inningsPitched` is in thirds** ("85.2" = 85⅔, `ipToNum()`). Pitchers ranked within role (SP if GS ≥ half of games). Two-way players get both sections. Field height is fixed (`--fh`), never `min-height`.

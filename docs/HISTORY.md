@@ -1,6 +1,6 @@
 # FieldView: history
 
-Dated verification runs, before/after numbers, superseded calibration rounds and old cloud-run lists, moved verbatim out of CLAUDE.md on 2026-12-11 (and again on 2026-12-24 for the NHL, EPL, MLS and MLB ReView sections). Current rules live in CLAUDE.md and, since the 2026-12-30 split, each sport's `<sport>/CLAUDE.md`; this file is the record.
+Dated verification runs, before/after numbers, superseded calibration rounds and old cloud-run lists, moved verbatim out of the former root project context document on 2026-12-11 (and again on 2026-12-24 for the NHL, EPL, MLS and MLB ReView sections). Current rules live in PROJECT.md and, since the 2026-12-30 split, each sport's `<sport>/PROJECT.md`; this file is the record.
 
 ## Current status (cloud health)
 

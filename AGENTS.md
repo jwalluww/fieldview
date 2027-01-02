@@ -2,8 +2,8 @@
 
 ## Project context
 
-- Read the root [CLAUDE.md](CLAUDE.md) for shared context and the relevant sport's `CLAUDE.md` before working on that sport. Follow any cross-sport references in those files.
-- Keep the existing `CLAUDE.md` files as the technical source of truth. Maintain them in place without renaming or duplicating them, and update the relevant documentation when behavior changes.
+- Read the root [PROJECT.md](PROJECT.md) for shared context and the relevant sport's `PROJECT.md` before working on that sport. Follow any cross-sport references in those files.
+- Use these files as the technical source of truth and update them when behavior changes.
 - Follow the existing architecture, conventions, and documented decisions. Preserve existing functionality and unrelated user changes.
 
 ## Verification and deployment

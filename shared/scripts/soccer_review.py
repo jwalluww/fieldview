@@ -6,7 +6,7 @@ grouped: gameweeks for the EPL) stay in the league's scraper, which passes a `sp
     sp.team(abbr)                  our team code for an ESPN team abbreviation
     sp.person(athlete, team, pos, count=True)   {id, player_id, name} for an ESPN athlete dict
 
-Match schema (see CLAUDE.md "ReView (EPL)"):
+Match schema (see epl/PROJECT.md "ReView (EPL)"):
   id, kickoff, status, venue, home/away {team, name, score, winner, record},
   lineups {home|away: {formation, starters[{place, pos, id, player_id, name, jersey, off}],
                        subs[{id, player_id, name, jersey, on, for, off}]}},

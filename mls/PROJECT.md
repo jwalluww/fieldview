@@ -1,7 +1,7 @@
 # FieldView: MLS
 
-Sport-only notes for MLS. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../CLAUDE.md](../CLAUDE.md).
-**Also read [../epl/CLAUDE.md](../epl/CLAUDE.md)** for the notes shared by EPL and MLS (EA FC snapshot, landscape pitch, viewport fit) and the soccer match panel.
+Sport-only notes for MLS. Product direction, status, stack, shared patterns, conventions and the roadmap are in [../PROJECT.md](../PROJECT.md).
+**Also read [../epl/PROJECT.md](../epl/PROJECT.md)** for the notes shared by EPL and MLS (EA FC snapshot, landscape pitch, viewport fit) and the soccer match panel.
 
 ---
 
@@ -38,6 +38,6 @@ Sport-only notes for MLS. Product direction, status, stack, shared patterns, con
 
 ---
 
-## Player sidebar: this sport (shared pattern in the root CLAUDE.md)
+## Player sidebar: this sport (shared pattern in the root PROJECT.md)
 
 - **MLS advanced rows** (per 90, ASA stats block): Goals, xG, xA, xG+xA, G-xG, A-xA, xPts Add. The ASA feed has **no goalkeeping rates**, so keepers show Minutes only and skip the advanced section; 192 of 931 players have no ASA stats (2026-12-24) (no advanced/season sections). Season Stats: Minutes, Goals, Assists, xG, xA, Shots, On target, Key passes, G-xG, A-xA, xPts Add. No injury data, so no INJ/SUS tag. Same formation-switcher rule as EPL.
