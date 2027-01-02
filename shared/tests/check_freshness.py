@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from check_freshness import (apply_observation, build_report, evaluate, fresh_state, load_state,
+from check_freshness import (apply_observation, artifacts, build_report, evaluate, fresh_state, load_state,
                              schedule_check, update_published, validate_event)
 from freshness import SOURCES, classify, observe, snapshot
 
@@ -148,9 +148,26 @@ class FreshnessTests(unittest.TestCase):
             event = validate_event(json.loads((output / "nba-master.json").read_bytes()), datetime.now(timezone.utc))
             self.assertIn("Empty or malformed output restored or discarded", event["reasons"])
 
+    def test_artifacts_are_sorted_by_creation_time_across_pages(self):
+        def artifact(number, created):
+            return {"id": number, "name": "fieldview-freshness-report", "expired": False,
+                    "workflow_run": {"head_branch": "main"}, "created_at": created.isoformat()}
+
+        outside_window = artifact(99, AS_OF - timedelta(days=5))
+        previous = artifact(100, AS_OF - timedelta(hours=2))
+        newest = artifact(2, AS_OF - timedelta(hours=1))
+        pages = [{"artifacts": [previous, *([outside_window] * 99)]}, {"artifacts": [newest]}]
+        with patch("check_freshness.gh", side_effect=pages):
+            self.assertEqual(artifacts("owner/repo", "main", "fieldview-", AS_OF - timedelta(days=2)),
+                             [newest, previous])
+
     def test_report_deduplicates_active_incidents_and_manual_run_does_not_notify(self):
         root = Path(__file__).resolve().parents[2]
-        with patch("check_freshness.previous_report", return_value={}) as previous,              patch("check_freshness.observations", return_value=[]),              patch("check_freshness.gh", return_value={"workflow_runs": []}):
+        with (
+            patch("check_freshness.previous_report", return_value={}) as previous,
+            patch("check_freshness.observations", return_value=[]),
+            patch("check_freshness.gh", return_value={"workflow_runs": []}),
+        ):
             dry = build_report("owner/repo", "main", root, AS_OF, False)
             self.assertFalse(dry["notify"])
             self.assertEqual(dry["notified"], [])

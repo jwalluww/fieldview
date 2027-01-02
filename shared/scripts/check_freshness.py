@@ -172,20 +172,23 @@ def archive(repo, artifact):
 
 def artifacts(repo, branch, prefix, since, name=None):
     page = 1
+    matching = []
     while True:
         query = f"actions/artifacts?per_page=100&page={page}"
         if name:
             query += f"&name={name}"
         items = gh(repo, query)["artifacts"]
-        for item in items:
-            if timestamp(item["created_at"]) < since:
-                return
-            if (not item["expired"] and item["name"].startswith(prefix)
-                    and (item["workflow_run"] or {}).get("head_branch") == branch):
-                yield item
+        matching.extend(
+            item for item in items
+            if not item["expired"] and item["name"].startswith(prefix)
+            and (item.get("workflow_run") or {}).get("head_branch") == branch
+            and timestamp(item["created_at"]) >= since
+        )
         if len(items) < 100:
-            return
+            break
         page += 1
+    # Artifact IDs and pagination order do not reliably reflect creation time.
+    return sorted(matching, key=lambda item: timestamp(item["created_at"]), reverse=True)
 
 
 def previous_report(repo, branch, current, warnings):
