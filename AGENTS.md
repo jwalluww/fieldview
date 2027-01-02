@@ -3,7 +3,7 @@
 ## Project context
 
 - Read the root [PROJECT.md](PROJECT.md) for shared context and the relevant sport's `PROJECT.md` before working on that sport. Follow any cross-sport references in those files.
-- Use these files as the technical source of truth and update them when behavior changes.
+- Use these files as the technical source of truth and update them when behavior changes. For each approved feature change, record any relevant new product decisions, deferred ideas, and roadmap changes in the root or sport-specific `PROJECT.md` where they apply.
 - Follow the existing architecture, conventions, and documented decisions. Preserve existing functionality and unrelated user changes.
 
 ## Verification and deployment

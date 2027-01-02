@@ -65,6 +65,18 @@ Sport-only notes for NFL. Product direction, status, stack, shared patterns, con
 
 ---
 
+## Team Needs product strategy
+
+The [shared roadmap](../PROJECT.md#roadmap) sets the development order. The versions below describe planned changes to the shipped Team Needs model.
+
+- **V2 — Immediate, future and depth needs.** Distinguish a starter upgrade from a backup or developmental role. Track contract expirations across several future seasons and weight urgency by when a starting or depth role may open. Account for recent draft investments and developmental depth, including young reserves who could grow into starting roles. Identify succession needs where a starter may depart or decline and the roster has no credible successor.
+- **V3 — Round-specific draft fit.** Estimate each prospect's marginal roster value from the improvement they would bring to this team. Consider the starter or backup they could displace, the roles they could cover through positional versatility, and how their fit changes after earlier selections. Let early rounds prioritize high-impact starters and premium roles, with later rounds placing more weight on depth, development and versatility where the roster calls for them.
+- **Player valuation and development projections.** Build a proprietary model of current value and future development after V3. Evaluate historical draft behavior and player outcomes by position, role and round to calibrate draft priorities and projections. Use information available at the time of each draft to distinguish what teams prioritized from how players later performed.
+- **V4 — Projected future roster needs.** Use those valuations and development projections alongside contract horizons to forecast future starter and backup gaps and test whether likely successors will be ready.
+- **V5 — Multi-year roster optimization.** After League Reset, evaluate combinations of roster moves across seasons. Balance current contribution, future development, succession, depth and acquisition or contract costs for the team's competitive window.
+
+---
+
 ## NFL draft installer (Phase 1, 2026-11-15)
 
 *Dated history for this section (verification runs, old numbers, superseded calibrations): [docs/HISTORY.md](../docs/HISTORY.md#nfl-draft-installer-phase-1).*
@@ -142,6 +154,7 @@ Spotrac answers HTTP 403 to GitHub runners and to this machine (both sports), so
 *Dated history for this section (verification runs, old numbers, superseded calibrations): [docs/HISTORY.md](../docs/HISTORY.md#review-nfl).*
 
 "What happened" page: `nfl/review.html`. Reached from the FormationView header ("ReView" link) and the home page's NFL card area (the second card, `#tableCard`, links to `SPORTS[sport].reviewHref`).
+- **Postseason ReView is complete.** Both NFL workflows publish named playoff rounds as finals become available. The Season view retains regular-season standings and leaders.
 - **Source: ESPN's public site API, plain `requests` + a full browser header set, ~1 s apart.** Weeks: `site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=<Y>&seasontype=2&week=<N>` (events: id, date, `status.type.completed/state`, competitors; `season.year`) and `.../summary?event=<id>` (`boxscore.teams[].statistics`, `boxscore.players[]`, per-team `leaders[]`, `scoringPlays[]`, `videos[]`). Standings: `site.api.espn.com/apis/v2/sports/football/nfl/standings?level=3&season=<Y>&seasontype=2` (conference -> 4 divisions -> entries; stats include `playoffSeed` 1-16 per conference, `streak`, points). Leaders: `site.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=<Y>&seasontype=2` (one ~2.4MB request, all categories with athlete name/position/team; `sports.core.../leaders` also answers but returns only `$ref`s per athlete, so it is not used). Standings and season leaders always request the NFL season year and `seasontype=2`. The unfiltered scoreboard supplies the NFL season year. A new season replaces the index only after its first regular-season final, and prior season files stay on disk.
 - **Postseason API (verified on the completed 2025 season):** `scoreboard?dates=<Y>&seasontype=3&week=<ESPN round>` uses the NFL season year even for January and February of the next calendar year. ESPN weeks 1, 2, 3 and 5 map to ReView weeks **19 Wild Card (6 games)**, **20 Divisional (4)**, **21 Conference Championships (2)** and **22 Super Bowl (1)**. ESPN week 4 is the Pro Bowl and is skipped. The scoreboard and events carry `season.year`, `season.type` and `week.number`, and use the same competition status, competitor and linescore structure as regular games. All 13 game summaries use the existing box score and scoring-play fields and the same highlight extraction. A future round can be empty or list scheduled games, including TBD matchups.
 - **Shared with the NBA and NHL (2026-12-01, 2026-12-11):** `shared/scripts/espn_review.py` holds the header set, the ~1 s request spacing, JSON read / write-if-changed helpers, highlight extraction and the stored-clips merge rule.
@@ -183,6 +196,20 @@ Spotrac answers HTTP 403 to GitHub runners and to this machine (both sports), so
 - **Data:** `nfl/data/review/index.json`, **`schedule_<season>.json`** (written by `simulate_season.py`: every regular-season game with its score or `home_win` chance and margin, played playoff games, `ratings`, `hfa`, `sd`; rewritten only when content changes; committed by both NFL workflows) and `nfl/data/draft_order.json`. A missing or malformed schedule shows a message. Results are as fresh as the last Monday / Tuesday run.
 - **localStorage:** `fieldview_nfl_picker` `{version 1, season, picks{reg{"<week>:<away>@<home>": team|"TIE"}, post{"<round>:<A>-<B>": team}}}` (validated, pruned; another season's picks are dropped). `fieldview_nfl_order` `{version 1, season, created_at, order[{pick, round, team, original_team}]}`: written by "Use in mock draft" (which deletes `fieldview_nfl_mock` after a two-step confirm) and **used by FormationView's draft panels instead of `draft_order.json`** while it has the same season, pick numbers and set of (round, team, original_team); otherwise deleted (a trade happened). Every draft panel then shows "Draft order: your Playoff Picker" with "Use projected order" (two-step if a mock or hand-drafted rookies exist). An imported Mock Draft Hero file keeps its own teams.
 - **Check:** `nfl/tests/check_front_office.py` (Playwright, real data, both sizes).
+
+---
+
+## League Reset vision
+
+All 32 NFL teams rebuild from scratch in a snake draft against CPU teams. A single player pool includes NFL veterans and eligible college prospects. The valuation and development models support comparing established production with projected upside in the same draft. Drafted rosters carry into FormationView and a simulated season, with player development shaping longer-term results.
+
+Contracts are optional. With contracts enabled, salary and cap constraints affect roster choices. With contracts disabled, the draft focuses on player value and roster fit. The mode should support several franchise-building strategies.
+
+- **Win now**. Prioritize proven starters and near-term depth to contend immediately.
+- **Dynasty**. Prioritize young players and prospects with development upside, with an eye toward future starters and sustained contention.
+- **Balanced**. Combine reliable veterans with prospects who can develop into starters or successors.
+
+League Reset follows Team Needs V4 and precedes V5 in the [shared roadmap](../PROJECT.md#roadmap). The format and strategies are long-term product priorities.
 
 ---
 

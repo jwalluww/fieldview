@@ -20,12 +20,12 @@ Purpose: FieldView is the product: each sport gets a FieldView (players on the f
 
 ---
 
-## Product direction (owner, 2026-12)
+## Product direction (owner, 2027-01)
 
 - **The site is a hobby, not monetized (owner, 2026-12-24).** Everything money-related is parked in the "If monetized" block of the Roadmap; no feature is built for revenue.
-- **Two halves of the product.** (a) **Roster moves:** FieldView plus in-season / off-season adjustments: the draft now, free agency next, later the other sports. (b) **ReView:** what happened, plus projections (playoff odds, projected draft order).
+- **Two halves of the product.** (a) **Roster moves:** FieldView plus in-season / off-season adjustments: the draft today, followed by Team Needs and player valuation, broader NFL roster-building tools, then expansion across sports. (b) **ReView:** what happened, plus projections (playoff odds, projected draft order).
 - **Inspiration:** improve on PFN's tools (game picker, season simulator, mock draft simulator, free agency simulator) over time, across six sports. **The edge is modeling, integration with the real depth chart and multi-sport coverage, not content volume.**
-- **The auto-mock stays; it becomes the engine of Front Office GM mode** (free agency, then the draft), rather than a standalone feature. See "Front Office".
+- **The auto-mock stays; it becomes the engine of Front Office GM mode** (free agency, then the draft), rather than a standalone feature. See [Front Office](#front-office-v1-2026-12-30-nfl-playoff-picker) and the [Roadmap](#roadmap).
 
 ---
 
@@ -176,14 +176,13 @@ A "Front Office" section per league, **NFL first, NBA next** (it already has con
 
 **Playoff Picker** (shipped) details: [nfl/PROJECT.md](nfl/PROJECT.md).
 
-**The list (working names; ideas are ours to change):**
-1. **Playoff Picker:** shipped.
-2. **NFL playoff games in ReView.** Deadline: mid-January 2027.
-3. **Player value: our own metric.** This and last season's performance, Madden to steady small samples, then position, age and injuries. Contract stays separate: "value" and "value for the money". Test it by checking whether better-valued rosters win more. Also show Madden attributes in the player sidebar. **Attributes are already in the responses we pull** (counted 2026-12-30): EA Madden has 55 and EA FC 40, under `stats`; nba2kapi has 35, under `attributes`; The Show has hitting, fielding, running and pitching fields. None are saved today beyond the NBA's `attr_3pt` / `attr_dnk` (the MLB scraper's `KEEP_FIELDS` drops them).
-4. **League Reset:** every player in one pool, all 32 teams redraft in a snake draft against the CPU. Contracts on or off. Ends in the FieldView and a simulated season. Needs 3.
-5. **Front Office GM mode, before March 2027 free agency:** pick a team, cut or restructure, re-sign and tag, free agency, draft, simulated season, results. Absorbs the old "Offseason mode" item: the free-agent pool is `years_remaining <= 1` labelled "projected"; CPU teams also sign (auto-mock engine: need x rating x value, in rounds); team needs and pick grades react. Cap source: nflverse contracts (per-year salary, bonus and guarantee parts add up to the cap number for 96% of players under contract for 2027; figure from the planning chat). Still needed: team cap space, tag values, asking prices. The owner play-test of the auto-mock (3-4 drafts as LV and other teams, tune `AUTO_WINDOW` / `AUTO_TEMP`) folds in here.
-6. **Mock draft upgrades:** trades, and the prospect-source decision. The owner may drop the Mock Draft Hero data pull. Today's prospect universe is MDH (916 prospects and a 500-row board on 2026-12-22, plus college stats); PFN's grades list is 170 rows (about rounds 1-3); EA CFB 27 has 10,936 cards of which 862 match a prospect, with no ranking. Needs a source recon first.
-7. **Later:** MLB, NHL, MLS and EPL (soccer = buying and selling players).
+The [Roadmap](#roadmap) sets the development order. NFL modeling and product details are in [NFL Team Needs strategy](nfl/PROJECT.md#team-needs-product-strategy) and [NFL League Reset](nfl/PROJECT.md#league-reset-vision).
+
+- **Proprietary player valuation research.** Use this and last season's performance, with Madden to steady small samples, and account for position, age and injuries. Project how players may develop over multiple seasons. Keep player value and contract-adjusted value separate. Test whether higher-valued rosters win more.
+- **Player sidebar attributes.** Showing game attributes is a separate idea. Source recon on 2026-12-30 found 55 Madden and 40 EA FC attributes under `stats`, 35 nba2kapi attributes under `attributes`, and hitting, fielding, running and pitching fields from The Show. The NBA currently saves `attr_3pt` and `attr_dnk`. The MLB scraper's `KEEP_FIELDS` drops its attributes.
+- **League Reset.** All 32 teams redraft in a CPU snake draft from one pool of NFL veterans and eligible college prospects, with optional contracts and player development. Rosters carry into FieldView and a simulated season. Win-now, dynasty and balanced approaches are all intended to be viable.
+- **GM mode (formerly Offseason mode).** Pick a team, cut or restructure contracts, re-sign and tag players, run free agency and the draft, then simulate the season and review results. Label the `years_remaining <= 1` free-agent pool "projected". CPU teams sign players in rounds using the auto-mock engine's need x rating x value logic. Team Needs and pick grades react. For 96% of players under contract for 2027, nflverse per-year salary, bonus and guarantee parts add up to the cap number (planning-chat estimate). Team cap space, tag values and asking prices still need research. The owner play-test of the auto-mock (3-4 drafts as LV and other teams, tuning `AUTO_WINDOW` / `AUTO_TEMP`) folds into this work.
+- **Advanced mock drafts and trades.** Revisit prospect sources before changing the board. MDH supplied 916 prospects and a 500-row board on 2026-12-22, plus college stats. PFN's grades list has 170 rows (about rounds 1-3). EA CFB 27 has 10,936 cards, 862 of which match prospects, with no ranking. The owner may drop the Mock Draft Hero data pull.
 
 ---
 
@@ -228,11 +227,38 @@ A "Front Office" section per league, **NFL first, NBA next** (it already has con
 
 ## Roadmap
 
-**Up Next (in order)**
-1. **Playoff odds / season simulator: NFL shipped (2026-12-27, see "NFL season simulator"), NBA / NHL next.** One engine for all six sports: a team-strength rating plus a Monte Carlo over the remaining schedule. Outputs playoff / seed odds and a projected draft order (including the NBA and NHL lotteries) in each ReView Season view.
-2. **Front Office** (NFL first): the ordered list in "Front Office" (playoff games in ReView by mid-January 2027, player value, League Reset, GM mode before March free agency, mock draft upgrades).
-3. **Phase 3: post-draft placement** of real rookies (April 2027); **refit the rookie curve** when Madden 28 launches (~Aug 2027).
-- Not built either: round hit rates; MDH `team-needs.csv`/`trades.csv`/`team-rosters.json` (depend on the MDH permission question).
+**Completed**
+
+- **NFL postseason ReView.** Named playoff rounds use the existing ReView data and UI, with standings and leaders kept on a regular-season basis. See the [NFL ReView notes](nfl/PROJECT.md#review-nfl-v1-2026-11-21-v2-2026-11-25-partial-weeks-season-data-monday-run-v3-2026-11-28-weekseason-toggle-large-game-panel-player-box-scores).
+- **Codex migration.** Shared and sport-specific guidance now lives in `PROJECT.md`, with repo workflow instructions in [AGENTS.md](AGENTS.md).
+- **Data freshness monitoring.** The [GitHub Actions health check](docs/DATA_FRESHNESS.md) covers all six sports.
+
+**Development priorities (in order)**
+
+This order reflects current priorities and dependencies. Priorities can change, and there are no mandatory development deadlines.
+
+1. **Team Needs V2.** Separate immediate starter needs, future needs and depth needs.
+2. **Team Needs V3.** Rank prospect fit for the specific draft round using marginal roster value and positional versatility.
+3. **Proprietary player valuation and development projections.** Estimate current player value and how it may change over multiple seasons.
+4. **Team Needs V4.** Project future roster needs using those valuations and development projections.
+5. **League Reset.** Redraft all 32 NFL teams from a shared pool of veterans and eligible college prospects, with optional contracts.
+6. **Team Needs V5.** Optimize roster decisions across multiple seasons.
+7. **Front Office GM mode.** Manage contracts, free agency, the draft and season results for a franchise.
+8. **Advanced mock drafts and trades.** Expand the draft simulator and add trade decisions.
+9. **Expansion across sports.** Bring the modeling and roster-building tools to other sports as their data and rules support them.
+
+**Cross-sport valuation opportunities**
+
+- **MLB**. Value minor league players and prospects, including their development and paths to major league roles.
+- **NBA**. Combine player and contract valuation with lineup synergy when evaluating roster moves.
+- **NHL**. Project player development and evaluate how players fit together when constructing lines.
+- **Soccer (EPL and MLS)**. Evaluate transfers and use player fit and cost to build squads.
+
+**Related backlog**
+
+- **Playoff odds / season simulator.** NFL shipped (2026-12-27, see [NFL season simulator](nfl/PROJECT.md#nfl-season-simulator-v1-2026-12-27)). NBA and NHL are the next candidates for this work. The longer-term idea is a shared approach across six sports using team-strength ratings and Monte Carlo simulations of the remaining schedule, with playoff and seed odds and projected draft order in ReView's Season view, including NBA and NHL lotteries.
+- **Draft installer Phase 3.** Place real rookies after the draft and revisit the rookie curve when Madden 28 launches.
+- **Other draft backlog.** Round hit rates and MDH `team-needs.csv` / `trades.csv` / `team-rosters.json`. The MDH files depend on the permission decision.
 
 **ReView:** all six sports shipped. A new one would follow the same pattern (`shared/scripts/espn_review.py`; day-based sports subclass `DaySport`).
 - **NBA ReView later:** a computed Cup tab (group records and tiebreakers would be ours; the six groups can be derived from the schedule).
@@ -252,7 +278,7 @@ A "Front Office" section per league, **NFL first, NBA next** (it already has con
 - "Genuinely evaluative metric" project (see Statistics). Confirm a full `run_all.bat` run in one foreground sitting.
 
 **Open items (owner / product)**
-- **Mock Draft Hero: on hold (2026-12-24; see Front Office list item 6).** The permission email (weekly pull of `players.csv`, board, rounds; a CSV/JSON export or shareable mock link) is not being sent for now: the owner may build an own simulator and drop the MDH data pull. Until decided, MDH stays the board source + order fallback and is never mirrored.
+- **Mock Draft Hero: on hold (2026-12-24; see the Advanced mock drafts and trades note in Front Office).** The permission email (weekly pull of `players.csv`, board, rounds; a CSV/JSON export or shareable mock link) is not being sent for now: the owner may build an own simulator and drop the MDH data pull. Until decided, MDH stays the board source + order fallback and is never mirrored.
 - **Custom domain: live since 2026-12-01** — `fieldviewsports.com` (bought 2026-11-28); the `github.io/fieldview` links redirect to it, HTTPS is enforced.
 - **GitHub domain verification (still open):** the DNS TXT record (`_github-pages-challenge-jwalluww.fieldviewsports.com`) is live (checked 2026-12-30). What is left: press **Verify** in the owner's **profile** Settings -> Pages (account-level, not the repo's Pages screen). The Pages API still reports `protected_domain_state: unverified` (2026-12-30; site built, HTTPS enforced).
 
