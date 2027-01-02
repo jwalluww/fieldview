@@ -2,7 +2,7 @@
 ReView (NFL): weekly "what happened" data + season-to-date data from ESPN's public site API.
 
 Writes into nfl/data/review/:
-  week_<season>_<N>.json  one per regular-season week with at least one final game. A week
+  week_<season>_<N>.json  one per regular-season week or postseason round with at least one final. A week
                           with games still to play carries partial: true, games_remaining and
                           pending[] (matchups only); it becomes a normal week once every game is final.
   index.json              {season, weeks[], latest_week (last complete), current_week (last with
@@ -17,6 +17,7 @@ Highlights are ESPN links + thumbnail URLs only (never downloaded/rehosted).
 ESPN keeps clips only ~2 days, so a refetch MERGES highlights with those
 already stored. Records are computed here from final scores (W-L[-T] through
 that week) because the scoreboard's record is "as of now", not as of the week.
+Records are only shown for regular-season games.
 
 Each game also carries box[] (player box score from the summary's boxscore.players): one entry per
 team and category with ESPN's column labels. [] when ESPN has none; a re-fetch that comes back
@@ -40,7 +41,9 @@ STANDINGS_URL = ('https://site.api.espn.com/apis/v2/sports/football/nfl/standing
 LEADERS_URL = ('https://site.api.espn.com/apis/site/v3/sports/football/nfl/leaders'
                '?season={season}&seasontype=2')
 REFETCH_LATEST = 2
-MAX_WEEK = 18
+REGULAR_WEEKS = 18
+# ReView week -> (ESPN postseason week, game count). ESPN week 4 is the Pro Bowl.
+POSTSEASON = {19: (1, 6), 20: (2, 4), 21: (3, 2), 22: (5, 1)}
 # ESPN abbreviation -> ours (everything else is identical)
 TEAM_MAP = {'ARI': 'ARZ', 'WSH': 'WAS'}
 STAT_KEYS = ['totalYards', 'netPassingYards', 'rushingYards', 'turnovers', 'thirdDownEff', 'possessionTime']
@@ -143,14 +146,17 @@ def parse_game(ev, summary, mapper):
         out[side] = {'team': code(c['team']['abbreviation']), 'name': c['team'].get('displayName'),
                      'score': int(c['score']), 'winner': bool(c.get('winner')),
                      'linescore': [int(float(l['value'])) for l in c.get('linescores', [])]}
+    side_by_team = {out[side]['team']: side for side in ('home', 'away')}
     ts = {}
     for t in summary['boxscore']['teams']:
-        side = 'home' if code(t['team']['abbreviation']) == out['home']['team'] else 'away'
+        side = side_by_team[code(t['team']['abbreviation'])]
         stats = {}
         for s in t['statistics']:
             if s['name'] in STAT_KEYS and s['name'] not in stats:
                 stats[s['name']] = s['displayValue']
         ts[side] = stats
+    if ts.keys() != {'home', 'away'}:
+        raise ValueError(f'summary omitted team stats for {ev["id"]}')
     out['team_stats'] = ts
     leaders = []
     for t in summary.get('leaders', []):
@@ -201,6 +207,47 @@ def tally(records, g):
         g[s]['record'] = f'{r[0]}-{r[1]}-{r[2]}' if r[2] else f'{r[0]}-{r[1]}'
 
 
+def fetch_week(season, week, mapper, old):
+    stage = POSTSEASON.get(week)
+    season_type, espn_week = (3, stage[0]) if stage else (2, week)
+    board = get_json(f'scoreboard?dates={season}&seasontype={season_type}&week={espn_week}')
+    events = board['events']
+    prev = {g['id']: g for g in old['games']} if old else {}
+    if events:
+        for item in (board, *events):
+            period = item['season']
+            if (period['year'], period['type'], item['week']['number']) != (season, season_type, espn_week):
+                raise ValueError('scoreboard returned the wrong season, phase or week')
+        if len({e['id'] for e in events}) != len(events):
+            raise ValueError('scoreboard returned duplicate games')
+    finals = [e for e in events if is_final(e)]
+    if not prev.keys() <= {e['id'] for e in finals}:
+        raise ValueError('scoreboard omitted a stored final game')
+    if not finals:
+        return None
+    if stage and len(events) != stage[1]:
+        raise ValueError(f'expected {stage[1]} postseason games, got {len(events)}')
+
+    games = []
+    for ev in finals:
+        summary = get_json(f'summary?event={ev["id"]}')
+        if summary['header']['id'] != ev['id']:
+            raise ValueError(f'summary returned the wrong game for {ev["id"]}')
+        game = parse_game(ev, summary, mapper)
+        stored = prev.get(game['id'], {})
+        game['highlights'] = espn.merge_highlights(stored.get('highlights', []), game['highlights'])
+        if not game['box'] and stored.get('box'):
+            print(f'  game {game["id"]}: no box score this time; keeping the stored one')
+            game['box'] = stored['box']
+        games.append(game)
+    games.sort(key=lambda g: g['date'])
+    data = {'season': season, 'week': week, 'games': games}
+    if len(events) > len(finals):
+        pending = sorted((pending_game(e) for e in events if not is_final(e)), key=lambda g: g['date'])
+        data.update(partial=True, games_remaining=len(pending), pending=pending)
+    return data
+
+
 def update_weeks(season, mapper, refetch_all=False):
     idx = load_json(os.path.join(OUT_DIR, 'index.json')) or {}
     old_idx = idx if idx.get('season') == season else {}
@@ -215,45 +262,29 @@ def update_weeks(season, mapper, refetch_all=False):
         redo = set(written)
     changed = False
     records = {}
-    for w in range(1, MAX_WEEK + 1):
+    for w in (*range(1, REGULAR_WEEKS + 1), *POSTSEASON):
         old = written.get(w)
-        if old and w not in redo:
-            for g in old['games']:
-                tally(records, g)  # re-derives the same record strings
-            continue
-        events = get_json(f'scoreboard?seasontype=2&week={w}').get('events') or []
-        finals = [e for e in events if is_final(e)]
-        if old and len(finals) < len(old['games']):
-            print(f'week {w}: GUARD: {len(finals)} final games but {len(old["games"])} stored; keeping the old file')
-            for g in old['games']:
+        wk = None
+        if not old or w in redo:
+            try:
+                wk = fetch_week(season, w, mapper, old)
+            except Exception as ex:
+                print(f'week {w}: GUARD: {type(ex).__name__}: {ex}; keeping existing files')
+            if wk is None and old is None:
+                print(f'week {w}: no new week to publish, stopping')
+                break
+        if w <= REGULAR_WEEKS:
+            for g in (wk or old)['games']:
                 tally(records, g)
+        if wk is None:
             continue
-        if not finals:
-            print(f'week {w}: no final games yet ({len(events)} listed), stopping')
-            break
-        games = [parse_game(ev, get_json(f'summary?event={ev["id"]}'), mapper) for ev in finals]
-        if old:  # ESPN expires and reorders clips (see espn_review.merge_highlights)
-            prev = {g['id']: g for g in old['games']}
-            for g in games:
-                stored = prev.get(g['id']) or {}
-                g['highlights'] = espn.merge_highlights(stored.get('highlights', []), g['highlights'])
-                if not g['box'] and stored.get('box'):
-                    print(f'  game {g["id"]}: no box score this time; keeping the stored one')
-                    g['box'] = stored['box']
-        games.sort(key=lambda g: g['date'])
-        for g in games:
-            tally(records, g)
-        wk = {'season': season, 'week': w, 'games': games}
-        left = len(events) - len(finals)
-        if left:
-            wk['partial'] = True
-            wk['games_remaining'] = left
-            wk['pending'] = sorted((pending_game(e) for e in events if not is_final(e)), key=lambda g: g['date'])
         if not write_if_changed(os.path.join(OUT_DIR, f'week_{season}_{w}.json'), wk, old):
             print(f'week {w}: unchanged')
             continue
         written[w] = wk
         changed = True
+        games = wk['games']
+        left = wk.get('games_remaining', 0)
         n_l = sum(len(g['leaders']) for g in games)
         n_m = sum(1 for g in games for l in g['leaders'] if l['player_id'])
         rows = [a for g in games for c in g['box'] for a in c['athletes']]
@@ -414,6 +445,9 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     try:
         season = get_json('scoreboard')['season']['year']
+        index = load_json(os.path.join(OUT_DIR, 'index.json')) or {}
+        if season < index.get('season', season):
+            raise ValueError(f'ESPN season {season} predates published season {index["season"]}')
         mapper = Mapper(season)
     except Exception as ex:
         print(f'GUARD: {type(ex).__name__}: {ex}; keeping existing review files')

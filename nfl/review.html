@@ -216,7 +216,7 @@ body.game-open :is(.week .panel-title, .combo, .footnote, .links) { display: non
     <button type="button" class="tab" data-view="week">Week</button>
     <button type="button" class="tab" data-view="season">Season</button>
   </div>
-  <select class="week-sel" id="weekSel" aria-label="Week"></select>
+  <select class="week-sel" id="weekSel" aria-label="Week or postseason round"></select>
   <span class="caption" id="caption"></span>
   <div class="view-toggle">
     <a class="view-btn" href="nfl-formation-view.html">Formation</a>
@@ -432,10 +432,14 @@ function comboHtml(data) {
     rows(lists[c.key], 1) || '<div class="none">None yet</div>'}${c.key === 'td' ? ties(lists.tdMore) : ''}</div>`).join('');
 }
 const gamesLeft = n => `${n} game${n === 1 ? '' : 's'} left`;
+const POSTSEASON_LABELS = {19: 'Wild Card', 20: 'Divisional', 21: 'Conference Championships', 22: 'Super Bowl'};
+const weekLabel = w => POSTSEASON_LABELS[Number(w)] || `Week ${w}`;
 function weekHtml(data) {
   const n = data.games.length;
-  const sub = data.partial ? `Week ${data.week} · ${n} final, ${gamesLeft(data.games_remaining)}` : `Week ${data.week} · ${n} games`;
-  return `<h2 class="panel-title">This week<span class="panel-sub">${esc(sub)} · click a final game for details</span></h2>
+  const round = POSTSEASON_LABELS[Number(data.week)];
+  const count = data.partial ? `${n} final, ${gamesLeft(data.games_remaining)}` : `${n} game${n === 1 ? '' : 's'}`;
+  const sub = round ? count : `${weekLabel(data.week)} · ${count}`;
+  return `<h2 class="panel-title">${round || 'This week'}<span class="panel-sub">${esc(sub)} · click a final game for details</span></h2>
     <div class="strip">${stripHtml(data)}</div>
     <div class="combo">${comboHtml(data)}</div>
     <div class="footnote">Yards, sacks and tackles: league-wide from each team's top performer in every final game. Total TD: rushing, receiving, return and defensive touchdowns from the scoring summaries (not passing).</div>`;
@@ -476,7 +480,7 @@ function scoreHtml(g) {
   const periods = Math.max(4, (g.away.linescore || []).length, (g.home.linescore || []).length);
   const cols = Array.from({ length: periods }, (_, i) => i);
   const label = i => i < 4 ? i + 1 : i === 4 ? 'OT' : `${i - 3}OT`;
-  const row = t => `<tr class="${t.winner ? 'win' : ''}"><td class="l"><span class="team">${logoImg(t.team)}<span><span class="nm">${esc(t.name || t.team)}</span><span class="rec">${esc(t.record)}</span></span></span></td>
+  const row = t => `<tr class="${t.winner ? 'win' : ''}"><td class="l"><span class="team">${logoImg(t.team)}<span><span class="nm">${esc(t.name || t.team)}</span>${t.record ? `<span class="rec">${esc(t.record)}</span>` : ''}</span></span></td>
     ${cols.map(i => `<td class="q">${esc((t.linescore || [])[i])}</td>`).join('')}<td class="tot">${esc(t.score)}</td></tr>`;
   return `<div class="score-wrap"><table class="line"><tr><th></th>${cols.map(i => `<th>${label(i)}</th>`).join('')}<th>T</th></tr>${row(g.away)}${row(g.home)}</table></div>`;
 }
@@ -755,12 +759,16 @@ async function showWeek(w, gameId) {
     if (currentWeek !== w) return; // a later switch won
     const data = weekCache[w];
     panel.innerHTML = weekHtml(data);
+    panel.setAttribute('aria-label', POSTSEASON_LABELS[w] || 'This week');
     panel.scrollTop = 0;
-    document.getElementById('caption').textContent = `${data.partial ? `Week ${w} so far` : `Through Week ${w}`}, as of ${INDEX.last_changed}`;
+    const label = weekLabel(w);
+    const period = data.partial ? `${label} so far` : POSTSEASON_LABELS[w] || `Through ${label}`;
+    document.getElementById('caption').textContent = `${period}, as of ${INDEX.last_changed}`;
     syncUrl();
     if (gameId) openDetail(gameId);
   } catch (e) {
-    panel.innerHTML = '<div class="msg">Could not load this week.</div>';
+    if (currentWeek !== w) return;
+    panel.innerHTML = `<div class="msg">Could not load ${esc(POSTSEASON_LABELS[w] || 'this week')}.</div>`;
     document.getElementById('caption').textContent = '';
   }
 }
@@ -784,7 +792,7 @@ async function showWeek(w, gameId) {
   const partial = INDEX.partial_weeks || {};
   const sel = document.getElementById('weekSel');
   sel.innerHTML = INDEX.weeks.slice().reverse().map(w =>
-    `<option value="${esc(w)}">Week ${esc(w)}${partial[w] ? esc(` (in progress: ${gamesLeft(partial[w])})`) : ''}</option>`).join('');
+    `<option value="${esc(w)}">${esc(weekLabel(w))}${partial[w] ? esc(` (in progress: ${gamesLeft(partial[w])})`) : ''}</option>`).join('');
   sel.addEventListener('change', () => showWeek(+sel.value));
   const asked = parseInt(START.get('week'), 10);
   showWeek(INDEX.weeks.includes(asked) ? asked : (INDEX.current_week || INDEX.latest_week), START.get('game'));

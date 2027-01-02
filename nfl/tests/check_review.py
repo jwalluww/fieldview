@@ -8,8 +8,8 @@ Total TD: every stored week's touchdown plays parse and agree with the TD counts
 FormationView ?player= for a leader who is not on the field (the "not in the lineup" sidebar).
 Playoff odds tab: 16 + 16 rows, every percentage against the odds file, biggest games, draft position, missing file,
 poisoned strings, games_left 0, no page scroll.
-Plus: a SIMULATED partial week (route interception), a game with no box score, escapeHtml poisoning, missing season
-file, credits link.
+Plus: simulated partial weeks and postseason rounds (route interception), a game with no box score,
+escapeHtml poisoning, missing season file, credits link.
 Screenshots go to nfl/tests/screens/review_* (gitignored).
 Usage: fieldview_env\\Scripts\\python.exe nfl/tests/check_review.py [base_url]
 """
@@ -56,7 +56,21 @@ idx = load('nfl/data/review/index.json')
 season = load(f'nfl/data/review/season_{idx["season"]}.json')
 draft = load('nfl/data/draft_order.json')
 odds = load(f'nfl/data/review/odds_{idx["season"]}.json')
-cur = idx['current_week']
+current = idx['current_week']
+cur = max(n for n in idx['weeks'] if n <= 18 and str(n) not in idx.get('partial_weeks', {}))
+ROUND_NAMES = {19: 'Wild Card', 20: 'Divisional', 21: 'Conference Championships', 22: 'Super Bowl'}
+
+
+def week_label(n):
+    return ROUND_NAMES.get(n, f'Week {n}')
+
+
+def wait_for_week(page, n):
+    page.wait_for_function('(label) => document.getElementById("caption").textContent.includes(label + ", as of")'
+                           ' || document.getElementById("caption").textContent.includes(label + " so far, as of")',
+                           arg=week_label(n))
+
+
 AFC = set('BUF MIA NE NYJ BAL CIN CLE PIT HOU IND JAX TEN DEN KC LAC LV'.split())
 
 
@@ -175,10 +189,12 @@ with sync_playwright() as pw:
         shot = lambda name: page.screenshot(path=os.path.join(SHOTS, f'review_{name}_{w}.png'))
         check(page.evaluate(VISIBLE) == {'weekPanel': True, 'seasonPanel': False, 'weekSel': True, 'caption': True},
               f'{w}: default view is Week only')
-        check(page.url.endswith(f'?view=week&week={cur}'), f'{w}: URL {page.url.split("?")[1]}')
-        check(page.input_value('#weekSel') == str(cur), f'{w}: default week is current ({cur})')
+        check(page.url.endswith(f'?view=week&week={current}'), f'{w}: URL {page.url.split("?")[1]}')
+        check(page.input_value('#weekSel') == str(current), f'{w}: default week is current ({current})')
         cap = page.inner_text('#caption')
-        check(cap.endswith(f'as of {idx["last_changed"]}') and f'Week {cur}' in cap, f'{w}: caption "{cap}"')
+        check(cap.endswith(f'as of {idx["last_changed"]}') and week_label(current) in cap, f'{w}: caption "{cap}"')
+        page.select_option('#weekSel', str(cur))
+        wait_for_week(page, cur)
         check(page.locator('.tile').count() == n_games, f'{w}: {n_games} games in the strip')
         winners = sum(1 for g in week['games'] for s in ('home', 'away') if g[s]['winner'])
         check(page.locator('.tile .t-row.win').count() == winners, f'{w}: {winners} bold winners')
@@ -213,21 +229,21 @@ with sync_playwright() as pw:
                 page.locator('.combo .more-rows a.plink').first.click()
             page.wait_for_selector('#playerSidebar.open .sb-name')
             check(href.split('player=')[1] in page.url, f'{w}: extra player link opens his sidebar')
-            page.goto(BASE + '/nfl/review.html')
+            page.goto(BASE + f'/nfl/review.html?week={cur}')
             page.wait_for_selector('.tile')
             page.wait_for_load_state('networkidle')
         # every stored week: line present exactly when someone is level with 5th place
         wrong = []
         for n in idx['weeks']:
             page.select_option('#weekSel', str(n))
-            page.wait_for_function(f'/Week {n}( so far)?,/.test(document.getElementById("caption").textContent)')
+            wait_for_week(page, n)
             lst = page.evaluate(f'(() => {{ const l = weekLeaders(weekCache[{n}]); return [l.td.length, l.td.length ? l.td[l.td.length - 1].v : 0, l.tdMore.length, l.tdMore.every(e => e.v === l.td[4].v)]; }})()')
             text = page.locator('.combo .more').all_inner_texts()
             if text != ([f'+{lst[2]} more with {lst[1]} TD'] if lst[2] else []) or not lst[3]:
                 wrong.append((n, lst, text))
         check(not wrong, f'{w}: tie line correct in all {len(idx["weeks"])} weeks {wrong}')
         page.select_option('#weekSel', str(cur))
-        page.wait_for_function(f'document.querySelectorAll(".tile").length === {n_games}')
+        wait_for_week(page, cur)
         check(page.evaluate(NOSCROLL), f'{w}: no page scroll')
         check(page.evaluate(NOHSCROLL), f'{w}: no sideways overflow')
         wb = page.locator('#weekPanel').bounding_box()
@@ -262,7 +278,7 @@ with sync_playwright() as pw:
         page.wait_for_load_state('networkidle')
         page.click(WEEK_BTN)
         check(page.input_value('#weekSel') == '3' and page.locator('.tile').count() == 16, f'{w}: ?week= survives the Season view')
-        page.goto(BASE + '/nfl/review.html?view=season')
+        page.goto(BASE + f'/nfl/review.html?view=season&week={cur}')
         page.wait_for_selector('#seasonBody .tables')
         page.wait_for_load_state('networkidle')
 
@@ -616,13 +632,13 @@ with sync_playwright() as pw:
             bad += [(n, g['id'], a['name']) for c in g.get('box', []) for a in c['athletes'] if len(a['stats']) != len(c['labels'])]
     check(not bad, f'{games} stored games have a box score for both teams {bad[:5]}')
 
-    # SIMULATED partial week: the next week with 3 of the latest complete week's games final and 10 pending
-    full = load(f'nfl/data/review/week_{idx["season"]}_{idx["latest_week"]}.json')
-    nxt = cur + 1
+    # Simulate a partial regular-season week even after the real season moves into the playoffs.
+    nxt = 3
+    full = load(f'nfl/data/review/week_{idx["season"]}_{nxt}.json')
     part = {'season': idx['season'], 'week': nxt, 'partial': True, 'games_remaining': 10, 'games': full['games'][:3],
             'pending': [{'id': 'p' + g['id'], 'date': g['date'], 'state': 'pre',
                          'home': {'team': g['home']['team']}, 'away': {'team': g['away']['team']}} for g in full['games'][3:13]]}
-    fake_idx = {**idx, 'weeks': idx['weeks'] + [nxt], 'current_week': nxt, 'partial_weeks': {str(nxt): 10}}
+    fake_idx = {**idx, 'weeks': [1, 2, nxt], 'latest_week': 2, 'current_week': nxt, 'partial_weeks': {str(nxt): 10}}
     for (w, h) in [(1280, 900), (1920, 1080)]:
         page = b.new_page(viewport={'width': w, 'height': h})
         page.route('**/data/review/index.json', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(fake_idx)))
@@ -637,6 +653,75 @@ with sync_playwright() as pw:
         check(not page.evaluate(GD_OPEN), f'partial {w}: pending game has no panel')
         check(page.evaluate(NOSCROLL), f'partial {w}: no page scroll')
         page.screenshot(path=os.path.join(SHOTS, f'review_partial_SIMULATED_{w}.png'))
+        page.close()
+
+    # Route postseason slates in memory. Use real game details and player links from the regular season.
+    counts = {19: 6, 20: 4, 21: 2, 22: 1}
+    slates = {}
+    for n, count in counts.items():
+        games = json.loads(json.dumps(full['games'][:count]))
+        for game in games:
+            for side in ('home', 'away'):
+                del game[side]['record']
+        slates[n] = {'season': idx['season'], 'week': n, 'games': games}
+    part = {**slates[19], 'games': slates[19]['games'][:2], 'partial': True, 'games_remaining': 4,
+            'pending': [{k: g[k] for k in ('id', 'date', 'home', 'away')} | {'state': 'pre'}
+                        for g in slates[19]['games'][2:]]}
+
+    def response(body):
+        return lambda route: route.fulfill(json=body)
+
+    for w, h in ((1280, 900), (1920, 1080)):
+        page = b.new_page(viewport={'width': w, 'height': h})
+        page.route('**/data/review/index.json',
+                   response({**idx, 'weeks': [3, 19], 'latest_week': 3, 'current_week': 19, 'partial_weeks': {'19': 4}}))
+        round_file = f'**/data/review/week_{idx["season"]}_19.json'
+        page.route(round_file, response(part))
+        page.goto(BASE + '/nfl/review.html?week=20')
+        wait_for_week(page, 19)
+        check(page.locator('#weekSel option').all_text_contents() == ['Wild Card (in progress: 4 games left)', 'Week 3'],
+              f'postseason {w}: partial Wild Card selected and future rounds absent')
+        heading = page.locator('#weekPanel .panel-title')
+        check(page.url.endswith('?view=week&week=19') and heading.text_content().startswith('Wild Card')
+              and page.locator('button.tile').count() == 2
+              and page.locator('.tile.pending').count() == 4, f'postseason {w}: two final and four pending games')
+        page.locator('.tile.pending').first.click()
+        check(not page.evaluate(GD_OPEN) and page.evaluate(NOSCROLL) and page.evaluate(NOHSCROLL),
+              f'postseason {w}: pending game stays closed, no page overflow')
+
+        page.unroute('**/data/review/index.json')
+        page.unroute(round_file)
+        page.route('**/data/review/index.json',
+                   response({**idx, 'weeks': [3, *counts], 'latest_week': 22, 'current_week': 22, 'partial_weeks': {}}))
+        for n, slate in slates.items():
+            page.route(f'**/data/review/week_{idx["season"]}_{n}.json', response(slate))
+        page.goto(BASE + '/nfl/review.html')
+        wait_for_week(page, 22)
+        check(page.url.endswith('?view=week&week=22')
+              and page.locator('#weekSel option').all_text_contents() == [*reversed(ROUND_NAMES.values()), 'Week 3'],
+              f'postseason {w}: complete Super Bowl opens by default')
+        for n, count in counts.items():
+            label = ROUND_NAMES[n]
+            page.select_option('#weekSel', str(n))
+            wait_for_week(page, n)
+            check(heading.text_content().startswith(label)
+                  and page.locator('#caption').inner_text() == f'{label}, as of {idx["last_changed"]}'
+                  and page.locator('button.tile').count() == count
+                  and page.evaluate(NOSCROLL) and page.evaluate(NOHSCROLL), f'postseason {w}: {label} layout and games')
+            page.locator('button.tile').first.click()
+            check(page.evaluate(GD_OPEN) and page.evaluate(NOSCROLL) and page.evaluate(NOHSCROLL)
+                  and page.locator('#gameDetail .line .rec').count() == 0, f'postseason {w}: {label} game detail')
+            page.click('#gameDetail .gd-back')
+        game = slates[22]['games'][0]
+        page.goto(BASE + f'/nfl/review.html?week=22&game={game["id"]}')
+        page.wait_for_function(GD_OPEN)
+        check(page.locator('.tile.sel').get_attribute('data-game') == game['id']
+              and page.locator('#gameDetail .play').count() == len(game['scoring_plays'])
+              and page.locator('#boxSec a.plink').count() > 0, f'postseason {w}: deep link, scoring and linked box score')
+        page.keyboard.press('Escape')
+        page.select_option('#weekSel', '3')
+        wait_for_week(page, 3)
+        check(heading.text_content().startswith('This week'), f'postseason {w}: regular week navigation')
         page.close()
 
     page = b.new_page(viewport={'width': 1280, 'height': 900})
