@@ -34,7 +34,7 @@ jobs:
       - name: Refresh ReView day and season data
         env:
           PYTHONIOENCODING: utf-8
-        run: python mlb/scripts/scrape_review.py
+        run: python shared/scripts/freshness.py mlb-review mlb/scripts/scrape_review.py
 
       - name: Commit updated data
         run: |
@@ -50,3 +50,13 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+
+      - name: Upload freshness observations
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: fieldview-observations-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fieldview-observations/*.json
+          if-no-files-found: ignore
+          retention-days: 21

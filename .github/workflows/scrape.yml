@@ -28,16 +28,16 @@ jobs:
         run: pip install requests beautifulsoup4 nflreadpy pandas pyarrow numpy rapidfuzz duckdb
 
       - name: Run depth chart scraper
-        run: python nfl/scripts/scrape_depth.py
+        run: python shared/scripts/freshness.py nfl-depth nfl/scripts/scrape_depth.py
 
       - name: Run OTC contract scraper
-        run: python nfl/scripts/scrape_otc.py
+        run: python shared/scripts/freshness.py nfl-otc nfl/scripts/scrape_otc.py
 
       - name: Run stats scraper
-        run: python nfl/scripts/scrape_stats.py
+        run: python shared/scripts/freshness.py nfl-stats nfl/scripts/scrape_stats.py
 
       - name: Run Madden ratings fetcher (EA drop-api)
-        run: python nfl/scripts/scrape_madden_ea.py
+        run: python shared/scripts/freshness.py nfl-madden nfl/scripts/scrape_madden_ea.py
       # scrape_madden.py (maddenratings.com) retired 2026-10; disabled, not deleted:
       # - name: Run Madden scraper
       #   run: python nfl/scripts/scrape_madden.py
@@ -49,10 +49,10 @@ jobs:
       #   run: python nfl/scripts/scrape_contracts_spotrac.py
       - name: Run nflverse contracts scraper
         continue-on-error: true
-        run: python nfl/scripts/scrape_contracts_nflverse.py
+        run: python shared/scripts/freshness.py nfl-contracts nfl/scripts/scrape_contracts_nflverse.py
 
       - name: Run QBR scraper
-        run: python nfl/scripts/scrape_qbr.py
+        run: python shared/scripts/freshness.py nfl-qbr nfl/scripts/scrape_qbr.py
 
       - name: Load raw sources into DuckDB
         run: python nfl/scripts/build_db.py
@@ -61,24 +61,24 @@ jobs:
         run: python nfl/scripts/build_match.py
 
       - name: Export player master
-        run: python nfl/scripts/export_master.py nfl/data/players_master.json
+        run: python shared/scripts/freshness.py nfl-master nfl/scripts/export_master.py nfl/data/players_master.json
 
       # Draft prospects (FormationView draft installer): independent of the player pipeline above and
       # never touches players_master.json. Any failed source keeps the previous draft_* files (exit 0).
       - name: Refresh draft prospects, draft order and board meta
         continue-on-error: true
-        run: python nfl/scripts/scrape_draft_prospects.py
+        run: python shared/scripts/freshness.py nfl-draft,nfl-draft-order,nfl-pfn,nfl-cfb nfl/scripts/scrape_draft_prospects.py
 
       # ReView (nfl/review.html): weekly recaps from ESPN. Writes only nfl/data/review/, never
       # touches players_master.json; any failure keeps the existing week files (exit 0).
       - name: Refresh ReView week recaps
         continue-on-error: true
-        run: python nfl/scripts/scrape_review.py
+        run: python shared/scripts/freshness.py nfl-review nfl/scripts/scrape_review.py
 
       # Playoff / seed / draft-position odds (ReView Season view). Any failed fetch or check keeps the old file.
       - name: Simulate playoff odds
         continue-on-error: true
-        run: python nfl/scripts/simulate_season.py
+        run: python shared/scripts/freshness.py nfl-odds nfl/scripts/simulate_season.py
 
       - name: Commit updated data
         run: |
@@ -94,6 +94,16 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+
+      - name: Upload freshness observations
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: fieldview-observations-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fieldview-observations/*.json
+          if-no-files-found: ignore
+          retention-days: 21
 
   scrape-nba:
     runs-on: ubuntu-latest
@@ -117,14 +127,14 @@ jobs:
       # read nba_stats.json. A failed/short pull keeps the old file (exit 0).
       - name: Run NBA stats fetcher (ESPN)
         continue-on-error: true
-        run: python nba/scripts/fetch_espn_stats.py
+        run: python shared/scripts/freshness.py nba-espn nba/scripts/fetch_espn_stats.py
 
       # Basketball-Reference advanced stats (2 requests, >= 4s apart; a 429 or
       # challenge page keeps the old bbr_advanced.json). Needs the ESPN
       # universe in nba_stats.json, so it runs right after it.
       - name: Run NBA advanced stats scraper (Basketball-Reference)
         continue-on-error: true
-        run: python nba/scripts/scrape_bbr_advanced.py
+        run: python shared/scripts/freshness.py nba-bbr nba/scripts/scrape_bbr_advanced.py
 
       # Spotrac retired 2026-11-20 (HTTP 403); NBA contracts now come from Basketball-Reference.
       # - name: Run NBA contracts scraper
@@ -132,7 +142,7 @@ jobs:
       #   run: python nba/scripts/scrape_contracts_spotrac.py
       - name: Run NBA contracts scraper (Basketball-Reference)
         continue-on-error: true
-        run: python nba/scripts/scrape_bbr_contracts.py
+        run: python shared/scripts/freshness.py nba-contracts nba/scripts/scrape_bbr_contracts.py
 
       # 2K ratings now come from nba2kapi (a JSON mirror of 2kratings.com's
       # data, whole current-era pool per call) -- no local Task Scheduler job
@@ -142,7 +152,7 @@ jobs:
       - name: Run NBA 2K ratings fetcher (nba2kapi)
         env:
           NBA2KAPI_KEY: ${{ secrets.NBA2KAPI_KEY }}
-        run: python nba/scripts/scrape_nba2kapi.py
+        run: python shared/scripts/freshness.py nba-2k nba/scripts/scrape_nba2kapi.py
 
       # scrape_2kratings.py (2kratings.com trickle scraper, local-only) retired
       # 2026-10; left in place, unused:
@@ -150,7 +160,7 @@ jobs:
       #   run: python nba/scripts/scrape_2kratings.py
 
       - name: Run NBA depth chart scraper
-        run: python nba/scripts/scrape_nbadepthcharts.py
+        run: python shared/scripts/freshness.py nba-depth nba/scripts/scrape_nbadepthcharts.py
 
       - name: Load raw sources into DuckDB
         run: python nba/scripts/build_nba_db.py
@@ -159,7 +169,7 @@ jobs:
         run: python nba/scripts/build_nba_match.py
 
       - name: Export player master
-        run: python nba/scripts/export_nba_master.py nba/data/nba_players_master.json
+        run: python shared/scripts/freshness.py nba-master nba/scripts/export_nba_master.py nba/data/nba_players_master.json
 
       - name: Commit updated data
         run: |
@@ -175,6 +185,16 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+
+      - name: Upload freshness observations
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: fieldview-observations-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fieldview-observations/*.json
+          if-no-files-found: ignore
+          retention-days: 21
 
   scrape-mlb:
     runs-on: ubuntu-latest
@@ -194,21 +214,21 @@ jobs:
         run: pip install requests beautifulsoup4 pandas duckdb
 
       - name: Run MLB roster scraper
-        run: python mlb/scripts/scrape_roster.py
+        run: python shared/scripts/freshness.py mlb-roster mlb/scripts/scrape_roster.py
 
       - name: Run MLB stats scraper
-        run: python mlb/scripts/scrape_stats.py
+        run: python shared/scripts/freshness.py mlb-stats mlb/scripts/scrape_stats.py
 
       # MLB The Show's official public API (plain requests, no proxy).
       # Replaced theshowratings.com + ScraperAPI; scrape_ratings.py is retired.
       - name: Run MLB ratings scraper
-        run: python mlb/scripts/scrape_show_api.py
+        run: python shared/scripts/freshness.py mlb-show mlb/scripts/scrape_show_api.py
 
       - name: Run matching
         run: python mlb/scripts/build_mlb_match.py
 
       - name: Export player master
-        run: python mlb/scripts/export_mlb_master.py mlb/data/mlb_players_master.json
+        run: python shared/scripts/freshness.py mlb-master mlb/scripts/export_mlb_master.py mlb/data/mlb_players_master.json
 
       - name: Commit updated data
         run: |
@@ -224,6 +244,16 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+
+      - name: Upload freshness observations
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: fieldview-observations-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fieldview-observations/*.json
+          if-no-files-found: ignore
+          retention-days: 21
 
   scrape-nhl:
     runs-on: ubuntu-latest
@@ -243,10 +273,10 @@ jobs:
         run: pip install nhl-api-py requests beautifulsoup4 pandas duckdb
 
       - name: Run NHL roster scraper
-        run: python nhl/scripts/scrape_roster.py
+        run: python shared/scripts/freshness.py nhl-roster nhl/scripts/scrape_roster.py
 
       - name: Run NHL stats scraper
-        run: python nhl/scripts/scrape_stats.py
+        run: python shared/scripts/freshness.py nhl-stats nhl/scripts/scrape_stats.py
 
       # nhlratings.net was previously blocked at the site level for every
       # direct request (confirmed a static per-IP WAF rule, not a TLS
@@ -257,13 +287,13 @@ jobs:
       - name: Run NHL ratings scraper
         env:
           SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
-        run: python nhl/scripts/scrape_ratings.py
+        run: python shared/scripts/freshness.py nhl-ratings nhl/scripts/scrape_ratings.py
 
       - name: Run matching
         run: python nhl/scripts/build_nhl_match.py
 
       - name: Export player master
-        run: python nhl/scripts/export_nhl_master.py nhl/data/nhl_players_master.json
+        run: python shared/scripts/freshness.py nhl-master nhl/scripts/export_nhl_master.py nhl/data/nhl_players_master.json
 
       - name: Commit updated data
         run: |
@@ -279,6 +309,16 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+
+      - name: Upload freshness observations
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: fieldview-observations-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fieldview-observations/*.json
+          if-no-files-found: ignore
+          retention-days: 21
 
   scrape-epl:
     runs-on: ubuntu-latest
@@ -304,11 +344,11 @@ jobs:
       # logging without stopping.
       - name: Run FPL scraper
         continue-on-error: true
-        run: python epl/scripts/scrape_fpl.py
+        run: python shared/scripts/freshness.py epl-fpl epl/scripts/scrape_fpl.py
 
       - name: Run EA FC ratings fetcher
         continue-on-error: true
-        run: python shared/scripts/scrape_ea_fc.py epl epl/data/ea_fc_epl.json
+        run: python shared/scripts/freshness.py epl-fc shared/scripts/scrape_ea_fc.py epl epl/data/ea_fc_epl.json
       # sofifa scraper retired 2026-10 (EA's official ratings API replaced it); disabled, not deleted:
       # - name: Run sofifa scraper
       #   continue-on-error: true
@@ -324,7 +364,7 @@ jobs:
 
       - name: Export player master
         continue-on-error: true
-        run: python epl/scripts/export_epl_master.py epl/data/epl_players_master.json
+        run: python shared/scripts/freshness.py epl-master epl/scripts/export_epl_master.py epl/data/epl_players_master.json
 
       - name: Commit updated data
         run: |
@@ -340,6 +380,16 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+
+      - name: Upload freshness observations
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: fieldview-observations-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fieldview-observations/*.json
+          if-no-files-found: ignore
+          retention-days: 21
 
   scrape-mls:
     runs-on: ubuntu-latest
@@ -365,15 +415,15 @@ jobs:
       # kind of failure never kills the rest of the pipeline.
       - name: Run ESPN roster scraper
         continue-on-error: true
-        run: python mls/scripts/scrape_espn_roster.py
+        run: python shared/scripts/freshness.py mls-roster mls/scripts/scrape_espn_roster.py
 
       - name: Run ASA stats fetcher
         continue-on-error: true
-        run: python mls/scripts/fetch_asa_stats.py
+        run: python shared/scripts/freshness.py mls-asa mls/scripts/fetch_asa_stats.py
 
       - name: Run EA FC ratings fetcher
         continue-on-error: true
-        run: python shared/scripts/scrape_ea_fc.py mls mls/data/ea_fc_mls.json
+        run: python shared/scripts/freshness.py mls-fc shared/scripts/scrape_ea_fc.py mls mls/data/ea_fc_mls.json
       # sofifa scraper retired 2026-10 (EA's official ratings API replaced it); disabled, not deleted:
       # - name: Run sofifa scraper
       #   continue-on-error: true
@@ -385,12 +435,12 @@ jobs:
 
       - name: Export player master
         continue-on-error: true
-        run: python mls/scripts/export_mls_master.py mls/data/mls_players_master.json
+        run: python shared/scripts/freshness.py mls-master mls/scripts/export_mls_master.py mls/data/mls_players_master.json
 
       # ReView links follow roster changes (offline; writes mls/data/review/, committed below)
       - name: Relink ReView player ids
         continue-on-error: true
-        run: python mls/scripts/scrape_review.py --relink
+        run: python shared/scripts/freshness.py mls-relink mls/scripts/scrape_review.py --relink
 
       - name: Commit updated data
         run: |
@@ -406,3 +456,13 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+
+      - name: Upload freshness observations
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: fieldview-observations-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fieldview-observations/*.json
+          if-no-files-found: ignore
+          retention-days: 21

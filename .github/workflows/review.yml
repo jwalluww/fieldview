@@ -33,12 +33,12 @@ jobs:
       - name: Refresh ReView week and season data
         env:
           PYTHONIOENCODING: utf-8
-        run: python nfl/scripts/scrape_review.py
+        run: python shared/scripts/freshness.py nfl-review nfl/scripts/scrape_review.py
 
       # Playoff / seed / draft-position odds (ReView Season view). Any failed fetch or check keeps the old file.
       - name: Simulate playoff odds
         continue-on-error: true
-        run: python nfl/scripts/simulate_season.py
+        run: python shared/scripts/freshness.py nfl-odds nfl/scripts/simulate_season.py
 
       - name: Commit updated data
         run: |
@@ -54,3 +54,13 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+
+      - name: Upload freshness observations
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: fieldview-observations-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fieldview-observations/*.json
+          if-no-files-found: ignore
+          retention-days: 21

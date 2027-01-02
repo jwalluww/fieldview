@@ -1,0 +1,50 @@
+name: Data freshness health check
+
+on:
+  schedule:
+    - cron: '37 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: fieldview-data-freshness
+  cancel-in-progress: false
+
+jobs:
+  health:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Check source observations, schedules and published data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python shared/scripts/check_freshness.py
+      - name: Upload health metadata
+        uses: actions/upload-artifact@v7
+        with:
+          name: fieldview-freshness-report
+          path: ${{ runner.temp }}/freshness-report.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+      - name: Notify on new incidents via GitHub Actions
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "freshness-report.json").read_bytes())
+          if report["notify"]:
+              raise SystemExit("New freshness incidents. See the job summary.")
+          PY
